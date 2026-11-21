@@ -9,7 +9,7 @@ import PdfBanner from '@/components/sections/home/PdfBanner'
 import Footer from '@/components/layout/Footer'
 import { sanityFetch, rutasQuery } from '@/lib/sanity'
 import type { Ruta } from '@/types'
-import { regionalRoutes } from '@/lib/regional-routes'
+import { regionalRoutes, villaPanchaRoute } from '@/lib/regional-routes'
 
 const searchCopy = {
   "es": [
@@ -48,7 +48,13 @@ export default async function ConocerUruguayPage({
   }
 
   const existingSlugs = new Set(routes.map(route => route.slug?.current))
-  routes = [...routes, ...regionalRoutes(locale).filter(route => !existingSlugs.has(route.slug.current))]
+  const villaPancha = villaPanchaRoute(locale)
+  const featuredRoute = routes.find(route => route.slug?.current === villaPancha.slug.current) ?? villaPancha
+  routes = [
+    featuredRoute,
+    ...routes.filter(route => route.slug?.current !== villaPancha.slug.current),
+    ...regionalRoutes(locale).filter(route => !existingSlugs.has(route.slug.current)),
+  ]
 
   return (
     <>

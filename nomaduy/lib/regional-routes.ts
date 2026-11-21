@@ -427,3 +427,63 @@ export function regionalRoutes(locale: string): Ruta[] {
     doLinks: [{ _key: 'source', label: ['Consultar información oficial', 'Check official information', 'Consultar informações oficiais'][index], url: source }],
   }))
 }
+
+const villaPanchaCopy = [
+  {
+    title: 'Villa Pancha en el Valle del Lunarejo',
+    teaser: 'Una escapada de turismo rural en Rivera para quienes visitan Uruguay desde el exterior. Elegí un lodge, un tipi o un espacio para motorhome.',
+    arrival: 'Llegá a Villa Pancha por Ruta 30, en el paraje La Palma. Si viajás sin auto, consultá con el alojamiento qué bus te conviene y cómo hacer el último tramo.',
+    visit: 'Coordiná una caminata con guía local por el paisaje protegido. Muchos senderos pasan por predios privados, así que acordá el acceso y el traslado antes de salir.',
+    stayLabel: 'Ver alojamiento en Villa Pancha',
+    guideLabel: 'Guía del Valle del Lunarejo',
+    toursLabel: 'Consultar paseos guiados',
+    path: '',
+  },
+  {
+    title: 'Villa Pancha in the Lunarejo Valley',
+    teaser: 'A rural getaway in Rivera for international visitors to Uruguay. Choose a lodge, a tipi or a motorhome pitch.',
+    arrival: 'Reach Villa Pancha via Route 30 in La Palma. If you’re travelling without a car, ask the accommodation about bus options and how to arrange the last leg.',
+    visit: 'Arrange a hike with a local guide in the protected landscape. Many trails cross private land, so confirm access and transport before you set out.',
+    stayLabel: 'Explore stays at Villa Pancha',
+    guideLabel: 'Lunarejo Valley guide',
+    toursLabel: 'Browse guided tours',
+    path: 'en/',
+  },
+  {
+    title: 'Villa Pancha no Vale do Lunarejo',
+    teaser: 'Uma escapada de turismo rural em Rivera para quem visita o Uruguai vindo do exterior. Escolha um lodge, um tipi ou uma vaga para motorhome.',
+    arrival: 'Chegue à Villa Pancha pela Ruta 30, na localidade de La Palma. Se viajar sem carro, pergunte à hospedagem qual ônibus pegar e como fazer o último trecho.',
+    visit: 'Combine uma caminhada com um guia local na paisagem protegida. Muitas trilhas passam por propriedades privadas, então acerte o acesso e o transporte antes de sair.',
+    stayLabel: 'Ver hospedagem na Villa Pancha',
+    guideLabel: 'Guia do Vale do Lunarejo',
+    toursLabel: 'Consultar passeios guiados',
+    path: 'pt/',
+  },
+] as const
+
+export function villaPanchaRoute(locale: string): Ruta {
+  const index = { es: 0, en: 1, pt: 2 }[arrivalLocale(locale)]
+  const copy = villaPanchaCopy[index]
+  const day = ['Día', 'Day', 'Dia'][index]
+  const site = `https://villapancha.uy/${copy.path}`
+  return {
+    _id: 'regional-villa-pancha-lunarejo',
+    slug: { current: 'villa-pancha-lunarejo' },
+    title: copy.title,
+    teaser: copy.teaser,
+    interestLabel: categories.reserve[index],
+    duration: ['Fin de semana', 'Weekend', 'Fim de semana'][index],
+    durationKey: 'Fin de semana',
+    stops: ['Villa Pancha', 'Valle del Lunarejo'],
+    coverImage: { url: '/images/routes/villa-pancha.jpg', alt: copy.title },
+    itinerary: [
+      { _key: 'arrival', day: day + ' 1', content: copy.arrival },
+      { _key: 'visit', day: day + ' 2', content: copy.visit },
+    ],
+    stayLinks: [{ _key: 'stay', label: copy.stayLabel, url: site + '#Hospedaje' }],
+    doLinks: [
+      { _key: 'guide', label: copy.guideLabel, url: site + 'acerca-del-valle-del-lunarjo' },
+      { _key: 'tours', label: copy.toursLabel, url: 'https://tours.villapancha.uy/' },
+    ],
+  }
+}
