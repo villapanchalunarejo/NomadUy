@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { localizeHref } from '@/lib/locale'
 import { parseChatInput, camilaCopy } from '@/lib/camila'
 import { camilaKnowledge } from '@/lib/camila-knowledge'
 import { readCamilaResponse } from '@/lib/camila-response'
@@ -32,7 +33,7 @@ export async function POST(request: Request) {
   const ip = request.headers.get('x-vercel-forwarded-for') ?? request.headers.get('x-forwarded-for')?.split(',')[0] ?? 'local'
   const key = createHash('sha256').update(ip).digest('hex')
   if (!allow('all', 60, 60_000) || !allow(key, 8, 60_000) || !allow(key + ':hour', 40, 3600_000)) return fail(429)
-  const apiKey = process.env.OPENAI_API_KEY
+  const apiKey = process.env.OPENAI_API_KEY?.trim()
   if (!apiKey) return fail(503)
   try {
     const query = message + ' ' + history.filter(turn => turn.role === 'user').slice(-2).map(turn => turn.content).join(' ')
@@ -55,9 +56,17 @@ ${knowledge.context}`
       }),
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(60_000)]),
     })
-    if (!response.ok) { console.error('Camila provider status', response.status); return fail(response.status === 429 ? 429 : 503) }
+    if (!response.ok) {
+      const details = await response.json().catch(() => null)
+      const safeCode = (value: unknown) => typeof value === 'string' && /^[a-z_]{1,64}$/.test(value) ? value : 'unknown'
+      // Log only classifications and formatting flags, never credentials, provider messages or user text.
+      console.error('Camila provider error', JSON.stringify({ status: response.status, code: safeCode(details?.error?.code), type: safeCode(details?.error?.type), keyFormat: { hasEllipsis: /\.\.\.|…/.test(apiKey), wrappedInQuotes: /^["']|["']$/.test(apiKey), hasAssignment: apiKey.startsWith('OPENAI_API_KEY='), hasBearerPrefix: /^Bearer\s/i.test(apiKey) } }))
+      const quotaUnavailable = ['credit_balance_exhausted', 'insufficient_quota'].includes(details?.error?.code) || details?.error?.type === 'insufficient_quota'
+      return fail(response.status === 429 && !quotaUnavailable ? 429 : 503)
+    }
     const result = readCamilaResponse(await response.json())
     if (!result.answer) return fail(503)
+    for (const source of [...result.citations, ...result.sources]) source.url = new URL(localizeHref(source.url, locale), 'https://www.nomad.com.uy').href
     if (verify && result.sources.length === 0) {
       result.answer = { es: 'No pude verificar esa información en una fuente actualizada. Revisá los enlaces de NomadUY que te dejo abajo y confirmá los detalles con el organismo o proveedor. También podés escribirnos por WhatsApp.', en: 'I couldn’t verify that information with an up-to-date source. Please check the NomadUY links below and confirm the details with the authority or provider. You can also contact us on WhatsApp.', pt: 'Não consegui verificar essa informação em uma fonte atualizada. Consulte os links do NomadUY abaixo e confirme os detalhes com o órgão ou prestador. Você também pode falar conosco pelo WhatsApp.' }[locale]
     }
