@@ -1,4 +1,4 @@
-import { softlandingCopy, softlandingProviders, softlandingCategories, ruralTourism } from './softlanding'
+import { softlandingCopy, softlandingProviders, softlandingCategories, ruralTourism, nomadSupport } from './softlanding'
 import { discoveryCopy } from './discovery-copy'
 import { serviceGroups } from '@/lib/services'
 import { sanityFetch, searchGuidesQuery, rutasQuery } from '@/lib/sanity'
@@ -70,6 +70,7 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
    const names: Record<string, string> = { prex: 'Prex', midinero: 'Midinero', claroEsim: 'Claro eSIM', antel: 'Antel', tigo: 'Tigo', claro: 'Claro' }
    catalog.push({ href, title: names[label], summary: ['Trámite y requisitos en el sitio del proveedor.', 'Details and requirements on the provider’s site.', 'Informações e requisitos no site do prestador.'][i], keywords: 'chip esim sim celular movil tarjetas prepagas prepaid cartao internet', kind: kinds[3][i] })
  }
+ catalog.push({href:'/servicios#apoyo-nomaduy',title:nomadSupport.title[i],summary:nomadSupport.description[i]+' '+nomadSupport.terms[i],keywords:'NomadUY servicio pago paid support WhatsApp info@nomad.com.uy '+nomadSupport.description.join(' '),kind:kinds[3][i]})
  catalog.push({href:'/servicios#turismo-rural',title:ruralTourism.title[i],summary:ruralTourism.description[i],keywords:'turismoruralynatural turismo rural natural campo naturaleza estancias cabalgatas senderismo aves bodegas',kind:kinds[3][i]})
  catalog.push({href:'/servicios#softlanding',title:softlandingCopy.title[i],summary:softlandingCopy.intro[i],keywords:'softlanding relocation relocacion relocalizacion empresas negocios business housing colegios schools escolas residencias trabajo bancos',kind:kinds[3][i]})
  for (const provider of softlandingProviders) catalog.push({href:provider.href,title:provider.name,summary:provider.description[i],keywords:'softlanding ' + provider.description.join(' '),kind:kinds[3][i]})

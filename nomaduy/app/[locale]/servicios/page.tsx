@@ -1,5 +1,5 @@
 import Softlanding from '@/components/sections/servicios/Softlanding'
-import { softlandingCopy, ruralTourism } from '@/lib/softlanding'
+import { softlandingCopy, ruralTourism, nomadSupport } from '@/lib/softlanding'
 import { serviceGroups as groups } from '@/lib/services'
 import SaveButton from '@/components/planner/Favorites'
 import { setRequestLocale } from 'next-intl/server'
@@ -93,6 +93,16 @@ export default async function ServicesPage({ params }: Props) {
         <a href="#softlanding">{softlandingCopy.arrival[index]} ↓</a>
         {groups.map(([id, heading]) => <a key={id} href={'#' + id}>{heading[index]} <span aria-hidden="true">↓</span></a>)}
       </nav>
+      <section id="apoyo-nomaduy" className="nomad-support-offer" aria-labelledby="nomad-support-title">
+        <div className="softlanding-eyebrow">NOMADUY</div>
+        <h2 id="nomad-support-title">{nomadSupport.title[index]}</h2>
+        <p>{nomadSupport.description[index]}</p>
+        <div className="nomad-support-actions">
+          <a className="nomad-support-whatsapp" href={'https://wa.me/59897579380?text=' + encodeURIComponent(nomadSupport.message[index])} target="_blank" rel="noopener noreferrer">{nomadSupport.whatsapp[index]} ↗</a>
+          <a href={'mailto:info@nomad.com.uy?subject=' + encodeURIComponent(nomadSupport.subject[index])}>{nomadSupport.email[index]}</a>
+        </div>
+        <p className="nomad-support-terms">{nomadSupport.terms[index]}</p>
+      </section>
       <Softlanding locale={locale} />
       <section id="turismo-rural" className="arrival-card">
         <h2>{ruralTourism.title[index]}</h2><p>{ruralTourism.description[index]}</p>

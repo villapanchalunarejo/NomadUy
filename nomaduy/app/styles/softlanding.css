@@ -19,3 +19,12 @@
 .softlanding-services h3 { font-size: 1.4rem; margin: 0 0 12px; }
 .softlanding-section a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 @media (max-width: 650px) { .softlanding-providers, .softlanding-services { grid-template-columns: minmax(0, 1fr); } .softlanding-provider { padding: 20px; } .softlanding-topics { display: grid; grid-template-columns: minmax(0, 1fr); } }
+
+.nomad-support-offer { min-width: 0; padding: clamp(22px, 4vw, 36px); border: 1px solid #c5d7ed; border-radius: 18px; background: var(--blue-pale); scroll-margin-top: 88px; }
+.nomad-support-offer h2 { margin: 12px 0; font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.nomad-support-offer p { max-width: 850px; line-height: 1.7; }
+.nomad-support-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-block: 22px; }
+.nomad-support-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; }
+.nomad-support-actions .nomad-support-whatsapp { padding: 12px 20px; background: var(--blue); border-radius: 10px; color: white; text-decoration: none; }
+.nomad-support-offer .nomad-support-terms { margin-bottom: 0; color: var(--ink-60); font-size: .9rem; }
+@media (max-width: 500px) { .nomad-support-actions { align-items: stretch; flex-direction: column; gap: 10px; } }
