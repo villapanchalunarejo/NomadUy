@@ -14,6 +14,7 @@ const linkHrefs = [
   { href: '/vivir',          key: 'vivir' },
   { href: '/conocer-uruguay', key: 'conocer' },
   { href: '/explora',        key: 'explora' },
+  { href: '/servicios',      key: 'servicios' },
   { href: '/comunidad#recomendar', key: 'recomendar' },
 ] as const
 

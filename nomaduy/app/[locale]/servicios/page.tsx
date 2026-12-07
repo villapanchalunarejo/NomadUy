@@ -1,3 +1,5 @@
+import Softlanding from '@/components/sections/servicios/Softlanding'
+import { softlandingCopy, ruralTourism } from '@/lib/softlanding'
 import { serviceGroups as groups } from '@/lib/services'
 import SaveButton from '@/components/planner/Favorites'
 import { setRequestLocale } from 'next-intl/server'
@@ -11,8 +13,8 @@ import { pageSeo } from '@/lib/seo'
 
 const copy = [
   [
-    "Servicios del día a día en Uruguay",
-    "Encontrá cajeros, casas de cambio, lavanderías, inmobiliarias, alquiler de autos y los servicios básicos para instalarte en Uruguay.",
+    "Servicios y softlanding en Uruguay",
+    "Softlanding empresarial, residencias, relocación, empleo y servicios del día a día para instalarte en Uruguay.",
     "Lavanderías cerca tuyo",
     "Buscar en el mapa por ciudad y tipo de servicio. Consultá el horario y el contacto en la ficha del comercio.",
     "Autoservicio",
@@ -25,8 +27,8 @@ const copy = [
     "Directorio"
   ],
   [
-    "Everyday services in Uruguay",
-    "Find ATMs, currency exchange, laundries, real estate agents, car rental and the essentials for settling in Uruguay.",
+    "Services and soft landing in Uruguay",
+    "Business soft landing, residency support, relocation, employment and everyday services for settling in Uruguay.",
     "Find a laundry near you",
     "Search the map by city and service type. Check opening hours and contact details in the business listing.",
     "Self-service",
@@ -39,8 +41,8 @@ const copy = [
     "Directory"
   ],
   [
-    "Serviços do dia a dia no Uruguai",
-    "Encontre caixas eletrônicos, casas de câmbio, lavanderias, imobiliárias, aluguel de carros e serviços para se instalar no Uruguai.",
+    "Serviços e soft landing no Uruguai",
+    "Soft landing empresarial, apoio com residência, relocação, emprego e serviços do dia a dia para se instalar no Uruguai.",
     "Lavanderias perto de você",
     "Busque no mapa por cidade e tipo de serviço. Confira os horários e o contato na ficha da empresa.",
     "Autosserviço",
@@ -87,8 +89,16 @@ export default async function ServicesPage({ params }: Props) {
     </header>
     <main className="main-wrap arrival-wrap services-page">
       <nav className="services-shortcuts" aria-label={shortcuts}>
+        <a href="#turismo-rural">{ruralTourism.title[index]} ↓</a>
+        <a href="#softlanding">{softlandingCopy.arrival[index]} ↓</a>
         {groups.map(([id, heading]) => <a key={id} href={'#' + id}>{heading[index]} <span aria-hidden="true">↓</span></a>)}
       </nav>
+      <Softlanding locale={locale} />
+      <section id="turismo-rural" className="arrival-card">
+        <h2>{ruralTourism.title[index]}</h2><p>{ruralTourism.description[index]}</p>
+        <a href={ruralTourism.href} {...linkTarget(ruralTourism.href)}>{ruralTourism.action[index]} ↗</a>
+        <SaveButton item={{href:ruralTourism.href,title:'Turismo Rural y Natural',kind:ruralTourism.title[index]}} />
+      </section>
       {groups.map(([id, heading, description, links], groupIndex) => (
         <section className="arrival-card" id={id} key={id}>
           <h2>{heading[index]}</h2><p>{description[index]}</p>

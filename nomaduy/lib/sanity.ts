@@ -215,3 +215,10 @@ export const searchGuidesQuery = `
     "body": select($locale == "en" => coalesce(body_en, body), $locale == "pt" => coalesce(body_pt, body), body)
   }
 `
+
+// Only approved, publicly published recommendations may enter Camila's context.
+export const assistantRecommendationsQuery = `
+  *[_type == "communityRecommendation" && _id match "nomad-recommendation-*" && !(_id in path("drafts.**"))] | order(publishedAt desc)[0...120] {
+    title, description, href, town, region, kind
+  }
+`

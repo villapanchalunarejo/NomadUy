@@ -1,3 +1,4 @@
+import { softlandingCopy } from '@/lib/softlanding'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
 import Colivings from '@/components/planner/Colivings'
@@ -71,6 +72,7 @@ export default async function ArrivalPage({ params }: Props) {
       <SearchEntry locale={locale} />
       <a href="#colivings">Colivings ↓</a>
       <div className="arrival-shortcuts">
+        <a href={localizeHref('/servicios#softlanding', locale)}>{softlandingCopy.arrival[{es:0,en:1,pt:2}[arrivalLocale(locale)]]} →</a>
         <a href={localizeHref('/servicios', locale)}>{t.services} →</a>
         <a href={localizeHref('/ayuda', locale)}>{t.help} →</a>
       </div>

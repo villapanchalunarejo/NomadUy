@@ -1,0 +1,21 @@
+.softlanding-section { min-width: 0; padding-block: 12px 28px; scroll-margin-top: 88px; }
+.softlanding-intro { max-width: 750px; margin-bottom: 20px; }
+.softlanding-eyebrow { color: var(--blue); font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
+.softlanding-intro h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; margin: 12px 0; }
+.softlanding-intro p, .softlanding-provider p, .softlanding-services p { line-height: 1.7; color: var(--ink-60); }
+.softlanding-topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+.softlanding-topics a { display: block; padding: 10px 14px; border: 1px solid #dce5ef; border-radius: 12px; background: var(--surface); font-size: .85rem; }
+.softlanding-providers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.softlanding-provider { display: flex; flex-direction: column; min-width: 0; padding: 24px; border: 1px solid #dce5ef; border-radius: 18px; background: white; }
+.softlanding-logo { display: flex; align-items: center; justify-content: center; height: 108px; margin-bottom: 18px; border-radius: 12px; background: #f6f8fb; }
+.softlanding-logo img { max-width: 90%; max-height: 90px; width: auto; height: auto; }
+.softlanding-border-wordmark { color: #2c1e4a; font-size: 2rem; font-weight: 800; letter-spacing: -.04em; }
+.softlanding-provider h4 { margin: 0 0 10px; font-size: 1.3rem; }
+.softlanding-provider p { flex: 1; margin-bottom: 18px; }
+.softlanding-provider > a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 12px; }
+.softlanding-note { margin: 20px 0 28px; padding: 16px; background: var(--surface); border-radius: 12px; font-size: .9rem; line-height: 1.7; color: var(--ink-60); }
+.softlanding-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.softlanding-services section { scroll-margin-top: 88px; }
+.softlanding-services h3 { font-size: 1.4rem; margin: 0 0 12px; }
+.softlanding-section a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+@media (max-width: 650px) { .softlanding-providers, .softlanding-services { grid-template-columns: minmax(0, 1fr); } .softlanding-provider { padding: 20px; } .softlanding-topics { display: grid; grid-template-columns: minmax(0, 1fr); } }

@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 import '../globals.css'
 import Analytics from '@/components/analytics/Analytics'
+import Camila from '@/components/support/Camila'
 import { FavoritesProvider } from '@/components/planner/Favorites'
 
 const newsreader = Newsreader({
@@ -39,6 +40,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <FavoritesProvider>{children}</FavoritesProvider>
           <Analytics />
+          <Camila enabled={Boolean(process.env.OPENAI_API_KEY)} key={locale} locale={locale === 'en' || locale === 'pt' ? locale : 'es'} />
         </NextIntlClientProvider>
       </body>
     </html>

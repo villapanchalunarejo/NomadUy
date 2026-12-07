@@ -1,3 +1,4 @@
+import { softlandingCopy, softlandingProviders, softlandingCategories, ruralTourism } from './softlanding'
 import { discoveryCopy } from './discovery-copy'
 import { serviceGroups } from '@/lib/services'
 import { sanityFetch, searchGuidesQuery, rutasQuery } from '@/lib/sanity'
@@ -49,9 +50,9 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
  const catalog: SearchItem[] = curated.map(([href, titles, summaries, keywords]) => ({ href, title: titles[i], summary: summaries[i], keywords, kind: kinds[0][i] }))
  catalog.push({ href: 'https://www.gub.uy/tramites/solicitud-ingreso-mascotas-uruguay', title: ['Venir con mascotas', 'Arriving with pets', 'Chegar com animais de estimação'][i], summary: ['Requisitos oficiales de ingreso de mascotas.', 'Official pet entry requirements.', 'Requisitos oficiais para entrada de animais.'][i], keywords: 'perro mascota gato cachorro dog pet pets animais', kind: kinds[0][i] })
  for (const guide of guides.filter(guide => guide.status === 'ready')) catalog.push({ href: '/guias/' + guide.slug.current, title: guide.title, summary: guide.summary, keywords: [guide.tags?.join(' '), ...(guide.body?.flatMap(block => block.children?.map(child => child.text ?? '') ?? []) ?? [])].join(' '), kind: kinds[0][i] })
- for (const place of places) catalog.push({ href: featuredPlaceSlugs.some(slug => slug === place.slug.current) ? '/vivir/lugares/' + place.slug.current : '/vivir?place=' + place.slug.current, title: place.title, summary: place.tagline, keywords: place.region, kind: kinds[1][i] })
+ for (const place of places) catalog.push({ href: featuredPlaceSlugs.some(slug => slug === place.slug.current) ? '/vivir/lugares/' + place.slug.current : '/vivir?place=' + place.slug.current, title: place.title, summary: place.tagline, keywords: [place.region, JSON.stringify(place.facts ?? []), JSON.stringify(place.links ?? [])].join(' '), kind: kinds[1][i] })
  const routeMap = new Map([...routes, ...regionalRoutes(locale)].map(route => [route.slug.current, route]))
- for (const route of routeMap.values()) catalog.push({ href: '/conocer-uruguay?ruta=' + route.slug.current, title: route.title, summary: route.teaser ?? route.itinerary?.[0]?.content ?? '', keywords: [route.interestLabel, ...route.stops ?? []].join(' '), kind: kinds[2][i] })
+ for (const route of routeMap.values()) catalog.push({ href: '/conocer-uruguay?ruta=' + route.slug.current, title: route.title, summary: route.teaser ?? route.itinerary?.[0]?.content ?? '', keywords: [route.interestLabel, ...route.stops ?? [], ...route.itinerary?.map(day => day.content) ?? [], JSON.stringify([route.stayLinks, route.doLinks, route.eatLinks])].join(' '), kind: kinds[2][i] })
  for (const [id, titles, descriptions, links] of serviceGroups) {
    catalog.push({ href: '/servicios#' + id, title: titles[i], summary: descriptions[i], keywords: titles.join(' '), kind: kinds[3][i] })
    for (const [name, href] of links) catalog.push({
@@ -68,6 +69,13 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
  for (const [label, href] of Object.entries(directories.arrivalLinks)) {
    const names: Record<string, string> = { prex: 'Prex', midinero: 'Midinero', claroEsim: 'Claro eSIM', antel: 'Antel', tigo: 'Tigo', claro: 'Claro' }
    catalog.push({ href, title: names[label], summary: ['Trámite y requisitos en el sitio del proveedor.', 'Details and requirements on the provider’s site.', 'Informações e requisitos no site do prestador.'][i], keywords: 'chip esim sim celular movil tarjetas prepagas prepaid cartao internet', kind: kinds[3][i] })
+ }
+ catalog.push({href:'/servicios#turismo-rural',title:ruralTourism.title[i],summary:ruralTourism.description[i],keywords:'turismoruralynatural turismo rural natural campo naturaleza estancias cabalgatas senderismo aves bodegas',kind:kinds[3][i]})
+ catalog.push({href:'/servicios#softlanding',title:softlandingCopy.title[i],summary:softlandingCopy.intro[i],keywords:'softlanding relocation relocacion relocalizacion empresas negocios business housing colegios schools escolas residencias trabajo bancos',kind:kinds[3][i]})
+ for (const provider of softlandingProviders) catalog.push({href:provider.href,title:provider.name,summary:provider.description[i],keywords:'softlanding ' + provider.description.join(' '),kind:kinds[3][i]})
+ for (const category of softlandingCategories) {
+   catalog.push({href:'/servicios#softlanding-'+category.id,title:category.title[i],summary:category.description[i],keywords:category.title.join(' '),kind:kinds[3][i]})
+   for (const link of category.links) catalog.push({href:link.href,title:typeof link.title==='string'?link.title:link.title[i],summary:category.description[i],keywords:category.title.join(' '),kind:kinds[3][i]})
  }
  const unique = new Map<string, SearchItem>()
  for (const item of catalog) {

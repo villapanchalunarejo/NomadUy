@@ -1,0 +1,55 @@
+.support-actions { position:fixed; right:24px; bottom:max(22px,env(safe-area-inset-bottom)); display:flex; align-items:center; gap:10px; z-index:90; }
+.support-actions a,.support-actions button { min-height:50px; padding:13px 18px; display:inline-flex; align-items:center; gap:9px; border-radius:100px; border:1px solid #ffffff40; font:600 .85rem var(--font-inter),sans-serif; text-decoration:none; box-shadow:0 4px 20px #0d1f3c26; cursor:pointer; transition:transform .15s; }
+.support-actions a:hover,.support-actions button:hover { transform:translateY(-2px); }
+.support-actions svg { width:23px; height:23px; flex-shrink:0; }
+.support-whatsapp { background:#176d46; color:white; }
+.support-camila { background:var(--blue); color:white; }
+.support-short-label { display:none; }
+.support-actions :focus-visible,.camila-dialog :focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+body:has(.analytics-consent) .support-actions { bottom:200px; }
+body:has(.camila-dialog[open]) { overflow:hidden; }
+.camila-dialog { position:fixed; inset:auto 24px max(86px,calc(env(safe-area-inset-bottom) + 68px)) auto; width:min(440px,calc(100vw - 32px)); height:min(690px,calc(100dvh - 120px)); max-height:calc(100dvh - 32px); max-width:calc(100vw - 24px); padding:0; margin:0; border:1px solid #d6e1ec; border-radius:24px; background:white; color:var(--ink); box-shadow:0 20px 70px #0d1f3c40; overflow:hidden; }
+.camila-dialog::backdrop { background:#0d1f3c35; }
+.camila-shell { height:100%; display:flex; flex-direction:column; }
+.camila-header { padding:20px; display:flex; gap:12px; align-items:center; background:linear-gradient(120deg,var(--blue),#103555); color:white; flex-shrink:0; }
+.camila-avatar { width:44px; height:44px; position:relative; flex-shrink:0; display:grid; place-items:center; border:1px solid #ffffff60; border-radius:16px; color:#ffe096; background:#ffffff16; font:500 29px var(--font-newsreader),serif; }
+.camila-avatar span { position:absolute; width:10px; height:10px; border-radius:50%; background:#b9d5bd; right:-2px; bottom:-1px; border:2px solid var(--blue); }
+.camila-header h2 { margin:0; font-size:1.55rem; line-height:1; color:white; }
+.camila-header p { font-size:.75rem; line-height:1.4; margin:5px 0 0; color:#e2edf8; }
+.camila-close { margin-left:auto; flex-shrink:0; width:38px; height:38px; border:0; border-radius:50%; background:#ffffff15; color:white; font-size:28px; cursor:pointer; }
+.camila-transcript { overflow-y:auto; overscroll-behavior:contain; flex:1; min-height:0; padding:20px 16px; background:#f7f9fc; scroll-behavior:smooth; }
+.camila-message { width:fit-content; max-width:96%; padding:14px 16px; margin:0 0 14px; border-radius:18px; font-size:.87rem; line-height:1.65; overflow-wrap:anywhere; }
+.camila-message p { margin:0; }
+.camila-message-assistant { background:white; border:1px solid #e3e9f0; border-bottom-left-radius:5px; }
+.camila-message-user { background:var(--blue); color:white; margin-left:auto; border-bottom-right-radius:5px; }
+.camila-answer { white-space:pre-wrap; }
+.camila-citation { display:inline-block; padding:0 3px; font-size:.8em; font-weight:700; color:var(--blue); text-decoration:underline; }
+.camila-prompts { display:grid; gap:8px; margin:18px 0; }
+.camila-prompts button { text-align:left; display:flex; align-items:center; justify-content:space-between; gap:14px; background:white; border:1px solid #dce6f1; border-radius:12px; padding:12px; color:var(--blue); font:500 .8rem/1.5 var(--font-inter),sans-serif; cursor:pointer; }
+.camila-prompts button:hover { border-color:var(--blue); }
+.camila-prompts button:disabled { opacity:.6; }
+.camila-thinking { display:flex; align-items:center; gap:8px; font-size:.78rem; color:var(--ink-60); }
+.camila-thinking span { width:7px; height:7px; border-radius:50%; background:var(--gold); }
+.camila-sources { margin-top:12px; padding-top:10px; border-top:1px solid #e3e9f0; display:grid; gap:7px; font-size:.75rem; line-height:1.5; }
+.camila-sources strong { color:var(--ink-60); font-weight:500; }
+.camila-sources a,.camila-tools a { color:var(--blue); text-decoration:underline; text-underline-offset:3px; }
+.camila-error { border-radius:12px; border:1px solid #dfc7ad; background:#fff9ec; padding:12px; font-size:.8rem; line-height:1.5; }
+.camila-error p { margin:0 0 8px; }
+.camila-error a { color:var(--blue); text-decoration:underline; }
+.camila-compose { padding:12px 16px 14px; border-top:1px solid #e3e9f0; background:white; flex-shrink:0; }
+.camila-compose form { display:flex; align-items:flex-end; padding:5px; border:1px solid #c6d4e4; border-radius:16px; background:#f7f9fc; gap:6px; }
+.camila-compose textarea { flex:1; min-width:0; padding:10px 9px; resize:none; max-height:140px; border:0; background:transparent; color:var(--ink); font:400 16px/1.4 var(--font-inter),sans-serif; }
+.camila-compose form button { width:38px; height:38px; flex-shrink:0; border:0; border-radius:12px; background:var(--blue); color:white; font-size:24px; cursor:pointer; }
+.camila-compose form button:disabled { opacity:.35; cursor:default; }
+.camila-tools { display:flex; align-items:center; justify-content:space-between; margin-top:10px; font-size:.72rem; }
+.camila-tools button { border:0; background:transparent; color:var(--ink-60); text-decoration:underline; cursor:pointer; font:inherit; padding:3px 0; }
+.camila-privacy { color:var(--ink-60); font-size:.65rem; line-height:1.5; margin:8px 0 0; }
+.camila-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+@media(max-width:600px) {
+ .support-actions { right:14px; bottom:max(16px,env(safe-area-inset-bottom)); gap:8px; }
+ .support-actions a,.support-actions button { min-height:46px; padding:11px 14px; font-size:.8rem; }
+ .support-full-label { display:none; }.support-short-label { display:inline; }
+ .camila-dialog { right:12px; bottom:max(74px,calc(env(safe-area-inset-bottom) + 64px)); width:calc(100vw - 24px); height:min(680px,calc(100dvh - 100px)); border-radius:20px; }
+ .camila-header { padding:16px; }.camila-transcript { padding:16px 12px; }
+}
+@media(prefers-reduced-motion:reduce) { .support-actions a,.support-actions button { transition:none; }.camila-transcript { scroll-behavior:auto; } }
