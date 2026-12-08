@@ -185,7 +185,7 @@ export function regionalPlaces(locale: string): Place[] {
     placeholderGradient: urbanRural <= 2 ? 'linear-gradient(140deg,#0b495c,#397c78)' : 'linear-gradient(140deg,#173760,#466788)',
     links: [{
       label: { es: 'Fuente turística oficial', en: 'Official tourism information', pt: 'Informação turística oficial' }[language],
-      category: 'other',
+      category: 'other' as const,
       url: source ?? 'https://uruguaynatural.com/es/destinos-regiones/',
     }],
   })).map(place => withRegionalReferences(place, locale))
@@ -205,5 +205,5 @@ function withRegionalReferences(original: Place, locale: string): Place {
   const place = { ...original, links: [...(original.links ?? []).filter(link => !extra.some(item => item.url === link.url)), ...extra.map(link => ({ ...link, category: 'other' as const }))] }
   if (!/lavalleja/i.test(place.region ?? '') && place.slug.current !== 'minas') return place
   const url = 'https://tito.gextuy.com'
-  return { ...place, links: [...place.links.filter(link => link.url !== url), { label: { es: 'Conocé más sobre Lavalleja con Tito', en: 'Discover more about Lavalleja with Tito', pt: 'Conheça mais sobre Lavalleja com Tito' }[arrivalLocale(locale)], category: 'other', url }] }
+  return { ...place, links: [...place.links.filter(link => link.url !== url), { label: { es: 'Conocé más sobre Lavalleja con Tito', en: 'Discover more about Lavalleja with Tito', pt: 'Conheça mais sobre Lavalleja com Tito' }[arrivalLocale(locale)], category: 'other' as const, url }] }
 }
