@@ -138,12 +138,14 @@ export const cowork: Listing[] = [
   {title:'Viajero Hostel Colonia',region:'Colonia',kind:'Cowork y alojamiento',description:'Espacio de trabajo en un hostel de Colonia del Sacramento. Consultá el acceso con el alojamiento o en la plataforma de reserva.',href:'https://pluria.co/es/espacio-de-coworking/uruguay/colonia-del-sacramento/2670--viajero-hostel-colonia'},
   {title:'Zona C · Cowork Atlántida',region:'Canelones',kind:'Cowork y oficinas',description:'Espacio compartido en Atlántida. Contactá al operador para confirmar disponibilidad.',href:'https://www.uruguayemprendedor.uy/emprendimiento/zona-c-cowork-atlantida/'},
   {title:'Espacio Vivo',region:'Canelones',kind:'Cowork y oficinas',description:'Espacio en Ciudad de la Costa. Consultá las modalidades en su agenda de reservas.',href:'https://espaciovivo.setmore.com/'},
-  {title:'Nodo Lunarejo',region:'Rivera',kind:'Cowork rural',description:'Trabajo remoto y comunidad en el Valle del Lunarejo. Coordiná el acceso antes de viajar.',href:'https://sites.google.com/villapancha.uy/nodolunarejo'},
+  {title:'Nodo Lunarejo',region:'Rivera',kind:'Cowork rural',description:'Trabajo remoto y comunidad en el Valle del Lunarejo. Coordiná el acceso antes de viajar.',href:'https://nodolunarejo.uy'},
   {title:'CCIFA Cowork',region:'Canelones',kind:'Cowork y oficinas',description:'Espacio de trabajo compartido del centro comercial local. Consultá horarios y reservas.',href:'https://ccifa.com.uy/cowork/'},
   {title:'Uruguay XXI',region:'Todo Uruguay',kind:'Directorio',description:'Directorio de oficinas y espacios de cowork para ampliar la búsqueda.',href:'https://www.uruguayxxi.gub.uy/es/directorio-servicios/oficinas-y-espacios-de-co-work/'},
 ]
 
 export const founders: Listing[] = [
+  {title:'Área Binacional',region:'Rivera · Frontera con Brasil',kind:'Emprendimientos y redes',description:'Conectá con el ecosistema de emprendimientos de la región binacional y consultá apoyos para tu proyecto.',href:'https://areabinacional.org'},
+  {title:'Nodo Lunarejo',region:'Rivera',kind:'Emprender y dirección local',description:'Espacio para emprender y trabajar en el Valle del Lunarejo. Consultá las opciones para establecer una dirección local en Uruguay y sus condiciones.',href:'https://nodolunarejo.uy'},
   {title:'Centros Pymes · ANDE',region:'Todo Uruguay',kind:'Orientación',description:'Primer contacto para emprender o mejorar una pequeña empresa. Buscá el centro de tu departamento y consultá sus servicios.',href:'https://ande.org.uy/centros-pymes.html',label:'Encontrar un Centro Pyme'},
   {title:'Uruguay Emprendedor',region:'Todo Uruguay',kind:'Convocatorias y redes',description:'Encontrá instituciones y llamados según la etapa de tu proyecto, desde idea hasta puesta en marcha.',href:'https://www.uruguayemprendedor.uy/',label:'Explorar apoyos'},
   {title:'ANII · Red de incubadoras',region:'Todo Uruguay',kind:'Incubación y financiamiento',description:'Consultá incubadoras apoyadas, instituciones patrocinadoras y convocatorias para proyectos innovadores.',href:'https://anii.org.uy/emprendimientos/incubadoras-anii/',label:'Consultar incubadoras'},

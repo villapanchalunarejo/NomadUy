@@ -1646,5 +1646,25 @@
   "Otro": {
     "en": "Other",
     "pt": "Outro"
+  },
+  "Rivera · Frontera con Brasil": {
+    "en": "Rivera · Border with Brazil",
+    "pt": "Rivera · Fronteira com o Brasil"
+  },
+  "Emprendimientos y redes": {
+    "en": "Entrepreneurship and networks",
+    "pt": "Empreendedorismo e redes"
+  },
+  "Emprender y dirección local": {
+    "en": "Entrepreneurship and a local address",
+    "pt": "Empreender e ter um endereço local"
+  },
+  "Conectá con el ecosistema de emprendimientos de la región binacional y consultá apoyos para tu proyecto.": {
+    "en": "Connect with the binational region’s entrepreneurship ecosystem and ask about support for your project.",
+    "pt": "Conecte-se ao ecossistema empreendedor da região binacional e consulte os apoios para seu projeto."
+  },
+  "Espacio para emprender y trabajar en el Valle del Lunarejo. Consultá las opciones para establecer una dirección local en Uruguay y sus condiciones.": {
+    "en": "A space to build a business and work in the Lunarejo Valley. Ask about options and conditions for establishing a local address in Uruguay.",
+    "pt": "Espaço para empreender e trabalhar no Vale do Lunarejo. Consulte as opções e condições para estabelecer um endereço local no Uruguai."
   }
 }

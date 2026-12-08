@@ -1,3 +1,4 @@
+import { regionalReferences } from '@/lib/regional-references'
 import { pageSeo } from '@/lib/seo'
 import { Suspense } from 'react'
 import { setRequestLocale } from 'next-intl/server'
@@ -57,6 +58,11 @@ export default async function ConocerUruguayPage({
   ]
 
   routes = routes.map(route => /lavalleja/i.test(route.title) ? { ...route, doLinks: [...(route.doLinks ?? []).filter(link => link.url !== 'https://tito.gextuy.com'), { _key: 'tito-lavalleja', label: { es: 'Conocé más sobre Lavalleja con Tito', en: 'Discover more about Lavalleja with Tito', pt: 'Conheça mais sobre Lavalleja com Tito' }[locale] ?? 'Tito — Lavalleja', url: 'https://tito.gextuy.com' }] } : route)
+
+  routes = routes.map(route => {
+    const extra = regionalReferences([route.title, route.slug.current, ...(route.stops ?? [])].join(' '), locale)
+    return { ...route, doLinks: [...(route.doLinks ?? []).filter(link => !extra.some(item => item.url === link.url)), ...extra.map((link, index) => ({ ...link, _key: 'regional-reference-' + index }))] }
+  })
 
   return (
     <>
