@@ -188,7 +188,7 @@ export function regionalPlaces(locale: string): Place[] {
       category: 'other',
       url: source ?? 'https://uruguaynatural.com/es/destinos-regiones/',
     }],
-  }))
+  })).map(place => withRegionalReferences(place, locale))
 }
 
 export async function allPlaces(locale: string) {
@@ -197,11 +197,13 @@ export async function allPlaces(locale: string) {
   for (const place of regionalPlaces(locale)) {
     if (!bySlug.has(place.slug.current)) bySlug.set(place.slug.current, place)
   }
-  return [...bySlug.values()].map(original => {
-    const extra = regionalReferences([original.title, original.region, original.slug.current].join(' '), locale)
-    const place = { ...original, links: [...(original.links ?? []).filter(link => !extra.some(item => item.url === link.url)), ...extra.map(link => ({ ...link, category: 'other' as const }))] }
-    if (!/lavalleja/i.test(place.region ?? '') && place.slug.current !== 'minas') return place
-    const url = 'https://tito.gextuy.com'
-    return { ...place, links: [...(place.links ?? []).filter(link => link.url !== url), { label: { es: 'Conocé más sobre Lavalleja con Tito', en: 'Discover more about Lavalleja with Tito', pt: 'Conheça mais sobre Lavalleja com Tito' }[arrivalLocale(locale)], category: 'other' as const, url }] }
-  })
+  return [...bySlug.values()].map(place => withRegionalReferences(place, locale))
+}
+
+function withRegionalReferences(original: Place, locale: string): Place {
+  const extra = regionalReferences([original.title, original.region, original.slug.current].join(' '), locale)
+  const place = { ...original, links: [...(original.links ?? []).filter(link => !extra.some(item => item.url === link.url)), ...extra.map(link => ({ ...link, category: 'other' as const }))] }
+  if (!/lavalleja/i.test(place.region ?? '') && place.slug.current !== 'minas') return place
+  const url = 'https://tito.gextuy.com'
+  return { ...place, links: [...place.links.filter(link => link.url !== url), { label: { es: 'Conocé más sobre Lavalleja con Tito', en: 'Discover more about Lavalleja with Tito', pt: 'Conheça mais sobre Lavalleja com Tito' }[arrivalLocale(locale)], category: 'other', url }] }
 }
