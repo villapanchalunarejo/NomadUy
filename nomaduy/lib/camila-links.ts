@@ -22,11 +22,12 @@ export function camilaTextParts(text: string, locale: ChatLocale): CamilaTextPar
     if (raw.toLowerCase() === 'info@nomad.com.uy') {
       parts.push({ text: raw, href: 'mailto:info@nomad.com.uy' })
     } else {
-      const candidate = match[2] ?? cleanBareUrl(raw)
+      const rawCandidate = match[2] ?? raw
+      const candidate = cleanBareUrl(rawCandidate)
       const href = camilaLinkUrl(candidate, locale)
       if (href) {
         parts.push({ text: match[1] ?? candidate, href })
-        if (!match[2] && candidate.length < raw.length) parts.push({ text: raw.slice(candidate.length) })
+        if (candidate.length < rawCandidate.length) parts.push({ text: rawCandidate.slice(candidate.length) })
       } else parts.push({ text: raw })
     }
     cursor = start + raw.length

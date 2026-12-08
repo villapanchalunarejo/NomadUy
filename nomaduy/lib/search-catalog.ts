@@ -40,7 +40,7 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
  const i = { es: 0, en: 1, pt: 2 }[arrivalLocale(locale)]
  const kinds = [['Guía', 'Guide', 'Guia'], ['Lugar', 'Place', 'Lugar'], ['Ruta', 'Route', 'Roteiro'], ['Servicio', 'Service', 'Serviço']]
  const results = await Promise.allSettled([
-   sanityFetch<(GuideCard & { body?: { children?: { text?: string }[] }[] })[]>(searchGuidesQuery, { locale }),
+   sanityFetch<(GuideCard & { body?: { children?: { text?: string }[]; markDefs?: { href?: string }[] }[] })[]>(searchGuidesQuery, { locale }),
    allPlaces(locale),
    sanityFetch<Ruta[]>(rutasQuery, { locale }),
  ])
@@ -49,7 +49,7 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
  const routes = results[2].status === 'fulfilled' ? results[2].value : []
  const catalog: SearchItem[] = curated.map(([href, titles, summaries, keywords]) => ({ href, title: titles[i], summary: summaries[i], keywords, kind: kinds[0][i] }))
  catalog.push({ href: 'https://www.gub.uy/tramites/solicitud-ingreso-mascotas-uruguay', title: ['Venir con mascotas', 'Arriving with pets', 'Chegar com animais de estimação'][i], summary: ['Requisitos oficiales de ingreso de mascotas.', 'Official pet entry requirements.', 'Requisitos oficiais para entrada de animais.'][i], keywords: 'perro mascota gato cachorro dog pet pets animais', kind: kinds[0][i] })
- for (const guide of guides.filter(guide => guide.status === 'ready')) catalog.push({ href: '/guias/' + guide.slug.current, title: guide.title, summary: guide.summary, keywords: [guide.tags?.join(' '), ...(guide.body?.flatMap(block => block.children?.map(child => child.text ?? '') ?? []) ?? [])].join(' '), kind: kinds[0][i] })
+ for (const guide of guides.filter(guide => guide.status === 'ready')) catalog.push({ href: '/guias/' + guide.slug.current, title: guide.title, summary: guide.summary, keywords: [guide.tags?.join(' '), ...(guide.body?.flatMap(block => [...(block.children?.map(child => child.text ?? '') ?? []), ...(block.markDefs?.map(mark => mark.href ?? '') ?? [])]) ?? [])].join(' '), kind: kinds[0][i] })
  for (const place of places) catalog.push({ href: featuredPlaceSlugs.some(slug => slug === place.slug.current) ? '/vivir/lugares/' + place.slug.current : '/vivir?place=' + place.slug.current, title: place.title, summary: place.tagline, keywords: [place.region, JSON.stringify(place.facts ?? []), JSON.stringify(place.links ?? [])].join(' '), kind: kinds[1][i] })
  const routeMap = new Map([...routes, ...regionalRoutes(locale)].map(route => [route.slug.current, route]))
  for (const route of routeMap.values()) catalog.push({ href: '/conocer-uruguay?ruta=' + route.slug.current, title: route.title, summary: route.teaser ?? route.itinerary?.[0]?.content ?? '', keywords: [route.interestLabel, ...route.stops ?? [], ...route.itinerary?.map(day => day.content) ?? [], JSON.stringify([route.stayLinks, route.doLinks, route.eatLinks])].join(' '), kind: kinds[2][i] })
