@@ -196,5 +196,9 @@ export async function allPlaces(locale: string) {
   for (const place of regionalPlaces(locale)) {
     if (!bySlug.has(place.slug.current)) bySlug.set(place.slug.current, place)
   }
-  return [...bySlug.values()]
+  return [...bySlug.values()].map(place => {
+    if (!/lavalleja/i.test(place.region ?? '') && place.slug.current !== 'minas') return place
+    const url = 'https://tito.gextuy.com'
+    return { ...place, links: [...(place.links ?? []).filter(link => link.url !== url), { label: { es: 'Conocé más sobre Lavalleja con Tito', en: 'Discover more about Lavalleja with Tito', pt: 'Conheça mais sobre Lavalleja com Tito' }[arrivalLocale(locale)], category: 'other' as const, url }] }
+  })
 }

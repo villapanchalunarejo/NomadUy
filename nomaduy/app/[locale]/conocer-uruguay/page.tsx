@@ -56,6 +56,8 @@ export default async function ConocerUruguayPage({
     ...regionalRoutes(locale).filter(route => !existingSlugs.has(route.slug.current)),
   ]
 
+  routes = routes.map(route => /lavalleja/i.test(route.title) ? { ...route, doLinks: [...(route.doLinks ?? []).filter(link => link.url !== 'https://tito.gextuy.com'), { _key: 'tito-lavalleja', label: { es: 'Conocé más sobre Lavalleja con Tito', en: 'Discover more about Lavalleja with Tito', pt: 'Conheça mais sobre Lavalleja com Tito' }[locale] ?? 'Tito — Lavalleja', url: 'https://tito.gextuy.com' }] } : route)
+
   return (
     <>
       <Nav />
