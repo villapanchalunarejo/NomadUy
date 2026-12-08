@@ -53,3 +53,5 @@ body:has(.camila-dialog[open]) { overflow:hidden; }
  .camila-header { padding:16px; }.camila-transcript { padding:16px 12px; }
 }
 @media(prefers-reduced-motion:reduce) { .support-actions a,.support-actions button { transition:none; }.camila-transcript { scroll-behavior:auto; } }
+
+.camila-answer a[href^="mailto:"] { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }

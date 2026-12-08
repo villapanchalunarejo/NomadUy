@@ -23,3 +23,7 @@ Requests are same-origin, length-limited and time-limited. In-memory rate limits
 ## Validation
 
 Run TypeScript, ESLint, the focused `scripts/test-camila.test.ts` suite, and a production build. Live verification needs the configured Vercel environment and a real model request in ES, EN and PT; do not label this as verified before those checks pass.
+
+## Support closing
+
+Every successful answer (including the unverified-information fallback) ends with a deterministic support offer in the selected UI language, info@nomad.com.uy and a statement that some services have a fee. It is appended after generation so the model cannot omit it, and citation offsets remain unchanged. The email is clickable in the chat. The model answers the visitor first and avoids duplicating the generic closing.

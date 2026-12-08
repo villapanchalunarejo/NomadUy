@@ -35,3 +35,12 @@ export const camilaCopy = {
 export function whatsappHref(locale: ChatLocale) {
   return 'https://wa.me/59897579380?text=' + encodeURIComponent(camilaCopy[locale].waText)
 }
+
+export const camilaSupportClosing: Record<ChatLocale, string> = {
+  es: 'En NomadUY podemos ayudarte con este tema y acompañarte con el apoyo que necesitás. Escribinos a info@nomad.com.uy. Algunos servicios tienen costo.',
+  en: 'NomadUY can help you with this and provide the support you need. Email us at info@nomad.com.uy. Some services have a fee.',
+  pt: 'O NomadUY pode ajudar você com esse assunto e oferecer o apoio de que precisa. Escreva para info@nomad.com.uy. Alguns serviços são pagos.',
+}
+export function withCamilaSupportClosing(answer: string, locale: ChatLocale) {
+  return answer.trimEnd() + '\n\n' + camilaSupportClosing[locale]
+}

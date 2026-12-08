@@ -17,7 +17,11 @@ function AnswerText({ text, citations = [] }: { text: string; citations?: ChatCi
     cursor = cite.end
   }
   nodes.push(text.slice(cursor))
-  return <div className="camila-answer">{nodes}</div>
+  return <div className="camila-answer">{nodes.flatMap((node, nodeIndex) => typeof node === 'string'
+    ? node.split(/(info@nomad\.com\.uy)/g).map((part, partIndex) => part === 'info@nomad.com.uy'
+      ? <a href="mailto:info@nomad.com.uy" key={'email-' + nodeIndex + '-' + partIndex}>{part}</a>
+      : part)
+    : node)}</div>
 }
 export default function Camila({ locale, enabled = false }: { locale: ChatLocale; enabled?: boolean }) {
   const t = camilaCopy[locale]
