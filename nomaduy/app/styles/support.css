@@ -54,4 +54,4 @@ body:has(.camila-dialog[open]) { overflow:hidden; }
 }
 @media(prefers-reduced-motion:reduce) { .support-actions a,.support-actions button { transition:none; }.camila-transcript { scroll-behavior:auto; } }
 
-.camila-answer a[href^="mailto:"] { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.camila-answer a:not(.camila-citation) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }

@@ -27,3 +27,7 @@ Run TypeScript, ESLint, the focused `scripts/test-camila.test.ts` suite, and a p
 ## Support closing
 
 Every successful answer (including the unverified-information fallback) ends with a deterministic support offer in the selected UI language, info@nomad.com.uy and a statement that some services have a fee. It is appended after generation so the model cannot omit it, and citation offsets remain unchanged. The email is clickable in the chat. The model answers the visitor first and avoids duplicating the generic closing.
+
+## Guidance links
+
+Answers support descriptive Markdown links, plain http(s) URLs, public NomadUY page paths and the team email as clickable links. Web links open in a new tab and internal links retain the selected locale. Rendering uses React text nodes and the URL allowlist, never raw HTML. When generation omits web links, the server appends up to two known source links (or the Explore page), before the support closing. Existing citation offsets remain unchanged.

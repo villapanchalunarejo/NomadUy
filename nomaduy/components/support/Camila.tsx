@@ -1,12 +1,13 @@
 "use client"
 
+import { camilaTextParts } from '@/lib/camila-links'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { camilaCopy, MAX_QUESTION, safeChatUrl, whatsappHref, type ChatAnswer, type ChatLocale, type ChatTurn, type ChatCitation } from '@/lib/camila'
 
 type Message = ChatTurn & Partial<ChatAnswer>
 function ChatIcon() { return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l-4 3 1.4-6A8.5 8.5 0 1 1 20 11.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/><path d="M7 10h8M7 14h5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg> }
 function PhoneIcon() { return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 11.6a9 9 0 0 1-13.1 8L3 21l1.4-4.6a9 9 0 1 1 16.4-4.8Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/><path d="m8 7 2 3-1 1c1 2 2 3 4 4l1-1 3 2c-1 3-4 2-7-1s-5-6-2-8Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/></svg> }
-function AnswerText({ text, citations = [] }: { text: string; citations?: ChatCitation[] }) {
+function AnswerText({ text, citations = [], locale }: { text: string; citations?: ChatCitation[]; locale: ChatLocale }) {
   const nodes: ReactNode[] = []
   let cursor = 0
   for (const [i, cite] of [...citations].sort((a,b) => a.start - b.start).entries()) {
@@ -18,9 +19,9 @@ function AnswerText({ text, citations = [] }: { text: string; citations?: ChatCi
   }
   nodes.push(text.slice(cursor))
   return <div className="camila-answer">{nodes.flatMap((node, nodeIndex) => typeof node === 'string'
-    ? node.split(/(info@nomad\.com\.uy)/g).map((part, partIndex) => part === 'info@nomad.com.uy'
-      ? <a href="mailto:info@nomad.com.uy" key={'email-' + nodeIndex + '-' + partIndex}>{part}</a>
-      : part)
+    ? camilaTextParts(node, locale).map((part, partIndex) => part.href
+      ? <a href={part.href} key={'link-' + nodeIndex + '-' + partIndex} {...(part.href.startsWith('mailto:') ? {} : {target: '_blank', rel: 'noopener noreferrer'})}>{part.text}</a>
+      : part.text)
     : node)}</div>
 }
 export default function Camila({ locale, enabled = false }: { locale: ChatLocale; enabled?: boolean }) {
@@ -93,7 +94,7 @@ export default function Camila({ locale, enabled = false }: { locale: ChatLocale
           <div className="camila-message camila-message-assistant"><p>{t.welcome}</p></div>
           {messages.length === 0 && <div className="camila-prompts">{t.prompts.map(prompt => <button key={prompt} type="button" onClick={() => void send(prompt)} disabled={loading}>{prompt}<span aria-hidden="true">↗</span></button>)}</div>}
           {messages.map((message, index) => <article key={index} className={'camila-message camila-message-' + message.role} aria-label={message.role === 'assistant' ? 'Camila' : undefined}>
-            <AnswerText text={message.content} citations={message.citations}/>
+            <AnswerText locale={locale} text={message.content} citations={message.citations}/>
             {message.sources && message.sources.length > 0 && <div className="camila-sources"><strong>{t.sources}</strong>{message.sources.filter(source => safeChatUrl(source.url)).map(source => <a key={source.url} href={safeChatUrl(source.url)!} target="_blank" rel="noopener noreferrer">{source.title} ↗</a>)}</div>}
             {message.suggestions && message.suggestions.length > 0 && <div className="camila-sources camila-suggestions"><strong>{t.explore}</strong>{message.suggestions.filter(source => safeChatUrl(source.url)).map(source => <a key={source.url} href={safeChatUrl(source.url)!} target="_blank" rel="noopener noreferrer">{source.title} ↗</a>)}</div>}
           </article>)}
