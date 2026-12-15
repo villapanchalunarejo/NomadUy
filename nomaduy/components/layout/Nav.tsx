@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
@@ -13,7 +13,7 @@ const linkHrefs = [
   { href: '/vivir', key: 'vivir' },
   { href: '/estudiar', key: 'estudiar' },
   { href: '/trabajo', key: 'trabajo' },
-  { href: '/recursos#emprender', key: 'emprender' },
+  { href: '/emprender', key: 'emprender' },
   { href: '/conocer-uruguay', key: 'conocer' },
   { href: '/comunidad', key: 'comunidad' },
   { href: '/servicios', key: 'servicios' },
@@ -36,6 +36,10 @@ function LocaleSwitcher() {
         <a
           key={l}
           href={buildLocalePath(pathname, l)}
+          onClick={(event) => {
+            event.currentTarget.href =
+              buildLocalePath(pathname, l) + window.location.search + window.location.hash
+          }}
           className={`locale-btn${l === locale ? ' active' : ''}`}
           aria-label={l.toUpperCase()}
         >
@@ -50,9 +54,16 @@ function NavSearch() {
   const locale = useLocale()
   const t = useTranslations('nav')
   return (
-    <form className="nav-search" role="search" action={localizeHref('/mi-uruguay', locale)} aria-label={t('search')}>
+    <form
+      className="nav-search"
+      role="search"
+      action={localizeHref('/mi-uruguay', locale)}
+      aria-label={t('search')}
+    >
       <input type="search" name="q" placeholder={t('search')} aria-label={t('search')} maxLength={250} />
-      <button type="submit" aria-label={t('search')}>→</button>
+      <button type="submit" aria-label={t('search')}>
+        →
+      </button>
     </form>
   )
 }
@@ -67,9 +78,29 @@ function Navigation({ pathname }: { pathname: string }) {
   const locale = useLocale()
   const t = useTranslations('nav')
 
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
+  const current = (url: string) => {
+    const path = localizeHref(pathname, 'es').replace(/\/$/, '')
+    if (path === url) return 'page' as const
+    if (path.startsWith(url + '/') || (url === '/guias' && path.startsWith('/vivir-en-uruguay/')))
+      return 'location' as const
+  }
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    if (!open) return
+    const old = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeButton.current?.focus()
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', escape)
+    const trigger = menuButton.current
+    return () => {
+      document.body.style.overflow = old
+      document.removeEventListener('keydown', escape)
+      trigger?.focus({ preventScroll: true })
+    }
   }, [open])
 
   return (
@@ -80,19 +111,32 @@ function Navigation({ pathname }: { pathname: string }) {
         </a>
 
         <ul className="nav-links">
-          {linkHrefs.map(l => (
+          {linkHrefs.map((l) => (
             <li key={l.href} className={l.key === 'mi_uruguay' ? 'nav-my-uruguay' : undefined}>
-              <a href={localizeHref(l.href, locale)}>{t(l.key)}</a>
+              <a aria-current={current(l.href)} href={localizeHref(l.href, locale)}>
+                {t(l.key)}
+              </a>
               {l.key === 'mi_uruguay' && <NavSearch />}
             </li>
           ))}
-          <li><a href={localizeHref('/guias', locale)} className="nav-cta">{t('guias')}</a></li>
+          <li>
+            <a aria-current={current('/guias')} href={localizeHref('/guias', locale)} className="nav-cta">
+              {t('guias')}
+            </a>
+          </li>
         </ul>
 
         <div className="nav-right">
-          <a className="nav-help" href={localizeHref('/ayuda', locale)} aria-current={pathname === localizeHref('/ayuda', locale) ? 'page' : undefined}>{t('need_help')}</a>
+          <a
+            className="nav-help"
+            href={localizeHref('/ayuda', locale)}
+            aria-current={pathname === localizeHref('/ayuda', locale) ? 'page' : undefined}
+          >
+            {t('need_help')}
+          </a>
           <LocaleSwitcher />
           <button
+            ref={menuButton}
             className="nav-hamburger"
             onClick={() => setOpen(!open)}
             aria-label={open ? t('close_menu') : t('open_menu')}
@@ -123,17 +167,34 @@ function Navigation({ pathname }: { pathname: string }) {
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 300, damping: 32 }}
             >
+              <button
+                className="nav-close"
+                ref={closeButton}
+                aria-label={t('close_menu')}
+                onClick={() => setOpen(false)}
+              >
+                ×
+              </button>
               <div className="nav-drawer-links">
-                {linkHrefs.map(l => (
+                {linkHrefs.map((l) => (
                   <div key={l.href} className={l.key === 'mi_uruguay' ? 'nav-my-uruguay' : undefined}>
-                    <a href={localizeHref(l.href, locale)} className="nav-drawer-link" onClick={() => setOpen(false)}>
+                    <a
+                      aria-current={current(l.href)}
+                      href={localizeHref(l.href, locale)}
+                      className="nav-drawer-link"
+                      onClick={() => setOpen(false)}
+                    >
                       {t(l.key)}
                     </a>
                     {l.key === 'mi_uruguay' && <NavSearch />}
                   </div>
                 ))}
               </div>
-              <a href={localizeHref('/guias', locale)} className="nav-drawer-cta">
+              <a
+                aria-current={current('/guias')}
+                href={localizeHref('/guias', locale)}
+                className="nav-drawer-cta"
+              >
                 {t('guias')}
               </a>
               <div className="nav-drawer-locale">

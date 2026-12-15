@@ -18,7 +18,7 @@ import { pageSeo } from '@/lib/seo'
 
 const copy = [
   [
-    'Servicios y softlanding en Uruguay',
+    'Servicios para instalarte en Uruguay',
     'Softlanding empresarial, residencias, relocación, empleo, autos, mascotas y alimentación especial para instalarte en Uruguay.',
     'Lavanderías cerca tuyo',
     'Buscar en el mapa por ciudad y tipo de servicio. Consultá el horario y el contacto en la ficha del comercio.',
@@ -115,13 +115,7 @@ export default async function ServicesPage({ params }: Props) {
     [
       'profesion',
       t('Trabajo y empresas', 'Work and business', 'Trabalho e empresas'),
-      [
-        'buscar-trabajo',
-        'softlanding-empleo',
-        'softlanding-empresas',
-        'softlanding-profesionales',
-        'corporaciones',
-      ],
+      ['softlanding-empleo', 'softlanding-empresas', 'softlanding-profesionales', 'corporaciones'],
     ],
     [
       'finanzas',
@@ -148,11 +142,6 @@ export default async function ServicesPage({ params }: Props) {
       </details>
     )
   }
-  entries['buscar-trabajo'] = (
-    <a key="jobs" className="service-jump" href={localizeHref('/trabajo', locale)}>
-      {t('Buscar trabajo', 'Find a job', 'Procurar emprego')} →
-    </a>
-  )
   entries.corporaciones = <CorporateLink key="company" locale={locale} />
   panel(
     'softlanding',
@@ -187,10 +176,8 @@ export default async function ServicesPage({ params }: Props) {
       <>
         <p>{description[index]}</p>
         <ul>
-          <li>
-            <a href={localizeHref('/ayuda-personalizada', locale)}>
-              NomadUY · {['Ayuda personalizada', 'Personal support', 'Ajuda personalizada'][index]}
-            </a>
+          <li className="service-first">
+            <NomadContact locale={locale} topic={heading[index]} />
           </li>
           {links.map(([name, destination], linkIndex) => {
             const href = destination.startsWith('/') ? localizeHref(destination, locale) : destination
@@ -241,7 +228,6 @@ export default async function ServicesPage({ params }: Props) {
             </div>
           </>
         )}
-        <NomadContact locale={locale} topic={heading[index]} />
       </>,
     ),
   )
@@ -254,18 +240,12 @@ export default async function ServicesPage({ params }: Props) {
           <p>{intro}</p>
         </div>
       </header>
-      <main className="main-wrap arrival-wrap services-page">
+      <main className="main-wrap arrival-wrap services-page" id="categorias" aria-label={shortcuts}>
         <ServiceAnchors />
-        <nav className="service-menu" id="categorias" aria-label={shortcuts}>
-          {sections.map(([id, title]) => (
-            <a key={id} href={'#' + id}>
-              {title} <span aria-hidden="true">↓</span>
-            </a>
-          ))}
-        </nav>
-        <div className="service-tools" id="instalarse" style={{scrollMarginTop:94}}>
-          <a href={localizeHref('/ayuda-personalizada', locale)}>
-            NomadUY · {t('Ayuda personalizada', 'Personal support', 'Ajuda personalizada')} →
+
+        <div className="service-tools" id="instalarse" style={{ scrollMarginTop: 94 }}>
+          <a href={localizeHref('/emprender', locale)}>
+            {t('Emprender en Uruguay', 'Starting a business', 'Empreender no Uruguai')} →
           </a>
           <a href={localizeHref('/guias#instalarse', locale)}>
             {t('Ver todas las guías', 'Browse all guides', 'Ver todos os guias')} →
@@ -273,13 +253,13 @@ export default async function ServicesPage({ params }: Props) {
         </div>
         {sections.map(([id, title, ids]) => (
           <section className="service-group" key={id} id={id}>
-            <details className="topic-fold"><summary><h2>{title}</h2></summary><header>
-              <a href="#categorias" aria-label={shortcuts}>
-                {t('Categorías', 'Categories', 'Categorias')} ↑
-              </a>
-            </header>
-            {ids.map((key) => entries[key])}
-          </details></section>
+            <details className="topic-fold">
+              <summary>
+                <h2>{title}</h2>
+              </summary>
+              {ids.map((key) => entries[key])}
+            </details>
+          </section>
         ))}
         <NomadContact locale={locale} topic={softlandingCopy.title[index]} featured />
         <p>

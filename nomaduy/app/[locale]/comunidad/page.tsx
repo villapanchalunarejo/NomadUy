@@ -4,26 +4,26 @@ import { setRequestLocale } from 'next-intl/server'
 import { AgendaContent, SocialContent } from '@/components/sections/discover/Content'
 import Recommendations from '@/components/sections/discover/Recommendations'
 import Nav from '@/components/layout/Nav'
+import JoinForm from '@/components/sections/comunidad/JoinForm'
 import ComunidadHero from '@/components/sections/comunidad/ComunidadHero'
-import FeaturesSection from '@/components/sections/comunidad/FeaturesSection'
 import CommunityCarousel from '@/components/sections/comunidad/CommunityCarousel'
 import EventsSection from '@/components/sections/comunidad/EventsSection'
 import Footer from '@/components/layout/Footer'
 import { getUpcomingEvents, calendarPublicUrl } from '@/lib/calendar'
 
 const searchCopy = {
-  "es": [
-    "Comunidad de nómadas y migrantes en Uruguay",
-    "Encontrá encuentros, talleres, intercambios de idiomas y recomendaciones para conocer gente en Uruguay."
+  es: [
+    'Comunidad de nómadas y migrantes en Uruguay',
+    'Encontrá encuentros, talleres, intercambios de idiomas y recomendaciones para conocer gente en Uruguay.',
   ],
-  "en": [
-    "Digital nomad and migrant community in Uruguay",
-    "Find meetups, workshops, language exchanges and tips for meeting people in Uruguay."
+  en: [
+    'Digital nomad and migrant community in Uruguay',
+    'Find meetups, workshops, language exchanges and tips for meeting people in Uruguay.',
   ],
-  "pt": [
-    "Comunidade de nômades e migrantes no Uruguai",
-    "Encontre encontros, oficinas, intercâmbios de idiomas e dicas para conhecer pessoas no Uruguai."
-  ]
+  pt: [
+    'Comunidade de nômades e migrantes no Uruguai',
+    'Encontre encontros, oficinas, intercâmbios de idiomas e dicas para conhecer pessoas no Uruguai.',
+  ],
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -32,11 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageSeo('/comunidad', locale, title, description)
 }
 
-export default async function ComunidadPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function ComunidadPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
@@ -47,13 +43,52 @@ export default async function ComunidadPage({
     <>
       <Nav />
       <ComunidadHero />
-      <FeaturesSection />
-      <CommunityCarousel />
-      <EventsSection events={events} calendarUrl={calendarUrl} />
-      <AgendaContent />
-      <SocialContent locale={locale} />
-      <Recommendations />
-      <UruguayXXI locale={locale} topics={["spanish", "culture", "study", "degree"]} />
+      <main className="main-wrap arrival-wrap community-topics">
+        <SocialContent locale={locale} />
+        <section id="eventos">
+          <details className="topic-fold">
+            <summary>
+              <h2>
+                {locale === 'en'
+                  ? 'NomadUY event calendar'
+                  : locale === 'pt'
+                    ? 'Agenda de eventos NomadUY'
+                    : 'Calendario de eventos de NomadUY'}
+              </h2>
+            </summary>
+            <EventsSection events={events} calendarUrl={calendarUrl} />
+          </details>
+        </section>
+        <AgendaContent />
+        <Recommendations />
+        <details className="topic-fold" id="unirme">
+          <summary>
+            <h2>
+              {locale === 'en'
+                ? 'Join NomadUY'
+                : locale === 'pt'
+                  ? 'Entre na comunidade'
+                  : 'Sumate a NomadUY'}
+            </h2>
+          </summary>
+          <JoinForm />
+        </details>
+        <section id="galeria">
+          <details className="topic-fold">
+            <summary>
+              <h2>
+                {locale === 'en'
+                  ? 'Community photos'
+                  : locale === 'pt'
+                    ? 'Fotos da comunidade'
+                    : 'Fotos de la comunidad'}
+              </h2>
+            </summary>
+            <CommunityCarousel />
+          </details>
+        </section>
+      </main>
+      <UruguayXXI locale={locale} topics={['spanish', 'culture', 'study', 'degree']} />
       <Footer />
     </>
   )

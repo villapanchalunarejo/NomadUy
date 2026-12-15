@@ -73,7 +73,7 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
     setTimeout(() => {
       resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }, 100)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const sorted = useMemo(() => {
@@ -94,12 +94,15 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
   }
 
   return (
-    <div className="matcher-wrap">
+    <details className="topic-fold matcher-wrap" open={Boolean(searchParams.get('place'))}>
+      <summary>
+        <h2>{t('matcher_heading')}</h2>
+      </summary>
       <section className="matcher-section">
         <div className="matcher-inner">
           <div className="matcher-intro">
             <span className="section-eyebrow">{t('matcher_eyebrow')}</span>
-            <h2>{t('matcher_heading')}</h2>
+
             <p>{t('matcher_desc')}</p>
           </div>
           <div className="matcher-sliders">
@@ -153,25 +156,29 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
       {others.length > 0 && (
         <section className="otros-section">
           <div className="otros-inner">
-            <details className="topic-fold"><summary><h2 className="otros-title">{t('others_heading')}</h2></summary>
-            <div className="otros-grid">
-              {others.map((place) => (
-                <PlaceGridCard
-                  key={place._id}
-                  place={place}
-                  matchScore={score(place, cost, urban, pop)}
-                  onClick={() => handleOtherClick(place._id)}
-                />
-              ))}
-            </div>
-            <div className="otros-cta">
-              <Link href={lugaresHref} className="btn-mostrar-todos">
-                {t('show_all')}
-              </Link>
-            </div>
-          </details></div>
+            <details className="topic-fold">
+              <summary>
+                <h2 className="otros-title">{t('others_heading')}</h2>
+              </summary>
+              <div className="otros-grid">
+                {others.map((place) => (
+                  <PlaceGridCard
+                    key={place._id}
+                    place={place}
+                    matchScore={score(place, cost, urban, pop)}
+                    onClick={() => handleOtherClick(place._id)}
+                  />
+                ))}
+              </div>
+              <div className="otros-cta">
+                <Link href={lugaresHref} className="btn-mostrar-todos">
+                  {t('show_all')}
+                </Link>
+              </div>
+            </details>
+          </div>
         </section>
       )}
-    </div>
+    </details>
   )
 }

@@ -135,8 +135,8 @@ export default function JoinForm() {
   }
 
   return (
-    <form className="hero-form" id="unirme" onSubmit={handleSubmit} noValidate>
-      <h3>{t('form_title')}</h3>
+    <form className="hero-form" onSubmit={handleSubmit} noValidate>
+
       <p>{t('form_subtitle')}</p>
 
       <div className="form-row">

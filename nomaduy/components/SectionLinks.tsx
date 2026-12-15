@@ -9,12 +9,29 @@ export default function SectionLinks() {
     function reveal() {
       const hash = location.hash.slice(1)
       if (!hash) return
-      if (hash === 'creadores' && /\/recursos\/?$/.test(location.pathname)) {
-        location.replace(location.pathname.replace(/recursos\/?$/, 'vivir') + location.search + '#creadores')
-        return
+      const moves: Record<string, string> = {
+        creadores: 'vivir#creadores',
+        delivery: 'vivir#delivery',
+        coworks: 'trabajo#coworks',
+        emprender: 'emprender',
+        sectores: 'emprender#sectores',
+        'zonas-francas': 'emprender#zonas-francas',
+        'live-in-uruguay': 'recursos#uruguay-xxi',
       }
-      if (hash === 'cursos-y-talleres' && /\/comunidad\/?$/.test(location.pathname)) {
-        location.replace(location.pathname.replace(/comunidad\/?$/, 'estudiar') + location.search + location.hash)
+      const page = location.pathname.replace(/\/$/, '').split('/').pop()
+      const next =
+        page === 'recursos' && Object.hasOwn(moves, hash)
+          ? moves[hash]
+          : page === 'comunidad' && hash === 'cursos-y-talleres'
+            ? 'estudiar#cursos-y-talleres'
+            : page === 'servicios' && ['electricos', 'calculadora-auto'].includes(hash)
+              ? 'vivir-en-uruguay/autos-y-electricos#' + hash
+              : null
+      if (next) {
+        const [route, anchor] = next.split('#')
+        location.replace(
+          location.pathname.replace(/[^/]+\/?$/, route) + location.search + (anchor ? '#' + anchor : ''),
+        )
         return
       }
       const target = document.getElementById(hash)

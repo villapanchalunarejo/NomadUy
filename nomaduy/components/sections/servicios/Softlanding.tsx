@@ -27,11 +27,7 @@ export default function Softlanding({ locale, topic }: { locale: string; topic?:
         <div>
           <p>{category.description[i]}</p>
           <ul>
-            <li>
-              <a href={localizeHref('/ayuda-personalizada', locale)}>
-                NomadUY · {['Ayuda personalizada', 'Personal support', 'Ajuda personalizada'][i]}
-              </a>
-            </li>
+            <li className="service-first"><NomadContact locale={locale} topic={category.title[i]} /></li>
             {category.links.map((link) => {
               const title = typeof link.title === 'string' ? link.title : link.title[i]
               const href = localizeHref(link.href, locale)
@@ -46,14 +42,13 @@ export default function Softlanding({ locale, topic }: { locale: string; topic?:
             })}
           </ul>
           <UruguayXXI locale={locale} inline topics={references[category.id]} />
-          <NomadContact locale={locale} topic={category.title[i]} />
         </div>
       </div>
     )
   return (
     <div className="softlanding-section">
       <p>{copy.intro[i]}</p>
-      <h3>{copy.providers[i]}</h3>
+
       <div className="softlanding-providers">
         <article className="softlanding-provider">
           <div className="softlanding-logo">

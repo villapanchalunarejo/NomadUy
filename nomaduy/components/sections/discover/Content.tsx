@@ -177,34 +177,30 @@ export function CultureContent() {
   )
 }
 
-export function WorkContent({ locale }: { locale: string }) {
-  const language = useLocale()
-  const t = (text: string) => discoveryCopy(text, language)
-  return (
-    <>
-      <Section id="live-in-uruguay" title="Live in Uruguay" intro="El portal de Uruguay XXI reúne información para instalarte, buscar alojamiento, aprender español y trabajar en Uruguay.">
-        <div className="discovery-actions"><a href="https://www.liveinuruguay.uy/" {...linkTarget("https://www.liveinuruguay.uy/")}>{t("Abrir Live in Uruguay ↗")}</a></div>
-      </Section>
-      <Section id="delivery" title="Apps para pedir comida" intro="Ingresá la dirección de entrega para consultar qué comercios llegan a tu zona.">
+export function DeliveryContent(){
+ return <Section id="delivery" title="Apps para pedir comida" intro="Ingresá la dirección de entrega para consultar qué comercios llegan a tu zona.">
         <Directory items={[
           {title:'PedidosYa', region:'Según tu dirección', kind:'Delivery', description:'Pedí comida a restaurantes y consultá comercios cercanos. La app muestra las opciones de entrega y el total antes de pagar.', href:'https://www.pedidosya.com.uy/', label:'Abrir PedidosYa'},
           {title:'Rappi', region:'Según tu dirección', kind:'Delivery', description:'Pedí comida, supermercado o farmacia donde haya cobertura. Consultá costo y tiempo de entrega en la app.', href:'https://www.rappi.com.uy/', label:'Abrir Rappi'},
         ]} />
       </Section>
-      <Section id="coworks" title="Coworks en Uruguay" intro="Encontrá dónde trabajar por departamento. Consultá al espacio por pases diarios, salas para llamadas y disponibilidad.">
+}
+export function CoworkContent({locale}:{locale:string}){
+ const t=(text:string)=>discoveryCopy(text,locale)
+ return <Section id="coworks" title="Coworks en Uruguay" intro="Encontrá dónde trabajar por departamento. Consultá al espacio por pases diarios, salas para llamadas y disponibilidad.">
         <Directory items={cowork} filter />
         <NomadContact locale={locale} topic={t("Coworks en Uruguay")} />
         <RecommendLink locale={locale} text="Recomendá un cowork" />
       </Section>
-      <Section id="emprender" title={locale==='en'?'Starting a business in Uruguay':locale==='pt'?'Empreender no Uruguai':'Emprender en Uruguay'}>
-        <BusinessGuide locale={locale}/>
-        <h3 className="discovery-subtitle">{locale==='en'?'Local support directory':locale==='pt'?'Diretório de apoio':'Directorio de apoyo a emprendedores'}</h3>
-        <Directory items={founders} filter />
-      </Section>
-    </>
-  )
 }
-
+export function FounderContent({locale}:{locale:string}){
+ return <>
+ <BusinessGuide locale={locale}/>
+ <Section id="directorio" title={locale==='en'?'Local support directory':locale==='pt'?'Diretório de apoio':'Directorio de apoyo a emprendedores'}>
+ <Directory items={founders} filter />
+ </Section>
+ </>
+}
 export function AgendaContent() {
   const language = useLocale()
   const t = (text: string) => discoveryCopy(text, language)

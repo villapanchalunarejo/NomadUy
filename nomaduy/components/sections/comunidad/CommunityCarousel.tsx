@@ -37,11 +37,8 @@ export default function CommunityCarousel() {
   }
 
   return (
-    <section className="carousel-section" id="galeria">
-      <div className="carousel-header">
-        <div className="section-eyebrow">{t('carousel_eyebrow')}</div>
-        <h2>{t('carousel_heading')}</h2>
-      </div>
+    <section className="carousel-section">
+
 
       <div className="carousel-stage">
         <div className="carousel-window">

@@ -42,15 +42,15 @@ export function categoriesFor(locale: string) {
   {title:t('Mapa de centros educativos · ANEP','School map · ANEP','Mapa de escolas · ANEP'),href:'https://sig.anep.edu.uy/siganep'},
  ]},
  {id:'empresas',title:t('Abrir una empresa','Setting up a company','Abrir uma empresa'),description:t('Contanos qué actividad vas a desarrollar y si vas a tener socios o personal. Te ayudamos a encontrar apoyo contable y jurídico.', 'Tell us what your business will do and whether you plan to have partners or employees. We can help you find accounting and legal support.', 'Conte qual será a atividade da empresa e se terá sócios ou funcionários. Ajudamos a encontrar apoio contábil e jurídico.'),links:[
-  {title:t('Recursos para emprender','Resources for founders','Recursos para empreender'),href:'/recursos#emprender'},
+  {title:t('Recursos para emprender','Resources for founders','Recursos para empreender'),href:'/emprender'},
  ]},
  {id:'profesionales',title:t('Servicios contables, jurídicos y notariales', 'Accounting, legal and notarial services', 'Serviços contábeis, jurídicos e notariais'),description:t('Encontrá profesionales para empresas, contratos, impuestos y documentación notarial. Pedí una propuesta por escrito con alcance, honorarios y responsables de cada tarea.', 'Find professionals for business setup, contracts, taxes and notarial documents. Request a written proposal covering scope, fees and who handles each task.', 'Encontre profissionais para empresas, contratos, impostos e documentos notariais. Peça uma proposta por escrito com escopo, honorários e responsáveis por cada etapa.'),links:[
   {title:t('Directorio de servicios al inversor · Uruguay XXI', 'Investor services directory · Uruguay XXI', 'Diretório de serviços ao investidor · Uruguay XXI'),href:'https://www.uruguayxxi.gub.uy/es/directorio-servicios/'},
-  {title:t('Apoyo para emprender', 'Support for entrepreneurs', 'Apoio para empreender'),href:'/recursos#emprender'},
+  {title:t('Apoyo para emprender', 'Support for entrepreneurs', 'Apoio para empreender'),href:'/emprender'},
  ]},
  {id:'empleo',title:t('Reinserción laboral', 'Getting back into work', 'Reinserção no mercado de trabalho'),description:t('Recursos para orientar tu búsqueda, adaptar el CV y encontrar capacitación y oportunidades. Si tu profesión lo requiere, revisá el reconocimiento del título antes de postularte.', 'Resources for planning your job search, adapting your CV and finding training and opportunities. For regulated professions, check qualification recognition before applying.', 'Recursos para orientar sua busca, adaptar o currículo e encontrar capacitação e oportunidades. Em profissões regulamentadas, verifique o reconhecimento do diploma antes de se candidatar.'),links:[
-  {title:'Vía Trabajo · MTSS',href:'https://viatrabajo.mtss.gub.uy/'},
-  {title:'INEFOP',href:'https://www.inefop.org.uy/'},
+  {title:t('Ofertas de empleo y salarios','Job listings and salaries','Vagas e salários'),href:'/trabajo'},
+  {title:t('Capacitación e INEFOP','Training and INEFOP','Capacitação e INEFOP'),href:'/estudiar#formacion'},
  ]},
  {id:'integracion',title:t('Eventos sociales de integración', 'Social events to settle in', 'Eventos sociais de integração'),description:t('Conocé personas con cenas compartidas, actividades, idiomas, talleres y encuentros de comunidad. Explorá la agenda y confirmá ciudad, fecha e inscripción con cada organizador.', 'Meet people through shared dinners, activities, language exchanges, workshops and community gatherings. Check the city, date and registration with each organiser.', 'Conheça pessoas em jantares, atividades, encontros de idiomas, oficinas e eventos da comunidade. Confirme cidade, data e inscrição com cada organizador.'),links:[
   {title:t('Conocer gente y actividades', 'Meet people and find activities', 'Conhecer pessoas e atividades'),href:'/comunidad#conocer-gente'},

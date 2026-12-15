@@ -5,7 +5,7 @@ export default async function GuiasHeader() {
   const t = await getTranslations('guias')
 
   return (
-    <header className="page-header guias-header-photo">
+    <header className="page-header page-header-blue">
       <div className="page-header-inner">
         <div className="page-label">{t('label')}</div>
         <h1>{t('title')}</h1>

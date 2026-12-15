@@ -134,26 +134,33 @@ export default function BusinessGuide({ locale }: { locale: string }) {
         )}
         {local(t('Ver todos los servicios', 'All services', 'Ver todos os serviços'), '/servicios')}
       </div>
-      <p>
-        {t(
-          'En Uruguay podés empezar con un Centro Pyme de ANDE para revisar tu modelo de negocio y tus costos. Si necesitás validar una innovación, las incubadoras de universidades y centros tecnológicos te conectan con mentores y posibles socios. Consultá los llamados de ANII y ANDE según la etapa de tu proyecto. Para exportar o instalar una operación regional, Uruguay XXI ofrece información sectorial y orientación al inversor.',
-          'Start with an ANDE small business centre to review your business model and costs. University and technology incubators can connect you with mentors and partners to test an idea. Check ANII and ANDE programmes for your stage. Uruguay XXI provides market information and guidance for exporters and investors.',
-          'Comece por um Centro Pyme da ANDE para revisar o modelo de negócio e os custos. Incubadoras de universidades e centros tecnológicos conectam você a mentores e parceiros para validar uma inovação. Consulte editais da ANII e da ANDE conforme a fase do projeto. O Uruguay XXI orienta exportadores e investidores.',
-        )}
-      </p>
-      <div className="discovery-actions">
-        {ext('ANDE', 'https://ande.org.uy/centros-pymes.html')}
-        {ext('ANII', 'https://www.anii.org.uy/apoyos/emprendimientos/')}
-        {ext('Uruguay Emprendedor', 'https://www.uruguayemprendedor.uy/')}
-        {ext('Uruguay XXI · ' + resources.guide.title, resources.guide.href)}
-      </div>
-      <details className="service-entry">
+      <details className="topic-fold" id="ecosistema">
         <summary>
+          <h2>{t('Ecosistema emprendedor', 'Startup ecosystem', 'Ecossistema empreendedor')}</h2>
+        </summary>
+        <p>
           {t(
-            'Softlanding para instalarte y abrir tu empresa',
-            'Soft landing for founders and their teams',
-            'Soft landing para empreendedores e equipes',
+            'En Uruguay podés empezar con un Centro Pyme de ANDE para revisar tu modelo de negocio y tus costos. Si necesitás validar una innovación, las incubadoras de universidades y centros tecnológicos te conectan con mentores y posibles socios. Consultá los llamados de ANII y ANDE según la etapa de tu proyecto. Para exportar o instalar una operación regional, Uruguay XXI ofrece información sectorial y orientación al inversor.',
+            'Start with an ANDE small business centre to review your business model and costs. University and technology incubators can connect you with mentors and partners to test an idea. Check ANII and ANDE programmes for your stage. Uruguay XXI provides market information and guidance for exporters and investors.',
+            'Comece por um Centro Pyme da ANDE para revisar o modelo de negócio e os custos. Incubadoras de universidades e centros tecnológicos conectam você a mentores e parceiros para validar uma inovação. Consulte editais da ANII e da ANDE conforme a fase do projeto. O Uruguay XXI orienta exportadores e investidores.',
           )}
+        </p>
+        <div className="discovery-actions">
+          {ext('ANDE', 'https://ande.org.uy/centros-pymes.html')}
+          {ext('ANII', 'https://www.anii.org.uy/apoyos/emprendimientos/')}
+          {ext('Uruguay Emprendedor', 'https://www.uruguayemprendedor.uy/')}
+          {ext('Uruguay XXI · ' + resources.guide.title, resources.guide.href)}
+        </div>
+      </details>
+      <details className="topic-fold" id="softlanding">
+        <summary>
+          <h2>
+            {t(
+              'Softlanding para instalarte y abrir tu empresa',
+              'Soft landing for founders and their teams',
+              'Soft landing para empreendedores e equipes',
+            )}
+          </h2>
         </summary>
         <div className="service-body">
           <p>
@@ -172,19 +179,21 @@ export default function BusinessGuide({ locale }: { locale: string }) {
             {local(t('Planes para empresas', 'Corporate plans', 'Planos empresariais'), '/corporaciones')}
             {local(
               t('Espacios de coworking', 'Coworking spaces', 'Espaços de coworking'),
-              '/recursos#coworks',
+              '/trabajo#coworks',
             )}
             {local(t('Buscar alquiler', 'Find a rental', 'Buscar aluguel'), '/servicios#vivienda')}
           </div>
         </div>
       </details>
-      <details className="service-entry" id="sectores">
+      <details className="topic-fold" id="sectores">
         <summary>
-          {t(
-            'Industrias y oportunidades en Uruguay',
-            'Industries and opportunities in Uruguay',
-            'Setores e oportunidades no Uruguai',
-          )}
+          <h2>
+            {t(
+              'Industrias y oportunidades en Uruguay',
+              'Industries and opportunities in Uruguay',
+              'Setores e oportunidades no Uruguai',
+            )}
+          </h2>
         </summary>
         <div className="service-body discovery-grid">
           {sectors.map(([title, description, url]) => (
@@ -196,13 +205,15 @@ export default function BusinessGuide({ locale }: { locale: string }) {
           ))}
         </div>
       </details>
-      <details className="service-entry" id="zonas-francas">
+      <details className="topic-fold" id="zonas-francas">
         <summary>
-          {t(
-            'Zonas francas de servicios globales',
-            'Free zones for global services',
-            'Zonas francas de serviços globais',
-          )}
+          <h2>
+            {t(
+              'Zonas francas de servicios globales',
+              'Free zones for global services',
+              'Zonas francas de serviços globais',
+            )}
+          </h2>
         </summary>
         <div className="service-body">
           <p>

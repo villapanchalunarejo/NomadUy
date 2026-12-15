@@ -41,7 +41,7 @@ export default function StudyOptions({ i }: { i: number }) {
           {t('Dónde estudiar', 'Location', 'Onde estudar')}
           <select value={city} onChange={(e) => setCity(e.target.value)}>
             <option value="">{t('Todas las ubicaciones', 'All locations', 'Todas as localidades')}</option>
-            <option value="*">{t("Oferta nacional", "National listings", "Oferta nacional")}</option>
+            <option value="*">{t('Oferta nacional', 'National listings', 'Oferta nacional')}</option>
             <option value="@">{online}</option>
             {cities.map((c) => (
               <option key={c}>{c}</option>
@@ -75,44 +75,48 @@ export default function StudyOptions({ i }: { i: number }) {
       {groups.map((title, n) => {
         const list = results.filter((x) => x.group === n)
         return list.length ? (
-          <section key={title}>
-            <details className="topic-fold" key={JSON.stringify([city,group])}><summary><h2>{title}</h2></summary>
-            <div className="study-grid">
-              {list.map((x) => (
-                <article key={x.name} className="arrival-card">
-                  <h3>{x.name}</h3>
-                  <small>
-                    {x.places[0] === '*'
-                      ? t(
-                          'Oferta nacional por convocatoria',
-                          'National listings by intake',
-                          'Oferta nacional por edital',
-                        )
-                      : x.places[0] === '@'
-                        ? online
-                        : x.places.join(' · ')}
-                  </small>
-                  <p>{x.info[i]}</p>
-                  <div>
-                    {x.name.startsWith('Udelar') && (
-                      <a
-                        href="https://udelar.edu.uy/ingresos"
-                        {...linkTarget('https://udelar.edu.uy/ingresos')}
-                      >
-                        {t('Ingreso a Udelar', 'Admissions', 'Ingresso')} ↗
+          <section key={title} id={['universidades', 'formacion', 'especializadas'][n]}>
+            <details className="topic-fold" key={JSON.stringify([city, group])}>
+              <summary>
+                <h2>{title}</h2>
+              </summary>
+              <div className="study-grid">
+                {list.map((x) => (
+                  <article key={x.name} className="arrival-card">
+                    <h3>{x.name}</h3>
+                    <small>
+                      {x.places[0] === '*'
+                        ? t(
+                            'Oferta nacional por convocatoria',
+                            'National listings by intake',
+                            'Oferta nacional por edital',
+                          )
+                        : x.places[0] === '@'
+                          ? online
+                          : x.places.join(' · ')}
+                    </small>
+                    <p>{x.info[i]}</p>
+                    <div>
+                      {x.name.startsWith('Udelar') && (
+                        <a
+                          href="https://udelar.edu.uy/ingresos"
+                          {...linkTarget('https://udelar.edu.uy/ingresos')}
+                        >
+                          {t('Ingreso a Udelar', 'Admissions', 'Ingresso')} ↗
+                        </a>
+                      )}
+                      <a href={x.url} {...linkTarget(x.url)}>
+                        {x.name.startsWith('Udelar')
+                          ? t('Carreras en el interior', 'Regional programs', 'Cursos no interior')
+                          : t('Ver oferta', 'Explore programs', 'Ver cursos')}{' '}
+                        ↗
                       </a>
-                    )}
-                    <a href={x.url} {...linkTarget(x.url)}>
-                      {x.name.startsWith('Udelar')
-                        ? t('Carreras en el interior', 'Regional programs', 'Cursos no interior')
-                        : t('Ver oferta', 'Explore programs', 'Ver cursos')}{' '}
-                      ↗
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </details></section>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </details>
+          </section>
         ) : null
       })}
     </div>

@@ -14,7 +14,7 @@ import { localizeHref } from '@/lib/locale'
 const destinations = [
   [links.relocation, links.pets, links.customs],
   ['/guias/primeras-48h', '/explora#apps-transporte', '/vivir#alojamiento'],
-  ['/guias/legal-visas', links.guarantee, links.education, links.labor, '/recursos#emprender', '/guias/salud-mutualistas', 'https://tramites.montevideo.gub.uy/node/62633', '/comunidad#recomendar'],
+  ['/guias/legal-visas', links.guarantee, links.education, links.labor, '/emprender', '/guias/salud-mutualistas', 'https://tramites.montevideo.gub.uy/node/62633', '/comunidad#recomendar'],
 ]
 
 const copy = {
@@ -71,13 +71,9 @@ export default async function ArrivalPage({ params }: Props) {
       <div className="page-header-inner"><h1>{t.title}</h1><p>{t.intro}</p></div>
     </header>
     <main className="main-wrap arrival-wrap">
-      <div className="arrival-shortcuts">
-        <a href={localizeHref('/explora', locale)}>{{es:'Explorá los recursos',en:'Explore resources',pt:'Explore os recursos'}[arrivalLocale(locale)]} →</a>
-        <a href={localizeHref('/comunidad#recomendar', locale)}>{{es:'Recomendar',en:'Recommend',pt:'Recomendar'}[arrivalLocale(locale)]} →</a>
-      </div>
       <SearchEntry locale={locale} />
-      <a href="#colivings">Colivings ↓</a>
-      <div className="arrival-shortcuts">
+      <div className="services-shortcuts">
+        <a href="#colivings">Colivings ↓</a>
         <a href={localizeHref('/servicios#softlanding', locale)}>{softlandingCopy.arrival[{es:0,en:1,pt:2}[arrivalLocale(locale)]]} →</a>
         <a href={localizeHref('/trabajo', locale)}>
           {{ es: 'Buscar trabajo', en: 'Find a job', pt: 'Procurar emprego' }[arrivalLocale(locale)]} →

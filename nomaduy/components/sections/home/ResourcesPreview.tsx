@@ -65,7 +65,7 @@ export default function ResourcesPreview() {
         </div>
         <div className="rp-card-footer">
           <span>{t('external_count')}</span>
-          <a href={localizeHref('/recursos', locale)} className="rp-card-cta">{t('open_calc')}</a>
+          <a href={localizeHref('/recursos#costo-de-vida', locale)} className="rp-card-cta">{t('open_calc')}</a>
         </div>
       </motion.div>
     </section>

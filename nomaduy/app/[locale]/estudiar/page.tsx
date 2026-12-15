@@ -25,11 +25,13 @@ export default async function StudyPage({ params }: Props) {
   return (
     <>
       <Nav />
-      <main className="main-wrap arrival-wrap study-page">
-        <header>
+      <header className="page-header page-header-blue">
+        <div className="page-header-inner">
           <h1>{studyTitle[i]}</h1>
           <p>{studyIntro[i]}</p>
-        </header>
+        </div>
+      </header>
+      <main className="main-wrap arrival-wrap study-page">
         <a className="study-school" href={localizeHref('/vivir-en-uruguay/colegios-internacionales', locale)}>
           <span>
             {
@@ -54,27 +56,31 @@ export default async function StudyPage({ params }: Props) {
         <StudyOptions i={i} />
         <LearningContent locale={locale} />
         <section className="arrival-card">
-          <details className="topic-fold"><summary><h2>{['Antes de inscribirte', 'Before you apply', 'Antes da matrícula'][i]}</h2></summary>
-          <p>
-            {
-              [
-                'Si estudiaste en otro país, preguntá qué documentación aceptan y si necesitás traducción o reválida. Confirmá el título que otorga el curso, los costos, las becas y qué semestres son presenciales.',
-                'If you studied abroad, ask which records are accepted and whether translation or recognition is required. Check the credential, fees, scholarships and which semesters require attendance on campus.',
-                'Se estudou em outro país, pergunte quais documentos são aceitos e se precisa de tradução ou revalidação. Confira o título, os custos, as bolsas e quais semestres são presenciais.',
-              ][i]
-            }
-          </p>
-          <a href={mec} {...linkTarget(mec)}>
-            {
-              [
-                'Consultar instituciones privadas autorizadas y carreras reconocidas por el MEC',
-                'Check private institutions and programs recognized by the Ministry of Education',
-                'Consultar instituições privadas autorizadas e cursos reconhecidos pelo MEC',
-              ][i]
-            }{' '}
-            ↗
-          </a>
-        </details></section>
+          <details className="topic-fold">
+            <summary>
+              <h2>{['Antes de inscribirte', 'Before you apply', 'Antes da matrícula'][i]}</h2>
+            </summary>
+            <p>
+              {
+                [
+                  'Si estudiaste en otro país, preguntá qué documentación aceptan y si necesitás traducción o reválida. Confirmá el título que otorga el curso, los costos, las becas y qué semestres son presenciales.',
+                  'If you studied abroad, ask which records are accepted and whether translation or recognition is required. Check the credential, fees, scholarships and which semesters require attendance on campus.',
+                  'Se estudou em outro país, pergunte quais documentos são aceitos e se precisa de tradução ou revalidação. Confira o título, os custos, as bolsas e quais semestres são presenciais.',
+                ][i]
+              }
+            </p>
+            <a href={mec} {...linkTarget(mec)}>
+              {
+                [
+                  'Consultar instituciones privadas autorizadas y carreras reconocidas por el MEC',
+                  'Check private institutions and programs recognized by the Ministry of Education',
+                  'Consultar instituições privadas autorizadas e cursos reconhecidos pelo MEC',
+                ][i]
+              }{' '}
+              ↗
+            </a>
+          </details>
+        </section>
         <NomadContact locale={locale} topic={studyTitle[i]} featured />
       </main>
       <Footer />

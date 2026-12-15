@@ -10,14 +10,14 @@ import Footer from '@/components/layout/Footer'
 import OpenLinkedSection from '@/components/sections/arrival/OpenLinkedSection'
 import { localizeHref } from '@/lib/locale'
 import { linkTarget } from '@/lib/link-target'
-import { tourism, transport } from '@/lib/discover'
+import { transport } from '@/lib/discover'
 
 const categories = [
-  { id: 'llegada', icon: Suitcase, links: ['/guias/primeras-48h#fase-1', '/guias/primeras-48h#fase-2', '/vivir#alojamiento', '/recursos#delivery', '/recursos#costo-de-vida', '/recursos#tramites-y-guias', '/recursos#live-in-uruguay'] },
+  { id: 'llegada', icon: Suitcase, links: ['/guias/primeras-48h#fase-1', '/guias/primeras-48h#fase-2', '/vivir#alojamiento', '/vivir#delivery', '/recursos#costo-de-vida', '/recursos#tramites-y-guias', '/recursos#uruguay-xxi'] },
   { id: 'paseos', icon: Compass, links: ['/conocer-uruguay#cafes', '/conocer-uruguay#sin-auto', '/conocer-uruguay', '/conocer-uruguay#un-sabado'] },
-  { id: 'gente', icon: UsersThree, links: ['/comunidad#conocer-gente', '/estudiar#cursos-y-talleres', '/comunidad#recomendado'] },
-  { id: 'cursos', icon: Palette, links: ['/estudiar#cursos-y-talleres', '/comunidad#recomendar'] },
-  { id: 'trabajo', icon: Briefcase, links: ['/recursos#coworks', '/recursos#emprender'] },
+  { id: 'gente', icon: UsersThree, links: ['/comunidad#conocer-gente', '/comunidad#eventos', '/comunidad#recomendado'] },
+  { id: 'cursos', icon: Palette, links: ['/estudiar', '/estudiar#cursos-y-talleres', '/comunidad#recomendar'] },
+  { id: 'trabajo', icon: Briefcase, links: ['/trabajo', '/trabajo#coworks', '/emprender'] },
   { id: 'cultura', icon: MusicNotes, links: ['/comunidad#espectaculos', '/conocer-uruguay#agenda-interior', '/guias/cultura-uruguay', '/vivir#creadores'] },
 ]
 
@@ -31,11 +31,11 @@ const messages = {
     tourism: 'Turismo y guías oficiales',
     intro: 'Encontrá lo que necesitás para instalarte, hacer planes y conocer gente.',
     categories: [
-      ['Recién llegué', 'Chip, tarjetas, alojamiento y transporte.', ['Chip y eSIM', 'Prex y Midinero', 'Buscar alojamiento', 'Pedir comida', 'Calculadora de costo de vida', 'Trámites y guías', 'Live in Uruguay']],
+      ['Recién llegué', 'Chip, tarjetas, alojamiento y transporte.', ['Chip y eSIM', 'Prex y Midinero', 'Buscar alojamiento', 'Pedir comida', 'Calculadora de costo de vida', 'Trámites y guías', 'Uruguay XXI · Live in Uruguay']],
       ['Paseos y escapadas', 'Cafés, rutas y formas de llegar sin auto.', ['Cafés de Uruguay', 'Escapadas sin auto', 'Rutas para recorrer Uruguay', 'Un sábado en Montevideo']],
-      ['Conocer gente', 'Cenas, asados, deporte y actividades en grupo.', ['Encuentros y actividades', 'Idiomas y talleres', 'Recomendado por la comunidad']],
-      ['Cursos y talleres', 'Idiomas, cerámica, música, pintura y cocina.', ['Buscar clases y talleres por departamento', 'Recomendar un taller']],
-      ['Trabajar y emprender', 'Coworks, incubadoras y apoyo para empezar.', ['Buscar un cowork', 'Apoyo para emprender']],
+      ['Conocer gente', 'Cenas, asados, deporte y actividades en grupo.', ['Encuentros y actividades', 'Calendario de eventos', 'Recomendado por la comunidad']],
+      ['Cursos y talleres', 'Idiomas, cerámica, música, pintura y cocina.', ['Universidades y formación técnica', 'Buscar clases y talleres por departamento', 'Recomendar un taller']],
+      ['Trabajar y emprender', 'Coworks, incubadoras y apoyo para empezar.', ['Ofertas de empleo y salarios', 'Buscar un cowork', 'Apoyo para emprender']],
       ['Cultura y agenda', 'Espectáculos, costumbres y creadores locales.', ['Entradas y espectáculos', 'Agenda del interior', 'Mate, fútbol e historia', 'Uruguay en Instagram y TikTok']],
     ],
   },
@@ -48,11 +48,11 @@ const messages = {
     tourism: 'Tourism and official guides',
     intro: 'Find what you need to settle in, make plans and meet people.',
     categories: [
-      ['Just arrived', 'SIM cards, prepaid cards, accommodation and transport.', ['SIM cards and eSIM', 'Prex and Midinero', 'Find accommodation', 'Order food', 'Cost of living calculator', 'Paperwork and guides', 'Live in Uruguay']],
+      ['Just arrived', 'SIM cards, prepaid cards, accommodation and transport.', ['SIM cards and eSIM', 'Prex and Midinero', 'Find accommodation', 'Order food', 'Cost of living calculator', 'Paperwork and guides', 'Uruguay XXI · Live in Uruguay']],
       ['Trips and getaways', 'Cafés, itineraries and ways to travel without a car.', ['Cafés in Uruguay', 'Getaways without a car', 'Itineraries around Uruguay', 'A Saturday in Montevideo']],
-      ['Meet people', 'Dinners, asados, sports and group activities.', ['Meetups and activities', 'Languages and workshops', 'Community recommendations']],
-      ['Classes and workshops', 'Languages, ceramics, music, painting and cooking.', ['Find classes and workshops by department', 'Recommend a workshop']],
-      ['Work and start a business', 'Coworking spaces, incubators and startup support.', ['Find a coworking space', 'Support for entrepreneurs']],
+      ['Meet people', 'Dinners, asados, sports and group activities.', ['Meetups and activities', 'Event calendar', 'Community recommendations']],
+      ['Classes and workshops', 'Languages, ceramics, music, painting and cooking.', ['Universities and technical programs', 'Find classes and workshops by department', 'Recommend a workshop']],
+      ['Work and start a business', 'Coworking spaces, incubators and startup support.', ['Job listings and salaries', 'Find a coworking space', 'Support for entrepreneurs']],
       ['Culture and events', 'Shows, traditions and local creators.', ['Tickets and shows', 'Events outside Montevideo', 'Mate, football and history', 'Uruguay on Instagram and TikTok']],
     ],
   },
@@ -65,11 +65,11 @@ const messages = {
     tourism: 'Turismo e guias oficiais',
     intro: 'Encontre o que precisa para se instalar, fazer planos e conhecer pessoas.',
     categories: [
-      ['Acabei de chegar', 'Chip, cartões, hospedagem e transporte.', ['Chip e eSIM', 'Prex e Midinero', 'Buscar hospedagem', 'Pedir comida', 'Calculadora do custo de vida', 'Documentos e guias', 'Live in Uruguay']],
+      ['Acabei de chegar', 'Chip, cartões, hospedagem e transporte.', ['Chip e eSIM', 'Prex e Midinero', 'Buscar hospedagem', 'Pedir comida', 'Calculadora do custo de vida', 'Documentos e guias', 'Uruguay XXI · Live in Uruguay']],
       ['Passeios e viagens', 'Cafés, roteiros e formas de viajar sem carro.', ['Cafés no Uruguai', 'Passeios sem carro', 'Roteiros pelo Uruguai', 'Um sábado em Montevidéu']],
-      ['Conhecer pessoas', 'Jantares, churrascos, esportes e atividades em grupo.', ['Encontros e atividades', 'Idiomas e oficinas', 'Recomendações da comunidade']],
-      ['Cursos e oficinas', 'Idiomas, cerâmica, música, pintura e culinária.', ['Buscar aulas e oficinas por departamento', 'Recomendar uma oficina']],
-      ['Trabalhar e empreender', 'Coworkings, incubadoras e apoio para começar.', ['Buscar um coworking', 'Apoio para empreender']],
+      ['Conhecer pessoas', 'Jantares, churrascos, esportes e atividades em grupo.', ['Encontros e atividades', 'Calendário de eventos', 'Recomendações da comunidade']],
+      ['Cursos e oficinas', 'Idiomas, cerâmica, música, pintura e culinária.', ['Universidades e formação técnica', 'Buscar aulas e oficinas por departamento', 'Recomendar uma oficina']],
+      ['Trabalhar e empreender', 'Coworkings, incubadoras e apoio para começar.', ['Vagas e salários', 'Buscar um coworking', 'Apoio para empreender']],
       ['Cultura e agenda', 'Espetáculos, costumes e criadores locais.', ['Ingressos e espetáculos', 'Agenda do interior', 'Mate, futebol e história', 'Uruguai no Instagram e TikTok']],
     ],
   },
@@ -125,8 +125,7 @@ export default async function ExplorePage({ params }: Props) {
                   <h2>{copy.transport}</h2>
                   <p><a href={localizeHref('/servicios#autos', locale)}>{copy.rent} →</a></p>
                   <ul lang={locale}>
-                    <li><a href={localizeHref('/servicios#electricos',locale)}>UTE Mueve · {locale==='en'?'EV charging map':locale==='pt'?'Mapa de carregadores':'Mapa de cargadores'} →</a>
-                        <p><a href="https://apps.apple.com/uy/app/ute-mueve/id1463591379" target="_blank" rel="noopener noreferrer">iPhone ↗</a> · <a href="https://play.google.com/store/apps/details?id=movilidad.ute.com.ute_movilidad_app" target="_blank" rel="noopener noreferrer">Android ↗</a></p>
+                    <li><a href={localizeHref('/vivir-en-uruguay/autos-y-electricos#electricos',locale)}>UTE Mueve · {locale==='en'?'EV charging map':locale==='pt'?'Mapa de carregadores':'Mapa de cargadores'} →</a>
                       </li>
                       {transport.map(item => (
                       <li key={item.title}>
@@ -139,16 +138,7 @@ export default async function ExplorePage({ params }: Props) {
               )}
               {id === 'paseos' && (
                 <section className="explore-extra">
-                  <h2>{copy.tourism}</h2>
-                  <ul>
-                    {[
-                      ['Turismo Rural y Natural', 'https://turismoruralynatural.uy/'],
-                      ...tourism,
-                      ['Descubrí Montevideo', 'https://www.descubrimontevideo.uy/'],
-                    ].map(([title, href]) => (
-                      <li key={href}><a href={href} {...linkTarget(href)}>{discoveryCopy(title, locale)} <span aria-hidden="true">↗</span></a></li>
-                    ))}
-                  </ul>
+                  <a href={localizeHref('/conocer-uruguay#apps-turismo',locale)}>{copy.tourism} →</a>
                 </section>
               )}
             </details>

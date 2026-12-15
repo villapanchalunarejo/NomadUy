@@ -1,7 +1,8 @@
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, getLocale } from 'next-intl/server'
 import PageSubtitle from '@/components/ui/PageSubtitle'
 
 export default async function RecursosHeader() {
+  const locale = await getLocale()
   const t = await getTranslations('recursos')
 
   return (
@@ -9,7 +10,13 @@ export default async function RecursosHeader() {
       <div className="page-header-inner">
         <div className="page-label">{t('label')}</div>
         <h1>{t.rich('heading', { br: () => <br /> })}</h1>
-        <PageSubtitle>{t('subtitle')}</PageSubtitle>
+        <PageSubtitle>
+          {locale === 'en'
+            ? 'Estimate your budget and find guides, paperwork and official sources.'
+            : locale === 'pt'
+              ? 'Estime seu orçamento e encontre guias, trâmites e fontes oficiais.'
+              : 'Estimá tu presupuesto y consultá guías, trámites y fuentes oficiales.'}
+        </PageSubtitle>
       </div>
     </header>
   )

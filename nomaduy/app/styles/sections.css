@@ -100,3 +100,168 @@ body .topic-fold > summary h2 {
     content-visibility: visible;
   }
 }
+
+.nav-close {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #cddbeb;
+  background: var(--surface);
+  color: var(--blue);
+  font-size: 1.65rem;
+  cursor: pointer;
+}
+.nav-drawer {
+  padding: 68px 22px 22px;
+}
+.nav-drawer-link {
+  padding: 12px 8px;
+}
+.nav-drawer-cta {
+  margin-top: 14px;
+}
+.nav-links a[aria-current]:not(.nav-cta),
+.nav-drawer-link[aria-current] {
+  color: var(--blue);
+  font-weight: 600;
+  background: var(--blue-pale);
+  border-radius: 8px;
+}
+.nav-links .nav-cta[aria-current],
+.nav-drawer-cta[aria-current] {
+  box-shadow: 0 0 0 3px var(--gold-light);
+}
+.arrival-wrap:has(.topic-fold) {
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.arrival-wrap > .discovery-section:has(> .topic-fold),
+.resource-page .external-links-section,
+.arrival-wrap .coliving-section,
+.services-page .service-group,
+.living-page .matcher-wrap {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+.arrival-wrap > section[id],
+.arrival-wrap details[id],
+#categorias,
+#unirme {
+  scroll-margin-top: 90px;
+}
+.arrival-wrap .arrival-grid:has(.topic-fold) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.arrival-wrap .arrival-card:has(> .topic-fold:only-child) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.arrival-card > .topic-fold[open] > :not(summary) {
+  margin-inline: 12px;
+}
+.service-first {
+  list-style: none;
+}
+.services-page .service-first {
+  margin-inline-start: -1rem;
+}
+.service-first .nomad-contact {
+  margin-block: 6px 12px;
+}
+.service-group .topic-fold[open] > .service-entry,
+.service-group .topic-fold[open] > .service-jump {
+  margin-bottom: 8px;
+}
+.founder-page .business-guide {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.founder-page .business-guide > details {
+  margin: 0;
+}
+.founder-page .business-guide > details > summary {
+  font:
+    600 clamp(1.2rem, 2vw, 1.65rem)/1.22 var(--font-newsreader),
+    serif;
+  color: var(--blue);
+}
+.community-topics .carousel-section,
+.community-topics .events-section,
+.living-page .matcher-section,
+.living-page .otros-section {
+  padding: 20px;
+  border-radius: 14px;
+}
+.community-topics .hero-form {
+  max-width: 680px;
+  margin: auto;
+}
+.living-page .matcher-inner,
+.living-page .otros-inner {
+  padding: 0;
+  max-width: 100%;
+}
+.living-page .match-result-section {
+  padding: 18px 0;
+}
+.living-page .matcher-wrap > .topic-fold {
+  margin: 0;
+}
+.resource-page .tools-grid {
+  margin: 0;
+}
+.resource-page .topic-fold .calc-grid {
+  margin-bottom: 14px;
+}
+@media (max-width: 700px) {
+  .community-topics .hero-form,
+  .community-topics .events-section,
+  .living-page .matcher-section,
+  .living-page .otros-section {
+    padding: 16px;
+  }
+  .arrival-wrap .topic-fold > summary {
+    padding: 12px;
+  }
+  .arrival-wrap .topic-fold .topic-fold > summary {
+    font-size: 1rem;
+  }
+}
+
+main.arrival-wrap > .discovery-section:has(> .topic-fold) {
+  margin: 0;
+  padding: 0;
+}
+.discovery-section#paseos-locales .external-links-grid {
+  margin: 0;
+}
+.service-first::marker {
+  content: '';
+}
+.topic-fold > summary h2 {
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .site-nav .nav-right {
+    gap: 8px;
+  }
+  .nav-drawer .nav-my-uruguay {
+    flex-wrap: wrap;
+  }
+  .nav-drawer .nav-search {
+    min-width: 90px;
+  }
+  .founder-page .business-guide > .discovery-actions {
+    margin: 0;
+  }
+}

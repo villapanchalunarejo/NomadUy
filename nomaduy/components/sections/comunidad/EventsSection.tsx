@@ -23,10 +23,10 @@ export default async function EventsSection({ events, calendarUrl }: EventsSecti
   const t = await getTranslations('comunidad')
 
   return (
-    <section className="events-section" id="eventos">
+    <section className="events-section">
       <div className="events-inner">
         <div className="events-text">
-          <h2>{t('events_heading')}</h2>
+
           <p>{t('events_desc')}</p>
           <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className="btn-white">
             {t('events_calendar')}

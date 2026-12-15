@@ -68,26 +68,34 @@ export default function UruguayXXI({ locale, topics, guide, hub, inline }: Props
   if (hub)
     return (
       <section className="discovery-section" id="uruguay-xxi">
-        <details className="topic-fold"><summary><h2>{['Uruguay XXI por tema', 'Uruguay XXI by topic', 'Uruguay XXI por tema'][i]}</h2></summary><header className="discovery-heading">
-          <p>
-            {
-              [
-                'Consultá las guías de Uruguay XXI y su portal Live in Uruguay antes de mudarte, trabajar o invertir.',
-                'Explore guides from Uruguay XXI and its Live in Uruguay portal before you move, work or invest.',
-                'Consulte os guias do Uruguay XXI e seu portal Live in Uruguay antes de se mudar, trabalhar ou investir.',
-              ][i]
-            }
-          </p>
-        </header>
-        <div className="discovery-grid">
-          {sections.map(([name, keys]) => (
-            <div className="discovery-card" key={name[0]}>
-              <h3>{name[i]}</h3>
-              <div className="discovery-actions xxi-list">{links(keys)}</div>
-            </div>
-          ))}
-        </div>
-      </details></section>
+        <details className="topic-fold">
+          <summary>
+            <h2>{['Uruguay XXI por tema', 'Uruguay XXI by topic', 'Uruguay XXI por tema'][i]}</h2>
+          </summary>
+          <header className="discovery-heading">
+            <p>
+              {
+                [
+                  'Consultá las guías de Uruguay XXI y su portal Live in Uruguay antes de mudarte, trabajar o invertir.',
+                  'Explore guides from Uruguay XXI and its Live in Uruguay portal before you move, work or invest.',
+                  'Consulte os guias do Uruguay XXI e seu portal Live in Uruguay antes de se mudar, trabalhar ou investir.',
+                ][i]
+              }
+            </p>
+            <a href="https://www.liveinuruguay.uy/" {...linkTarget('https://www.liveinuruguay.uy/')}>
+              Live in Uruguay ↗
+            </a>
+          </header>
+          <div className="discovery-grid">
+            {sections.map(([name, keys]) => (
+              <div className="discovery-card" key={name[0]}>
+                <h3>{name[i]}</h3>
+                <div className="discovery-actions xxi-list">{links(keys)}</div>
+              </div>
+            ))}
+          </div>
+        </details>
+      </section>
     )
   if (!selected.length) return null
   const row = (

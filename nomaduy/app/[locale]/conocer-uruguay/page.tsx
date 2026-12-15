@@ -1,3 +1,4 @@
+import ExternalLinks from '@/components/sections/recursos/ExternalLinks'
 import UruguayXXI from '@/components/UruguayXXI'
 import RegionDirectory from '@/components/sections/conocer-uruguay/RegionDirectory'
 import { allPlaces, regionalPlaces } from '@/lib/regional-places'
@@ -78,6 +79,7 @@ export default async function ConocerUruguayPage({
         <RoutesSection routes={routes} />
       </Suspense>
       <TravelContent locale={locale} />
+      <ExternalLinks />
       <UruguayXXI locale={locale} topics={["departments", "culture", "life"]} />
       <PdfBanner />
       <Footer />

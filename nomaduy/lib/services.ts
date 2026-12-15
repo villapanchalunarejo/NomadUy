@@ -166,7 +166,7 @@ export const serviceGroups = [
           "Food delivery apps",
           "Apps de entrega de comida"
         ],
-        "/recursos#delivery"
+        "/vivir#delivery"
       ]
     ]
   ],
