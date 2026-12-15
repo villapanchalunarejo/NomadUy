@@ -1,3 +1,4 @@
+import { studyTitle, studyIntro } from '@/lib/study'
 import { sanityFetch, guidesQuery } from '@/lib/sanity'
 import { movingGuides, movingPath } from '@/lib/moving-guides'
 import type { GuideCard } from '@/types'
@@ -53,6 +54,18 @@ export default async function GuiasGrid({ locale }: { locale: string }) {
     <GuiasGridClient
       guides={[
         ...guides.filter((g) => g.status === 'ready'),
+        {
+          _id: '/estudiar',
+          href: '/estudiar',
+          slug: { current: 'estudiar' },
+          title: studyTitle[i],
+          summary: studyIntro[i],
+          status: 'ready',
+          category: 'educacion',
+          icon: 'mapPin',
+          tags: [['Universidades', 'Universities', 'Universidades'][i]],
+          coverImage: guides.find((g) => g.slug.current === 'barrios-montevideo')?.coverImage,
+        },
         ...moving,
         ...guides.filter((g) => g.status !== 'ready'),
       ]}

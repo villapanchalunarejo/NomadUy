@@ -7,6 +7,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
+  GraduationCap,
   AirplaneTakeoff,
   Scales,
   MapPin,
@@ -79,6 +80,7 @@ export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
     trabajo: t('cat_trabajo'),
     moverse: t('cat_moverse'),
     salud: t('cat_salud'),
+    educacion: t('cat_educacion'),
     familia: t('cat_familia'),
     finanzas: t('cat_finanzas'),
     idioma: t('cat_idioma'),
@@ -90,7 +92,12 @@ export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
     soon: { label: t('status_soon'), className: 'soon' },
   }
 
-  const filtered = active ? guides.filter((g) => g.category === active) : guides
+  const filtered = active
+    ? guides.filter(
+        (g) =>
+          g.category === active || (active === 'educacion' && g.slug.current === 'colegios-internacionales'),
+      )
+    : guides
 
   return (
     <main className="main-wrap" id="instalarse" style={{ scrollMarginTop: 76 }}>
@@ -118,7 +125,7 @@ export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
       <div className="guide-cards">
         {filtered.map((guide) => {
           const s = statusConfig[guide.status] ?? statusConfig.soon
-          const GIcon = iconMap[guide.icon] ?? Laptop
+          const GIcon = guide.slug.current === 'estudiar' ? GraduationCap : (iconMap[guide.icon] ?? Laptop)
           const bg = categoryGradients[guide.category ?? ''] ?? '#1B4F8A'
           const href = guide.status === 'ready' ? (guide.href ?? `/guias/${guide.slug.current}`) : null
           const imgUrl = guide.coverImage ? urlFor(guide.coverImage).width(600).height(400).url() : null

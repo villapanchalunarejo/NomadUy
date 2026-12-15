@@ -12,6 +12,7 @@ const linkHrefs = [
   { href: '/mi-uruguay', key: 'mi_uruguay' },
   { href: '/llegada', key: 'llegar' },
   { href: '/vivir', key: 'vivir' },
+  { href: '/estudiar', key: 'estudiar' },
   { href: '/trabajo', key: 'trabajo' },
   { href: '/recursos#emprender', key: 'emprender' },
   { href: '/conocer-uruguay', key: 'conocer' },

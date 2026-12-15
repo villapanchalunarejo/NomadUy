@@ -1,0 +1,175 @@
+export const studyTitle = [
+  'Dónde estudiar en Uruguay',
+  'Where to study in Uruguay',
+  'Onde estudar no Uruguai',
+]
+export const studyIntro = [
+  'Explorá universidades, formación técnica y cursos especializados en Montevideo y el interior.',
+  'Explore universities, technical training and specialist courses in Montevideo and across Uruguay.',
+  'Explore universidades, formação técnica e cursos especializados em Montevidéu e no interior.',
+]
+export const institutions = [
+  {
+    group: 0,
+    name: 'UTEC · Universidad Tecnológica',
+    places: ['Rivera', 'Durazno', 'Fray Bentos', 'Paysandú', 'La Paz (Colonia)', 'Melo', 'Minas', 'Mercedes'],
+    info: [
+      'Ingeniería en Logística en Rivera y Fray Bentos. Explorá también informática, energías y alimentos.',
+      'Logistics engineering in Rivera and Fray Bentos. Also explore computing, energy and food science.',
+      'Engenharia de Logística em Rivera e Fray Bentos. Veja também informática, energia e alimentos.',
+    ],
+    url: 'https://utec.edu.uy/es/que-estudiar/carreras/',
+  },
+  {
+    group: 0,
+    name: 'Udelar · Universidad de la República',
+    places: [
+      'Montevideo',
+      'Artigas',
+      'Salto',
+      'Paysandú',
+      'Rivera',
+      'Tacuarembó',
+      'Melo',
+      'Rocha',
+      'Maldonado',
+      'Treinta y Tres',
+    ],
+    info: [
+      'Buscá por región y área. Verificá si podés completar la carrera en la sede elegida.',
+      'Browse by region and field. Check whether you can finish the degree at your chosen campus.',
+      'Busque por região e área. Confira se pode concluir o curso na unidade escolhida.',
+    ],
+    url: 'https://udelar.edu.uy/carrerasinterior/',
+  },
+  {
+    group: 0,
+    name: 'UCU · Universidad Católica del Uruguay',
+    places: ['Montevideo', 'Salto', 'Punta del Este'],
+    info: [
+      'Filtrá por campus para comparar opciones en salud, empresas y tecnología.',
+      'Filter by campus to compare health, business and technology programs.',
+      'Filtre por campus para comparar cursos de saúde, negócios e tecnologia.',
+    ],
+    url: 'https://carreras.ucu.edu.uy/programas',
+  },
+  {
+    group: 0,
+    name: 'UDE · Universidad de la Empresa',
+    places: ['Montevideo', 'Colonia del Sacramento', 'Punta del Este'],
+    info: [
+      'Consultá la oferta de cada sede en administración, diseño y ciencias agrarias.',
+      'Check each campus for business, design and agricultural sciences.',
+      'Consulte cada campus sobre administração, design e ciências agrárias.',
+    ],
+    url: 'https://ude.edu.uy/campus/',
+  },
+  {
+    group: 0,
+    name: 'Universidad CLAEH',
+    places: ['Montevideo', 'Punta del Este'],
+    info: [
+      'Explorá medicina, derecho y gestión cultural. La sede depende de la carrera.',
+      'Explore medicine, law and cultural management. The campus varies by program.',
+      'Explore medicina, direito e gestão cultural. A unidade varia conforme o curso.',
+    ],
+    url: 'https://universidad.claeh.edu.uy/blog/category/propuestaacademica/grados/',
+  },
+  {
+    group: 0,
+    name: 'UM · Universidad de Montevideo',
+    places: ['Montevideo'],
+    info: [
+      'Ingeniería, comunicación y negocios. Consultá el proceso de admisión y las becas.',
+      'Engineering, communications and business. Check admissions and scholarships.',
+      'Engenharia, comunicação e negócios. Confira a admissão e as bolsas.',
+    ],
+    url: 'https://www.um.edu.uy/admisiones-becas',
+  },
+  {
+    group: 0,
+    name: 'Universidad ORT Uruguay',
+    places: ['Montevideo'],
+    info: [
+      'Compará planes de estudio en software, arquitectura, diseño, comunicación y negocios.',
+      'Compare curricula in software, architecture, design, communications and business.',
+      'Compare as grades de software, arquitetura, design, comunicação e negócios.',
+    ],
+    url: 'https://www.ort.edu.uy/carreras-universitarias',
+  },
+  {
+    group: 1,
+    name: 'UTU · Educación Técnico Profesional',
+    places: ['*'],
+    info: [
+      'Usá el mapa de carreras terciarias para ubicar tecnicaturas y tecnólogos por departamento.',
+      'Use the tertiary education map to find technical programs by department.',
+      'Use o mapa de ensino superior para localizar cursos técnicos e tecnológicos por departamento.',
+    ],
+    url: 'https://www.utu.edu.uy/mapa-carreras-terciarias/',
+  },
+  {
+    group: 1,
+    name: 'CFE · Consejo de Formación en Educación',
+    places: [
+      'Montevideo',
+      'Rivera',
+      'Salto',
+      'Paysandú',
+      'Florida',
+      'Maldonado',
+      'Atlántida',
+      'Colonia del Sacramento',
+    ],
+    info: [
+      'Para ser maestro o profesor, buscá los institutos de formación docente y los CeRP.',
+      'For primary or secondary teacher training, look up teaching institutes and regional CeRP centers.',
+      'Para trabalhar como docente, consulte os institutos de formação e os centros regionais CeRP.',
+    ],
+    url: 'https://www.cfe.edu.uy/index.php/informacion-general-de-inscripciones',
+  },
+  {
+    group: 1,
+    name: 'INEFOP',
+    places: ['*'],
+    info: [
+      'Capacitación laboral. Revisá los requisitos de residencia y el perfil de cada convocatoria.',
+      'Job training. Check residency and eligibility requirements for each course.',
+      'Qualificação profissional. Confira as exigências de residência e o perfil de cada curso.',
+    ],
+    url: 'https://www.inefop.uy/cursos-inefop',
+  },
+  {
+    group: 2,
+    name: 'Escuela de Cine del Uruguay',
+    places: ['Montevideo'],
+    info: [
+      'Realización cinematográfica, talleres y práctica audiovisual.',
+      'Filmmaking, workshops and hands-on audiovisual production.',
+      'Realização cinematográfica, oficinas e prática audiovisual.',
+    ],
+    url: 'https://ecu.edu.uy/sitioweb/formacion/',
+  },
+  {
+    group: 2,
+    name: 'Instituto Crandon · Gastronomía',
+    places: ['Montevideo'],
+    info: [
+      'Cocina y pastelería. Compará carreras y cursos según tu experiencia.',
+      'Cooking and pastry. Compare programs and short courses by experience level.',
+      'Cozinha e confeitaria. Compare formações e cursos por nível de experiência.',
+    ],
+    url: 'https://gastronomia.crandon.edu.uy/categoria-producto/carreras/',
+  },
+  {
+    group: 2,
+    name: 'Senpai Academy',
+    places: ['@'],
+    info: [
+      'Marketing digital, inteligencia artificial y análisis de datos con Python.',
+      'Digital marketing, AI and data analysis with Python.',
+      'Marketing digital, inteligência artificial e análise de dados com Python.',
+    ],
+    url: 'https://www.senpaiacademy.com/curso/python-para-analisis-de-datos',
+  },
+]

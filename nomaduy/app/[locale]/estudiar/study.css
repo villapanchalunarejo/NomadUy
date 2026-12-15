@@ -1,0 +1,98 @@
+.study-page header p {
+  margin-top: 12px;
+  font-size: 1.12rem;
+  color: var(--ink-60);
+}
+.study-page .study-school {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--blue-pale);
+  border-left: 5px solid var(--gold-light);
+  border-radius: 12px;
+  padding: 18px 22px;
+}
+.study-school span {
+  color: var(--ink);
+}
+.study-controls {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.study-controls label {
+  flex: 1 1 260px;
+  min-width: 0;
+  font-weight: 600;
+}
+.study-controls select,
+.study-controls button {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  border-radius: 10px;
+  min-height: 48px;
+  background: white;
+  border: 1px solid var(--ink-30);
+  padding: 10px;
+}
+.study-controls select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+.study-controls button {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 600;
+  padding-inline: 18px;
+}
+.study-controls button:hover {
+  background: var(--blue-pale);
+}
+.study-note,
+.study-grid small {
+  color: var(--ink-60);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.study-note {
+  margin-top: 12px;
+}
+.study-options h2 {
+  margin: 32px 0 16px;
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+}
+.study-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+.study-grid article {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  gap: 12px;
+}
+.study-grid h3 {
+  font-size: 1.4rem;
+}
+.study-grid article div {
+  margin-top: auto;
+  display: flex;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.study-grid a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.study-page a:hover {
+  text-decoration: underline;
+}

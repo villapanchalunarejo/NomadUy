@@ -212,12 +212,12 @@
 .nav-drawer .nav-my-uruguay { gap: 8px; }
 .nav-drawer .nav-my-uruguay .nav-drawer-link { flex-shrink: 0; font-size: 1rem; }
 .nav-drawer .nav-search { flex: 1; width: 120px; }
-@media (min-width: 1021px) and (max-width: 1450px) {
+@media (min-width: 1021px) and (max-width: 1550px) {
   .site-nav .nav-links { display: none; }
   .site-nav .nav-hamburger { display: flex; }
 }
 
-@media (min-width: 1451px) and (max-width: 1750px) {
+@media (min-width: 1551px) and (max-width: 1750px) {
   .site-nav { padding-inline: 2vw; }
-  .nav-links a:not(.nav-cta) { padding-inline: clamp(6px, calc(3vw - 38px), 14px); }
+  .nav-links a:not(.nav-cta) { padding-inline: clamp(6px, calc(3vw - 41px), 14px); }
 }
