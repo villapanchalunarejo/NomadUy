@@ -16,12 +16,11 @@ function Section({ id, title, intro, children }: { id: string; title: string; in
   const t = (text: string) => discoveryCopy(text, language)
   return (
     <section id={id} lang={language} className="discovery-section" aria-labelledby={id + '-title'}>
-      <header className="discovery-heading">
-        <h2 id={id + '-title'}>{t(title)}</h2>
+      <details className="topic-fold"><summary><h2 id={id + '-title'}>{t(title)}</h2></summary><header className="discovery-heading">
         {intro && <p>{t(intro)}</p>}
       </header>
       {children}
-    </section>
+    </details></section>
   )
 }
 

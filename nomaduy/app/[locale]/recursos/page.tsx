@@ -1,7 +1,7 @@
 import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
-import { CreatorContent, WorkContent } from '@/components/sections/discover/Content'
+import { WorkContent } from '@/components/sections/discover/Content'
 import Nav from '@/components/layout/Nav'
 import RecursosHeader from '@/components/sections/recursos/RecursosHeader'
 import CostCalculator from '@/components/sections/recursos/CostCalculator'
@@ -47,7 +47,6 @@ export default async function RecursosPage({
       <UruguayXXI locale={locale} hub />
       <ExternalLinks />
       <WorkContent locale={locale} />
-      <CreatorContent />
       </main>
       <PdfBanner />
       <Footer />

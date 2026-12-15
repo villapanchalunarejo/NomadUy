@@ -153,7 +153,7 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
       {others.length > 0 && (
         <section className="otros-section">
           <div className="otros-inner">
-            <h2 className="otros-title">{t('others_heading')}</h2>
+            <details className="topic-fold"><summary><h2 className="otros-title">{t('others_heading')}</h2></summary>
             <div className="otros-grid">
               {others.map((place) => (
                 <PlaceGridCard
@@ -169,7 +169,7 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
                 {t('show_all')}
               </Link>
             </div>
-          </div>
+          </details></div>
         </section>
       )}
     </div>

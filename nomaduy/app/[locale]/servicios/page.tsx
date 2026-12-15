@@ -273,14 +273,13 @@ export default async function ServicesPage({ params }: Props) {
         </div>
         {sections.map(([id, title, ids]) => (
           <section className="service-group" key={id} id={id}>
-            <header>
-              <h2>{title}</h2>
+            <details className="topic-fold"><summary><h2>{title}</h2></summary><header>
               <a href="#categorias" aria-label={shortcuts}>
                 {t('Categorías', 'Categories', 'Categorias')} ↑
               </a>
             </header>
             {ids.map((key) => entries[key])}
-          </section>
+          </details></section>
         ))}
         <NomadContact locale={locale} topic={softlandingCopy.title[index]} featured />
         <p>

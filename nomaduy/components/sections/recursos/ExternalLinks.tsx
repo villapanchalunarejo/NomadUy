@@ -20,7 +20,7 @@ export default function ExternalLinks() {
 
   return (
     <section className="external-links-section">
-      <h2>{t('external_heading')}</h2>
+      <details className="topic-fold"><summary><h2>{t('external_heading')}</h2></summary>
       <div className="external-links-grid">
         {titleKeys.map((key, i) => (
           <a
@@ -35,6 +35,6 @@ export default function ExternalLinks() {
           </a>
         ))}
       </div>
-    </section>
+    </details></section>
   )
 }

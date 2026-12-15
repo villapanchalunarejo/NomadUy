@@ -47,7 +47,7 @@ export default async function Page({ params }: Props) {
         <Compare i={i} />
         <section id="neway" className="country-next">
           <div>
-            <h2>
+            <details className="topic-fold" open><summary><h2>
               {
                 [
                   '¿Querés evaluar otro país para mudarte?',
@@ -55,7 +55,7 @@ export default async function Page({ params }: Props) {
                   'Quer avaliar outro país para morar?',
                 ][i]
               }
-            </h2>
+            </h2></summary>
             <p>
               {
                 [
@@ -65,7 +65,7 @@ export default async function Page({ params }: Props) {
                 ][i]
               }
             </p>
-          </div>
+          </details></div>
           <a href="https://www.neway.global/" target="_blank" rel="noopener noreferrer">
             {['Ver más en Neway', 'See more on Neway', 'Ver mais na Neway'][i]} ↗
           </a>

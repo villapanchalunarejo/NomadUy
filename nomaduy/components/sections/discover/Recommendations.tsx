@@ -49,8 +49,7 @@ export default function Recommendations() {
 
   return (
     <section id="recomendado" className="discovery-section" lang={language} aria-labelledby="recomendado-title">
-      <header className="discovery-heading">
-        <h2 id="recomendado-title">{t("Recomendado por la comunidad")}</h2>
+      <details className="topic-fold"><summary><h2 id="recomendado-title">{t("Recomendado por la comunidad")}</h2></summary><header className="discovery-heading">
         <p>{t("Los lugares y actividades compartidos por quienes están recorriendo Uruguay.")}</p>
       </header>
       {unavailable && <p role="status">{t("No pudimos cargar las recomendaciones. Volvé a intentar en un rato.")}</p>}
@@ -76,6 +75,6 @@ export default function Recommendations() {
         <button type="submit" disabled={sending}>{sending ? t("Enviando…") : t("Enviar recomendación")}</button>
         <p role="status">{message}</p>
       </form>
-    </section>
+    </details></section>
   )
 }

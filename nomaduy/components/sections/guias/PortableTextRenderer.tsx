@@ -35,7 +35,11 @@ type LinkMark = {
 function LocalizedContentLink({ value, children }: PortableTextMarkComponentProps<LinkMark>) {
   const locale = useLocale()
   const href = localizeHref(value?.href ?? '#', locale)
-  return <a href={href} {...linkTarget(href)}>{children}</a>
+  return (
+    <a href={href} {...linkTarget(href)}>
+      {children}
+    </a>
+  )
 }
 
 const components = {
@@ -64,9 +68,15 @@ const components = {
     code: ({ children }: PortableTextMarkComponentProps) => <code>{children}</code>,
   },
   block: {
-    h2: ({ children }: PortableTextComponentProps<PortableTextBlock>) => <h2 className="guide-h2">{children}</h2>,
-    h3: ({ children }: PortableTextComponentProps<PortableTextBlock>) => <h3 className="guide-h3">{children}</h3>,
-    h4: ({ children }: PortableTextComponentProps<PortableTextBlock>) => <h4 className="guide-h4">{children}</h4>,
+    h2: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <h2 className="guide-h2">{children}</h2>
+    ),
+    h3: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <h3 className="guide-h3">{children}</h3>
+    ),
+    h4: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
+      <h4 className="guide-h4">{children}</h4>
+    ),
     blockquote: ({ children }: PortableTextComponentProps<PortableTextBlock>) => (
       <blockquote className="guide-blockquote">{children}</blockquote>
     ),
@@ -87,9 +97,26 @@ const components = {
 }
 
 export default function PortableTextRenderer({ value }: { value: PortableTextBlock[] }) {
+  const groups: { title?: PortableTextBlock; body: PortableTextBlock[] }[] = [{ body: [] }]
+  for (const block of value) {
+    if (block._type === 'block' && block.style === 'h2') groups.push({ title: block, body: [] })
+    else groups[groups.length - 1].body.push(block)
+  }
   return (
     <div className="portable-text">
-      <PortableText value={value} components={components} />
+      {groups.map(({ title, body }, n) => {
+        const content = body.length ? <PortableText value={body} components={components} /> : null
+        if (!title) return <div key={n}>{content}</div>
+        const label = <PortableText value={[title]} components={components} />
+        return body.length ? (
+          <details className="topic-fold" key={title._key || n}>
+            <summary>{label}</summary>
+            {content}
+          </details>
+        ) : (
+          <div key={n}>{label}</div>
+        )
+      })}
     </div>
   )
 }

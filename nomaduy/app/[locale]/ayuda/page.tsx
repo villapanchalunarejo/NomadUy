@@ -88,16 +88,16 @@ export default async function HelpPage({ params }: Props) {
       <div className="arrival-grid">
         {t.cards.map(([title, description, ...labels], index) => (
           <section className={index === 0 ? 'arrival-card arrival-emergency' : 'arrival-card'} key={title}>
-            <h2>{title}</h2><p>{description}</p>
+            <details className="topic-fold"><summary><h2>{title}</h2></summary><p>{description}</p>
             <ul>{destinations[index].map((href, i) => <li key={href}><a href={href} {...linkTarget(href)}>{labels[i]}</a></li>)}</ul>
-          </section>
+          </details></section>
         ))}
       </div>
       <section className="arrival-card" id="consulados">
-        <h2>{t.consular}</h2><p>{t.lookup}</p>
+        <details className="topic-fold"><summary><h2>{t.consular}</h2></summary><p>{t.lookup}</p>
         <Consulates locale={locale} />
         <a href={links.embassies} {...linkTarget(links.embassies)}>{t.embassy} ↗</a>
-      </section>
+      </details></section>
       <p><a href={localizeHref('/llegada', locale)}>{t.next} →</a></p>
       <p className="arrival-checked">{t.checked}</p>
     </main>

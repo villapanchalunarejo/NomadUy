@@ -68,9 +68,9 @@ export default async function Page({ params }: Props) {
         <article className="arrival-card moving-article">
           {g.sections.map(({ heading, body }, j) => (
             <section key={j}>
-              <h2>{heading[i]}</h2>
+              <details className="topic-fold"><summary><h2>{heading[i]}</h2></summary>
               <p>{body[i]}</p>
-            </section>
+            </details></section>
           ))}
         </article>
         {slug === 'costo-de-vida-2027' && <MonthlyCosts i={i} />}
@@ -79,7 +79,7 @@ export default async function Page({ params }: Props) {
         ) : (
           <>
             <section className="arrival-card">
-              <h2>{t('Dónde consultar', 'Useful links', 'Onde consultar')}</h2>
+              <details className="topic-fold"><summary><h2>{t('Dónde consultar', 'Useful links', 'Onde consultar')}</h2></summary>
               <ul>
                 {g.links.map(([name, url]) => (
                   <li key={url}>
@@ -89,7 +89,7 @@ export default async function Page({ params }: Props) {
                   </li>
                 ))}
               </ul>
-            </section>
+            </details></section>
             <NomadContact locale={locale} topic={g.title[i]} featured />
           </>
         )}

@@ -77,13 +77,13 @@ export default async function JobsPage({ params }: Props) {
       <p>{t.tip}</p>
       {groups.map((group, i) => (
         <section className="arrival-card" key={t.groups[i]}>
-          <h2>{t.groups[i]}</h2>
+          <details className="topic-fold"><summary><h2>{t.groups[i]}</h2></summary>
           <ul>
             {group.map(([name, url, ...details]) => (
               <li key={url}><a href={url} {...linkTarget(url)}>{name} ↗</a> — {details[index]}</li>
             ))}
           </ul>
-        </section>
+        </details></section>
       ))}
       <NomadContact locale={locale} topic={t.title} />
       <UruguayXXI locale={locale} topics={["work", "pay", "labor", "social", "hr", "degree"]} />

@@ -1,3 +1,5 @@
+import SectionLinks from '@/components/SectionLinks'
+import '../styles/sections.css'
 import { Newsreader, Inter } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
@@ -39,6 +41,7 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider messages={messages}>
           <FavoritesProvider>{children}</FavoritesProvider>
+          <SectionLinks />
           <Analytics />
           <Camila enabled={Boolean(process.env.OPENAI_API_KEY)} key={locale} locale={locale === 'en' || locale === 'pt' ? locale : 'es'} />
         </NextIntlClientProvider>

@@ -18,7 +18,7 @@ const categories = [
   { id: 'gente', icon: UsersThree, links: ['/comunidad#conocer-gente', '/comunidad#cursos-y-talleres', '/comunidad#recomendado'] },
   { id: 'cursos', icon: Palette, links: ['/comunidad#cursos-y-talleres', '/comunidad#recomendar'] },
   { id: 'trabajo', icon: Briefcase, links: ['/recursos#coworks', '/recursos#emprender'] },
-  { id: 'cultura', icon: MusicNotes, links: ['/comunidad#espectaculos', '/conocer-uruguay#agenda-interior', '/guias/cultura-uruguay', '/recursos#creadores'] },
+  { id: 'cultura', icon: MusicNotes, links: ['/comunidad#espectaculos', '/conocer-uruguay#agenda-interior', '/guias/cultura-uruguay', '/vivir#creadores'] },
 ]
 
 const messages = {

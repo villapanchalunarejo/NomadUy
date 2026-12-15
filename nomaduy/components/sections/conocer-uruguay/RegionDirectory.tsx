@@ -76,10 +76,9 @@ export default function RegionDirectory({
   const t = (es: string, en: string, pt: string) => [es, en, pt][i]
   return (
     <section className="discovery-section" id="regiones">
-      <header className="discovery-heading">
-        <h2>
+      <details className="topic-fold"><summary><h2>
           {t('Descubrí Uruguay por región', 'Explore Uruguay by region', 'Descubra o Uruguai por região')}
-        </h2>
+        </h2></summary><header className="discovery-heading">
         <p>
           {t(
             'Elegí una de las cinco regiones de Uruguay Sorprende para ver las fichas y rutas de NomadUY. Colonia del Sacramento aparece en dos regiones para combinar recorridos.',
@@ -144,6 +143,6 @@ export default function RegionDirectory({
           {t('Mapa del Ministerio de Turismo', 'Ministry of Tourism map', 'Mapa do Ministério do Turismo')} ↗
         </a>
       </div>
-    </section>
+    </details></section>
   )
 }

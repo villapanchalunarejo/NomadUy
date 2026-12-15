@@ -52,7 +52,7 @@ export default async function StudyPage({ params }: Props) {
         </a>
         <StudyOptions i={i} />
         <section className="arrival-card">
-          <h2>{['Antes de inscribirte', 'Before you apply', 'Antes da matrícula'][i]}</h2>
+          <details className="topic-fold"><summary><h2>{['Antes de inscribirte', 'Before you apply', 'Antes da matrícula'][i]}</h2></summary>
           <p>
             {
               [
@@ -72,7 +72,7 @@ export default async function StudyPage({ params }: Props) {
             }{' '}
             ↗
           </a>
-        </section>
+        </details></section>
         <NomadContact locale={locale} topic={studyTitle[i]} featured />
       </main>
       <Footer />

@@ -77,8 +77,7 @@ export default function RoutesSection({ routes }: RoutesSectionProps) {
       </Suspense>
       <main className="main-wrap">
         <section className="routes-section">
-          <div className="routes-section-head">
-            <h2>{t('routes_heading')}</h2>
+          <details className="topic-fold"><summary><h2>{t('routes_heading')}</h2></summary><div className="routes-section-head">
             <div className="duration-tabs">
               {durations.map((d) => (
                 <button
@@ -151,7 +150,7 @@ export default function RoutesSection({ routes }: RoutesSectionProps) {
           {filtered.length === 0 && (
             <div className="routes-empty">{t('no_routes')}</div>
           )}
-        </section>
+        </details></section>
       </main>
 
       {activeRoute && (

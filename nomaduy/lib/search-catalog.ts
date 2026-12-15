@@ -1,3 +1,4 @@
+import { studyTitle, studyIntro } from './study'
 import {movingGuides,movingPath} from './moving-guides'
 import { officialResources } from './uruguay-xxi'
 import { softlandingCopy, softlandingProviders, categoriesFor, ruralTourism, nomadSupport } from './softlanding'
@@ -28,7 +29,7 @@ const curated = [
  ['/recursos#delivery', ['PedidosYa y Rappi', 'PedidosYa and Rappi', 'PedidosYa e Rappi'], ['Apps para pedir comida.', 'Food delivery apps.', 'Apps para pedir comida.'], 'comida delivery restaurante restaurantes food takeout entrega'],
  ['/comunidad#cursos-y-talleres', ['Idiomas, cursos y talleres', 'Languages, classes and workshops', 'Idiomas, cursos e oficinas'], ['Clases para aprender y conocer gente.', 'Classes to learn and meet people.', 'Aulas para aprender e conhecer pessoas.'], 'ingles portugues idiomas ceramica pintura musica cocinar clases cursos workshops cooking language'],
  ['/conocer-uruguay#apps-turismo', ['Turisteando y turismo rural', 'Turisteando and rural tourism', 'Turisteando e turismo rural'], ['Apps y recursos para explorar Uruguay.', 'Apps and resources to explore Uruguay.', 'Apps e recursos para explorar o Uruguai.'], 'turisteando turismo rural natural descubri montevideo'],
- ['/recursos#creadores', ['Uruguay en Instagram y TikTok', 'Uruguay on Instagram and TikTok', 'Uruguai no Instagram e TikTok'], ['Creadores que cuentan cómo es Uruguay.', 'Creators sharing life in Uruguay.', 'Criadores que mostram a vida no Uruguai.'], 'influencers instagram tiktok mateoexperience vivernouruguai viveremuruguai'],
+ ['/vivir#creadores', ['Uruguay en Instagram y TikTok', 'Uruguay on Instagram and TikTok', 'Uruguai no Instagram e TikTok'], ['Creadores que cuentan cómo es Uruguay.', 'Creators sharing life in Uruguay.', 'Criadores que mostram a vida no Uruguai.'], 'influencers instagram tiktok mateoexperience vivernouruguai viveremuruguai'],
 
  ['/llegada', ['Recién llegué', 'Just arrived', 'Acabei de chegar'], ['Organizá tus primeras semanas en Uruguay.', 'Plan your first weeks in Uruguay.', 'Organize suas primeiras semanas no Uruguai.'], 'arrival llegada chegada mascotas pets dog perro cachorro'],
  ['/llegada#colivings', ['Colivings y viviendas compartidas', 'Coliving and shared homes', 'Coliving e moradias compartilhadas'], ['Opciones de vivienda con comunidad.', 'Housing with a community.', 'Moradia com comunidade.'], 'alquiler mensual amueblado meses rental monthly housing aluguel mobiliado coliving'],
@@ -63,6 +64,7 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
  const places = results[1].status === 'fulfilled' ? results[1].value : []
  const routes = results[2].status === 'fulfilled' ? results[2].value : []
  const catalog: SearchItem[] = curated.map(([href, titles, summaries, keywords]) => ({ href, title: titles[i], summary: summaries[i], keywords, kind: kinds[0][i] }))
+ catalog.push({href:'/estudiar',title:studyTitle[i],summary:studyIntro[i],keywords:'universidades estudiar Udelar UTEC ORT UCU UM UDE CLAEH UTU CFE INEFOP carreras educación study colleges cursos',kind:kinds[0][i]})
  for (const g of movingGuides) catalog.push({href:movingPath(g.slug),title:g.title[i],summary:g.intro[i],keywords:g.keywords,kind:kinds[0][i]})
  catalog.push({ href: 'https://www.gub.uy/tramites/solicitud-ingreso-mascotas-uruguay', title: ['Venir con mascotas', 'Arriving with pets', 'Chegar com animais de estimação'][i], summary: ['Requisitos oficiales de ingreso de mascotas.', 'Official pet entry requirements.', 'Requisitos oficiais para entrada de animais.'][i], keywords: 'perro mascota gato cachorro dog pet pets animais', kind: kinds[0][i] })
  for (const { href, title, source, keywords } of Object.values(officialResources(locale))) {

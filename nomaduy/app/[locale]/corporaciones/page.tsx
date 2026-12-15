@@ -76,13 +76,13 @@ export default async function Page({ params }: Props) {
           {steps.map(([title, copy], n) => (
             <section key={title} className="arrival-card">
               <small>0{n + 1}</small>
-              <h2>{title}</h2>
+              <details className="topic-fold"><summary><h2>{title}</h2></summary>
               <p>{copy}</p>
-            </section>
+            </details></section>
           ))}
         </div>
         <section className="arrival-card" id="creditos" style={{ scrollMarginTop: 98 }}>
-          <h2>{creditTitle[i]}</h2>
+          <details className="topic-fold"><summary><h2>{creditTitle[i]}</h2></summary>
           <p>
             {t(
               'La empresa contrata una bolsa de créditos y cada persona elige cómo usarlos. Alguien que viaja por trabajo puede pedir cuidado para su perro. Otra persona puede usar sus créditos para coordinar un traslado o encontrar comidas sin gluten cerca de casa.',
@@ -155,15 +155,15 @@ export default async function Page({ params }: Props) {
               ↓
             </a>
           </div>
-        </section>
+        </details></section>
         <section className="arrival-card" id="integracion" style={{ scrollMarginTop: 98 }}>
-          <h2>
+          <details className="topic-fold"><summary><h2>
             {t(
               'Hacer amigos y descubrir Uruguay',
               'Make friends and explore Uruguay',
               'Fazer amizades e descobrir o Uruguai',
             )}
-          </h2>
+          </h2></summary>
           <p>
             {t(
               'Una de las primeras preguntas después de mudarse es «¿con quién hago planes el fin de semana?». Diseñamos actividades para que quienes llegan y quienes ya viven acá puedan conocerse y volver a encontrarse.',
@@ -216,9 +216,9 @@ export default async function Page({ params }: Props) {
               {t('Explorar destinos', 'Explore destinations', 'Explorar destinos')} →
             </a>
           </div>
-        </section>
+        </details></section>
         <section className="arrival-card">
-          <h2>{t('Un plan para cada equipo', 'A plan for your team', 'Um plano para cada equipe')}</h2>
+          <details className="topic-fold"><summary><h2>{t('Un plan para cada equipo', 'A plan for your team', 'Um plano para cada equipe')}</h2></summary>
           <p>
             {t(
               'Podemos acompañar un traslado puntual o brindar apoyo continuo como beneficio para el equipo internacional. Por ejemplo, una familia puede necesitar ayuda para elegir colegio antes de viajar y otra, ya instalada, puede buscar actividades para que sus hijos hagan amigos.',
@@ -233,7 +233,7 @@ export default async function Page({ params }: Props) {
               'Conte quantas pessoas precisam de apoio, onde estão e quais são as prioridades. Conversamos com o RH e preparamos uma proposta com serviços, prazos, acompanhamento e orçamento.',
             )}
           </p>
-        </section>
+        </details></section>
         <section id="consulta">
           <CompanyForm i={i} />
         </section>

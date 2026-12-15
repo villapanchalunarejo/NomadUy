@@ -68,8 +68,7 @@ export default function UruguayXXI({ locale, topics, guide, hub, inline }: Props
   if (hub)
     return (
       <section className="discovery-section" id="uruguay-xxi">
-        <header className="discovery-heading">
-          <h2>{['Uruguay XXI por tema', 'Uruguay XXI by topic', 'Uruguay XXI por tema'][i]}</h2>
+        <details className="topic-fold"><summary><h2>{['Uruguay XXI por tema', 'Uruguay XXI by topic', 'Uruguay XXI por tema'][i]}</h2></summary><header className="discovery-heading">
           <p>
             {
               [
@@ -88,7 +87,7 @@ export default function UruguayXXI({ locale, topics, guide, hub, inline }: Props
             </div>
           ))}
         </div>
-      </section>
+      </details></section>
     )
   if (!selected.length) return null
   const row = (
