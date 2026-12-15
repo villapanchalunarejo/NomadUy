@@ -1,5 +1,5 @@
 import { officialResources } from './uruguay-xxi'
-import { softlandingCopy, softlandingProviders, softlandingCategories, ruralTourism, nomadSupport } from './softlanding'
+import { softlandingCopy, softlandingProviders, categoriesFor, ruralTourism, nomadSupport } from './softlanding'
 import { discoveryCopy } from './discovery-copy'
 import { serviceGroups } from '@/lib/services'
 import { sanityFetch, searchGuidesQuery, rutasQuery } from '@/lib/sanity'
@@ -13,6 +13,8 @@ import type { SearchItem } from '@/lib/planner'
 import { arrivalLocale } from '@/lib/arrival-links'
 
 const curated = [
+ ['/conocer-uruguay#apps-turismo', ['Guru’Guay · Guía de viaje', 'Guru’Guay · Travel guide', 'Guru’Guay · Guia de viagem'], ['Ideas para recorrer Uruguay.', 'Ideas for exploring Uruguay.', 'Ideias para explorar o Uruguai.'], 'GuruGuay Guru Guay Karen Higgs itinerarios turismo travel'],
+
  ['/recursos#uruguay-xxi', ['Uruguay XXI por tema', 'Uruguay XXI by topic', 'Uruguay XXI por tema'], ['Guías, directorios e informes oficiales.', 'Official guides, directories and reports.', 'Guias, diretórios e relatórios oficiais.'], 'Uruguay XXI Uruguay 21 Live in Uruguay datos macro informes inversión relocation'],
 
  ['/sobre-nomad', ['Sobre NomadUY: guía gratuita y comunidad', 'About NomadUY: free guide and community', 'Sobre o NomadUY: guia gratuito e comunidade'], ['Quién mantiene el sitio y cómo contactarnos.', 'Who maintains the site and how to contact us.', 'Quem mantém o site e como entrar em contato.'], 'nomad nomaduy gratis gratuito free equipo team equipe contacto contact about sobre'],
@@ -86,7 +88,7 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
  catalog.push({href:'/servicios#turismo-rural',title:ruralTourism.title[i],summary:ruralTourism.description[i],keywords:'turismoruralynatural turismo rural natural campo naturaleza estancias cabalgatas senderismo aves bodegas',kind:kinds[3][i]})
  catalog.push({href:'/servicios#softlanding',title:softlandingCopy.title[i],summary:softlandingCopy.intro[i],keywords:'softlanding relocation relocacion relocalizacion empresas negocios business housing colegios schools escolas residencias trabajo bancos',kind:kinds[3][i]})
  for (const provider of softlandingProviders) catalog.push({href:provider.href,title:provider.name,summary:provider.description[i],keywords:'softlanding ' + provider.description.join(' '),kind:kinds[3][i]})
- for (const category of softlandingCategories) {
+ for (const category of categoriesFor(locale)) {
    catalog.push({href:'/servicios#softlanding-'+category.id,title:category.title[i],summary:category.description[i],keywords:category.title.join(' '),kind:kinds[3][i]})
    for (const link of category.links) catalog.push({href:link.href,title:typeof link.title==='string'?link.title:link.title[i],summary:category.description[i],keywords:category.title.join(' '),kind:kinds[3][i]})
  }

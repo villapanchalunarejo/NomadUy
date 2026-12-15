@@ -1,4 +1,5 @@
 'use client'
+import { relocationLinks } from '@/lib/relocation-links'
 import NomadContact from '@/components/NomadContact'
 
 import { useLocale } from 'next-intl'
@@ -64,6 +65,8 @@ export function ArrivalDetails({ step }: { step: number }) {
 }
 
 export function TravelContent({ locale }: { locale: string }) {
+  const { guruTravel } = relocationLinks(locale)
+  const i = locale === 'en' ? 1 : locale === 'pt' ? 2 : 0
   const language = useLocale()
   const t = (text: string) => discoveryCopy(text, language)
   return (
@@ -82,6 +85,11 @@ export function TravelContent({ locale }: { locale: string }) {
             <h3>Turisteando</h3>
             <p>{t("App uruguaya para explorar rutas temáticas, actividades e historias de cada destino.")}</p>
             <div className="discovery-actions">{tourism.map(([title, href]) => <a key={href} href={href} {...linkTarget(href)}>{t(title)} ↗</a>)}</div>
+          </article>
+          <article className="discovery-card">
+            <h3>Guru’Guay</h3>
+            <p>{['Descubrí destinos y armá tu itinerario con las recomendaciones de Karen Higgs.', 'Discover destinations and plan your itinerary with tips from Karen Higgs.', 'Descubra destinos e monte seu roteiro com as dicas de Karen Higgs.'][i]}</p>
+            <div className="discovery-actions"><a href={guruTravel} {...linkTarget(guruTravel)}>{['Ver guía de viaje', 'Read the travel guide', 'Ver guia de viagem (ES)'][i]} ↗</a></div>
           </article>
           <article className="discovery-card">
             <h3>Turismo Rural y Natural</h3>

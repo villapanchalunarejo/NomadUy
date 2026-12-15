@@ -1,7 +1,7 @@
 import UruguayXXI from '@/components/UruguayXXI'
 import NomadContact from '@/components/NomadContact'
 import Image from 'next/image'
-import { softlandingCopy as copy, softlandingProviders, softlandingCategories } from '@/lib/softlanding'
+import { softlandingCopy as copy, softlandingProviders, categoriesFor } from '@/lib/softlanding'
 import { localizeHref } from '@/lib/locale'
 import { linkTarget } from '@/lib/link-target'
 import { arrivalLocale } from '@/lib/arrival-links'
@@ -19,6 +19,7 @@ const references = {
 } as const
 
 export default function Softlanding({ locale }: { locale: string }) {
+ const softlandingCategories = categoriesFor(locale)
  const i = {es:0,en:1,pt:2}[arrivalLocale(locale)]
  return <section id="softlanding" className="softlanding-section" aria-labelledby="softlanding-title">
   <header className="softlanding-intro"><span className="softlanding-eyebrow">URUGUAY · SOFTLANDING</span><h2 id="softlanding-title">{copy.title[i]}</h2><p>{copy.intro[i]}</p></header>
