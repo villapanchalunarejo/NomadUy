@@ -83,6 +83,14 @@ export const serviceGroups = [
         "/guias/encontrar-apartamento"
       ],
       [
+        [
+          "Home2go · Búsqueda personalizada de vivienda para traslados laborales",
+          "Home2go · Home search for corporate relocations",
+          "Home2go · Busca de moradia para quem se muda a trabalho"
+        ],
+        "https://www.uruguayxxi.gub.uy/es/directorio-servicio/home2go/"
+      ],
+      [
         "InfoCasas",
         "https://www.infocasas.com.uy/alquiler/inmuebles"
       ],

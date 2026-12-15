@@ -24,7 +24,7 @@ const curated = [
 
  ['/llegada', ['Recién llegué', 'Just arrived', 'Acabei de chegar'], ['Organizá tus primeras semanas en Uruguay.', 'Plan your first weeks in Uruguay.', 'Organize suas primeiras semanas no Uruguai.'], 'arrival llegada chegada mascotas pets dog perro cachorro'],
  ['/llegada#colivings', ['Colivings y viviendas compartidas', 'Coliving and shared homes', 'Coliving e moradias compartilhadas'], ['Opciones de vivienda con comunidad.', 'Housing with a community.', 'Moradia com comunidade.'], 'alquiler mensual amueblado meses rental monthly housing aluguel mobiliado coliving'],
- ['/servicios#vivienda', ['Alquiler por mes y vivienda', 'Monthly rentals and housing', 'Aluguel mensal e moradia'], ['Portales, inmobiliarias y preguntas antes de reservar.', 'Portals, agencies and questions before booking.', 'Portais, imobiliárias e perguntas antes de reservar.'], 'alquiler temporal garantia deposito monthly rental furnished aluguel caução'],
+ ['/servicios#vivienda', ['Alquiler por mes y vivienda', 'Monthly rentals and housing', 'Aluguel mensal e moradia'], ['Portales, inmobiliarias y preguntas antes de reservar.', 'Portals, agencies and questions before booking.', 'Portais, imobiliárias e perguntas antes de reservar.'], 'Home2go relocalización relocation mudança dónde vivir alquiler temporal garantia deposito monthly rental furnished aluguel caução'],
  ['/explora#apps-transporte', ['Transporte en Uruguay', 'Transport in Uruguay', 'Transporte no Uruguai'], ['Ómnibus, viajes compartidos, taxis y alquiler de autos.', 'Buses, ridesharing, taxis and car rental.', 'Ônibus, caronas, táxis e aluguel de carros.'], 'sin auto sem carro without car transporte omnibus onibus bus'],
  ['/conocer-uruguay#sin-auto', ['Escapadas sin auto', 'Trips without a car', 'Passeios sem carro'], ['Ideas para recorrer Uruguay y comprobar el regreso.', 'Explore Uruguay and plan the return trip.', 'Explore o Uruguai e planeje a volta.'], 'pasear viajar sin auto sem carro without car bus'],
  ['/comunidad#conocer-gente', ['Conocer gente', 'Meet people', 'Conhecer pessoas'], ['Encuentros, actividades y grupos.', 'Meetups, activities and groups.', 'Encontros, atividades e grupos.'], 'amigos friends people amigos pessoas cenas idiomas deporte solo'],
@@ -37,8 +37,8 @@ const curated = [
   ['Ciudades, presupuesto y próximos pasos.', 'Cities, budget and next steps.', 'Cidades, orçamento e próximos passos.'],
   'plan personalizado mudanza moving relocation mudança presupuesto budget orçamento'],
  ['/trabajo', ['Dónde buscar trabajo en Uruguay', 'Find a job in Uruguay', 'Onde procurar emprego no Uruguai'],
-  ['Portales, consultoras y llamados públicos.', 'Job boards, recruiters and public sector openings.', 'Portais, consultorias e concursos públicos.'],
-  'empleo laboral vacantes CV jobs hiring work vagas emprego trabalho oportunidades Advice LALA Gallito Luis Buscojobs Computrabajo LinkedIn Vía Trabajo Uruguay Concursa'],
+  ['Empleo por sector, proyectos freelance y sueldos de IT.', 'Jobs by industry, freelance projects and IT salaries.', 'Vagas por setor, projetos freelance e salários de TI.'],
+  'empleo laboral vacantes CV jobs hiring work vagas emprego trabalho oportunidades Grupo Trabajo turismo hotelería gastronomía hospitality hotelaria gastronomia Nivela remuneraciones salarios sueldos salaries salários tecnología IT TI Get on Board AgroNexo agro Workana freelance Advice LALA Gallito Luis Buscojobs Computrabajo LinkedIn Vía Trabajo Uruguay Concursa'],
  ['/servicios', ['Servicios del día a día', 'Everyday services', 'Serviços do dia a dia'], ['Lavanderías, cajeros, trámites y servicios del hogar.', 'Laundry, ATMs, errands and home services.', 'Lavanderias, caixas e serviços para casa.'], 'lavanderia laundry banco atm cajero cambio currency'],
 ] as const
 

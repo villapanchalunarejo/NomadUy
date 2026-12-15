@@ -60,7 +60,7 @@ const laundryQueries = ['lavandería autoservicio', 'lavandería por encargo', '
 const types = [
   ['provider', 'provider', 'official', 'internal'],
   ['provider', 'provider', 'provider', 'directory'],
-  ['internal', 'directory', 'directory'],
+  ['internal', 'directory', 'directory', 'directory'],
   ['provider', 'provider', 'provider', 'provider'],
   ['provider', 'provider', 'official', 'internal'],
   ['official', 'official', 'provider'],

@@ -8,25 +8,34 @@ import { pageSeo } from '@/lib/seo'
 const copy = {
   es: {
     title: 'Dónde buscar trabajo en Uruguay',
-    intro: 'Encontrá ofertas por ciudad, sector y modalidad. Cada enlace te lleva al portal donde se publica la vacante.',
+    intro: 'Buscá empleo por sector, encontrá proyectos freelance y compará sueldos de tecnología en Uruguay.',
     tip: 'Para empezar, buscá el mismo puesto con dos nombres, por ejemplo “atención al cliente” y “soporte”. Si vivís en el interior, probá también con el departamento y las localidades cercanas.',
-    groups: ['Portales de empleo', 'Consultoras de selección', 'Servicios públicos y llamados'],
+    groups: ['Trabajo por sector y proyectos freelance', 'Sueldos de tecnología en Uruguay', 'Portales de empleo', 'Consultoras de selección', 'Servicios públicos y llamados'],
   },
   en: {
     title: 'How to find a job in Uruguay',
-    intro: 'Find openings by city, industry and work arrangement. Each link takes you to the site where you can apply.',
+    intro: 'Search for jobs by industry, find freelance projects and compare tech salaries in Uruguay.',
     tip: 'Many listings are in Spanish. Try “atención al cliente” and “soporte” for customer support, or “remoto” for remote work. Search nearby towns and the department as well as your city.',
-    groups: ['Job boards', 'Recruitment agencies', 'Public employment services and government jobs'],
+    groups: ['Jobs by industry and freelance projects', 'Tech salaries in Uruguay', 'Job boards', 'Recruitment agencies', 'Public employment services and government jobs'],
   },
   pt: {
     title: 'Onde procurar emprego no Uruguai',
-    intro: 'Encontre vagas por cidade, setor e modalidade de trabalho. Cada link leva ao portal onde você pode se candidatar.',
+    intro: 'Busque vagas por setor, encontre projetos freelance e compare salários de tecnologia no Uruguai.',
     tip: 'Pesquise também em espanhol. Para atendimento ao cliente, tente “atención al cliente” e “soporte”. No interior, inclua o departamento e as cidades vizinhas na busca.',
-    groups: ['Portais de emprego', 'Consultorias de recrutamento', 'Serviços públicos e concursos'],
+    groups: ['Vagas por setor e projetos freelance', 'Salários de tecnologia no Uruguai', 'Portais de emprego', 'Consultorias de recrutamento', 'Serviços públicos e concursos'],
   },
 }
 
 const groups = [
+  [
+    ['Grupo Trabajo', 'https://www.grupotrabajo.com/', 'Creá tu perfil para conectar con empresas de turismo, hotelería y gastronomía.', 'Create a profile to connect with employers in tourism, hotels and food service.', 'Crie seu perfil para se conectar com empresas de turismo, hotelaria e gastronomia.'],
+    ['Get on Board', 'https://www.getonbrd.com/', 'Buscá puestos de programación, datos y diseño. Para trabajar a distancia, verificá si aceptan postulaciones desde Uruguay.', 'Find jobs in software, data and design. For remote roles, check whether you can work from Uruguay.', 'Busque vagas em programação, dados e design. Para vagas remotas, confira se é possível trabalhar do Uruguai.'],
+    ['AgroNexo', 'https://app.agronexo.work/', 'Explorá oportunidades en el agro y revisá la ubicación de cada puesto.', 'Explore agricultural jobs and check where each role is based.', 'Confira vagas no agronegócio e a localização de cada oportunidade.'],
+    ['Workana', 'https://www.workana.com/es/jobs?country=UY', 'Encontrá proyectos freelance publicados desde Uruguay y enviá tu propuesta.', 'Find freelance projects posted by clients in Uruguay and submit a proposal.', 'Encontre projetos freelance de clientes no Uruguai e envie sua proposta.'],
+  ],
+  [
+    ['Nivela', 'https://nivela.io/', 'Compará tu sueldo con referencias del sector IT en Uruguay. Buscá tu rol, por ejemplo desarrollo de software, análisis de datos o QA.', 'Compare your pay with IT salary benchmarks in Uruguay for roles such as software developer, data analyst or QA tester.', 'Compare seu salário com referências de TI no Uruguai para funções como desenvolvimento de software, análise de dados ou testes de qualidade.'],
+  ],
   [
     ['Buscojobs', 'https://www.buscojobs.com.uy/', 'Buscá por área y localidad.', 'Browse by field and location.', 'Busque por área e cidade.'],
     ['Computrabajo', 'https://uy.computrabajo.com/', 'Filtrá por cargo y departamento.', 'Filter by role and department.', 'Filtre por cargo e departamento.'],
