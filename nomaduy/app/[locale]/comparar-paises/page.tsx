@@ -44,28 +44,47 @@ export default async function Page({ params }: Props) {
         </div>
       </header>
       <main className="main-wrap country-compare">
-        <Compare i={i} />
+        <details className="topic-fold">
+          <summary>
+            <h2>
+              {
+                [
+                  'Comparar Uruguay con otros países',
+                  'Compare Uruguay with other countries',
+                  'Comparar o Uruguai com outros países',
+                ][i]
+              }
+            </h2>
+          </summary>
+          <div className="compare-body">
+            <Compare i={i} />
+          </div>
+        </details>
         <section id="neway" className="country-next">
           <div>
-            <details className="topic-fold"><summary><h2>
-              {
-                [
-                  '¿Querés evaluar otro país para mudarte?',
-                  'Considering a move to another country?',
-                  'Quer avaliar outro país para morar?',
-                ][i]
-              }
-            </h2></summary>
-            <p>
-              {
-                [
-                  'Explorá opciones de residencia y apertura de empresas en el exterior con Neway.',
-                  'Explore residency and company formation options abroad with Neway.',
-                  'Explore opções de residência e abertura de empresas no exterior com a Neway.',
-                ][i]
-              }
-            </p>
-          </details></div>
+            <details className="topic-fold">
+              <summary>
+                <h2>
+                  {
+                    [
+                      '¿Querés evaluar otro país para mudarte?',
+                      'Considering a move to another country?',
+                      'Quer avaliar outro país para morar?',
+                    ][i]
+                  }
+                </h2>
+              </summary>
+              <p>
+                {
+                  [
+                    'Explorá opciones de residencia y apertura de empresas en el exterior con Neway.',
+                    'Explore residency and company formation options abroad with Neway.',
+                    'Explore opções de residência e abertura de empresas no exterior com a Neway.',
+                  ][i]
+                }
+              </p>
+            </details>
+          </div>
           <a href="https://www.neway.global/" target="_blank" rel="noopener noreferrer">
             {['Ver más en Neway', 'See more on Neway', 'Ver mais na Neway'][i]} ↗
           </a>

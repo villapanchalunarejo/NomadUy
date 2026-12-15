@@ -18,11 +18,7 @@ export default function MovePlan({ locale, chat, compact }: Props) {
   const [setting, setSetting] = useState(0)
   const [ready, setReady] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
-  const title = t(
-    'Mi plan de mudanza a Uruguay',
-    'My Uruguay plan',
-    'Meu plano de mudança para o Uruguai',
-  )
+  const title = t('Mi plan de mudanza a Uruguay', 'My Uruguay plan', 'Meu plano de mudança para o Uruguai')
   const times = [
     t('Estoy explorando', 'Still exploring', 'Estou pesquisando'),
     t('En los próximos 3 meses', 'Within 3 months', 'Nos próximos 3 meses'),
@@ -260,150 +256,154 @@ export default function MovePlan({ locale, chat, compact }: Props) {
       </a>
     )
   return (
-    <section className="move-plan" id="plan">
-      <h2 ref={heading} tabIndex={-1}>
-        {title}
-      </h2>
-      {!ready ? (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            showResult(true)
-          }}
-        >
-          <p>
-            {t(
-              'Respondé seis preguntas para comparar dos lugares y organizar tus primeros pasos.',
-              'Answer six questions to compare two places and plan your first steps.',
-              'Responda a seis perguntas para comparar dois lugares e planejar os primeiros passos.',
-            )}
-          </p>
-          <div className="move-fields">
-            <label>
-              {t('País de origen', 'Country of origin', 'País de origem')}
-              <input
-                required
-                pattern=".*\S.*"
-                maxLength={70}
-                value={origin}
-                onChange={(e) => setOrigin(e.target.value)}
-              />
-            </label>
-            {select(
-              t('¿Cuándo te mudás?', 'When are you moving?', 'Quando vai se mudar?'),
-              times,
-              timing,
-              setTiming,
-            )}
-            {select(
-              t('¿Con quién venís?', 'Who is moving?', 'Com quem vem?'),
-              households,
-              family,
-              setFamily,
-            )}
-            {select(t('Actividad', 'Work plans', 'Atividade'), jobs, work, setWork)}
-            <label>
+    <details className="topic-fold plan-fold" id="plan">
+      <summary>
+        <h2 ref={heading} tabIndex={-1}>
+          {title}
+        </h2>
+      </summary>
+      <div className="move-plan">
+        {!ready ? (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              showResult(true)
+            }}
+          >
+            <p>
               {t(
-                'Presupuesto mensual del hogar (USD)',
-                'Monthly household budget (USD)',
-                'Orçamento mensal familiar (USD)',
+                'Respondé seis preguntas para comparar dos lugares y organizar tus primeros pasos.',
+                'Answer six questions to compare two places and plan your first steps.',
+                'Responda a seis perguntas para comparar dois lugares e planejar os primeiros passos.',
               )}
-              <input
-                type="number"
-                min="1"
-                max="99999999"
-                required
-                value={budget}
-                onChange={(e) => setBudget(e.target.value)}
-              />
-            </label>
-            {select(
-              t('¿Dónde preferís vivir?', 'Where would you like to live?', 'Onde prefere morar?'),
-              settings,
-              setting,
-              setSetting,
-            )}
-          </div>
-          <button>{t('Ver mi plan', 'See my plan', 'Ver meu plano')} →</button>
-        </form>
-      ) : (
-        <>
-          <p>{profile}</p>
-          <h3>
-            {t('Dos lugares para comparar', 'Two places to compare', 'Dois lugares para comparar')}
-          </h3>
-          <div className="move-fields">
-            {destinations[setting].map(([name, path, why]) => (
-              <article key={name}>
-                <a target="_blank" rel="noopener noreferrer" href={localizeHref(path, locale)}>
-                  {name} →
-                </a>
-                <p>{why}</p>
-              </article>
-            ))}
-          </div>
-          <h3>
-            {t(
-              'Una posible distribución mensual',
-              'One possible monthly budget',
-              'Uma possível divisão mensal',
-            )}
-          </h3>
-          <p>
-            {t('Alquiler', 'Rent', 'Aluguel')} (35%) · {money(rent)} <br />
-            {t('Reserva', 'Reserve', 'Reserva')} (10%) · {money(reserve)} <br />
-            {t('Otros gastos', 'Other expenses', 'Outras despesas')} · {money(amount - rent - reserve)}
-          </p>
-          <p>
-            {t(
-              'Son topes sugeridos según tu presupuesto. Verificá los precios locales en la',
-              'These are suggested allocations. Check local prices with the',
-              'Os valores são sugestões. Confira os preços locais na',
-            )}{' '}
-            <a target="_blank" rel="noopener noreferrer" href={localizeHref('/recursos', locale)}>
-              {t(
-                'calculadora de costo de vida',
-                'cost of living calculator',
-                'calculadora de custo de vida',
+            </p>
+            <div className="move-fields">
+              <label>
+                {t('País de origen', 'Country of origin', 'País de origem')}
+                <input
+                  required
+                  pattern=".*\S.*"
+                  maxLength={70}
+                  value={origin}
+                  onChange={(e) => setOrigin(e.target.value)}
+                />
+              </label>
+              {select(
+                t('¿Cuándo te mudás?', 'When are you moving?', 'Quando vai se mudar?'),
+                times,
+                timing,
+                setTiming,
               )}
-            </a>
-            .
-          </p>
-          <h3>{t('Próximos pasos', 'Next steps', 'Próximos passos')}</h3>
-          <ol>
-            {steps.map(([label, path]) => (
-              <li key={label}>
-                <a target="_blank" rel="noopener noreferrer" href={localizeHref(path, locale)}>
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ol>
-          <div className="move-actions">
-            {chat && (
-              <button
-                onClick={() => window.dispatchEvent(new CustomEvent('nomad:plan', { detail: draft }))}
-              >
+              {select(
+                t('¿Con quién venís?', 'Who is moving?', 'Com quem vem?'),
+                households,
+                family,
+                setFamily,
+              )}
+              {select(t('Actividad', 'Work plans', 'Atividade'), jobs, work, setWork)}
+              <label>
                 {t(
-                  'Preparar consulta para Camila',
-                  'Draft a question for Camila',
-                  'Preparar pergunta para Camila',
+                  'Presupuesto mensual del hogar (USD)',
+                  'Monthly household budget (USD)',
+                  'Orçamento mensal familiar (USD)',
                 )}
+                <input
+                  type="number"
+                  min="1"
+                  max="99999999"
+                  required
+                  value={budget}
+                  onChange={(e) => setBudget(e.target.value)}
+                />
+              </label>
+              {select(
+                t('¿Dónde preferís vivir?', 'Where would you like to live?', 'Onde prefere morar?'),
+                settings,
+                setting,
+                setSetting,
+              )}
+            </div>
+            <button>{t('Ver mi plan', 'See my plan', 'Ver meu plano')} →</button>
+          </form>
+        ) : (
+          <>
+            <p>{profile}</p>
+            <h3>{t('Dos lugares para comparar', 'Two places to compare', 'Dois lugares para comparar')}</h3>
+            <div className="move-fields">
+              {destinations[setting].map(([name, path, why]) => (
+                <article key={name}>
+                  <a target="_blank" rel="noopener noreferrer" href={localizeHref(path, locale)}>
+                    {name} →
+                  </a>
+                  <p>{why}</p>
+                </article>
+              ))}
+            </div>
+            <h3>
+              {t(
+                'Una posible distribución mensual',
+                'One possible monthly budget',
+                'Uma possível divisão mensal',
+              )}
+            </h3>
+            <p>
+              {t('Alquiler', 'Rent', 'Aluguel')} (35%) · {money(rent)} <br />
+              {t('Reserva', 'Reserve', 'Reserva')} (10%) · {money(reserve)} <br />
+              {t('Otros gastos', 'Other expenses', 'Outras despesas')} · {money(amount - rent - reserve)}
+            </p>
+            <p>
+              {t(
+                'Son topes sugeridos según tu presupuesto. Verificá los precios locales en la',
+                'These are suggested allocations. Check local prices with the',
+                'Os valores são sugestões. Confira os preços locais na',
+              )}{' '}
+              <a target="_blank" rel="noopener noreferrer" href={localizeHref('/recursos', locale)}>
+                {t(
+                  'calculadora de costo de vida',
+                  'cost of living calculator',
+                  'calculadora de custo de vida',
+                )}
+              </a>
+              .
+            </p>
+            <h3>{t('Próximos pasos', 'Next steps', 'Próximos passos')}</h3>
+            <ol>
+              {steps.map(([label, path]) => (
+                <li key={label}>
+                  <a target="_blank" rel="noopener noreferrer" href={localizeHref(path, locale)}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <div className="move-actions">
+              {chat && (
+                <button
+                  onClick={() => window.dispatchEvent(new CustomEvent('nomad:plan', { detail: draft }))}
+                >
+                  {t(
+                    'Preparar consulta para Camila',
+                    'Draft a question for Camila',
+                    'Preparar pergunta para Camila',
+                  )}
+                </button>
+              )}
+              <a href={localizeHref('/ayuda-personalizada', locale)}>
+                {t('Pedir ayuda personalizada', 'Get personal assistance', 'Pedir ajuda personalizada')}
+              </a>
+              <a href={localizeHref('/comparar-paises', locale)}>
+                {t('Comparar países', 'Compare countries', 'Comparar países')}
+              </a>
+              <button className="edit-plan" onClick={() => window.print()}>
+                {t('Imprimir o guardar PDF', 'Print or save PDF', 'Imprimir ou salvar PDF')}
               </button>
-            )}
-            <a href={localizeHref('/ayuda-personalizada', locale)}>
-              {t('Pedir ayuda personalizada', 'Get personal assistance', 'Pedir ajuda personalizada')}
-            </a>
-            <a href={localizeHref('/comparar-paises', locale)}>{t('Comparar países','Compare countries','Comparar países')}</a>
-            <button className="edit-plan" onClick={() => window.print()}>
-              {t('Imprimir o guardar PDF', 'Print or save PDF', 'Imprimir ou salvar PDF')}
-            </button>
-            <button className="edit-plan" onClick={() => showResult(false)}>
-              {t('Editar', 'Edit', 'Editar')}
-            </button>
-          </div>
-        </>
-      )}
-    </section>
+              <button className="edit-plan" onClick={() => showResult(false)}>
+                {t('Editar', 'Edit', 'Editar')}
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </details>
   )
 }

@@ -6,7 +6,14 @@ export default function SectionLinks() {
   const pathname = usePathname()
   useEffect(() => {
     let frame = 0
-    function reveal() {
+    // Native fragment navigation can open every ancestor of a nested link target.
+    // Keep the destination in view without selecting a topic for the reader.
+    function collapse() {
+      document.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((panel) => {
+        panel.open = false
+      })
+    }
+    function position() {
       const hash = location.hash.slice(1)
       if (!hash) return
       const moves: Record<string, string> = {
@@ -36,30 +43,31 @@ export default function SectionLinks() {
       }
       const target = document.getElementById(hash)
       if (!target) return
-      const panel = target.querySelector(':scope > details.topic-fold')
-      let changed = false
-      function expand(node: Element | null) {
-        if (node instanceof HTMLDetailsElement && !node.open) {
-          node.open = true
-          changed = true
-        }
+      let visible: HTMLElement = target
+      for (let node: HTMLElement | null = target; node; node = node.parentElement) {
+        if (node instanceof HTMLDetailsElement && !node.open) visible = node
       }
-      expand(panel)
-      for (let el: Element | null = target; el; el = el.parentElement) expand(el)
-      if (changed || panel) target.scrollIntoView({ block: 'start' })
+      visible.scrollIntoView({ block: 'start' })
     }
     function schedule() {
+      collapse()
+
       cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(reveal)
+      frame = requestAnimationFrame(position)
     }
     function sameLink(event: MouseEvent) {
       if (event.target instanceof Element && event.target.closest('a')?.href === location.href) schedule()
     }
+    function restore(event: PageTransitionEvent) {
+      if (event.persisted) schedule()
+    }
     schedule()
+    window.addEventListener('pageshow', restore)
     window.addEventListener('hashchange', schedule)
     document.addEventListener('click', sameLink)
     return () => {
       cancelAnimationFrame(frame)
+      window.removeEventListener('pageshow', restore)
       window.removeEventListener('hashchange', schedule)
       document.removeEventListener('click', sameLink)
     }

@@ -46,9 +46,13 @@ export default async function Page({ params }: Props) {
           <a href={'mailto:info@nomad.com.uy?subject=' + encodeURIComponent('NomadUY · ' + title[i])}>
             info@nomad.com.uy
           </a>
-          <a href="#consulta">{['Completar formulario', 'Fill in the form', 'Preencher formulário'][i]} ↓</a>
         </div>
-        <HelpForm i={i} />
+        <details className="topic-fold" id="consulta">
+          <summary>
+            <h2>{['Formulario de contacto', 'Contact form', 'Formulário de contato'][i]}</h2>
+          </summary>
+          <HelpForm i={i} />
+        </details>
       </main>
       <Footer />
     </>

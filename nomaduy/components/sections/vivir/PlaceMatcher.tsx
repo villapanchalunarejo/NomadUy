@@ -70,9 +70,7 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
     setUrban(found.urbanRural)
     setPop(found.population)
     setPinnedId(found._id)
-    setTimeout(() => {
-      resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 100)
+    resultRef.current?.closest('details')?.scrollIntoView({ block: 'start' })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -94,9 +92,12 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
   }
 
   return (
-    <details className="topic-fold matcher-wrap" open={Boolean(searchParams.get('place'))}>
+    <details className="topic-fold matcher-wrap">
       <summary>
-        <h2>{t('matcher_heading')}</h2>
+        <h2>
+          {t('matcher_heading')}
+          {pinnedId && featured ? ' · ' + featured.title : ''}
+        </h2>
       </summary>
       <section className="matcher-section">
         <div className="matcher-inner">

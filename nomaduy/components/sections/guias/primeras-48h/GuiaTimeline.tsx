@@ -68,7 +68,11 @@ export default async function GuiaTimeline() {
             </li>
           ))}
         </ul>
-        <a href={`/guides/guia-${locale}.pdf`} {...linkTarget(`/guides/guia-${locale}.pdf`)} className="toc-pdf-cta">
+        <a
+          href={`/guides/guia-${locale}.pdf`}
+          {...linkTarget(`/guides/guia-${locale}.pdf`)}
+          className="toc-pdf-cta"
+        >
           <strong>{t('pdf_cta_title')}</strong>
           <span>{t('pdf_cta_desc')}</span>
         </a>
@@ -78,53 +82,107 @@ export default async function GuiaTimeline() {
         <div className="guide-content">
           {phases.map((phase, pi) => (
             <section key={phaseIds[pi]} id={phaseIds[pi]} className="timeline-section">
-              <div className="phase-header">
-                <div className={`phase-badge ${phase.badgeColor}`}>{phase.badgeNum}</div>
-                <div className="phase-meta">
-                  <div className={`phase-time ${phase.timeColor}`}>{phase.time}</div>
-                  <h2>{phase.title}</h2>
-                </div>
-              </div>
-              <div className="steps-list">
-                {phase.steps.map((step) => {
-                  const StepIcon = iconMap[step.icon] ?? Globe
-                  return (
-                    <div key={step.num} className="step-card">
-                      <div className="step-header">
-                        <div className="step-num">{step.num}</div>
-                        <div className="step-icon"><StepIcon size={22} weight="thin" /></div>
-                        <div className="step-title-group">
-                          <div className="step-title">{step.title}</div>
-                          <div className="step-subtitle">{step.subtitle}</div>
+              <details className="topic-fold">
+                <summary>
+                  <span className="phase-header">
+                    <span className={`phase-badge ${phase.badgeColor}`}>{phase.badgeNum}</span>
+                    <span className="phase-meta">
+                      <span className={`phase-time ${phase.timeColor}`}>{phase.time}</span>
+                      <strong>{phase.title}</strong>
+                    </span>
+                  </span>
+                </summary>
+                <div className="steps-list">
+                  {phase.steps.map((step) => {
+                    const StepIcon = iconMap[step.icon] ?? Globe
+                    return (
+                      <div key={step.num} className="step-card">
+                        <div className="step-header">
+                          <div className="step-num">{step.num}</div>
+                          <div className="step-icon">
+                            <StepIcon size={22} weight="thin" />
+                          </div>
+                          <div className="step-title-group">
+                            <div className="step-title">{step.title}</div>
+                            <div className="step-subtitle">{step.subtitle}</div>
+                          </div>
+                          <span className="step-priority priority-now">{step.priorityLabel}</span>
                         </div>
-                        <span className="step-priority priority-now">{step.priorityLabel}</span>
+                        <div className="step-body">
+                          <p>{step.body}</p>
+                          <ArrivalDetails step={step.num} />
+                          {step.num === 2 && (
+                            <p className="discovery-actions">
+                              <Link href={localizeHref('/servicios#dinero', locale)}>
+                                {locale === 'en'
+                                  ? 'Cash, ATMs and exchange offices'
+                                  : locale === 'pt'
+                                    ? 'Dinheiro, caixas e casas de câmbio'
+                                    : 'Efectivo, cajeros y casas de cambio'}{' '}
+                                →
+                              </Link>
+                            </p>
+                          )}
+                          {step.num === 3 && (
+                            <p className="discovery-actions">
+                              <Link href={localizeHref('/explora#apps-transporte', locale)}>
+                                {locale === 'en'
+                                  ? 'Uber, Cabify, taxis and other apps →'
+                                  : locale === 'pt'
+                                    ? 'Uber, Cabify, táxis e outros apps →'
+                                    : 'Uber, Cabify, taxis y otras apps →'}
+                              </Link>
+                              <Link href={localizeHref('/vivir#alojamiento', locale)}>
+                                {locale === 'en'
+                                  ? 'Where to stay when you arrive →'
+                                  : locale === 'pt'
+                                    ? 'Onde se hospedar ao chegar →'
+                                    : 'Dónde quedarte al llegar →'}
+                              </Link>
+                            </p>
+                          )}
+                          {step.num === 7 && (
+                            <p className="discovery-actions">
+                              <Link href={localizeHref('/guias/legal-visas', locale)}>
+                                {t('residency_link')} →
+                              </Link>
+                            </p>
+                          )}
+                          {step.num === 8 && (
+                            <p className="discovery-actions">
+                              <Link href={localizeHref('/guias/salud-mutualistas', locale)}>
+                                {t('health_link')} →
+                              </Link>
+                            </p>
+                          )}
+                          {step.tips && step.num !== 1 && step.num !== 4 && (
+                            <div className="step-tips">
+                              <div className="step-tips-label">
+                                {locale === 'en'
+                                  ? 'Community tips'
+                                  : locale === 'pt'
+                                    ? 'Dicas da comunidade'
+                                    : 'Tips de la comunidad'}
+                              </div>
+                              <ul>
+                                {step.tips.map((tip) => (
+                                  <li key={tip}>{tip}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          {step.infoType && (
+                            <div className={`info-box ${step.infoType}`}>
+                              <strong>{step.infoTitle}</strong>
+                              <p>{step.infoBody}</p>
+                            </div>
+                          )}
+                        </div>
                       </div>
-                      <div className="step-body">
-                        <p>{step.body}</p>
-                        <ArrivalDetails step={step.num} />
-                        {step.num === 2 && <p className="discovery-actions"><Link href={localizeHref('/servicios#dinero', locale)}>{locale === 'en' ? 'Cash, ATMs and exchange offices' : locale === 'pt' ? 'Dinheiro, caixas e casas de câmbio' : 'Efectivo, cajeros y casas de cambio'} →</Link></p>}
-                        {step.num === 3 && <p className="discovery-actions"><Link href={localizeHref('/explora#apps-transporte', locale)}>{locale === 'en' ? 'Uber, Cabify, taxis and other apps →' : locale === 'pt' ? 'Uber, Cabify, táxis e outros apps →' : 'Uber, Cabify, taxis y otras apps →'}</Link><Link href={localizeHref('/vivir#alojamiento', locale)}>{locale === 'en' ? 'Where to stay when you arrive →' : locale === 'pt' ? 'Onde se hospedar ao chegar →' : 'Dónde quedarte al llegar →'}</Link></p>}
-                        {step.num === 7 && <p className="discovery-actions"><Link href={localizeHref('/guias/legal-visas', locale)}>{t('residency_link')} →</Link></p>}
-                        {step.num === 8 && <p className="discovery-actions"><Link href={localizeHref('/guias/salud-mutualistas', locale)}>{t('health_link')} →</Link></p>}
-                        {step.tips && step.num !== 1 && step.num !== 4 && (
-                          <div className="step-tips">
-                            <div className="step-tips-label">{locale === 'en' ? 'Community tips' : locale === 'pt' ? 'Dicas da comunidade' : 'Tips de la comunidad'}</div>
-                            <ul>
-                              {step.tips.map((tip) => <li key={tip}>{tip}</li>)}
-                            </ul>
-                          </div>
-                        )}
-                        {step.infoType && (
-                          <div className={`info-box ${step.infoType}`}>
-                            <strong>{step.infoTitle}</strong>
-                            <p>{step.infoBody}</p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
+                    )
+                  })}
+                </div>
+              </details>
             </section>
           ))}
         </div>
@@ -135,8 +193,16 @@ export default async function GuiaTimeline() {
             <p>{t('footer_desc')}</p>
           </div>
           <div className="cta-bar-actions">
-            <Link href={`/guides/guia-${locale}.pdf`} {...linkTarget(`/guides/guia-${locale}.pdf`)} className="btn-primary">{t('footer_download')}</Link>
-            <Link href={localizeHref('/comunidad', locale)} className="btn-ghost">{t('footer_community')}</Link>
+            <Link
+              href={`/guides/guia-${locale}.pdf`}
+              {...linkTarget(`/guides/guia-${locale}.pdf`)}
+              className="btn-primary"
+            >
+              {t('footer_download')}
+            </Link>
+            <Link href={localizeHref('/comunidad', locale)} className="btn-ghost">
+              {t('footer_community')}
+            </Link>
           </div>
         </div>
       </div>

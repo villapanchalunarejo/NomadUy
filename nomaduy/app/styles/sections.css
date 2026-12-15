@@ -265,3 +265,42 @@ main.arrival-wrap > .discovery-section:has(> .topic-fold) {
     margin: 0;
   }
 }
+
+details {
+  scroll-margin-block-start: 92px;
+}
+.plan-fold {
+  margin-block: 20px;
+}
+.route-choice {
+  display: block;
+  border: 1px solid #d2dfed;
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+.timeline-section .topic-fold > summary .phase-header {
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-width: 0;
+}
+.guide-article section:has(> .topic-fold) {
+  margin-block: 12px;
+}
+.country-compare .compare-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.topic-fold:target > summary,
+section:target > .topic-fold > summary {
+  border-color: var(--blue);
+}

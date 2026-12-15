@@ -1,4 +1,3 @@
-import ServiceAnchors from './ServiceAnchors'
 import CorporateLink from '@/components/CorporateLink'
 import Daily, { topics } from '@/components/sections/servicios/Daily'
 import type { ReactNode } from 'react'
@@ -241,8 +240,6 @@ export default async function ServicesPage({ params }: Props) {
         </div>
       </header>
       <main className="main-wrap arrival-wrap services-page" id="categorias" aria-label={shortcuts}>
-        <ServiceAnchors />
-
         <div className="service-tools" id="instalarse" style={{ scrollMarginTop: 94 }}>
           <a href={localizeHref('/emprender', locale)}>
             {t('Emprender en Uruguay', 'Starting a business', 'Empreender no Uruguai')} →

@@ -85,7 +85,7 @@ export default function HelpForm({ i }: { i: number }) {
   }
   if (state === 2)
     return (
-      <section id="consulta" role="status" className="arrival-card">
+      <section role="status" className="arrival-card">
         <h2>
           {t(
             '¡Gracias! Tu consulta fue enviada.',
@@ -104,7 +104,6 @@ export default function HelpForm({ i }: { i: number }) {
     )
   return (
     <form
-      id="consulta"
       className="help-form"
       method="post"
       action="/api/ayuda-personalizada"
