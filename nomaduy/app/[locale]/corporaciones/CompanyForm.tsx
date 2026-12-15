@@ -1,6 +1,6 @@
 'use client'
 import { useState, type FormEvent } from 'react'
-import { activities, needs, sizes, planLabel } from '@/lib/corporate'
+import { benefits, creditTitle, activities, needs, sizes, planLabel } from '@/lib/corporate'
 
 export default function CompanyForm({ i }: { i: number }) {
   const [status, set] = useState(0)
@@ -116,6 +116,32 @@ export default function CompanyForm({ i }: { i: number }) {
           {activities.map((labels, n) => (
             <label className="help-check" key={n}>
               <input type="checkbox" name="activities" value={n} />
+              {labels[i]}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{creditTitle[i]}</legend>
+        <label className="help-check">
+          <input type="checkbox" name="credits" value="yes" />
+          {t(
+            'Quiero una propuesta de créditos para el equipo',
+            'Please include a team credit plan in the proposal',
+            'Quero uma proposta de créditos para a equipe',
+          )}
+        </label>
+        <p>
+          {t(
+            'También podés indicar qué servicios te interesa incluir.',
+            'You can also choose services to include.',
+            'Você também pode indicar quais serviços gostaria de incluir.',
+          )}
+        </p>
+        <div className="help-grid">
+          {benefits.map((labels, n) => (
+            <label key={n} className="help-check">
+              <input type="checkbox" name="benefits" value={n} />
               {labels[i]}
             </label>
           ))}

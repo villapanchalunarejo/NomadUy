@@ -1,4 +1,4 @@
-import { activities, needs, sizes } from '@/lib/corporate'
+import { benefits, activities, needs, sizes } from '@/lib/corporate'
 import { enqueue, intakeId } from '@/lib/intake'
 import { createHash } from 'node:crypto'
 import { options } from '@/lib/personal-help'
@@ -65,6 +65,10 @@ export async function POST(req: Request) {
   const requested = new Set(form.getAll('activities'))
   const selected = activities.filter((_, n) => requested.has(String(n))).map((row) => row[0])
   if (corporate && requested.size !== selected.length) return reply(400)
+  const requestedBenefits = new Set(form.getAll('benefits'))
+  const chosen = benefits.filter((_, n) => requestedBenefits.has(String(n))).map((row) => row[0])
+  if (corporate && requestedBenefits.size !== chosen.length) return reply(400)
+  const credits = field('credits') === 'yes' || chosen.length > 0
   const company = field('company')
   const need = needs.find((_, index) => String(index) === field('need'))?.[0]
   const size = sizes.find((_, index) => String(index) === field('size'))?.[0]
@@ -76,7 +80,9 @@ export async function POST(req: Request) {
   const [personalServices, reasons, duration, household, timing, language, channel] = (
     ['services', 'reasons', 'duration', 'household', 'timing', 'language', 'channel'] as const
   ).map(choices)
-  const services = corporate ? 'Corporaciones · ' + need : personalServices
+  const services = corporate
+    ? 'Corporaciones · ' + need + (credits ? ' · Bolsa de créditos' : '')
+    : personalServices
   if (!corporate && ![services, reasons, duration, household, timing, language, channel].every(Boolean))
     return reply(400)
   if (!process.env.RESEND_API_KEY || !process.env.NOMAD_INTAKE_SYNC_KEY || !process.env.SANITY_API_TOKEN)
@@ -92,6 +98,12 @@ export async function POST(req: Request) {
         'Idioma: ' + language,
         'Necesidad: ' + need,
         ...(selected.length ? ['Actividades de interés: ' + selected.join(' · ')] : []),
+        ...(credits
+          ? [
+              'Bolsa de créditos: solicitar propuesta',
+              'Servicios a incluir: ' + (chosen.join(' · ') || 'A definir'),
+            ]
+          : []),
         'Personas: ' + size,
         'Destino: ' + (city || 'A definir'),
         'Comentarios:',

@@ -32,3 +32,16 @@ export const activities = [
   ['Encuentros para hacer amigos', 'Social gatherings', 'Encontros para fazer amizades'],
   ['Turismo interno', 'Trips around Uruguay', 'Turismo pelo Uruguai'],
 ]
+
+export const creditTitle = [
+  'Bolsa de créditos para el día a día',
+  'Everyday service credits',
+  'Créditos para serviços do dia a dia',
+]
+export const benefits = [
+  ['Cuidado de mascotas', 'Pet care', 'Cuidados com pets'],
+  ['Traslados', 'Transport', 'Traslados'],
+  ['Lavandería', 'Laundry', 'Lavanderia'],
+  ['Alimentación especial', 'Special dietary needs', 'Alimentação especial'],
+  ['Apoyo para comprar un vehículo', 'Help buying a vehicle', 'Apoio na compra de um veículo'],
+]

@@ -5,7 +5,7 @@ import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
 import { arrivalLocale } from '@/lib/arrival-links'
 import { whatsappHref } from '@/lib/camila'
-import { activities, companyTitle, companyIntro, planLabel } from '@/lib/corporate'
+import { benefits, creditTitle, activities, companyTitle, companyIntro, planLabel } from '@/lib/corporate'
 import CompanyForm from './CompanyForm'
 import '../ayuda-personalizada/help.css'
 
@@ -81,6 +81,81 @@ export default async function Page({ params }: Props) {
             </section>
           ))}
         </div>
+        <section className="arrival-card" id="creditos" style={{ scrollMarginTop: 98 }}>
+          <h2>{creditTitle[i]}</h2>
+          <p>
+            {t(
+              'La empresa contrata una bolsa de créditos y cada persona elige cómo usarlos. Alguien que viaja por trabajo puede pedir cuidado para su perro. Otra persona puede usar sus créditos para coordinar un traslado o encontrar comidas sin gluten cerca de casa.',
+              'Your company funds a pool of credits and each employee chooses how to use them. Someone travelling for work might need care for their dog. A colleague might use credits to arrange a ride or find gluten-free meals close to home.',
+              'A empresa contrata um pacote de créditos e cada pessoa escolhe como usá-los. Quem viaja a trabalho pode pedir cuidados para o cachorro. Outra pessoa pode usar os créditos para organizar um traslado ou encontrar refeições sem glúten perto de casa.',
+            )}
+          </p>
+          <ul>
+            {[
+              t(
+                'Guardería, paseos y alojamiento durante viajes.',
+                'Daycare, walks and boarding during trips.',
+                'Creche, passeios e hospedagem durante viagens.',
+              ),
+              t(
+                'Viajes al aeropuerto, a citas o a la oficina.',
+                'Rides to the airport, appointments or the office.',
+                'Viagens ao aeroporto, a compromissos ou ao escritório.',
+              ),
+              t(
+                'Coordinación del lavado, retiro y entrega de ropa.',
+                'Laundry pickup, cleaning and delivery.',
+                'Organização da lavagem, coleta e entrega de roupas.',
+              ),
+              t(
+                'Búsqueda de tiendas y coordinación de pedidos según las necesidades de cada persona.',
+                'Finding shops and arranging orders for individual dietary needs.',
+                'Busca de lojas e organização de pedidos conforme as necessidades de cada pessoa.',
+              ),
+              t(
+                'Comparación de opciones, visitas y coordinación de revisiones. Los créditos cubren el acompañamiento, no el precio del vehículo.',
+                'Comparing options, arranging visits and inspections. Credits cover assistance only. The vehicle is purchased separately.',
+                'Comparação de opções, visitas e agendamento de vistorias. Os créditos cobrem a assessoria. O veículo é pago à parte.',
+              ),
+            ].map((copy, n) => (
+              <li key={n}>
+                <a
+                  href={localizeHref(
+                    [
+                      '/servicios#mascotas',
+                      '/explora#apps-transporte',
+                      '/servicios#lavanderias',
+                      '/servicios#alimentacion',
+                      '/servicios#comprar-auto',
+                    ][n],
+                    locale,
+                  )}
+                >
+                  {benefits[n][i]} →
+                </a>{' '}
+                {copy}
+              </li>
+            ))}
+          </ul>
+          <h3>{t('Cómo se usan los créditos', 'How credits work', 'Como usar os créditos')}</h3>
+          <p>
+            {t(
+              'Con Recursos Humanos acordamos presupuesto, valor del crédito, vigencia, límites por persona y qué gastos de proveedores se incluyen. Cada empleado pide el servicio a NomadUY. Antes de reservar, le confirmamos cuántos créditos usaría y si hay algún costo adicional. Coordinamos el servicio cuando lo aprueba.',
+              'We agree on a budget, credit value, expiry, individual limits and covered provider fees with HR. Employees contact NomadUY with a request. We confirm the credits needed and any extra costs before booking, then arrange the service once the employee approves.',
+              'Definimos com o RH o orçamento, o valor do crédito, a validade, os limites por pessoa e os custos de fornecedores incluídos. Cada pessoa solicita o serviço ao NomadUY. Informamos quantos créditos serão usados e eventuais custos adicionais antes da reserva. Após a aprovação, coordenamos o serviço.',
+            )}
+          </p>
+          <div className="corp-actions">
+            <a href="#consulta">
+              {t(
+                'Solicitar una propuesta de créditos',
+                'Request a credit plan',
+                'Solicitar proposta de créditos',
+              )}{' '}
+              ↓
+            </a>
+          </div>
+        </section>
         <section className="arrival-card" id="integracion" style={{ scrollMarginTop: 98 }}>
           <h2>
             {t(
