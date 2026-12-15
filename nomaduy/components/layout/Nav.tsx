@@ -1,6 +1,5 @@
 'use client'
 
-import { linkTarget } from '@/lib/link-target'
 import { useState, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { usePathname } from 'next/navigation'
@@ -87,7 +86,6 @@ function Navigation({ pathname }: { pathname: string }) {
               {l.key === 'mi_uruguay' && <NavSearch />}
             </li>
           ))}
-          <li><a href="https://asados.nomad.com.uy" {...linkTarget("https://asados.nomad.com.uy")}>Asados Random</a></li>
           <li><a href={localizeHref('/guias', locale)} className="nav-cta">{t('guias')}</a></li>
         </ul>
 
@@ -134,13 +132,6 @@ function Navigation({ pathname }: { pathname: string }) {
                     {l.key === 'mi_uruguay' && <NavSearch />}
                   </div>
                 ))}
-                <a
-                  href="https://asados.nomad.com.uy" {...linkTarget("https://asados.nomad.com.uy")}
-                  className="nav-drawer-link"
-                  onClick={() => setOpen(false)}
-                >
-                  Asados Random
-                </a>
               </div>
               <a href={localizeHref('/guias', locale)} className="nav-drawer-cta">
                 {t('guias')}
