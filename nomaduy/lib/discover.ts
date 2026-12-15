@@ -5,6 +5,7 @@ export type Listing = {
   description: string
   href?: string
   label?: string
+  socialLink?: { url: string; label: string }
   map?: string
 }
 
@@ -59,12 +60,12 @@ export const trips: Listing[] = [
 ]
 
 export const social: Listing[] = [
-  {title:'Vinito y Amigos',region:'Montevideo y Maldonado',kind:'Comidas y encuentros',description:'Encuentros para conocer gente en Montevideo y Punta del Este. Consultá las fechas y cómo reservar si vas solo.',href:'https://www.vinitoyamigos.com/uy',label:'Ver encuentros'},
+  {title:'Vinito y Amigos',socialLink:{url:'https://www.instagram.com/vinitoyamigoss/',label:'Instagram · @vinitoyamigoss'},region:'Montevideo y Maldonado',kind:'Comidas y encuentros',description:'Encuentros para conocer gente en Montevideo y Punta del Este. Consultá las fechas y cómo reservar si vas solo.',href:'https://www.vinitoyamigos.com/uy',label:'Ver encuentros'},
   {title:'Portal Bosque',region:'Maldonado',kind:'Arte, cerámica y música',description:'Club familiar en La Barra, zona de Punta del Este. Combina naturaleza con talleres y actividades; consultá edades, agenda y acceso.',href:'https://www.portalbosque.com/propuestas',label:'Ver propuestas',map:'Portal Bosque, La Barra, Maldonado'},
   {title:'Escaramuza',region:'Montevideo',kind:'Lectura y talleres',description:'Clubes de lectura y talleres de escritura, dibujo e idiomas en una librería con café. Consultá las inscripciones.',href:'https://escaramuza.com.uy/talleres',label:'Ver talleres y clubes'},
   {title:'Jugones Uruguay',region:'Todo Uruguay',kind:'Juegos de mesa',description:'Agenda para sumarte a mesas y encuentros, con opciones en Montevideo y actividades anunciadas en el interior.',href:'https://jugones.uy/eventos/',label:'Ver agenda de juegos'},
   {title:'Asados Random',region:'Uruguay',kind:'Comidas y encuentros',description:'Anotate para conocer gente alrededor de un asado. El sitio explica cómo se arman los grupos.',href:'https://asados.nomad.com.uy/',label:'Ver cómo sumarte'},
-  {title:'Peepl',region:'Montevideo',kind:'Comidas y encuentros',description:'Experiencias en grupo y planes para sumarte aunque no conozcas a nadie.',href:'https://peepl.me/',label:'Ver próximos planes'},
+  {title:'Peepl',socialLink:{url:'https://apps.apple.com/uy/app/peepl/id6771149178',label:'App Store · iPhone'},region:'Montevideo',kind:'Comidas y encuentros',description:'Experiencias en grupo y planes para sumarte aunque no conozcas a nadie.',href:'https://peepl.me/montevideo',label:'Ver próximos planes'},
   {title:'Timeleft',region:'Montevideo',kind:'Comidas y encuentros',description:'Cenas organizadas para conocer a otras personas. La plataforma muestra las opciones disponibles por ciudad.',href:'https://timeleft.com/es/',label:'Ver disponibilidad'},
   {title:'Montevideo Social and Language Exchange',region:'Montevideo',kind:'Idiomas',description:'Para practicar conversación y conocer gente de otros países. Consultá próximas fechas y condiciones en la agenda del organizador.',href:'https://www.eventbrite.com/e/montevideo-social-and-language-exchange-make-new-friends-tickets-1989651417951',label:'Ver encuentros'},
   {title:'La Herradura y otras escuelas de español',region:'Maldonado y Montevideo',kind:'Idiomas',description:'El directorio de Live in Uruguay incluye clases de español para extranjeros y opciones grupales en Punta del Este y Montevideo.',href:'https://www.liveinuruguay.uy/es/learn-spanish',label:'Ver escuelas de español'},

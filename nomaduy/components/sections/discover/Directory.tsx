@@ -57,6 +57,7 @@ export default function Directory({ items, filter = false, map = false }: {
             {item.href && <SaveButton item={{ href: item.href, title: t(item.title), kind: t(item.kind) }} />}
             <div className="discovery-actions">
               {item.href && <a href={item.href} {...linkTarget(item.href)}>{t(item.label ?? 'Conocer el lugar')} <span aria-hidden="true">↗</span></a>}
+              {item.socialLink && <a href={item.socialLink.url} {...linkTarget(item.socialLink.url)}>{item.socialLink.label} <span aria-hidden="true">↗</span></a>}
               {item.map && (map ? <>
                 <button type="button" onClick={() => setSelected(item.map!)} aria-pressed={point?.map === item.map}>{t("Ver en el mapa")}</button>
                 <a href={mapUrl(item.map)} {...linkTarget(mapUrl(item.map))}>{t("Cómo llegar")} <span aria-hidden="true">↗</span></a>
