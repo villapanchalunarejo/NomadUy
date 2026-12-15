@@ -55,3 +55,13 @@
 .car-prices th:first-child { text-align:left; overflow-wrap:anywhere; }
 .car-prices small { display:block; font-weight:400; color:var(--ink-60); }
 @media(max-width:560px){.services-shortcuts {grid-template-columns:minmax(0,1fr)}}
+
+#electricos {scroll-margin-top:96px}
+.ev-options, .ev-links {display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.ev-options button,.ev-links a {border:1px solid var(--blue);border-radius:10px;padding:10px 12px;text-decoration:none}
+.ev-options button[aria-pressed=true],.ev-links a:first-child {background:var(--blue);color:white}
+.ev-panel {background:var(--green-pale);padding:16px;border-radius:14px;margin:18px 0}
+.ev-panel h3 {margin-top:0}
+.ev-panel .car-prices {background:white}
+.ev-panel td {white-space:normal}
+@media(max-width:490px){.ev-panel{padding:10px}.ev-panel .car-prices{padding:8px}.ev-panel td,.ev-panel th{padding-inline:2px}}

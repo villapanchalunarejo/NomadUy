@@ -1,10 +1,11 @@
+import Electric from './Electric'
 import NomadContact from '@/components/NomadContact'
 import { localizeHref } from '@/lib/locale'
 import { linkTarget } from '@/lib/link-target'
 import CarBudget from './CarBudget'
 
 export const topics = [
- ['comprar-auto','Comprar y mantener un auto','Buying and running a car','Comprar e manter um carro'],
+ ['comprar-auto','Autos a nafta y eléctricos','Petrol and electric cars','Carros a gasolina e elétricos'],
  ['mascotas','Hoteles y servicios para mascotas','Pet boarding and care','Hospedagem e serviços para pets'],
  ['alimentacion','Sin gluten y alimentación especial','Gluten-free and specialty foods','Sem glúten e alimentação especial'],
 ]
@@ -59,9 +60,10 @@ export default function Daily({locale,i}:{locale:string;i:number}){
  <p>{t('Al comprar, pedí el precio final con empadronamiento y chapas o, si es usado, sumá transferencia, escribano y revisión mecánica. Antes de señar, consultá deudas y multas con matrícula y padrón en','Ask for registration and plates in the new car quote. For a used car, budget for transfer, notary and inspection. Before paying a deposit, check outstanding tax and fines with the plate and vehicle registration number at','Peça o valor final com registro e placas. Para usados, inclua transferência, tabelião e revisão mecânica. Antes do sinal, consulte débitos e multas com a placa e o número de registro no')} {link('SUCIVE','https://www.sucive.gub.uy/')}.</p>
  <p>{t('La patente es anual. En 2026, la tasa general de categoría A para autos a combustión es 5% del valor de mercado sin IVA al empadronar un 0 km y 4,5% del valor de mercado para usados. El aforo puede diferir del precio de compra. Los eléctricos tienen otras tasas.','Annual tax for category A combustion cars in 2026 generally uses 5% of market value before VAT at first registration and 4.5% of assessed market value for used cars. This can differ from the purchase price. EV rates differ.','Em 2026, o imposto anual de carros a combustão da categoria A é, em geral, 5% do valor de mercado sem IVA no primeiro registro e 4,5% do valor de mercado para usados. A avaliação pode diferir do preço pago. Elétricos têm outras taxas.')} {link('Congreso de Intendentes','https://www.gub.uy/congreso-intendentes/comunicacion/noticias/congreso-intendentes-aprueba-unanimidad-valor-patente-rodados-para-ano-2026')}</p>
  <p>{t('El seguro obligatorio (SOA) cubre daños personales a terceros. Cotizá aparte daños materiales, robo y cobertura propia. Si tu póliza incluye SOA, contalo una sola vez.','Compulsory SOA insurance covers third-party bodily injury. Ask separately about property damage, theft and own damage. Count SOA only once if included.','O seguro obrigatório SOA cobre danos pessoais a terceiros. Consulte danos materiais, roubo e danos próprios. Se a apólice incluir SOA, conte uma vez só.')} {link('BCU','https://usuariofinanciero.bcu.gub.uy/seguros/tipos-de-seguros/')}</p>
+ <Electric i={i}/>
  <CarBudget i={i}/>
  <p>{t('Incluí cubiertas y service en mantenimiento. Quedan fuera la compra, la financiación y la pérdida de valor.','Include tyres and servicing in maintenance. Purchase, financing and depreciation are excluded.','Inclua pneus e revisões na manutenção. Compra, financiamento e depreciação ficam de fora.')} {link('Súper 95 · URSEA','https://www.gub.uy/unidad-reguladora-servicios-energia-agua/comunicacion/noticias/ursea-determino-valor-del-pmit-poder-ejecutivo-actualizo-pvp-1')}</p>
- <details className="car-prices"><summary>{t('Compará 20 modelos nuevos y usados en USD','Compare 20 new and used models in USD','Compare 20 modelos novos e usados em USD')}</summary>
+ <details className="car-prices"><summary>{t('Otros 20 modelos · nuevos y usados en USD','20 more models · new and used in USD','Outros 20 modelos · novos e usados em USD')}</summary>
  <p>{t('0 km según versión al 12/12/2026. Usados según tasación de venta entre particulares al 22/11/2026, con 15.000 km por año. El usado corresponde al modelo en general y puede variar de versión o generación. Confirmá precio y disponibilidad.','New prices by trim on 12 Dec 2026. Used private sale estimates on 22 Nov 2026 assume 15,000 km per year. Used estimates cover the model and may differ in trim or generation. Check prices and availability.','Preços novos por versão em 12/12/2026. Usados estimados para venda particular em 22/11/2026, com 15.000 km por ano. Os usados são por modelo e podem variar em versão ou geração. Confirme preço e disponibilidade.')}</p>
  <table><thead><tr><th scope="col">{t('Modelo','Model','Modelo')}</th><th scope="col">0 km</th><th scope="col">{t('Usado','Used','Usado')}</th></tr></thead>
  <tbody>{cars.map(([model,trim,price,year,used])=><tr key={model}><th scope="row">{model}<small>{trim} · 0 km</small></th><td>{usd(price)}</td><td>{usd(used)}<small>{year}</small></td></tr>)}</tbody></table></details>

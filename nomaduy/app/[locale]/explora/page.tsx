@@ -125,7 +125,10 @@ export default async function ExplorePage({ params }: Props) {
                   <h2>{copy.transport}</h2>
                   <p><a href={localizeHref('/servicios#autos', locale)}>{copy.rent} →</a></p>
                   <ul lang={locale}>
-                    {transport.map(item => (
+                    <li><a href={localizeHref('/servicios#electricos',locale)}>UTE Mueve · {locale==='en'?'EV charging map':locale==='pt'?'Mapa de carregadores':'Mapa de cargadores'} →</a>
+                        <p><a href="https://apps.apple.com/uy/app/ute-mueve/id1463591379" target="_blank" rel="noopener noreferrer">iPhone ↗</a> · <a href="https://play.google.com/store/apps/details?id=movilidad.ute.com.ute_movilidad_app" target="_blank" rel="noopener noreferrer">Android ↗</a></p>
+                      </li>
+                      {transport.map(item => (
                       <li key={item.title}>
                         <a href={item.href} {...linkTarget(item.href)}>{item.title} <span aria-hidden="true">↗</span></a>
                         <p>{discoveryCopy(item.description, locale)}</p>
