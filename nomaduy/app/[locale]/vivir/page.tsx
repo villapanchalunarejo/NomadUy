@@ -1,3 +1,4 @@
+import { topics } from '@/components/sections/servicios/Daily'
 import { localizeHref } from '@/lib/locale'
 import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
@@ -7,7 +8,6 @@ import { StayContent } from '@/components/sections/discover/Content'
 import Nav from '@/components/layout/Nav'
 import PageSubtitle from '@/components/ui/PageSubtitle'
 import Footer from '@/components/layout/Footer'
-import CommunityBanner from '@/components/sections/home/CommunityBanner'
 import PlaceMatcher from '@/components/sections/vivir/PlaceMatcher'
 import PdfBanner from '@/components/sections/home/PdfBanner'
 import { allPlaces } from '@/lib/regional-places'
@@ -59,6 +59,9 @@ export default async function VivirPage({
       <div className="main-wrap discovery-actions" style={{paddingBlock: 20}}>
         <a href={localizeHref('/comparar-paises',locale)}>{locale==='en'?'Compare Uruguay with 15 other countries':locale==='pt'?'Compare o Uruguai com outros 15 países':'Compará Uruguay con otros 15 países'} →</a>
       </div>
+      <nav className="main-wrap services-shortcuts" aria-label={locale==='en'?'Daily life':locale==='pt'?'Dia a dia':'Vida cotidiana'}>
+        {topics.map(row=><a key={row[0]} href={localizeHref('/servicios#'+row[0],locale)}>{row[locale==='en'?2:locale==='pt'?3:1]} →</a>)}
+      </nav>
       <Suspense>
         <PlaceMatcher places={places} />
       </Suspense>

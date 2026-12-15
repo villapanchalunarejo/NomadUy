@@ -1,3 +1,5 @@
+import Daily, { topics } from '@/components/sections/servicios/Daily'
+import { Fragment } from 'react'
 import NomadContact from '@/components/NomadContact'
 import UruguayXXI from '@/components/UruguayXXI'
 import Softlanding from '@/components/sections/servicios/Softlanding'
@@ -16,7 +18,7 @@ import { pageSeo } from '@/lib/seo'
 const copy = [
   [
     "Servicios y softlanding en Uruguay",
-    "Softlanding empresarial, residencias, relocación, empleo y servicios del día a día para instalarte en Uruguay.",
+    "Softlanding empresarial, residencias, relocación, empleo autos, mascotas y alimentación especial para instalarte en Uruguay.",
     "Lavanderías cerca tuyo",
     "Buscar en el mapa por ciudad y tipo de servicio. Consultá el horario y el contacto en la ficha del comercio.",
     "Autoservicio",
@@ -30,7 +32,7 @@ const copy = [
   ],
   [
     "Services and soft landing in Uruguay",
-    "Business soft landing, residency support, relocation, employment and everyday services for settling in Uruguay.",
+    "Business soft landing, residency support, relocation, employment, cars, pet care and specialty foods for settling in Uruguay.",
     "Find a laundry near you",
     "Search the map by city and service type. Check opening hours and contact details in the business listing.",
     "Self-service",
@@ -44,7 +46,7 @@ const copy = [
   ],
   [
     "Serviços e soft landing no Uruguai",
-    "Soft landing empresarial, apoio com residência, relocação, emprego e serviços do dia a dia para se instalar no Uruguai.",
+    "Soft landing empresarial, apoio com residência, relocação, emprego, carros, pets e alimentação especial para se instalar no Uruguai.",
     "Lavanderias perto de você",
     "Busque no mapa por cidade e tipo de serviço. Confira os horários e o contato na ficha da empresa.",
     "Autosserviço",
@@ -97,6 +99,7 @@ export default async function ServicesPage({ params }: Props) {
         </a>
         <a href="#softlanding">{softlandingCopy.arrival[index]} ↓</a>
         {groups.map(([id, heading]) => <a key={id} href={'#' + id}>{heading[index]} <span aria-hidden="true">↓</span></a>)}
+        {topics.map(row=><a key={row[0]} href={'#'+row[0]}>{row[index+1]} ↓</a>)}
       </nav>
       <NomadContact locale={locale} topic={softlandingCopy.title[index]} featured />
       <Softlanding locale={locale} />
@@ -107,7 +110,7 @@ export default async function ServicesPage({ params }: Props) {
         <NomadContact locale={locale} topic={ruralTourism.title[index]} />
       </section>
       {groups.map(([id, heading, description, links], groupIndex) => (
-        <section className="arrival-card" id={id} key={id}>
+        <Fragment key={id}><section className="arrival-card" id={id}>
           <h2>{heading[index]}</h2><p>{description[index]}</p>
           <ul><li><a href={localizeHref('/ayuda-personalizada',locale)}>NomadUY · {['Ayuda personalizada','Personal support','Ajuda personalizada'][index]}</a></li>{links.map(([name, destination], linkIndex) => {
             const href = destination.startsWith('/') ? localizeHref(destination, locale) : destination
@@ -134,6 +137,7 @@ export default async function ServicesPage({ params }: Props) {
           </>}
           <NomadContact locale={locale} topic={heading[index]} />
         </section>
+        {id==='autos' && <Daily locale={locale} i={index}/>}</Fragment>
       ))}
       <p><a href={localizeHref('/comunidad#recomendar', locale)}>{recommend} →</a></p>
     </main>

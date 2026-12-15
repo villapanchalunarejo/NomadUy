@@ -39,3 +39,19 @@
 .intent-contents ol { padding-inline-start: 1.3rem; display: grid; gap: 8px; }
 .intent-contents a { font-weight: 500; }
 .intent-summary .arrival-checked { margin-top: 16px; line-height: 1.7; }
+
+.car-budget, .car-prices { background:var(--surface); padding:clamp(12px,2vw,22px); border-radius:14px; margin-block:16px; }
+.car-budget h3 { margin:0 0 10px; }
+.budget-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:14px; }
+.budget-fields label { display:flex; flex-direction:column; justify-content:space-between; gap:5px; font-size:.9rem; font-weight:600; }
+.budget-fields input { width:100%; padding:10px; border:1px solid var(--ink-30); border-radius:8px; font-size:1rem; color:var(--ink); }
+.car-budget output { display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; padding:14px; border-radius:10px; color:white; background:var(--blue); margin-block:16px 8px; overflow-wrap:anywhere; }
+.car-budget output b { font-size:1.25rem; }
+.car-budget button,.car-prices summary { color:var(--blue); font:inherit; font-weight:650; cursor:pointer; }
+.car-budget button { background:none; border:0; text-decoration:underline; padding:8px 0; }
+.car-prices[open] summary { margin-bottom:12px; }
+.car-prices table { width:100%; border-collapse:collapse; font-size:clamp(.8rem,2vw,1rem); font-variant-numeric:tabular-nums; }
+.car-prices th,.car-prices td { text-align:right; padding:9px 4px; border-bottom:1px solid #cbd7e6; }
+.car-prices th:first-child { text-align:left; overflow-wrap:anywhere; }
+.car-prices small { display:block; font-weight:400; color:var(--ink-60); }
+@media(max-width:560px){.services-shortcuts {grid-template-columns:minmax(0,1fr)}}
