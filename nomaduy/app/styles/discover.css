@@ -58,3 +58,14 @@
 .explore-extra h2 { font-size: 1.12rem; margin: 14px 0 4px; }
 .explore-entry .explore-extra ul { padding: 0; }
 .explore-extra li p { color: var(--ink-60); font-size: .88rem; line-height: 1.45; padding-bottom: 10px; }
+
+.business-guide,.region-list {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;line-height:1.6;margin-bottom:20px}
+.business-guide .service-body,.region-list .service-body {padding-top:14px}
+.business-links {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin:12px 0 20px}
+.business-links a {display:block;background:var(--surface);border-radius:10px;padding:12px 14px;color:var(--blue);font-weight:600;overflow-wrap:anywhere}
+.business-links a:hover {background:var(--blue-pale);text-decoration:underline}
+.region-list small {display:block;font-weight:400;color:var(--ink-60);line-height:1.5;font-size:.91rem;margin-top:4px}
+.region-list summary {font-size:1.16rem}
+.business-guide .discovery-card h4 {font:700 1.24rem/1.2 var(--font-newsreader),serif}
+.business-guide .discovery-card p {margin:0}
+.business-guide .discovery-card a {font-size:.86rem;overflow-wrap:anywhere}

@@ -1,4 +1,5 @@
 'use client'
+import BusinessGuide from './BusinessGuide'
 import { relocationLinks } from '@/lib/relocation-links'
 import NomadContact from '@/components/NomadContact'
 
@@ -196,8 +197,9 @@ export function WorkContent({ locale }: { locale: string }) {
         <NomadContact locale={locale} topic={t("Coworks en Uruguay")} />
         <RecommendLink locale={locale} text="Recomendá un cowork" />
       </Section>
-      <Section id="emprender" title="Dónde pedir ayuda para emprender" intro="Si estás empezando, buscá un Centro Pyme. Si ya estás validando un proyecto innovador, compará incubadoras y llamados.">
-        <NomadContact locale={locale} topic={t("Dónde pedir ayuda para emprender")} />
+      <Section id="emprender" title={locale==='en'?'Starting a business in Uruguay':locale==='pt'?'Empreender no Uruguai':'Emprender en Uruguay'}>
+        <BusinessGuide locale={locale}/>
+        <h3 className="discovery-subtitle">{locale==='en'?'Local support directory':locale==='pt'?'Diretório de apoio':'Directorio de apoyo a emprendedores'}</h3>
         <Directory items={founders} filter />
       </Section>
     </>

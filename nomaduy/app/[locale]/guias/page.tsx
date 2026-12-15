@@ -1,4 +1,3 @@
-import MovingGrid from '@/components/MovingGrid'
 import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
@@ -9,18 +8,18 @@ import PdfBanner from '@/components/sections/home/PdfBanner'
 import Footer from '@/components/layout/Footer'
 
 const searchCopy = {
-  "es": [
-    "Guías prácticas para vivir en Uruguay",
-    "Consultá las guías de llegada, residencia, alquiler, transporte, salud y cultura uruguaya."
+  es: [
+    'Guías prácticas para vivir en Uruguay',
+    'Consultá las guías de llegada, residencia, alquiler, transporte, salud y cultura uruguaya.',
   ],
-  "en": [
-    "Practical guides to living in Uruguay",
-    "Browse guides to arrival, residency, renting, transport, healthcare and Uruguayan culture."
+  en: [
+    'Practical guides to living in Uruguay',
+    'Browse guides to arrival, residency, renting, transport, healthcare and Uruguayan culture.',
   ],
-  "pt": [
-    "Guias práticos para morar no Uruguai",
-    "Consulte guias de chegada, residência, aluguel, transporte, saúde e cultura uruguaia."
-  ]
+  pt: [
+    'Guias práticos para morar no Uruguai',
+    'Consulte guias de chegada, residência, aluguel, transporte, saúde e cultura uruguaia.',
+  ],
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -29,11 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageSeo('/guias', locale, title, description)
 }
 
-export default async function GuiasPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function GuiasPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
@@ -41,9 +36,8 @@ export default async function GuiasPage({
     <>
       <Nav />
       <GuiasHeader />
-      <div className="main-wrap"><MovingGrid locale={locale}/></div>
       <GuiasGrid locale={locale} />
-      <UruguayXXI locale={locale} topics={["entry", "housing", "work", "health"]} />
+      <UruguayXXI locale={locale} topics={['entry', 'housing', 'work', 'health']} />
       <PdfBanner />
       <Footer />
     </>

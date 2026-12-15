@@ -77,3 +77,27 @@
 .corp-actions {display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .corp-actions a:first-child {padding:14px 18px;border-radius:10px;background:var(--blue);color:white}
 @media(max-width:800px){.corp-steps{grid-template-columns:1fr}.company-link,.arrival-wrap a.company-link{flex-direction:column;align-items:flex-start;gap:10px}}
+
+.service-menu,.service-entry {scroll-margin-top:94px}
+.service-menu {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.service-menu a,.service-jump {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;border-radius:12px;border:1px solid #d5e2ee;background:var(--surface)}
+.service-menu a:hover,.service-jump:hover {background:var(--blue-pale)}
+.service-tools,.service-group header {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.service-group {min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-block:8px}
+.service-group header {margin-bottom:6px}
+.service-group h2 {font:600 clamp(1.45rem,3vw,2rem)/1.15 var(--font-newsreader),serif;margin:0}
+.service-group header a {font-size:.85rem}
+.service-entry {min-width:0;background:white;border:1px solid #dce5ef;border-radius:12px}
+.service-entry>summary {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;cursor:pointer;list-style:none;font-weight:600;color:var(--ink)}
+.service-entry>summary::-webkit-details-marker {display:none}
+.service-entry>summary::after {content:'+';font:500 1.35rem/1 var(--font-inter),sans-serif;color:var(--blue)}
+.service-entry[open]>summary::after {content:'−'}
+.service-entry[open] {border-color:var(--ink-30)}
+.service-entry[open]>summary,.service-entry>summary:hover {background:var(--surface);border-radius:11px}
+.service-body {padding:clamp(14px,3vw,24px);line-height:1.6;overflow-wrap:anywhere}
+.service-body ul {padding-inline-start:1.25rem}
+.service-body li a {display:inline-block;padding-block:6px}
+.service-body p {margin-bottom:12px}
+.service-body .softlanding-services {display:block;margin:0}
+.service-body .softlanding-section {padding:0}
+@media(max-width:720px){.service-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.service-menu a {font-size:.9rem;padding:12px;gap:4px}.service-tools{font-size:.88rem}.service-group header{gap:6px}.services-page:has(.service-menu){grid-template-columns:minmax(0,1fr);padding-top:22px}}

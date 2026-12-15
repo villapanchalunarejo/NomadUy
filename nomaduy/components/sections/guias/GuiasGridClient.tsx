@@ -7,9 +7,18 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
-  AirplaneTakeoff, Scales, MapPin, Bus, FirstAid,
-  Bank, Laptop, UsersThree, ChatTeardropText,
-  House, Heart, MapTrifold,
+  AirplaneTakeoff,
+  Scales,
+  MapPin,
+  Bus,
+  FirstAid,
+  Bank,
+  Laptop,
+  UsersThree,
+  ChatTeardropText,
+  House,
+  Heart,
+  MapTrifold,
 } from '@phosphor-icons/react'
 import type { Icon } from '@phosphor-icons/react'
 import { createClient } from 'next-sanity'
@@ -18,75 +27,86 @@ import { useTranslations, useLocale } from 'next-intl'
 import { localizeHref } from '@/lib/locale'
 import type { GuideCard, GuideIcon } from '@/types'
 
-const _client = createClient({ projectId: 'ohjste83', dataset: 'production', apiVersion: '2024-01-01', useCdn: true })
+const _client = createClient({
+  projectId: 'ohjste83',
+  dataset: 'production',
+  apiVersion: '2024-01-01',
+  useCdn: true,
+})
 const _builder = createImageUrlBuilder(_client)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const urlFor = (source: any) => _builder.image(source)
 
 const iconMap: Record<GuideIcon, Icon> = {
-  airplane:     AirplaneTakeoff,
-  scales:       Scales,
-  mapPin:       MapPin,
-  bus:          Bus,
-  firstAid:     FirstAid,
-  bank:         Bank,
-  laptop:       Laptop,
-  usersThree:   UsersThree,
+  airplane: AirplaneTakeoff,
+  scales: Scales,
+  mapPin: MapPin,
+  bus: Bus,
+  firstAid: FirstAid,
+  bank: Bank,
+  laptop: Laptop,
+  usersThree: UsersThree,
   chatTeardrop: ChatTeardropText,
-  house:        House,
-  heart:        Heart,
-  map:          MapTrifold,
+  house: House,
+  heart: Heart,
+  map: MapTrifold,
 }
 
 const categoryGradients: Record<string, string> = {
-  llegada:  '#1B4F8A',
-  legal:    '#2E7D52',
+  llegada: '#1B4F8A',
+  legal: '#2E7D52',
   vivienda: '#D4922A',
-  trabajo:  '#1B4F8A',
-  moverse:  '#2E7D52',
-  salud:    '#c0392b',
-  familia:  '#8e44ad',
+  trabajo: '#1B4F8A',
+  moverse: '#2E7D52',
+  salud: '#c0392b',
+  familia: '#8e44ad',
   finanzas: '#16a085',
-  idioma:   '#D4922A',
+  idioma: '#D4922A',
 }
 
-export default function GuiasGridClient({ guides }: { guides: GuideCard[] }) {
+type Tile = Omit<GuideCard, 'readTime' | 'featured' | 'persona' | 'order'> & { href?: string }
+
+export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
   const t = useTranslations('guias')
   const locale = useLocale()
   const categories = Array.from(new Set(guides.map((g) => g.category).filter(Boolean))) as string[]
   const [active, setActive] = useState<string | null>(null)
 
   const categoryLabels: Record<string, string> = {
-    llegada:  t('cat_llegada'),
-    legal:    t('cat_legal'),
+    llegada: t('cat_llegada'),
+    legal: t('cat_legal'),
     vivienda: t('cat_vivienda'),
-    trabajo:  t('cat_trabajo'),
-    moverse:  t('cat_moverse'),
-    salud:    t('cat_salud'),
-    familia:  t('cat_familia'),
+    trabajo: t('cat_trabajo'),
+    moverse: t('cat_moverse'),
+    salud: t('cat_salud'),
+    familia: t('cat_familia'),
     finanzas: t('cat_finanzas'),
-    idioma:   t('cat_idioma'),
+    idioma: t('cat_idioma'),
   }
 
   const statusConfig = {
-    ready:    { label: t('status_ready'),    className: 'ready' },
+    ready: { label: t('status_ready'), className: 'ready' },
     progress: { label: t('status_progress'), className: 'progress' },
-    soon:     { label: t('status_soon'),     className: 'soon' },
+    soon: { label: t('status_soon'), className: 'soon' },
   }
 
   const filtered = active ? guides.filter((g) => g.category === active) : guides
 
   return (
-    <main className="main-wrap">
-
+    <main className="main-wrap" id="instalarse" style={{ scrollMarginTop: 76 }}>
       {/* Cat strip */}
       <div className="cat-strip-inline">
-        <button className={`cat-pill${active === null ? ' active' : ''}`} onClick={() => setActive(null)}>
+        <button
+          aria-pressed={active === null}
+          className={`cat-pill${active === null ? ' active' : ''}`}
+          onClick={() => setActive(null)}
+        >
           {t('all')}
         </button>
         {categories.map((cat) => (
           <button
             key={cat}
+            aria-pressed={active === cat}
             className={`cat-pill${active === cat ? ' active' : ''}`}
             onClick={() => setActive(cat)}
           >
@@ -95,18 +115,13 @@ export default function GuiasGridClient({ guides }: { guides: GuideCard[] }) {
         ))}
       </div>
 
-      {/* Masonry 3-col grid — split into 3 columns with deliberate offsets */}
-      <div className="gcard-masonry">
-        {[0, 1, 2].map((col) => (
-          <div key={col} className="gcard-col" style={{ marginTop: col === 1 ? 48 : col === 2 ? 24 : 0 }}>
-            {filtered.filter((_, i) => i % 3 === col).map((guide) => {
+      <div className="guide-cards">
+        {filtered.map((guide) => {
           const s = statusConfig[guide.status] ?? statusConfig.soon
           const GIcon = iconMap[guide.icon] ?? Laptop
           const bg = categoryGradients[guide.category ?? ''] ?? '#1B4F8A'
-          const href = guide.status === 'ready' ? `/guias/${guide.slug.current}` : null
-          const imgUrl = guide.coverImage
-            ? urlFor(guide.coverImage).width(600).height(400).url()
-            : null
+          const href = guide.status === 'ready' ? (guide.href ?? `/guias/${guide.slug.current}`) : null
+          const imgUrl = guide.coverImage ? urlFor(guide.coverImage).width(600).height(400).url() : null
 
           const inner = (
             <>
@@ -118,7 +133,7 @@ export default function GuiasGridClient({ guides }: { guides: GuideCard[] }) {
                       src={imgUrl}
                       alt={guide.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
                       style={{ objectFit: 'cover' }}
                     />
                     <div className="gcard-thumb-overlay" />
@@ -142,7 +157,11 @@ export default function GuiasGridClient({ guides }: { guides: GuideCard[] }) {
                 <h3>{guide.title}</h3>
                 {guide.tags && guide.tags.length > 0 && (
                   <div className="gcard-tags">
-                    {guide.tags.map((t) => <span key={t} className="gcard-tag">{discoveryCopy(t, locale)}</span>)}
+                    {guide.tags.map((t) => (
+                      <span key={t} className="gcard-tag">
+                        {discoveryCopy(t, locale)}
+                      </span>
+                    ))}
                   </div>
                 )}
                 <p>{guide.summary}</p>
@@ -151,17 +170,28 @@ export default function GuiasGridClient({ guides }: { guides: GuideCard[] }) {
             </>
           )
 
-          return href
-              ? <div key={guide._id}><Link href={localizeHref(href, locale)} className="gcard">{inner}</Link><SaveButton item={{ href, title: guide.title, kind: guide.category }} /></div>
-              : <div key={guide._id} className="gcard gcard-soon">{inner}</div>
-          })}
-          </div>
-        ))}
+          return href ? (
+            <div key={guide._id}>
+              <Link href={localizeHref(href, locale)} className="gcard">
+                {inner}
+              </Link>
+              <SaveButton item={{ href, title: guide.title, kind: guide.category }} />
+            </div>
+          ) : (
+            <div key={guide._id} className="gcard gcard-soon">
+              {inner}
+            </div>
+          )
+        })}
       </div>
 
       <div className="help-strip">
-        <p><strong>{t('help_title')}</strong> {t('help_desc')}</p>
-        <Link href={localizeHref('/comunidad', locale)} className="help-link">{t('help_cta')}</Link>
+        <p>
+          <strong>{t('help_title')}</strong> {t('help_desc')}
+        </p>
+        <Link href={localizeHref('/comunidad', locale)} className="help-link">
+          {t('help_cta')}
+        </Link>
       </div>
     </main>
   )
