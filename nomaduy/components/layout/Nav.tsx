@@ -17,6 +17,7 @@ const linkHrefs = [
   { href: '/conocer-uruguay', key: 'conocer' },
   { href: '/comunidad', key: 'comunidad' },
   { href: '/servicios', key: 'servicios' },
+  { href: '/corporaciones', key: 'corporaciones' },
 ] as const
 
 function buildLocalePath(fullPath: string, targetLocale: string): string {

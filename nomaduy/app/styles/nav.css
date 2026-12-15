@@ -216,3 +216,8 @@
   .site-nav .nav-links { display: none; }
   .site-nav .nav-hamburger { display: flex; }
 }
+
+@media (min-width: 1451px) and (max-width: 1750px) {
+  .site-nav { padding-inline: 2vw; }
+  .nav-links a:not(.nav-cta) { padding-inline: clamp(6px, calc(3vw - 38px), 14px); }
+}
