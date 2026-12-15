@@ -1,3 +1,4 @@
+import { enqueue, intakeId } from '@/lib/intake'
 import { createHash } from 'node:crypto'
 import { options } from '@/lib/personal-help'
 import { resend } from '@/lib/resend'
@@ -63,7 +64,8 @@ export async function POST(req: Request) {
     ['services', 'reasons', 'duration', 'household', 'timing', 'language', 'channel'] as const
   ).map(choices)
   if (![services, reasons, duration, household, timing, language, channel].every(Boolean)) return reply(400)
-  if (!process.env.RESEND_API_KEY) return reply(503)
+  if (!process.env.RESEND_API_KEY || !process.env.NOMAD_INTAKE_SYNC_KEY || !process.env.SANITY_API_TOKEN)
+    return reply(503)
   if (!allow(req)) return reply(429)
   const text = [
     'Nueva consulta de ayuda personalizada',
@@ -88,14 +90,33 @@ export async function POST(req: Request) {
     'Autorizó a NomadUY a contactarle para responder esta consulta.',
   ].join('\n')
   try {
-    const { data, error } = await resend.emails.send({
-      from: 'NomadUY <bienvenida@nomad.com.uy>',
-      to: 'info@nomad.com.uy',
-      replyTo: email,
-      subject: 'NomadUY · Ayuda personalizada · ' + services.split(' · ')[0],
-      text,
-    })
-    return reply(error || !data?.id ? 503 : 201)
+    const id = intakeId(text)
+    const [stored, mail] = await Promise.allSettled([
+      enqueue(id, { name, email, phone, country, services, text }),
+      resend.emails.send(
+        {
+          from: 'NomadUY <bienvenida@nomad.com.uy>',
+          to: 'info@nomad.com.uy',
+          replyTo: email,
+          subject: 'NomadUY · Ayuda personalizada · ' + services.split(' · ')[0],
+          text,
+        },
+        { idempotencyKey: 'nomad-inquiry-' + id },
+      ),
+    ])
+    if (
+      stored.status === 'rejected' ||
+      mail.status === 'rejected' ||
+      mail.value.error ||
+      !mail.value.data?.id
+    ) {
+      console.error('NomadUY intake', {
+        stored: stored.status,
+        mail: mail.status === 'fulfilled' && !!mail.value.data?.id,
+      })
+      return reply(503)
+    }
+    return reply(201)
   } catch {
     return reply(503)
   }

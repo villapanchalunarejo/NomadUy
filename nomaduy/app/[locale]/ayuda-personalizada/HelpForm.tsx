@@ -202,9 +202,9 @@ export default function HelpForm({ i }: { i: number }) {
       </label>
       <p>
         {t(
-          'El formulario llega a info@nomad.com.uy. Enviarlo no implica contratar un servicio.',
-          'This form goes to info@nomad.com.uy. Sending it does not commit you to a purchase.',
-          'O formulário chega a info@nomad.com.uy. O envio não implica contratação.',
+          'Tu consulta se guarda en el registro privado de clientes de NomadUY y llega a info@nomad.com.uy. Enviarlo no implica contratar un servicio.',
+          'Your request is saved in NomadUY’s private client records and emailed to info@nomad.com.uy. Sending it does not commit you to a purchase.',
+          'Sua consulta é registrada no cadastro privado de clientes do NomadUY e enviada para info@nomad.com.uy. O envio não implica contratação.',
         )}
       </p>
       <button type="submit" disabled={state === 1}>

@@ -20,23 +20,22 @@ export function categoriesFor(locale: string) {
  return [
  {id:'residencias', title:t('Residencias y visas', 'Residency and visas', 'Residência e vistos'), description:t('Asistencia con documentación, traducciones y seguimiento de trámites. La residencia legal y la fiscal son procesos distintos: definí qué necesitás antes de contratar.', 'Help with documents, translations and application follow-up. Legal residency and tax residency are different processes: clarify what you need before hiring support.', 'Apoio com documentos, traduções e acompanhamento de processos. Residência legal e residência fiscal são processos diferentes: defina sua necessidade antes de contratar.'), links:[
   {title:t('Guía de visas y residencia','Visas and residency guide','Guia de vistos e residência'),href:'/guias/legal-visas'},
-  {title:'Uruguay Relocation',href:'https://www.uruguayrelocation.uy/'},
   {title:t('Residencia legal · trámite oficial', 'Legal residency · official process', 'Residência legal · procedimento oficial'),href:'https://www.gub.uy/tramites/residencia-legal-permanente'},
   {title:t('Residencia fiscal · DGI', 'Tax residency · DGI', 'Residência fiscal · DGI'),href:'https://www.gub.uy/direccion-general-impositiva/tematica/residencia-fiscal'},
+  {title:'Uruguay Relocation',href:'https://www.uruguayrelocation.uy/'},
  ]},
  {id:'relocacion',title:t('Relocación: vivienda, colegios y familia', 'Relocation: housing, schools and family', 'Relocação: moradia, escolas e família'),description:t('Orientación de barrios, búsqueda de vivienda temporal o permanente, colegios, salud y mudanza. Consultá cobertura en tu ciudad, cupos escolares y qué incluye el acompañamiento.', 'Neighbourhood orientation, temporary or permanent housing, schools, healthcare and moving support. Ask about coverage in your city, school places and what is included.', 'Orientação sobre bairros, moradia temporária ou permanente, escolas, saúde e mudança. Consulte a cobertura na sua cidade, vagas escolares e o que está incluído.'),links:[
-  {title:'Uruguay Relocation',href:'https://www.uruguayrelocation.uy/relocations.html'},
   {title:'RP Relocation',href:'https://www.rp-relocation.uy/servicios.html'},
-  {title:t('Guru’Guay · Consultas privadas para mudarte a Uruguay','Guru’Guay · Private consultations on moving to Uruguay','Guru’Guay · Consultas sobre mudança para o Uruguai (ES)'),href:urls.guruConsult},
-  {title:t('Sierra Atlántica · Relocalización individual y familiar','Sierra Atlántica · Individual and family relocation','Sierra Atlántica · Realocação individual e familiar (ES)'),href:urls.sierra},
-  {title:t('Sierra Atlántica en Uruguay XXI','Sierra Atlántica on Uruguay XXI (ES)','Sierra Atlántica no Uruguay XXI (ES)'),href:'https://www.uruguayxxi.gub.uy/es/directorio-servicio/sierra-atlantica/'},
-
   {title:t('Haven · Barrios y colegios','Haven · Neighbourhoods and schools','Haven · Bairros e escolas'),href:'https://uruguayhaven.com/'},
   {title:t('LARM · Asistencia a expatriados','LARM · Expat assistance (ES)','LARM · Apoio a expatriados (ES)'),href:'https://www.uruguayxxi.gub.uy/es/directorio-servicio/larm/'},
   {title:t('Relocation to Uruguay | neo · Plan de mudanza','Relocation to Uruguay | neo · Moving plan (ES)','Relocation to Uruguay | neo · Plano de mudança (ES)'),href:'https://www.uruguayxxi.gub.uy/es/directorio-servicio/relocation-to-uruguay-neo/'},
   {title:t('Uruvan Transport · Mudanzas internacionales','Uruvan Transport · International moves (ES)','Uruvan Transport · Mudanças internacionais (ES)'),href:'https://www.uruguayxxi.gub.uy/es/directorio-servicio/uruvan-transport/'},
   {title:t('Vivienda e inmobiliarias', 'Housing and real estate agencies', 'Moradia e imobiliárias'),href:'/servicios#vivienda'},
   {title:t('Buscar colegio','Finding a school','Encontrar uma escola'),href:'/servicios#softlanding-colegios'},
+  {title:'Uruguay Relocation',href:'https://www.uruguayrelocation.uy/relocations.html'},
+  {title:t('Sierra Atlántica · Relocalización individual y familiar','Sierra Atlántica · Individual and family relocation','Sierra Atlántica · Realocação individual e familiar (ES)'),href:urls.sierra},
+  {title:t('Sierra Atlántica en Uruguay XXI','Sierra Atlántica on Uruguay XXI (ES)','Sierra Atlántica no Uruguay XXI (ES)'),href:'https://www.uruguayxxi.gub.uy/es/directorio-servicio/sierra-atlantica/'},
+  {title:t('Guru’Guay · Consultas privadas para mudarte a Uruguay','Guru’Guay · Private consultations on moving to Uruguay','Guru’Guay · Consultas sobre mudança para o Uruguai (ES)'),href:urls.guruConsult},
  ]},
  {id:'colegios',title:t('Buscar colegio','Finding a school','Encontrar uma escola'),description:t('Contanos en qué zona vas a vivir, el nivel educativo y los idiomas que buscás. Confirmá los cupos con cada centro.', 'Tell us your neighbourhood, the grade level and preferred languages. Check availability with each school.', 'Conte em qual bairro vai morar, a etapa escolar e os idiomas de preferência. Confirme as vagas com cada escola.'),links:[
   {title:t('Haven · Orientación y coordinación con colegios','Haven · School guidance and coordination','Haven · Orientação e contato com escolas'),href:'https://uruguayhaven.com/'},

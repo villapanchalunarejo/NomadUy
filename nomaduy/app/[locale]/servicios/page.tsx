@@ -109,7 +109,7 @@ export default async function ServicesPage({ params }: Props) {
       {groups.map(([id, heading, description, links], groupIndex) => (
         <section className="arrival-card" id={id} key={id}>
           <h2>{heading[index]}</h2><p>{description[index]}</p>
-          <ul>{links.map(([name, destination], linkIndex) => {
+          <ul><li><a href={localizeHref('/ayuda-personalizada',locale)}>NomadUY · {['Ayuda personalizada','Personal support','Ajuda personalizada'][index]}</a></li>{links.map(([name, destination], linkIndex) => {
             const href = destination.startsWith('/') ? localizeHref(destination, locale) : destination
             const label = labels[types[groupIndex][linkIndex]]
             return <li key={href}>

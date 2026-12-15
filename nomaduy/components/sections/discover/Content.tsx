@@ -82,19 +82,24 @@ export function TravelContent({ locale }: { locale: string }) {
       <Section id="apps-turismo" title="Herramientas para tu próxima salida">
         <div className="discovery-grid">
           <article className="discovery-card discovery-highlight">
+            <h3>NomadUY</h3>
+            <p>{['Elegí destinos y guardá lugares para armar tu recorrido por Uruguay.','Pick destinations and save places for your trip around Uruguay.','Escolha destinos e salve lugares para seu roteiro pelo Uruguai.'][i]}</p>
+            <div className="discovery-actions"><a href={localizeHref('/mi-uruguay',locale)}>{['Mi Uruguay','My Uruguay','Meu Uruguai'][i]}</a></div>
+          </article>
+          <article className="discovery-card discovery-highlight">
             <h3>Turisteando</h3>
             <p>{t("App uruguaya para explorar rutas temáticas, actividades e historias de cada destino.")}</p>
             <div className="discovery-actions">{tourism.map(([title, href]) => <a key={href} href={href} {...linkTarget(href)}>{t(title)} ↗</a>)}</div>
           </article>
           <article className="discovery-card">
-            <h3>Guru’Guay</h3>
-            <p>{['Descubrí destinos y armá tu itinerario con las recomendaciones de Karen Higgs.', 'Discover destinations and plan your itinerary with tips from Karen Higgs.', 'Descubra destinos e monte seu roteiro com as dicas de Karen Higgs.'][i]}</p>
-            <div className="discovery-actions"><a href={guruTravel} {...linkTarget(guruTravel)}>{['Ver guía de viaje', 'Read the travel guide', 'Ver guia de viagem (ES)'][i]} ↗</a></div>
-          </article>
-          <article className="discovery-card">
             <h3>Turismo Rural y Natural</h3>
             <p>{t("Buscá alojamientos y experiencias de naturaleza por región.")}</p>
             <div className="discovery-actions"><a href="https://turismoruralynatural.uy/" {...linkTarget("https://turismoruralynatural.uy/")}>{t("Explorar experiencias ↗")}</a></div>
+          </article>
+          <article className="discovery-card">
+            <h3>Guru’Guay</h3>
+            <p>{['Descubrí destinos y armá tu itinerario con las recomendaciones de Karen Higgs.', 'Discover destinations and plan your itinerary with tips from Karen Higgs.', 'Descubra destinos e monte seu roteiro com as dicas de Karen Higgs.'][i]}</p>
+            <div className="discovery-actions"><a href={guruTravel} {...linkTarget(guruTravel)}>{['Ver guía de viaje', 'Read the travel guide', 'Ver guia de viagem (ES)'][i]} ↗</a></div>
           </article>
         </div>
       </Section>

@@ -97,8 +97,8 @@ export const creators: Listing[] = [
   {title:'Zuzana · Checa en Uruguay',region:'Chequia → Piriápolis',kind:'Vivir en Uruguay',description:'Su experiencia emprendiendo en gastronomía y haciendo vida en Piriápolis.',href:'https://www.instagram.com/checa_en_uruguay/',label:'Instagram'},
   {title:'Maddie in Montevideo',region:'Australia → Montevideo',kind:'Vivir en Uruguay',description:'Vida cotidiana, mate y costumbres montevideanas desde una mirada australiana.',href:'https://lnk.bio/maddiemalan',label:'Instagram y TikTok'},
   {title:'Velu Oliveira',region:'Brasil → Uruguay',kind:'Vivir en Uruguay',description:'Humor en torno a las diferencias entre las costumbres brasileñas y uruguayas.',href:'https://www.tiktok.com/@veluoliiveira',label:'TikTok'},
-  {title:'Guru’Guay',region:'Gales → Uruguay',kind:'Vivir en Uruguay',description:'Karen Higgs cuenta cómo es recorrer el país e instalarse, con contenido en inglés y español.',href:'https://www.instagram.com/guruguay1/',label:'Instagram'},
   {title:'Uruguai por uma brasileira',region:'Brasil → Uruguay',kind:'Vivir en Uruguay',description:'Relatos y consejos en portugués sobre mudarse y vivir en Uruguay.',href:'https://www.viveruruguay.com/',label:'Sitio de la autora'},
+  {title:'Guru’Guay',region:'Gales → Uruguay',kind:'Vivir en Uruguay',description:'Karen Higgs cuenta cómo es recorrer el país e instalarse, con contenido en inglés y español.',href:'https://www.instagram.com/guruguay1/',label:'Instagram'},
 ]
 
 export const interiorAgenda: Listing[] = [
