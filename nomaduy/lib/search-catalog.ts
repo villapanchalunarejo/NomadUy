@@ -37,7 +37,7 @@ const curated = [
  ['/servicios#electricos', ['Autos eléctricos y UTE Mueve','Electric cars and UTE Mueve','Carros elétricos e UTE Mueve'], ['Mapa de cargadores, tarifas y precios de autos.','Charging map, rates and car prices.','Mapa de carregadores, tarifas e preços de carros.'], 'auto electrico cargadores recarga nafta ute te mueve electric ev carros eletricos carga AC DC'],
  ['/explora#apps-transporte', ['Transporte en Uruguay', 'Transport in Uruguay', 'Transporte no Uruguai'], ['Ómnibus, viajes compartidos, taxis y alquiler de autos.', 'Buses, ridesharing, taxis and car rental.', 'Ônibus, caronas, táxis e aluguel de carros.'], 'sin auto sem carro without car transporte omnibus onibus bus'],
  ['/conocer-uruguay#sin-auto', ['Escapadas sin auto', 'Trips without a car', 'Passeios sem carro'], ['Ideas para recorrer Uruguay y comprobar el regreso.', 'Explore Uruguay and plan the return trip.', 'Explore o Uruguai e planeje a volta.'], 'pasear viajar sin auto sem carro without car bus'],
- ['/comunidad#conocer-gente', ['Conocer gente', 'Meet people', 'Conhecer pessoas'], ['Encuentros, actividades y grupos.', 'Meetups, activities and groups.', 'Encontros, atividades e grupos.'], 'amigos friends people amigos pessoas cenas idiomas deporte solo'],
+ ['/comunidad#conocer-gente', ['Encuentros y actividades', 'Meetups and activities', 'Encontros e atividades'], ['Encuentros, actividades y grupos.', 'Meetups, activities and groups.', 'Encontros, atividades e grupos.'], 'conocer gente meet people conhecer pessoas asados random amigos friends people amigos pessoas cenas idiomas deporte solo'],
  ['/ayuda#consulados', ['Consulados y embajadas', 'Consulates and embassies', 'Consulados e embaixadas'], ['Buscá asistencia consular por país.', 'Find consular assistance by country.', 'Busque assistência consular por país.'], 'passport pasaporte lost perdido embaixada embassy consulate'],
  ['/recursos#coworks', ['Coworks', 'Coworking spaces', 'Coworkings'], ['Espacios para trabajar por localidad.', 'Workspaces by location.', 'Espaços de trabalho por localidade.'], 'trabajar remoto work cowork internet trabalhar'],
  ['/recursos#costo-de-vida', ['Costo de vida', 'Cost of living', 'Custo de vida'], ['Calculadora para planear tu presupuesto.', 'Calculator to plan your budget.', 'Calculadora para planejar seu orçamento.'], 'presupuesto budget custo costo money dinero'],
@@ -84,6 +84,8 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
  const listings: Listing[] = [directories.cafes, directories.cowork, directories.social, directories.founders, directories.transport, directories.stays, directories.trips, directories.creators, directories.agenda, directories.interiorAgenda, directories.football].flat()
  const services: Listing[] = [...colivings(locale), ...listings]
  for (const item of services) {
+   // Keep this registration link inside the community section only.
+   if (item.href === 'https://asados.nomad.com.uy/') continue
    const href = item.href ?? (item.map ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.map) : undefined)
    if (href) catalog.push({ href, title: discoveryCopy(item.title, locale), summary: discoveryCopy(item.description, locale), keywords: [item.region, item.kind, item.description, discoveryCopy(item.kind, locale)].join(' '), kind: kinds[3][i] })
  }

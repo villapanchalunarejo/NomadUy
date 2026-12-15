@@ -137,7 +137,7 @@ export function LearningContent({ locale }: { locale: string }) {
 export function SocialContent({ locale }: { locale: string }) {
   const language = useLocale()
   const t = (text: string) => discoveryCopy(text, language)
-  return <Section id="conocer-gente" title="Dónde conocer gente" intro="Planes para ir por tu cuenta y actividades para volver cada semana. En los enlaces podés consultar cupos, precios y opciones para principiantes.">
+  return <Section id="conocer-gente" title={language === 'en' ? 'Meetups and activities' : language === 'pt' ? 'Encontros e atividades' : 'Encuentros y actividades'} intro="Planes para ir por tu cuenta y actividades para volver cada semana. En los enlaces podés consultar cupos, precios y opciones para principiantes.">
     <Directory items={social.filter(item => !learningKinds.includes(item.kind))} filter />
     <RecommendLink locale={locale} text="Recomendá una actividad" />
   </Section>
