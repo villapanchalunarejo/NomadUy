@@ -1,0 +1,223 @@
+.country-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  padding-block: 36px 80px;
+  line-height: 1.55;
+}
+.country-compare h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+.country-compare button,
+.country-compare select {
+  font: inherit;
+  cursor: pointer;
+  color: var(--blue);
+  background: white;
+  border: 0;
+  font-weight: 600;
+}
+.country-compare :focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.country-profiles,
+.country-pair h2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.country-profiles {
+  margin: 16px 0;
+}
+.country-profiles button,
+.country-pair select {
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: 24px;
+  border: 1px solid #becfe2;
+  font-size: 0.93rem;
+}
+.country-profiles button[aria-pressed='true'],
+.country-profiles button:hover {
+  background: var(--blue);
+  color: white;
+}
+.country-pair {
+  padding: clamp(14px, 3vw, 30px);
+  border-radius: 20px;
+  background: var(--surface);
+  scroll-margin-top: 100px;
+}
+.country-pair select {
+  scroll-margin-top: 140px;
+  font-family: var(--font-inter), sans-serif;
+  max-width: 100%;
+  border-radius: 10px;
+}
+.country-pair small {
+  color: var(--ink-60);
+  font-size: 1rem;
+}
+.country-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.country-stats > div {
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+}
+.country-stats h3 {
+  font:
+    600 0.9rem/1.4 var(--font-inter),
+    sans-serif;
+  margin-bottom: 10px;
+  color: var(--ink-60);
+}
+.country-stats > div > div {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 5px;
+  font-size: 0.9rem;
+}
+.country-stats b {
+  font-size: 1.2rem;
+  color: var(--blue);
+}
+.country-notes,
+.country-compare small,
+.country-compare details {
+  font-size: 0.88rem;
+  color: var(--ink-60);
+}
+.country-notes:empty {
+  display: none;
+}
+.country-compare p + p {
+  margin-top: 8px;
+}
+.country-scroll {
+  margin-block: 16px;
+  overflow: auto;
+  border: 1px solid #d3dfec;
+  border-radius: 14px;
+}
+.country-scroll table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  font-size: 0.94rem;
+}
+.country-scroll th,
+.country-scroll td {
+  text-align: right;
+  padding: 4px 14px;
+  border-bottom: 1px solid #dce5ef;
+  width: 23%;
+  background: white;
+}
+.country-scroll th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  width: 31%;
+}
+.country-scroll button {
+  background: transparent;
+  padding-block: 8px;
+  min-height: 44px;
+  text-align: inherit;
+}
+.country-scroll button:hover {
+  text-decoration: underline;
+}
+.country-scroll .base > * {
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+  height: 54px;
+}
+.country-scroll .chosen > * {
+  background: #fff4cf;
+}
+.country-compare summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 700;
+  padding-block: 10px;
+}
+.country-compare details a {
+  display: block;
+  padding-block: 6px;
+  text-decoration: underline;
+}
+.country-next {
+  scroll-margin-top: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  background: var(--navy);
+  padding: clamp(22px, 4vw, 40px);
+  border-radius: 18px;
+  color: white;
+}
+.country-next h2 {
+  color: white;
+  margin-bottom: 10px;
+}
+.country-next p {
+  color: #dce9ff;
+  max-width: 60ch;
+}
+.country-next a {
+  display: inline-block;
+  color: var(--ink);
+  background: var(--gold-light);
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .country-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .country-stats > div {
+    padding: 12px;
+  }
+  .country-stats h3 {
+    margin-bottom: 4px;
+  }
+  .country-stats > div > div {
+    padding: 1px 0;
+  }
+  .country-scroll th,
+  .country-scroll td {
+    padding: 4px;
+    font-size: 0.8rem;
+    line-height: 1.32;
+    overflow-wrap: anywhere;
+  }
+  .country-scroll table {
+    min-width: 310px;
+  }
+  .country-scroll th:first-child {
+    width: 28%;
+  }
+  .country-profiles button {
+    padding: 8px 12px;
+    font-size: 0.84rem;
+  }
+  .country-profiles {
+    gap: 6px;
+  }
+}

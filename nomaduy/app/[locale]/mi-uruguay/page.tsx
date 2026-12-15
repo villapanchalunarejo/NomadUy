@@ -1,3 +1,4 @@
+import { localizeHref } from '@/lib/locale'
 import UruguayXXI from '@/components/UruguayXXI'
 import { setRequestLocale } from 'next-intl/server'
 import Nav from '@/components/layout/Nav'
@@ -31,7 +32,10 @@ export default async function MyUruguay({ params, searchParams }: Props) {
  const catalog = await searchCatalog(locale)
  return <><Nav /><header className="page-header page-header-blue"><div className="page-header-inner">
    <h1>{title}</h1><p>{intro}</p></div></header>
-   <main className="main-wrap"><MovePlan locale={arrivalLocale(locale)} chat={Boolean(process.env.OPENAI_API_KEY)} compact={Boolean(query || saved)} />
+   <main className="main-wrap"><div className="main-wrap discovery-actions" style={{paddingBlock: 20}}>
+        <a href={localizeHref('/comparar-paises',locale)}>{locale==='en'?'Compare Uruguay with 15 other countries':locale==='pt'?'Compare o Uruguai com outros 15 países':'Compará Uruguay con otros 15 países'} →</a>
+      </div>
+      <MovePlan locale={arrivalLocale(locale)} chat={Boolean(process.env.OPENAI_API_KEY)} compact={Boolean(query || saved)} />
    <Planner key={query + String(saved)} catalog={catalog} initialQuery={query} initialSaved={saved} /></main><UruguayXXI locale={locale} topics={["cost", "entry", "taxhome", "housing"]} />
       <Footer /></>
 }

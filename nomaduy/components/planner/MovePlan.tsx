@@ -394,6 +394,7 @@ export default function MovePlan({ locale, chat, compact }: Props) {
             <a href={localizeHref('/servicios#apoyo-nomaduy', locale)}>
               {t('Pedir ayuda personalizada', 'Get personal assistance', 'Pedir ajuda personalizada')}
             </a>
+            <a href={localizeHref('/comparar-paises', locale)}>{t('Comparar países','Compare countries','Comparar países')}</a>
             <button className="edit-plan" onClick={() => window.print()}>
               {t('Imprimir o guardar PDF', 'Print or save PDF', 'Imprimir ou salvar PDF')}
             </button>

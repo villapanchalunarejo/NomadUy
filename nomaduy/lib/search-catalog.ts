@@ -13,6 +13,7 @@ import type { SearchItem } from '@/lib/planner'
 import { arrivalLocale } from '@/lib/arrival-links'
 
 const curated = [
+ ['/comparar-paises', ['Comparar países para mudarte', 'Compare countries for your move', 'Comparar países para morar'], ['Uruguay y 15 alternativas según tu perfil.', 'Uruguay and 15 alternatives by profile.', 'Uruguai e 15 alternativas por perfil.'], 'comparador países mudarse vivir jubilados familia nómades impuestos neway retire digital nomads taxes comparar aposentados'],
  ['/conocer-uruguay#apps-turismo', ['Guru’Guay · Guía de viaje', 'Guru’Guay · Travel guide', 'Guru’Guay · Guia de viagem'], ['Ideas para recorrer Uruguay.', 'Ideas for exploring Uruguay.', 'Ideias para explorar o Uruguai.'], 'GuruGuay Guru Guay Karen Higgs itinerarios turismo travel'],
 
  ['/recursos#uruguay-xxi', ['Uruguay XXI por tema', 'Uruguay XXI by topic', 'Uruguay XXI por tema'], ['Guías, directorios e informes oficiales.', 'Official guides, directories and reports.', 'Guias, diretórios e relatórios oficiais.'], 'Uruguay XXI Uruguay 21 Live in Uruguay datos macro informes inversión relocation'],

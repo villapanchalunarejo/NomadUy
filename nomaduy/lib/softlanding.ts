@@ -31,10 +31,15 @@ export function categoriesFor(locale: string) {
   {title:t('Sierra Atlántica · Relocalización individual y familiar','Sierra Atlántica · Individual and family relocation','Sierra Atlántica · Realocação individual e familiar (ES)'),href:urls.sierra},
   {title:t('Sierra Atlántica en Uruguay XXI','Sierra Atlántica on Uruguay XXI (ES)','Sierra Atlántica no Uruguay XXI (ES)'),href:'https://www.uruguayxxi.gub.uy/es/directorio-servicio/sierra-atlantica/'},
 
+  {title:t('Haven · Barrios y colegios','Haven · Neighbourhoods and schools','Haven · Bairros e escolas'),href:'https://uruguayhaven.com/'},
+  {title:t('LARM · Asistencia a expatriados','LARM · Expat assistance (ES)','LARM · Apoio a expatriados (ES)'),href:'https://www.uruguayxxi.gub.uy/es/directorio-servicio/larm/'},
+  {title:t('Relocation to Uruguay | neo · Plan de mudanza','Relocation to Uruguay | neo · Moving plan (ES)','Relocation to Uruguay | neo · Plano de mudança (ES)'),href:'https://www.uruguayxxi.gub.uy/es/directorio-servicio/relocation-to-uruguay-neo/'},
+  {title:t('Uruvan Transport · Mudanzas internacionales','Uruvan Transport · International moves (ES)','Uruvan Transport · Mudanças internacionais (ES)'),href:'https://www.uruguayxxi.gub.uy/es/directorio-servicio/uruvan-transport/'},
   {title:t('Vivienda e inmobiliarias', 'Housing and real estate agencies', 'Moradia e imobiliárias'),href:'/servicios#vivienda'},
   {title:t('Buscar colegio','Finding a school','Encontrar uma escola'),href:'/servicios#softlanding-colegios'},
  ]},
  {id:'colegios',title:t('Buscar colegio','Finding a school','Encontrar uma escola'),description:t('Contanos en qué zona vas a vivir, el nivel educativo y los idiomas que buscás. Confirmá los cupos con cada centro.', 'Tell us your neighbourhood, the grade level and preferred languages. Check availability with each school.', 'Conte em qual bairro vai morar, a etapa escolar e os idiomas de preferência. Confirme as vagas com cada escola.'),links:[
+  {title:t('Haven · Orientación y coordinación con colegios','Haven · School guidance and coordination','Haven · Orientação e contato com escolas'),href:'https://uruguayhaven.com/'},
   {title:t('Mapa de centros educativos · ANEP','School map · ANEP','Mapa de escolas · ANEP'),href:'https://sig.anep.edu.uy/siganep'},
  ]},
  {id:'empresas',title:t('Abrir una empresa','Setting up a company','Abrir uma empresa'),description:t('Contanos qué actividad vas a desarrollar y si vas a tener socios o personal. Te ayudamos a encontrar apoyo contable y jurídico.', 'Tell us what your business will do and whether you plan to have partners or employees. We can help you find accounting and legal support.', 'Conte qual será a atividade da empresa e se terá sócios ou funcionários. Ajudamos a encontrar apoio contábil e jurídico.'),links:[

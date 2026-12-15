@@ -1,3 +1,4 @@
+import { localizeHref } from '@/lib/locale'
 import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
 import { Suspense } from 'react'
@@ -55,6 +56,9 @@ export default async function VivirPage({
           <PageSubtitle>{t('subtitle')}</PageSubtitle>
         </div>
       </header>
+      <div className="main-wrap discovery-actions" style={{paddingBlock: 20}}>
+        <a href={localizeHref('/comparar-paises',locale)}>{locale==='en'?'Compare Uruguay with 15 other countries':locale==='pt'?'Compare o Uruguai com outros 15 países':'Compará Uruguay con otros 15 países'} →</a>
+      </div>
       <Suspense>
         <PlaceMatcher places={places} />
       </Suspense>
