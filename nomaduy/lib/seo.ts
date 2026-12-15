@@ -1,8 +1,9 @@
+import {movingPath,movingGuides} from './moving-guides'
 import type { Metadata } from 'next'
 import { localizeHref } from '@/lib/locale'
 
 export const siteOrigin = 'https://www.nomad.com.uy'
-export const publicPaths = ['/', '/sobre-nomad', '/corporaciones', '/explora', '/mi-uruguay', '/comparar-paises', '/ayuda-personalizada', '/uruguay/viajar', '/uruguay/estadia-temporal', '/uruguay/mudarse', '/servicios', '/trabajo', '/llegada', '/ayuda', '/guias', '/guias/primeras-48h', '/vivir', '/vivir/lugares', '/conocer-uruguay', '/recursos', '/comunidad']
+export const publicPaths = ['/', '/sobre-nomad', '/corporaciones', '/explora', '/mi-uruguay', '/comparar-paises', '/ayuda-personalizada', '/uruguay/viajar', '/uruguay/estadia-temporal', '/uruguay/mudarse', '/servicios', '/trabajo', '/llegada', '/ayuda', '/guias', '/guias/primeras-48h', '/vivir', '/vivir/lugares', '/conocer-uruguay', '/recursos', '/comunidad', ...movingGuides.map(g=>movingPath(g.slug))]
 
 export function siteUrl(path: string, locale: string) {
   return new URL(localizeHref(path, locale).replace(/\/$/, '') || '/', siteOrigin).href

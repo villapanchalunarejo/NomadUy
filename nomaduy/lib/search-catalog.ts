@@ -1,3 +1,4 @@
+import {movingGuides,movingPath} from './moving-guides'
 import { officialResources } from './uruguay-xxi'
 import { softlandingCopy, softlandingProviders, categoriesFor, ruralTourism, nomadSupport } from './softlanding'
 import { discoveryCopy } from './discovery-copy'
@@ -62,6 +63,7 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
  const places = results[1].status === 'fulfilled' ? results[1].value : []
  const routes = results[2].status === 'fulfilled' ? results[2].value : []
  const catalog: SearchItem[] = curated.map(([href, titles, summaries, keywords]) => ({ href, title: titles[i], summary: summaries[i], keywords, kind: kinds[0][i] }))
+ for (const g of movingGuides) catalog.push({href:movingPath(g.slug),title:g.title[i],summary:g.intro[i],keywords:g.keywords,kind:kinds[0][i]})
  catalog.push({ href: 'https://www.gub.uy/tramites/solicitud-ingreso-mascotas-uruguay', title: ['Venir con mascotas', 'Arriving with pets', 'Chegar com animais de estimação'][i], summary: ['Requisitos oficiales de ingreso de mascotas.', 'Official pet entry requirements.', 'Requisitos oficiais para entrada de animais.'][i], keywords: 'perro mascota gato cachorro dog pet pets animais', kind: kinds[0][i] })
  for (const { href, title, source, keywords } of Object.values(officialResources(locale))) {
    catalog.push({ href, title, summary: source, keywords, kind: kinds[0][i] })

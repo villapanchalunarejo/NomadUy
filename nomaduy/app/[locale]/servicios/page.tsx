@@ -1,3 +1,4 @@
+import MovingGrid from '@/components/MovingGrid'
 import CorporateLink from '@/components/CorporateLink'
 import Daily, { topics } from '@/components/sections/servicios/Daily'
 import { Fragment } from 'react'
@@ -104,6 +105,7 @@ export default async function ServicesPage({ params }: Props) {
       </nav>
       <CorporateLink locale={locale} />
       <NomadContact locale={locale} topic={softlandingCopy.title[index]} featured />
+      <MovingGrid locale={locale}/>
       <Softlanding locale={locale} />
       <section id="turismo-rural" className="arrival-card">
         <h2>{ruralTourism.title[index]}</h2><p>{ruralTourism.description[index]}</p>
