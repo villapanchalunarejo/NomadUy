@@ -1,3 +1,4 @@
+import CorporateLink from '@/components/CorporateLink'
 import SearchEntry from '@/components/planner/SearchEntry'
 import { pageSeo } from '@/lib/seo'
 import { organizationData, websiteData } from '@/lib/nomad-identity'
@@ -47,6 +48,7 @@ export default async function HomePage({
             <a key={slug} href={localizeHref('/uruguay/' + slug, locale)}>{journeys[arrivalLocale(locale)][index + 1]} →</a>
           ))}
         </div>
+      <CorporateLink locale={locale} />
       </section>
       <FeaturedGuides />
       <DirectoryPreview />

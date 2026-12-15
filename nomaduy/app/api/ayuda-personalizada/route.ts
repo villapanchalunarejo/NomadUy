@@ -1,3 +1,4 @@
+import { needs, sizes } from '@/lib/corporate'
 import { enqueue, intakeId } from '@/lib/intake'
 import { createHash } from 'node:crypto'
 import { options } from '@/lib/personal-help'
@@ -60,35 +61,61 @@ export async function POST(req: Request) {
     )
     return labels.every(Boolean) ? [...new Set(labels)].join(' · ') : ''
   }
-  const [services, reasons, duration, household, timing, language, channel] = (
+  const corporate = field('kind') === 'corporate'
+  const company = field('company')
+  const need = needs.find((_, index) => String(index) === field('need'))?.[0]
+  const size = sizes.find((_, index) => String(index) === field('size'))?.[0]
+  if (
+    corporate &&
+    (!choices('language') || !need || !size || !company || company.length > 120 || /[\r\n]/.test(company))
+  )
+    return reply(400)
+  const [personalServices, reasons, duration, household, timing, language, channel] = (
     ['services', 'reasons', 'duration', 'household', 'timing', 'language', 'channel'] as const
   ).map(choices)
-  if (![services, reasons, duration, household, timing, language, channel].every(Boolean)) return reply(400)
+  const services = corporate ? 'Corporaciones · ' + need : personalServices
+  if (!corporate && ![services, reasons, duration, household, timing, language, channel].every(Boolean))
+    return reply(400)
   if (!process.env.RESEND_API_KEY || !process.env.NOMAD_INTAKE_SYNC_KEY || !process.env.SANITY_API_TOKEN)
     return reply(503)
   if (!allow(req)) return reply(429)
-  const text = [
-    'Nueva consulta de ayuda personalizada',
-    '',
-    'Servicios: ' + services,
-    'Motivos: ' + reasons,
-    '',
-    'Nombre: ' + name,
-    'Email: ' + email,
-    'WhatsApp: ' + (phone || '—'),
-    'Canal preferido: ' + channel,
-    'Idioma: ' + language,
-    'País de residencia actual: ' + country,
-    'Destino de interés: ' + (city || 'A definir'),
-    'Llegada: ' + timing,
-    'Duración: ' + duration,
-    'Grupo familiar: ' + household,
-    '',
-    'Comentarios:',
-    notes || '—',
-    '',
-    'Autorizó a NomadUY a contactarle para responder esta consulta.',
-  ].join('\n')
+  const text = corporate
+    ? [
+        'NomadUY · Solicitud de plan corporativo',
+        'Empresa: ' + company,
+        'Contacto de RR. HH.: ' + name,
+        'Email: ' + email,
+        'País de la empresa: ' + country,
+        'Idioma: ' + language,
+        'Necesidad: ' + need,
+        'Personas: ' + size,
+        'Destino: ' + (city || 'A definir'),
+        'Comentarios:',
+        notes || '—',
+        'Autorizó el registro privado y el contacto de NomadUY.',
+      ].join('\n')
+    : [
+        'Nueva consulta de ayuda personalizada',
+        '',
+        'Servicios: ' + services,
+        'Motivos: ' + reasons,
+        '',
+        'Nombre: ' + name,
+        'Email: ' + email,
+        'WhatsApp: ' + (phone || '—'),
+        'Canal preferido: ' + channel,
+        'Idioma: ' + language,
+        'País de residencia actual: ' + country,
+        'Destino de interés: ' + (city || 'A definir'),
+        'Llegada: ' + timing,
+        'Duración: ' + duration,
+        'Grupo familiar: ' + household,
+        '',
+        'Comentarios:',
+        notes || '—',
+        '',
+        'Autorizó a NomadUY a contactarle para responder esta consulta.',
+      ].join('\n')
   try {
     const id = intakeId(text)
     const [stored, mail] = await Promise.allSettled([
@@ -98,7 +125,9 @@ export async function POST(req: Request) {
           from: 'NomadUY <bienvenida@nomad.com.uy>',
           to: 'info@nomad.com.uy',
           replyTo: email,
-          subject: 'NomadUY · Ayuda personalizada · ' + services.split(' · ')[0],
+          subject: corporate
+            ? 'NomadUY · Plan corporativo · ' + company
+            : 'NomadUY · Ayuda personalizada · ' + services.split(' · ')[0],
           text,
         },
         { idempotencyKey: 'nomad-inquiry-' + id },

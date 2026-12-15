@@ -1,3 +1,4 @@
+import CorporateLink from '@/components/CorporateLink'
 import Daily, { topics } from '@/components/sections/servicios/Daily'
 import { Fragment } from 'react'
 import NomadContact from '@/components/NomadContact'
@@ -101,6 +102,7 @@ export default async function ServicesPage({ params }: Props) {
         {groups.map(([id, heading]) => <a key={id} href={'#' + id}>{heading[index]} <span aria-hidden="true">↓</span></a>)}
         {topics.map(row=><a key={row[0]} href={'#'+row[0]}>{row[index+1]} ↓</a>)}
       </nav>
+      <CorporateLink locale={locale} />
       <NomadContact locale={locale} topic={softlandingCopy.title[index]} featured />
       <Softlanding locale={locale} />
       <section id="turismo-rural" className="arrival-card">

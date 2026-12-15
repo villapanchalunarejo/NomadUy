@@ -65,3 +65,15 @@
 .ev-panel .car-prices {background:white}
 .ev-panel td {white-space:normal}
 @media(max-width:490px){.ev-panel{padding:10px}.ev-panel .car-prices{padding:8px}.ev-panel td,.ev-panel th{padding-inline:2px}}
+
+.company-link, .arrival-wrap a.company-link { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:22px clamp(16px,3vw,32px); border-radius:16px; color:white; background:var(--blue); font-weight:400; line-height:1.5; }
+.home-guide-paths .company-link {margin-top:16px}
+.company-link strong {display:block;font:700 1.45rem/1.2 var(--font-newsreader),serif;margin-bottom:6px}
+.company-link b {color:var(--gold-light);white-space:nowrap}
+.company-link:hover b {text-decoration:underline}
+.corp-steps {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.corp-steps small {display:block;font-weight:700;color:var(--blue);margin-bottom:14px}
+.corp-steps p {line-height:1.6;margin-bottom:0}
+.corp-actions {display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.corp-actions a:first-child {padding:14px 18px;border-radius:10px;background:var(--blue);color:white}
+@media(max-width:800px){.corp-steps{grid-template-columns:1fr}.company-link,.arrival-wrap a.company-link{flex-direction:column;align-items:flex-start;gap:10px}}

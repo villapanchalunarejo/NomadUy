@@ -13,6 +13,7 @@ import type { SearchItem } from '@/lib/planner'
 import { arrivalLocale } from '@/lib/arrival-links'
 
 const curated = [
+ ['/corporaciones',['NomadUY para corporaciones','NomadUY for companies','NomadUY para empresas'],['Planes a medida para Recursos Humanos y equipos internacionales.','Tailored relocation plans for HR and international teams.','Planos sob medida para RH e equipes internacionais.'],'corporativo empresas extranjeros expatriados familias rrhh recursos humanos movilidad global relocation hr corporate companies expats realocação rh'],
  ['/comparar-paises', ['Comparar países para mudarte', 'Compare countries for your move', 'Comparar países para morar'], ['Uruguay y 15 alternativas según tu perfil.', 'Uruguay and 15 alternatives by profile.', 'Uruguai e 15 alternativas por perfil.'], 'comparador países mudarse vivir jubilados familia nómades impuestos neway retire digital nomads taxes comparar aposentados'],
  ['/conocer-uruguay#apps-turismo', ['Guru’Guay · Guía de viaje', 'Guru’Guay · Travel guide', 'Guru’Guay · Guia de viagem'], ['Ideas para recorrer Uruguay.', 'Ideas for exploring Uruguay.', 'Ideias para explorar o Uruguai.'], 'GuruGuay Guru Guay Karen Higgs itinerarios turismo travel'],
 
