@@ -1,3 +1,4 @@
+import { LearningContent } from '@/components/sections/discover/Content'
 import { setRequestLocale } from 'next-intl/server'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
@@ -51,6 +52,7 @@ export default async function StudyPage({ params }: Props) {
           </strong>
         </a>
         <StudyOptions i={i} />
+        <LearningContent locale={locale} />
         <section className="arrival-card">
           <details className="topic-fold"><summary><h2>{['Antes de inscribirte', 'Before you apply', 'Antes da matrícula'][i]}</h2></summary>
           <p>

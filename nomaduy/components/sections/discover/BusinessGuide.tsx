@@ -147,7 +147,7 @@ export default function BusinessGuide({ locale }: { locale: string }) {
         {ext('Uruguay Emprendedor', 'https://www.uruguayemprendedor.uy/')}
         {ext('Uruguay XXI · ' + resources.guide.title, resources.guide.href)}
       </div>
-      <details className="service-entry" open>
+      <details className="service-entry">
         <summary>
           {t(
             'Softlanding para instalarte y abrir tu empresa',

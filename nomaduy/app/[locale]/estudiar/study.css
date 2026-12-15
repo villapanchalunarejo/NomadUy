@@ -96,3 +96,10 @@
 .study-page a:hover {
   text-decoration: underline;
 }
+
+.study-page > #cursos-y-talleres {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}

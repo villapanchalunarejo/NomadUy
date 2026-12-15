@@ -1,7 +1,7 @@
 import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
-import { AgendaContent, LearningContent, SocialContent } from '@/components/sections/discover/Content'
+import { AgendaContent, SocialContent } from '@/components/sections/discover/Content'
 import Recommendations from '@/components/sections/discover/Recommendations'
 import Nav from '@/components/layout/Nav'
 import ComunidadHero from '@/components/sections/comunidad/ComunidadHero'
@@ -52,7 +52,6 @@ export default async function ComunidadPage({
       <EventsSection events={events} calendarUrl={calendarUrl} />
       <AgendaContent />
       <SocialContent locale={locale} />
-      <LearningContent locale={locale} />
       <Recommendations />
       <UruguayXXI locale={locale} topics={["spanish", "culture", "study", "degree"]} />
       <Footer />

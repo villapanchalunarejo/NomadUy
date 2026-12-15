@@ -41,7 +41,7 @@ export default async function HomePage({
       <Nav />
       <Hero events={events} />
       <section className="main-wrap home-guide-paths" aria-label={journeys[arrivalLocale(locale)][0]}>
-        <details className="topic-fold" open><summary><h2>{journeys[arrivalLocale(locale)][0]}</h2></summary>
+        <details className="topic-fold"><summary><h2>{journeys[arrivalLocale(locale)][0]}</h2></summary>
         <SearchEntry locale={locale} />
         <div className="services-shortcuts">
           {['viajar', 'estadia-temporal', 'mudarse'].map((slug, index) => (

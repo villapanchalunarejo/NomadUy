@@ -76,7 +76,7 @@ export default function StudyOptions({ i }: { i: number }) {
         const list = results.filter((x) => x.group === n)
         return list.length ? (
           <section key={title}>
-            <details className="topic-fold" key={JSON.stringify([city,group])} open={Boolean(city||group)||n===0}><summary><h2>{title}</h2></summary>
+            <details className="topic-fold" key={JSON.stringify([city,group])}><summary><h2>{title}</h2></summary>
             <div className="study-grid">
               {list.map((x) => (
                 <article key={x.name} className="arrival-card">

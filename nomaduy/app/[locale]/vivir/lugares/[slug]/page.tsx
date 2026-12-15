@@ -43,7 +43,7 @@ export default async function PlaceDetails({ params }: Props) {
       <a href={localizeHref('/vivir/lugares', locale)}>← {back}</a>
       <article className="arrival-card">
         <SaveButton item={{ href: '/vivir/lugares/' + slug, title: place.title, kind: place.region }} />
-        <details className="topic-fold" open><summary><h2>{topic}</h2></summary>
+        <details className="topic-fold"><summary><h2>{topic}</h2></summary>
         <p>{place.description}</p>
         <ul>
           <li>{t('score_costo')} <strong>{place.costOfLiving}/5</strong></li>

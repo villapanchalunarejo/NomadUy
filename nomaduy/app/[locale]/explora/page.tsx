@@ -15,8 +15,8 @@ import { tourism, transport } from '@/lib/discover'
 const categories = [
   { id: 'llegada', icon: Suitcase, links: ['/guias/primeras-48h#fase-1', '/guias/primeras-48h#fase-2', '/vivir#alojamiento', '/recursos#delivery', '/recursos#costo-de-vida', '/recursos#tramites-y-guias', '/recursos#live-in-uruguay'] },
   { id: 'paseos', icon: Compass, links: ['/conocer-uruguay#cafes', '/conocer-uruguay#sin-auto', '/conocer-uruguay', '/conocer-uruguay#un-sabado'] },
-  { id: 'gente', icon: UsersThree, links: ['/comunidad#conocer-gente', '/comunidad#cursos-y-talleres', '/comunidad#recomendado'] },
-  { id: 'cursos', icon: Palette, links: ['/comunidad#cursos-y-talleres', '/comunidad#recomendar'] },
+  { id: 'gente', icon: UsersThree, links: ['/comunidad#conocer-gente', '/estudiar#cursos-y-talleres', '/comunidad#recomendado'] },
+  { id: 'cursos', icon: Palette, links: ['/estudiar#cursos-y-talleres', '/comunidad#recomendar'] },
   { id: 'trabajo', icon: Briefcase, links: ['/recursos#coworks', '/recursos#emprender'] },
   { id: 'cultura', icon: MusicNotes, links: ['/comunidad#espectaculos', '/conocer-uruguay#agenda-interior', '/guias/cultura-uruguay', '/vivir#creadores'] },
 ]

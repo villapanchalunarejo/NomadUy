@@ -47,7 +47,7 @@ export default async function Page({ params }: Props) {
         <Compare i={i} />
         <section id="neway" className="country-next">
           <div>
-            <details className="topic-fold" open><summary><h2>
+            <details className="topic-fold"><summary><h2>
               {
                 [
                   '¿Querés evaluar otro país para mudarte?',

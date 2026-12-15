@@ -13,6 +13,10 @@ export default function SectionLinks() {
         location.replace(location.pathname.replace(/recursos\/?$/, 'vivir') + location.search + '#creadores')
         return
       }
+      if (hash === 'cursos-y-talleres' && /\/comunidad\/?$/.test(location.pathname)) {
+        location.replace(location.pathname.replace(/comunidad\/?$/, 'estudiar') + location.search + location.hash)
+        return
+      }
       const target = document.getElementById(hash)
       if (!target) return
       const panel = target.querySelector(':scope > details.topic-fold')
