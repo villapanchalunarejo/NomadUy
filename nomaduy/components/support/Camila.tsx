@@ -89,7 +89,7 @@ export default function Camila({ locale, enabled = false }: { locale: ChatLocale
   function submit(event: FormEvent) { event.preventDefault(); void send(question) }
   return <>
     <div className="support-actions" role="group" aria-label="NomadUY">
-      <a className="support-personal" href={localizeHref('/servicios#apoyo-nomaduy',locale)}>
+      <a className="support-personal" href={localizeHref('/ayuda-personalizada',locale)}>
         {{es:'Ayuda personalizada',en:'Personal support',pt:'Ajuda personalizada'}[locale]}
       </a>
       <a className="support-whatsapp" href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer" aria-label={t.whatsapp}>
@@ -124,7 +124,7 @@ export default function Camila({ locale, enabled = false }: { locale: ChatLocale
             <textarea ref={input} id="camila-question" value={question} maxLength={MAX_QUESTION} rows={2} placeholder={t.placeholder} onChange={event => setQuestion(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(question) } }}/>
             <button type="submit" disabled={loading || !question.trim()} aria-label={t.send}>↑</button>
           </form>
-          <div className="camila-tools"><a href={localizeHref('/servicios#apoyo-nomaduy',locale)} onClick={()=>setOpen(false)}>{{es:'Ayuda personalizada',en:'Personal support',pt:'Ajuda personalizada'}[locale]}</a><button type="button" onClick={clear}>{t.clear}</button><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
+          <div className="camila-tools"><a href={localizeHref('/ayuda-personalizada',locale)} onClick={()=>setOpen(false)}>{{es:'Ayuda personalizada',en:'Personal support',pt:'Ajuda personalizada'}[locale]}</a><button type="button" onClick={clear}>{t.clear}</button><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
           <p className="camila-privacy">{t.privacy}</p>
         </footer>
       </div>

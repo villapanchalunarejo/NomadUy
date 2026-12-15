@@ -81,7 +81,7 @@ export default async function Page({ params }: Props) {
             }{' '}
             →
           </a>
-          <a href={localizeHref('/servicios#apoyo-nomaduy', locale)}>
+          <a href={localizeHref('/ayuda-personalizada', locale)}>
             {['Hablar con NomadUY', 'Talk to NomadUY', 'Falar com o NomadUY'][i]} →
           </a>
         </div>

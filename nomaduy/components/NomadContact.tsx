@@ -1,3 +1,4 @@
+import { localizeHref } from '@/lib/locale'
 import { nomadSupport } from '@/lib/softlanding'
 
 type Props = { locale: string; topic: string; featured?: boolean }
@@ -39,6 +40,7 @@ export default function NomadContact({ locale, topic, featured }: Props) {
       >
         info@nomad.com.uy
       </a>
+      <a href={localizeHref('/ayuda-personalizada#consulta',locale)}>{['Completar formulario','Fill in the form','Preencher formulário'][i]} →</a>
     </div>
   )
   if (featured)

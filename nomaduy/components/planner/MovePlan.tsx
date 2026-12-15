@@ -391,7 +391,7 @@ export default function MovePlan({ locale, chat, compact }: Props) {
                 )}
               </button>
             )}
-            <a href={localizeHref('/servicios#apoyo-nomaduy', locale)}>
+            <a href={localizeHref('/ayuda-personalizada', locale)}>
               {t('Pedir ayuda personalizada', 'Get personal assistance', 'Pedir ajuda personalizada')}
             </a>
             <a href={localizeHref('/comparar-paises', locale)}>{t('Comparar países','Compare countries','Comparar países')}</a>

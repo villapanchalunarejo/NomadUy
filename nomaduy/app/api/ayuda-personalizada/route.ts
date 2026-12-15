@@ -1,0 +1,102 @@
+import { createHash } from 'node:crypto'
+import { options } from '@/lib/personal-help'
+import { resend } from '@/lib/resend'
+
+const attempts = new Map<string, { until: number; count: number }>()
+function allow(request: Request) {
+  const now = Date.now()
+  for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key)
+  const key = createHash('sha256')
+    .update(
+      request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for')?.split(',')[0] || 'local',
+    )
+    .digest('hex')
+  const slot = attempts.get(key) ?? { count: 0, until: now + 600000 }
+  attempts.set(key, slot)
+  return ++slot.count <= 5
+}
+export async function POST(req: Request) {
+  const reply = (status: number) =>
+    Response.json({ ok: status === 201 }, { status, headers: { 'Cache-Control': 'no-store' } })
+  if (req.headers.get('origin') && new URL(req.url).origin !== req.headers.get('origin')) return reply(403)
+  if (!req.headers.get('content-type')?.startsWith('multipart/form-data')) return reply(415)
+  if (Number(req.headers.get('content-length')) > 24000) return reply(413)
+  const form = await req.formData().catch(() => null)
+  if (!form || form.get('website') || form.get('consent') !== 'yes') return reply(400)
+  const field = (key: string) => String(form.get(key) ?? '').trim()
+  const [name, email, country, city, phone, notes] = [
+    'name',
+    'email',
+    'country',
+    'city',
+    'phone',
+    'notes',
+  ].map(field)
+  if (
+    !name ||
+    !country ||
+    name.length > 100 ||
+    country.length > 100 ||
+    city.length > 100 ||
+    notes.length > 1500 ||
+    email.length > 254 ||
+    [name, email, country, city, phone].some((s) => /[\r\n]/.test(s)) ||
+    !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) ||
+    ((phone || field('channel') === '1') && !/^\+[\d ().-]{7,29}$/.test(phone)) ||
+    (phone && !/^\d{7,15}$/.test(phone.replace(/\D/g, '')))
+  )
+    return reply(400)
+  function choices(key: keyof typeof options) {
+    const values = form!.getAll(key)
+    if (
+      !values.length ||
+      values.length > options[key].length ||
+      (key !== 'reasons' && key !== 'services' && values.length !== 1)
+    )
+      return ''
+    const labels = values.map((v) =>
+      typeof v === 'string' && /^\d{1,2}$/.test(v) ? options[key][Number(v)]?.[0] : null,
+    )
+    return labels.every(Boolean) ? [...new Set(labels)].join(' · ') : ''
+  }
+  const [services, reasons, duration, household, timing, language, channel] = (
+    ['services', 'reasons', 'duration', 'household', 'timing', 'language', 'channel'] as const
+  ).map(choices)
+  if (![services, reasons, duration, household, timing, language, channel].every(Boolean)) return reply(400)
+  if (!process.env.RESEND_API_KEY) return reply(503)
+  if (!allow(req)) return reply(429)
+  const text = [
+    'Nueva consulta de ayuda personalizada',
+    '',
+    'Servicios: ' + services,
+    'Motivos: ' + reasons,
+    '',
+    'Nombre: ' + name,
+    'Email: ' + email,
+    'WhatsApp: ' + (phone || '—'),
+    'Canal preferido: ' + channel,
+    'Idioma: ' + language,
+    'País de residencia actual: ' + country,
+    'Destino de interés: ' + (city || 'A definir'),
+    'Llegada: ' + timing,
+    'Duración: ' + duration,
+    'Grupo familiar: ' + household,
+    '',
+    'Comentarios:',
+    notes || '—',
+    '',
+    'Autorizó a NomadUY a contactarle para responder esta consulta.',
+  ].join('\n')
+  try {
+    const { data, error } = await resend.emails.send({
+      from: 'NomadUY <bienvenida@nomad.com.uy>',
+      to: 'info@nomad.com.uy',
+      replyTo: email,
+      subject: 'NomadUY · Ayuda personalizada · ' + services.split(' · ')[0],
+      text,
+    })
+    return reply(error || !data?.id ? 503 : 201)
+  } catch {
+    return reply(503)
+  }
+}
