@@ -1,6 +1,6 @@
 'use client'
 import { useState, type FormEvent } from 'react'
-import { needs, sizes, planLabel } from '@/lib/corporate'
+import { activities, needs, sizes, planLabel } from '@/lib/corporate'
 
 export default function CompanyForm({ i }: { i: number }) {
   const [status, set] = useState(0)
@@ -96,6 +96,30 @@ export default function CompanyForm({ i }: { i: number }) {
             'Não inclua dados pessoais de funcionários ou familiares.',
           )}
         </p>
+      </fieldset>
+      <fieldset>
+        <legend>
+          {t(
+            'Actividades de interés (opcional)',
+            'Activities of interest (optional)',
+            'Atividades de interesse (opcional)',
+          )}
+        </legend>
+        <p>
+          {t(
+            'Podés elegir varias opciones.',
+            'Choose as many as you like.',
+            'Você pode escolher várias opções.',
+          )}
+        </p>
+        <div className="help-grid">
+          {activities.map((labels, n) => (
+            <label className="help-check" key={n}>
+              <input type="checkbox" name="activities" value={n} />
+              {labels[i]}
+            </label>
+          ))}
+        </div>
       </fieldset>
       <label className="help-check">
         <input type="checkbox" required name="consent" value="yes" />

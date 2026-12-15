@@ -1,10 +1,11 @@
+import { localizeHref } from '@/lib/locale'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
 import { arrivalLocale } from '@/lib/arrival-links'
 import { whatsappHref } from '@/lib/camila'
-import { companyTitle, companyIntro, planLabel } from '@/lib/corporate'
+import { activities, companyTitle, companyIntro, planLabel } from '@/lib/corporate'
 import CompanyForm from './CompanyForm'
 import '../ayuda-personalizada/help.css'
 
@@ -80,6 +81,67 @@ export default async function Page({ params }: Props) {
             </section>
           ))}
         </div>
+        <section className="arrival-card" id="integracion" style={{ scrollMarginTop: 98 }}>
+          <h2>
+            {t(
+              'Hacer amigos y descubrir Uruguay',
+              'Make friends and explore Uruguay',
+              'Fazer amizades e descobrir o Uruguai',
+            )}
+          </h2>
+          <p>
+            {t(
+              'Una de las primeras preguntas después de mudarse es «¿con quién hago planes el fin de semana?». Diseñamos actividades para que quienes llegan y quienes ya viven acá puedan conocerse y volver a encontrarse.',
+              'After a move, a simple question can be hard to answer. Who can I make weekend plans with? We bring newcomers and long-time residents together and give them reasons to meet again.',
+              'Uma das primeiras perguntas depois da mudança é “com quem vou sair no fim de semana?”. Criamos atividades para aproximar quem acaba de chegar de quem já mora aqui e dar continuidade a essas amizades.',
+            )}
+          </p>
+          {[
+            t(
+              'Proponemos un asado de bienvenida o un taller de cocina uruguaya en grupos pequeños, con compañeros locales e internacionales de distintas áreas.',
+              'We can organise a welcome barbecue or a Uruguayan cooking workshop in small groups, bringing together local and international colleagues from different departments.',
+              'Podemos organizar um churrasco de boas-vindas ou uma oficina de culinária uruguaia em pequenos grupos com colegas locais e internacionais de diferentes áreas.',
+            ),
+            t(
+              'Armamos un calendario de caminatas por la rambla, cafés de intercambio de idiomas y tardes de juegos. Hay propuestas para quienes llegan solos, en pareja o con hijos.',
+              'We plan regular waterfront walks, language exchanges over coffee and game afternoons for people moving on their own, with a partner or with children.',
+              'Organizamos caminhadas pela rambla, cafés para praticar idiomas e tardes de jogos para quem chega só, em casal ou com filhos.',
+            ),
+            t(
+              'Podemos organizar un día en Colonia del Sacramento, una salida a las sierras de Rocha o un fin de semana de naturaleza en el Valle del Lunarejo. Coordinamos traslados, comidas, guías y alojamiento según el plan.',
+              'Options include a day in Colonia del Sacramento, a trip to the hills of Rocha or a weekend outdoors in Valle del Lunarejo. We coordinate transport, meals, guides and accommodation as needed.',
+              'As opções incluem um dia em Colonia del Sacramento, um passeio pelas serras de Rocha ou um fim de semana na natureza no Valle del Lunarejo. Coordenamos transporte, refeições, guias e hospedagem conforme o plano.',
+            ),
+          ].map((copy, n) => (
+            <div key={n}>
+              <h3>{activities[n][i]}</h3>
+              <p>{copy}</p>
+            </div>
+          ))}
+          <p>
+            {t(
+              'Acordamos con Recursos Humanos la frecuencia, los idiomas, la accesibilidad y el presupuesto de cada actividad.',
+              'We agree on frequency, languages, accessibility and budget with HR.',
+              'Definimos com o RH a frequência, os idiomas, a acessibilidade e o orçamento de cada atividade.',
+            )}
+          </p>
+          <div className="corp-actions">
+            <a href="#consulta">
+              {t(
+                'Incluir actividades en mi plan',
+                'Add activities to my plan',
+                'Incluir atividades no meu plano',
+              )}{' '}
+              ↓
+            </a>
+            <a href={localizeHref('/comunidad', locale)}>
+              {t('Conocer la comunidad', 'Meet the community', 'Conhecer a comunidade')} →
+            </a>
+            <a href={localizeHref('/conocer-uruguay', locale)}>
+              {t('Explorar destinos', 'Explore destinations', 'Explorar destinos')} →
+            </a>
+          </div>
+        </section>
         <section className="arrival-card">
           <h2>{t('Un plan para cada equipo', 'A plan for your team', 'Um plano para cada equipe')}</h2>
           <p>

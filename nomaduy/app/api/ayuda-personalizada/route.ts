@@ -1,4 +1,4 @@
-import { needs, sizes } from '@/lib/corporate'
+import { activities, needs, sizes } from '@/lib/corporate'
 import { enqueue, intakeId } from '@/lib/intake'
 import { createHash } from 'node:crypto'
 import { options } from '@/lib/personal-help'
@@ -62,6 +62,9 @@ export async function POST(req: Request) {
     return labels.every(Boolean) ? [...new Set(labels)].join(' · ') : ''
   }
   const corporate = field('kind') === 'corporate'
+  const requested = new Set(form.getAll('activities'))
+  const selected = activities.filter((_, n) => requested.has(String(n))).map((row) => row[0])
+  if (corporate && requested.size !== selected.length) return reply(400)
   const company = field('company')
   const need = needs.find((_, index) => String(index) === field('need'))?.[0]
   const size = sizes.find((_, index) => String(index) === field('size'))?.[0]
@@ -88,6 +91,7 @@ export async function POST(req: Request) {
         'País de la empresa: ' + country,
         'Idioma: ' + language,
         'Necesidad: ' + need,
+        ...(selected.length ? ['Actividades de interés: ' + selected.join(' · ')] : []),
         'Personas: ' + size,
         'Destino: ' + (city || 'A definir'),
         'Comentarios:',

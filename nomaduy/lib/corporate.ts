@@ -26,3 +26,9 @@ export const planLabel = [
   'Request a tailored plan',
   'Solicitar um plano sob medida',
 ]
+
+export const activities = [
+  ['Integración del equipo', 'Team building', 'Integração da equipe'],
+  ['Encuentros para hacer amigos', 'Social gatherings', 'Encontros para fazer amizades'],
+  ['Turismo interno', 'Trips around Uruguay', 'Turismo pelo Uruguai'],
+]
