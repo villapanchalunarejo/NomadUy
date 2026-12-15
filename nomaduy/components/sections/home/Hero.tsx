@@ -59,7 +59,7 @@ export default function Hero({ events }: HeroProps) {
         </motion.p>
 
         <motion.div className="hero-actions" {...textItem(0.46)}>
-          <a href={localizeHref('/comunidad', locale)} className="btn-hero-primary">
+          <a href={localizeHref('/mi-uruguay#plan', locale)} className="btn-hero-primary">
             {t('cta_primary')}
           </a>
           <a href={localizeHref('/llegada', locale)} className="btn-hero-secondary">

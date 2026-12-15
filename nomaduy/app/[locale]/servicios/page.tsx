@@ -90,6 +90,9 @@ export default async function ServicesPage({ params }: Props) {
     <main className="main-wrap arrival-wrap services-page">
       <nav className="services-shortcuts" aria-label={shortcuts}>
         <a href="#turismo-rural">{ruralTourism.title[index]} ↓</a>
+        <a href={localizeHref('/trabajo', locale)}>
+          {{ es: 'Buscar trabajo', en: 'Find a job', pt: 'Procurar emprego' }[arrivalLocale(locale)]} →
+        </a>
         <a href="#softlanding">{softlandingCopy.arrival[index]} ↓</a>
         {groups.map(([id, heading]) => <a key={id} href={'#' + id}>{heading[index]} <span aria-hidden="true">↓</span></a>)}
       </nav>

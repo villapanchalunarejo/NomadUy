@@ -164,9 +164,50 @@ const places = [
     "Murales y playas sobre el río Negro",
     "Murals and beaches on the Río Negro",
     "Murais e praias no rio Negro",
-    "Recorré el museo abierto de murales y las playas del río Negro. Para quedarte fuera de temporada, confirmá transporte, comercios abiertos y conexión a internet antes de reservar.",
-    "Explore the open-air mural museum and the Río Negro beaches. For an off-season stay, check transport, open shops and internet access before booking.",
-    "Explore o museu de murais a céu aberto e as praias do rio Negro. Para ficar fora da temporada, confirme o transporte, o comércio aberto e a internet antes de reservar."
+    "Empezá por las fachadas pintadas del Museo Abierto de Artes Visuales. Elegí algunas obras en el mapa del museo y seguí a pie hasta las playas del río Negro para ver el atardecer. Fuera del verano, confirmá los horarios de regreso antes de salir.",
+    "Start with the painted façades of the open-air art museum. Pick a few works on the museum map, then walk down to the Río Negro beaches for sunset. Outside summer, check return transport in advance.",
+    "Comece pelas fachadas pintadas do museu a céu aberto. Escolha algumas obras no mapa do museu e siga a pé até as praias do rio Negro para ver o pôr do sol. Fora do verão, confira os horários de volta.",
+    "https://tacuaremboturismo.gub.uy/3dias-San-Gregorio-de-Polanco"
+  ],
+  [
+    "san-javier", "San Javier", "Río Negro", [2, 1, 1],
+    "Herencia rusa y humedales en Puerto Viejo",
+    "Russian heritage and the wetlands at Puerto Viejo",
+    "Herança russa e áreas úmidas em Puerto Viejo",
+    "Buscá las huellas de la inmigración rusa en el pueblo y acercate al río Uruguay. En Puerto Viejo, junto a la entrada del camping, comienza un sendero hacia los Esteros de Farrapos. Consultá el estado del sendero antes de ir y llevá binoculares para observar aves.",
+    "Explore the village’s Russian roots and walk down to the Uruguay River. A trail into the Esteros de Farrapos wetlands starts by the campsite entrance at Puerto Viejo. Ask about trail conditions before setting out and bring binoculars for birdwatching.",
+    "Conheça a história da imigração russa no povoado e caminhe até o rio Uruguai. Em Puerto Viejo, a trilha para os Esteros de Farrapos começa na entrada do camping. Confira as condições da trilha e leve binóculos para observar aves.",
+    "https://uruguaynatural.com/es/places/san-javier/"
+  ],
+  [
+    "sierras-de-rocha", "Sierras de Rocha", "Rocha", [2, 1, 1],
+    "Una escapada por la ruta 109 entre quebradas y arroyos",
+    "A drive along Route 109 through valleys and streams",
+    "Um passeio pela rota 109 entre vales e arroios",
+    "Desde la ciudad de Rocha tomá la ruta 109 hacia el norte. A unos 10 km empieza el paisaje serrano. Reservá medio día para recorrerlo con calma y buscar ñandúes entre los pastizales. Para caminar por un establecimiento rural, coordiná el acceso con sus dueños.",
+    "Follow Route 109 north from Rocha. The hills begin about 10 km out of town. Allow half a day for a leisurely drive and look for rheas in the grasslands. Arrange permission with the owners before walking on farmland.",
+    "Saia da cidade de Rocha pela rota 109 rumo ao norte. A serra começa a cerca de 10 km. Reserve meio dia para percorrer o caminho com calma e observar emas nos campos. Para caminhar em propriedade rural, combine o acesso com os donos.",
+    "https://turismorocha.gub.uy/atractivos/naturaleza/sierras-de-rocha"
+  ],
+  [
+    "aigua", "Aiguá", "Maldonado", [2, 2, 1],
+    "Casas históricas y las Grutas de Salamanca",
+    "Historic houses and the Salamanca caves",
+    "Casas históricas e as Grutas de Salamanca",
+    "Caminá por el centro para ver las fachadas restauradas y hacé una pausa a orillas del arroyo Aiguá. Si vas a las Grutas de Salamanca, consultá los horarios del parque y organizá el traslado de ida y vuelta desde el pueblo.",
+    "Walk through the centre to see restored façades and take a break beside the Aiguá stream. For a trip to the Salamanca caves, check park hours and arrange transport both ways from town.",
+    "Passeie pelo centro para ver as fachadas restauradas e faça uma pausa à beira do arroio Aiguá. Para visitar as Grutas de Salamanca, confira os horários do parque e organize a ida e a volta a partir da cidade.",
+    "https://maldonado.gub.uy/pagina/aigua"
+  ],
+  [
+    "mal-abrigo", "Mal Abrigo", "San José", [2, 1, 1],
+    "Un pueblo ferroviario para recorrer a pie",
+    "A railway village to explore on foot",
+    "Um povoado ferroviário para conhecer a pé",
+    "Empezá en la antigua estación y recorré el parque ferroviario. Seguí los murales hasta el centro histórico y buscá el paseo artesanal. Si querés entrar al museo o sumarte a una visita guiada, revisá la agenda de Turismo de San José antes de viajar.",
+    "Start at the old station and explore the railway park. Follow the murals into the historic centre and look for the craft stalls. Check the San José tourism calendar before travelling for a museum visit or guided tour.",
+    "Comece na antiga estação e conheça o parque ferroviário. Siga os murais até o centro histórico e procure o passeio de artesanato. Para entrar no museu ou participar de uma visita guiada, confira antes a agenda de turismo de San José.",
+    "https://servicios.sanjose.gub.uy/bus_turistico/"
   ]
 ] as const
 

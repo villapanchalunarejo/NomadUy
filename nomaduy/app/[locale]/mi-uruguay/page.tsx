@@ -1,6 +1,7 @@
 import { setRequestLocale } from 'next-intl/server'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
+import MovePlan from '@/components/planner/MovePlan'
 import Planner from '@/components/planner/Planner'
 import { searchCatalog } from '@/lib/search-catalog'
 import { arrivalLocale } from '@/lib/arrival-links'
@@ -29,5 +30,6 @@ export default async function MyUruguay({ params, searchParams }: Props) {
  const catalog = await searchCatalog(locale)
  return <><Nav /><header className="page-header page-header-blue"><div className="page-header-inner">
    <h1>{title}</h1><p>{intro}</p></div></header>
-   <main className="main-wrap"><Planner key={query + String(saved)} catalog={catalog} initialQuery={query} initialSaved={saved} /></main><Footer /></>
+   <main className="main-wrap"><MovePlan locale={arrivalLocale(locale)} chat={Boolean(process.env.OPENAI_API_KEY)} compact={Boolean(query || saved)} />
+   <Planner key={query + String(saved)} catalog={catalog} initialQuery={query} initialSaved={saved} /></main><Footer /></>
 }

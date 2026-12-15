@@ -1,0 +1,121 @@
+.move-plan,
+.move-entry {
+  display: block;
+  margin: 32px 0;
+  scroll-margin-top: 100px;
+}
+.move-plan {
+  background: #f3f7fa;
+  color: #162f49;
+  border: 1px solid #d6e2eb;
+  border-radius: 20px;
+  padding: clamp(18px, 4vw, 42px);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.move-plan h2 {
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+.move-plan h3 {
+  margin: 22px 0 10px;
+  font-size: 1.35rem;
+}
+.move-plan p {
+  margin: 6px 0 12px;
+}
+.move-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.move-fields label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-weight: 600;
+  gap: 6px;
+}
+.move-fields input,
+.move-fields select,
+.move-plan button {
+  min-height: 46px;
+  font: inherit;
+  font-size: 16px;
+  border-radius: 9px;
+  padding: 10px 14px;
+  border: 1px solid #b6c9db;
+  color: inherit;
+  background: white;
+  min-width: 0;
+}
+.move-fields input,
+.move-fields select {
+  width: 100%;
+  font-weight: 400;
+}
+.move-plan button {
+  background: #153f6b;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+.move-plan button.edit-plan {
+  background: white;
+  color: #153f6b;
+}
+.move-plan a,
+.move-entry {
+  color: #164e7b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.move-fields article {
+  padding: 16px;
+  border-left: 3px solid #247870;
+  background: white;
+  border-radius: 6px;
+}
+.move-fields article a {
+  font-weight: 700;
+  font-size: 1.14rem;
+}
+.move-fields article p {
+  margin-bottom: 0;
+}
+.move-plan ol {
+  padding-left: 22px;
+}
+.move-plan li {
+  margin-bottom: 9px;
+}
+.move-actions {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+@media (max-width: 680px) {
+  .move-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  body:has(.move-plan)
+    :is(.site-nav, .planner, footer, .page-header, .move-actions, .support-whatsapp, .support-camila) {
+    display: none !important;
+  }
+  .move-plan {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: white;
+    font-size: 11pt;
+  }
+  .move-plan article {
+    break-inside: avoid;
+  }
+}

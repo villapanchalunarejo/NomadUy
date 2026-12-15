@@ -33,6 +33,12 @@ const curated = [
  ['/recursos#costo-de-vida', ['Costo de vida', 'Cost of living', 'Custo de vida'], ['Calculadora para planear tu presupuesto.', 'Calculator to plan your budget.', 'Calculadora para planejar seu orçamento.'], 'presupuesto budget custo costo money dinero'],
  ['/guias/primeras-48h#fase-1', ['Chip y eSIM', 'SIM and eSIM', 'Chip e eSIM'], ['Conexión al llegar y operadores de telefonía.', 'Getting connected and mobile providers.', 'Conexão na chegada e operadoras de celular.'], 'chip esim sim internet mobile celular'],
  ['/ayuda', ['Necesito ayuda', 'I need help', 'Preciso de ajuda'], ['Emergencias, apoyo a migrantes y denuncias.', 'Emergencies, migrant support and reporting.', 'Emergências, apoio a migrantes e denúncias.'], 'emergency help ayuda ajuda salud crisis'],
+ ['/mi-uruguay#plan', ['Mi plan de mudanza', 'My Uruguay plan', 'Meu plano de mudança'],
+  ['Ciudades, presupuesto y próximos pasos.', 'Cities, budget and next steps.', 'Cidades, orçamento e próximos passos.'],
+  'plan personalizado mudanza moving relocation mudança presupuesto budget orçamento'],
+ ['/trabajo', ['Dónde buscar trabajo en Uruguay', 'Find a job in Uruguay', 'Onde procurar emprego no Uruguai'],
+  ['Portales, consultoras y llamados públicos.', 'Job boards, recruiters and public sector openings.', 'Portais, consultorias e concursos públicos.'],
+  'empleo laboral vacantes CV jobs hiring work vagas emprego trabalho oportunidades Advice LALA Gallito Luis Buscojobs Computrabajo LinkedIn Vía Trabajo Uruguay Concursa'],
  ['/servicios', ['Servicios del día a día', 'Everyday services', 'Serviços do dia a dia'], ['Lavanderías, cajeros, trámites y servicios del hogar.', 'Laundry, ATMs, errands and home services.', 'Lavanderias, caixas e serviços para casa.'], 'lavanderia laundry banco atm cajero cambio currency'],
 ] as const
 

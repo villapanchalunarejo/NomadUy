@@ -47,6 +47,18 @@ export default function Camila({ locale, enabled = false }: { locale: ChatLocale
   }, [messages, loading, error])
   useEffect(() => () => { active.current++; pending.current?.abort() }, [])
 
+  useEffect(() => {
+    if (!enabled) return
+    function loadPlan(event: Event) {
+      const draft = (event as CustomEvent<string>).detail
+      if (typeof draft !== 'string') return
+      setQuestion(draft.slice(0, MAX_QUESTION))
+      setOpen(true)
+    }
+    window.addEventListener('nomad:plan', loadPlan)
+    return () => window.removeEventListener('nomad:plan', loadPlan)
+  }, [enabled])
+
   function clear() {
     active.current++; pending.current?.abort(); setMessages([]); setLoading(false); setError(''); setQuestion(''); input.current?.focus()
   }

@@ -10,12 +10,13 @@ import { routing } from '@/i18n/routing'
 
 const linkHrefs = [
   { href: '/mi-uruguay', key: 'mi_uruguay' },
-  { href: '/guias',          key: 'guias' },
-  { href: '/vivir',          key: 'vivir' },
+  { href: '/llegada', key: 'llegar' },
+  { href: '/vivir', key: 'vivir' },
+  { href: '/trabajo', key: 'trabajo' },
+  { href: '/recursos#emprender', key: 'emprender' },
   { href: '/conocer-uruguay', key: 'conocer' },
-  { href: '/explora',        key: 'explora' },
-  { href: '/servicios',      key: 'servicios' },
-  { href: '/comunidad#recomendar', key: 'recomendar' },
+  { href: '/comunidad', key: 'comunidad' },
+  { href: '/servicios', key: 'servicios' },
 ] as const
 
 function buildLocalePath(fullPath: string, targetLocale: string): string {
@@ -56,12 +57,14 @@ function NavSearch() {
 }
 
 export default function Nav() {
-  const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  return <Navigation key={pathname} pathname={pathname} />
+}
+
+function Navigation({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false)
   const locale = useLocale()
   const t = useTranslations('nav')
-
-  useEffect(() => { setOpen(false) }, [pathname])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -83,7 +86,7 @@ export default function Nav() {
             </li>
           ))}
           <li><a href="https://asados.nomad.com.uy" {...linkTarget("https://asados.nomad.com.uy")}>Asados Random</a></li>
-          <li><a href={localizeHref('/comunidad', locale)} className="nav-cta">{t('unirme')}</a></li>
+          <li><a href={localizeHref('/guias', locale)} className="nav-cta">{t('guias')}</a></li>
         </ul>
 
         <div className="nav-right">
@@ -91,7 +94,7 @@ export default function Nav() {
           <LocaleSwitcher />
           <button
             className="nav-hamburger"
-            onClick={() => setOpen(v => !v)}
+            onClick={() => setOpen(!open)}
             aria-label={open ? t('close_menu') : t('open_menu')}
             aria-expanded={open}
           >
@@ -137,8 +140,8 @@ export default function Nav() {
                   Asados Random
                 </a>
               </div>
-              <a href={localizeHref('/comunidad', locale)} className="nav-drawer-cta">
-                {t('join_community')}
+              <a href={localizeHref('/guias', locale)} className="nav-drawer-cta">
+                {t('guias')}
               </a>
               <div className="nav-drawer-locale">
                 <LocaleSwitcher />
