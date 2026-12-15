@@ -1,3 +1,5 @@
+import NomadContact from '@/components/NomadContact'
+import UruguayXXI from '@/components/UruguayXXI'
 import { setRequestLocale } from 'next-intl/server'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
@@ -83,6 +85,8 @@ export default async function JobsPage({ params }: Props) {
           </ul>
         </section>
       ))}
+      <NomadContact locale={locale} topic={t.title} />
+      <UruguayXXI locale={locale} topics={["work", "pay", "labor", "social", "hr", "degree"]} />
     </main>
     <Footer />
   </>

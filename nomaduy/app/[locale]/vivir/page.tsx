@@ -1,3 +1,4 @@
+import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
 import { Suspense } from 'react'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -58,6 +59,7 @@ export default async function VivirPage({
         <PlaceMatcher places={places} />
       </Suspense>
       <StayContent />
+      <UruguayXXI locale={locale} topics={["housing", "cost", "school", "health", "departments"]} />
       <PdfBanner />
       <Footer />
     </>

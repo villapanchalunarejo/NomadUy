@@ -1,9 +1,22 @@
+import UruguayXXI from '@/components/UruguayXXI'
+import NomadContact from '@/components/NomadContact'
 import Image from 'next/image'
 import { softlandingCopy as copy, softlandingProviders, softlandingCategories } from '@/lib/softlanding'
 import { localizeHref } from '@/lib/locale'
 import { linkTarget } from '@/lib/link-target'
 import { arrivalLocale } from '@/lib/arrival-links'
 import SaveButton from '@/components/planner/Favorites'
+
+const references = {
+ residencias: ['papers','taxhome','remote'],
+ relocacion: ['relocation','housing'],
+ colegios: ['school','degree'],
+ empresas: ['company','tax','benefits'],
+ profesionales: ['accounting','legal'],
+ empleo: ['work','hr'],
+ integracion: ['culture','spanish'],
+ bancos: ['banks','insurance'],
+} as const
 
 export default function Softlanding({ locale }: { locale: string }) {
  const i = {es:0,en:1,pt:2}[arrivalLocale(locale)]
@@ -22,6 +35,8 @@ export default function Softlanding({ locale }: { locale: string }) {
     const href = localizeHref(link.href, locale)
     return <li key={link.href}><a href={href} {...linkTarget(href)}>{title} →</a><SaveButton item={{href:link.href,title,kind:copy.arrival[i]}}/></li>
    })}</ul>
+   <UruguayXXI locale={locale} inline topics={references[category.id]} />
+   <NomadContact locale={locale} topic={category.title[i]} />
   </section>)}</div>
  </section>
 }

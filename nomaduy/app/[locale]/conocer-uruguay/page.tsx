@@ -1,3 +1,4 @@
+import UruguayXXI from '@/components/UruguayXXI'
 import { localizeHref } from '@/lib/locale'
 import { regionalPlaces } from '@/lib/regional-places'
 import { arrivalLocale } from '@/lib/arrival-links'
@@ -97,6 +98,7 @@ export default async function ConocerUruguayPage({
         <RoutesSection routes={routes} />
       </Suspense>
       <TravelContent locale={locale} />
+      <UruguayXXI locale={locale} topics={["departments", "culture", "life"]} />
       <PdfBanner />
       <Footer />
     </>

@@ -1,4 +1,5 @@
 'use client'
+import NomadContact from '@/components/NomadContact'
 
 import { useLocale } from 'next-intl'
 import { discoveryCopy } from '@/lib/discovery-copy'
@@ -106,7 +107,7 @@ export function TravelContent({ locale }: { locale: string }) {
 export function StayContent() {
   const language = useLocale()
   const t = (text: string) => discoveryCopy(text, language)
-  return <Section id="alojamiento" title="Dónde quedarte al llegar" intro="Buscá un hostel o una estadía temporaria mientras conocés la ciudad y elegís dónde instalarte."><Directory items={stays} /></Section>
+  return <Section id="alojamiento" title="Dónde quedarte al llegar" intro="Buscá un hostel o una estadía temporaria mientras conocés la ciudad y elegís dónde instalarte."><Directory items={stays} /><NomadContact locale={language} topic={t("Dónde quedarte al llegar")} /></Section>
 }
 
 const learningKinds = ['Idiomas', 'Lectura y talleres', 'Arte, cerámica y música', 'Cocina y oficios']
@@ -179,9 +180,11 @@ export function WorkContent({ locale }: { locale: string }) {
       </Section>
       <Section id="coworks" title="Coworks en Uruguay" intro="Encontrá dónde trabajar por departamento. Consultá al espacio por pases diarios, salas para llamadas y disponibilidad.">
         <Directory items={cowork} filter />
+        <NomadContact locale={locale} topic={t("Coworks en Uruguay")} />
         <RecommendLink locale={locale} text="Recomendá un cowork" />
       </Section>
       <Section id="emprender" title="Dónde pedir ayuda para emprender" intro="Si estás empezando, buscá un Centro Pyme. Si ya estás validando un proyecto innovador, compará incubadoras y llamados.">
+        <NomadContact locale={locale} topic={t("Dónde pedir ayuda para emprender")} />
         <Directory items={founders} filter />
       </Section>
     </>

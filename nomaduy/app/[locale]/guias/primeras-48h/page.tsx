@@ -1,3 +1,4 @@
+import UruguayXXI from '@/components/UruguayXXI'
 import SaveButton from '@/components/planner/Favorites'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
@@ -43,6 +44,7 @@ export default async function Primeras48hPage({
         <SaveButton item={{ href: '/guias/primeras-48h', title: searchCopy[locale === 'en' || locale === 'pt' ? locale : 'es'][0], kind: 'Guía' }} />
         <GuiaTimeline />
       </div>
+      <UruguayXXI locale={locale} topics={["arrival", "papers", "banks", "health"]} />
       <Footer />
     </>
   )

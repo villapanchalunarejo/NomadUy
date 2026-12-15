@@ -1,3 +1,4 @@
+import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
 import { AgendaContent, LearningContent, SocialContent } from '@/components/sections/discover/Content'
@@ -53,6 +54,7 @@ export default async function ComunidadPage({
       <SocialContent locale={locale} />
       <LearningContent locale={locale} />
       <Recommendations />
+      <UruguayXXI locale={locale} topics={["spanish", "culture", "study", "degree"]} />
       <Footer />
     </>
   )

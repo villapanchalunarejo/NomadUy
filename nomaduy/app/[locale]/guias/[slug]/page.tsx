@@ -1,3 +1,5 @@
+import NomadContact from '@/components/NomadContact'
+import UruguayXXI from '@/components/UruguayXXI'
 import { discoveryCopy } from '@/lib/discovery-copy'
 import SaveButton from '@/components/planner/Favorites'
 import { pageSeo } from '@/lib/seo'
@@ -86,10 +88,12 @@ export default async function GuidePage({ params }: Props) {
           ) : (
             <p style={{ color: 'var(--ink-60)' }}>{locale === 'en' ? 'This guide is being prepared. Check back soon!' : locale === 'pt' ? 'Este guia está em preparação. Volte em breve!' : 'Esta guía está en construcción. ¡Volvé pronto!'}</p>
           )}
+          {['legal-visas','encontrar-apartamento','salud-mutualistas'].includes(slug) && <NomadContact locale={locale} topic={title} />}
         </div>
       </div>
 
       {slug === 'cultura-uruguay' && <CultureContent />}
+      <UruguayXXI locale={locale} guide={slug} />
       <PdfBanner />
       <Footer />
     </>

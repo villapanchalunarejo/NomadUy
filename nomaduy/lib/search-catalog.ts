@@ -1,3 +1,4 @@
+import { officialResources } from './uruguay-xxi'
 import { softlandingCopy, softlandingProviders, softlandingCategories, ruralTourism, nomadSupport } from './softlanding'
 import { discoveryCopy } from './discovery-copy'
 import { serviceGroups } from '@/lib/services'
@@ -12,6 +13,8 @@ import type { SearchItem } from '@/lib/planner'
 import { arrivalLocale } from '@/lib/arrival-links'
 
 const curated = [
+ ['/recursos#uruguay-xxi', ['Uruguay XXI por tema', 'Uruguay XXI by topic', 'Uruguay XXI por tema'], ['Guías, directorios e informes oficiales.', 'Official guides, directories and reports.', 'Guias, diretórios e relatórios oficiais.'], 'Uruguay XXI Uruguay 21 Live in Uruguay datos macro informes inversión relocation'],
+
  ['/sobre-nomad', ['Sobre NomadUY: guía gratuita y comunidad', 'About NomadUY: free guide and community', 'Sobre o NomadUY: guia gratuito e comunidade'], ['Quién mantiene el sitio y cómo contactarnos.', 'Who maintains the site and how to contact us.', 'Quem mantém o site e como entrar em contato.'], 'nomad nomaduy gratis gratuito free equipo team equipe contacto contact about sobre'],
  ['/uruguay/viajar', ['Viajar a Uruguay', 'Travel to Uruguay', 'Viajar ao Uruguai'], ['Requisitos de entrada, presupuesto, alojamiento y paseos.', 'Entry requirements, budget, accommodation and things to do.', 'Requisitos de entrada, orçamento, hospedagem e passeios.'], 'viaje turismo viajar travel tourist holiday turismo ferias trip'],
  ['/uruguay/estadia-temporal', ['Vivir unos meses en Uruguay', 'Living in Uruguay short-term', 'Morar alguns meses no Uruguai'], ['Trabajo remoto, alquiler mensual y permanencia.', 'Remote work, monthly rentals and length of stay.', 'Trabalho remoto, aluguel mensal e permanência.'], 'nomada digital expat nomade remote months meses temporary'],
@@ -55,6 +58,9 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
  const routes = results[2].status === 'fulfilled' ? results[2].value : []
  const catalog: SearchItem[] = curated.map(([href, titles, summaries, keywords]) => ({ href, title: titles[i], summary: summaries[i], keywords, kind: kinds[0][i] }))
  catalog.push({ href: 'https://www.gub.uy/tramites/solicitud-ingreso-mascotas-uruguay', title: ['Venir con mascotas', 'Arriving with pets', 'Chegar com animais de estimação'][i], summary: ['Requisitos oficiales de ingreso de mascotas.', 'Official pet entry requirements.', 'Requisitos oficiais para entrada de animais.'][i], keywords: 'perro mascota gato cachorro dog pet pets animais', kind: kinds[0][i] })
+ for (const { href, title, source, keywords } of Object.values(officialResources(locale))) {
+   catalog.push({ href, title, summary: source, keywords, kind: kinds[0][i] })
+ }
  for (const guide of guides.filter(guide => guide.status === 'ready')) catalog.push({ href: '/guias/' + guide.slug.current, title: guide.title, summary: guide.summary, keywords: [guide.tags?.join(' '), ...(guide.body?.flatMap(block => [...(block.children?.map(child => child.text ?? '') ?? []), ...(block.markDefs?.map(mark => mark.href ?? '') ?? [])]) ?? [])].join(' '), kind: kinds[0][i] })
  for (const place of places) catalog.push({ href: featuredPlaceSlugs.some(slug => slug === place.slug.current) ? '/vivir/lugares/' + place.slug.current : '/vivir?place=' + place.slug.current, title: place.title, summary: place.tagline, keywords: [place.region, JSON.stringify(place.facts ?? []), JSON.stringify(place.links ?? [])].join(' '), kind: kinds[1][i] })
  const routeMap = new Map([...routes, ...regionalRoutes(locale)].map(route => [route.slug.current, route]))

@@ -1,3 +1,4 @@
+import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
 import Nav from '@/components/layout/Nav'
@@ -40,6 +41,7 @@ export default async function GuiasPage({
       <Nav />
       <GuiasHeader />
       <GuiasGrid locale={locale} />
+      <UruguayXXI locale={locale} topics={["entry", "housing", "work", "health"]} />
       <PdfBanner />
       <Footer />
     </>

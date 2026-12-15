@@ -1,3 +1,4 @@
+import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
@@ -151,6 +152,7 @@ export default async function ExplorePage({ params }: Props) {
           )
         })}
       </main>
+      <UruguayXXI locale={locale} topics={["why", "departments", "sectors"]} />
       <Footer />
     </>
   )

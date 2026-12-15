@@ -1,3 +1,5 @@
+import NomadContact from '@/components/NomadContact'
+import UruguayXXI from '@/components/UruguayXXI'
 import { softlandingCopy } from '@/lib/softlanding'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
@@ -95,7 +97,9 @@ export default async function ArrivalPage({ params }: Props) {
         ))}
       </div>
       <Colivings />
+      <NomadContact locale={locale} topic={t.title} />
     </main>
-    <Footer />
+    <UruguayXXI locale={locale} topics={["arrival", "papers", "housing", "health", "school"]} />
+      <Footer />
   </>
 }

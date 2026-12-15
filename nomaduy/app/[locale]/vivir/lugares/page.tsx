@@ -1,3 +1,4 @@
+import UruguayXXI from '@/components/UruguayXXI'
 import SaveButton from '@/components/planner/Favorites'
 import { pageSeo } from '@/lib/seo'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -118,6 +119,7 @@ export default async function LugaresPage({
         </div>
       </main>
 
+      <UruguayXXI locale={locale} topics={["departments", "cost", "housing"]} />
       <Footer />
     </>
   )

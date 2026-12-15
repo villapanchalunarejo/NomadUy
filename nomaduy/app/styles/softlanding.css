@@ -28,3 +28,11 @@
 .nomad-support-actions .nomad-support-whatsapp { padding: 12px 20px; background: var(--blue); border-radius: 10px; color: white; text-decoration: none; }
 .nomad-support-offer .nomad-support-terms { margin-bottom: 0; color: var(--ink-60); font-size: .9rem; }
 @media (max-width: 500px) { .nomad-support-actions { align-items: stretch; flex-direction: column; gap: 10px; } }
+
+.xxi-list { flex-direction: column; align-items: flex-start; line-height: 1.5; }
+.xxi-links { padding: 16px; background: var(--blue-pale); border-radius: 12px; line-height: 1.55; font-size: .94rem; }
+.xxi-links strong { flex-basis: 100%; }
+.nomad-contact { margin-top: 20px; padding-top: 16px; border-top: 1px solid #c5d7ed; line-height: 1.5; }
+.nomad-contact .nomad-support-actions { margin: 10px 0 0; gap: 6px 16px; }
+.nomad-contact small { display: block; color: var(--ink-60); margin-top: 6px; }
+.nomad-contact a { overflow-wrap: anywhere; }

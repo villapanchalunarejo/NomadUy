@@ -1,3 +1,4 @@
+import UruguayXXI from '@/components/UruguayXXI'
 import SaveButton from '@/components/planner/Favorites'
 import { notFound } from 'next/navigation'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
@@ -58,6 +59,7 @@ export default async function PlaceDetails({ params }: Props) {
         </ul>
       </article>
     </main>
-    <Footer />
+    <UruguayXXI locale={locale} topics={["departments", "housing"]} />
+      <Footer />
   </>
 }

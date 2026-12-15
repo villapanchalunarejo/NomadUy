@@ -1,3 +1,4 @@
+import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
 import Nav from '@/components/layout/Nav'
@@ -100,6 +101,7 @@ export default async function HelpPage({ params }: Props) {
       <p><a href={localizeHref('/llegada', locale)}>{t.next} →</a></p>
       <p className="arrival-checked">{t.checked}</p>
     </main>
-    <Footer />
+    <UruguayXXI locale={locale} topics={["entry", "papers", "legal", "health"]} />
+      <Footer />
   </>
 }

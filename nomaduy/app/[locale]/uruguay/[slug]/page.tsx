@@ -1,3 +1,5 @@
+import NomadContact from '@/components/NomadContact'
+import UruguayXXI from '@/components/UruguayXXI'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import Nav from '@/components/layout/Nav'
@@ -278,7 +280,9 @@ export default async function UruguayGuide({ params }: Props) {
         ['https://www.gub.uy/tramites/residencia-legal-permanente', ['Migración: residencia legal permanente', 'Immigration: permanent residence', 'Imigração: residência permanente']],
       ].filter((_, index) => slug === 'viajar' ? index === 0 : slug === 'estadia-temporal' ? index === 1 : index === 2).map(([href, title]) => <li key={href as string}><a href={href as string} target="_blank" rel="noopener noreferrer">{title[i]}</a></li>)}</ul></section>
       <section className="arrival-card"><h2>{labels[3]}</h2><div className="services-shortcuts">{slugs.filter(item => item !== slug).map(item => <a key={item} href={localizeHref('/uruguay/' + item, locale)} target="_blank" rel="noopener noreferrer">{guides[item][0][i]} →</a>)}</div></section>
+    <NomadContact locale={locale} topic={titles[i]} />
     </main>
-    <Footer />
+    <UruguayXXI locale={locale} guide={slug} />
+      <Footer />
   </>
 }
