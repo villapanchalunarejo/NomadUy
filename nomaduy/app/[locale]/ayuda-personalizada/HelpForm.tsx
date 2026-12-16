@@ -1,11 +1,21 @@
 'use client'
-import { useState, type FormEvent } from 'react'
-import { options } from '@/lib/personal-help'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { options, supportPlans } from '@/lib/personal-help'
 
 export default function HelpForm({ i }: { i: number }) {
   const t = (es: string, en: string, pt: string) => [es, en, pt][i]
   const [channel, setChannel] = useState('0')
   const [state, setState] = useState(0)
+  const formRef = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('servicio')
+    const plan = Object.entries(supportPlans).find(([slug]) => slug === requested)?.[1]
+    if (!plan) return
+    const box = formRef.current?.querySelector<HTMLInputElement>(
+      'input[name="services"][value="' + options.services.indexOf(plan) + '"]',
+    )
+    if (box) box.checked = true
+  }, [])
   const choose = t('Elegí una opción', 'Choose an option', 'Selecione uma opção')
   function pick(key: 'duration' | 'timing' | 'household' | 'channel' | 'language', label: string) {
     return (
@@ -29,13 +39,18 @@ export default function HelpForm({ i }: { i: number }) {
       </label>
     )
   }
+  // Keep the original identifiers for requests from already open forms.
+  const featured = Object.values(supportPlans).map((row) => options.services.indexOf(row))
   function checks(key: 'services' | 'reasons', label: string) {
+    const indices = options[key].map((_, n) => n)
+    const order =
+      key === 'services' ? [...featured, ...indices.filter((n) => !featured.includes(n))] : indices
     return (
       <fieldset>
         <legend>{label}</legend>
         <p>{t('Marcá una o más opciones.', 'Select one or more options.', 'Marque uma ou mais opções.')}</p>
         <div className="help-grid">
-          {options[key].map((row, n) => (
+          {order.map((n) => (
             <label className="help-check" key={n}>
               <input
                 type="checkbox"
@@ -46,10 +61,19 @@ export default function HelpForm({ i }: { i: number }) {
                   first?.setCustomValidity('')
                 }}
               />
-              {row[i]}
+              {options[key][n][i]}
             </label>
           ))}
         </div>
+        {key === 'services' && (
+          <p>
+            {t(
+              'Si pedís la llamada gratuita, te contactamos por email o WhatsApp para coordinar el horario. Podés indicar tu disponibilidad y zona horaria en los comentarios.',
+              'If you request a free call, we’ll arrange a time by email or WhatsApp. Add your availability and time zone in the comments.',
+              'Se pedir a conversa gratuita, combinaremos o horário por e-mail ou WhatsApp. Informe sua disponibilidade e fuso horário nos comentários.',
+            )}
+          </p>
+        )}
       </fieldset>
     )
   }
@@ -104,6 +128,7 @@ export default function HelpForm({ i }: { i: number }) {
     )
   return (
     <form
+      ref={formRef}
       className="help-form"
       method="post"
       action="/api/ayuda-personalizada"

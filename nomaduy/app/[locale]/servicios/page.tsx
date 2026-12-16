@@ -1,3 +1,4 @@
+import { supportPlans } from '@/lib/personal-help'
 import CorporateLink from '@/components/CorporateLink'
 import Daily, { topics } from '@/components/sections/servicios/Daily'
 import type { ReactNode } from 'react'
@@ -102,6 +103,11 @@ export default async function ServicesPage({ params }: Props) {
   const t = (es: string, en: string, pt: string) => [es, en, pt][index]
   const sections = [
     [
+      'nomaduy',
+      t('Acompañamiento de NomadUY', 'Support from NomadUY', 'Acompanhamento da NomadUY'),
+      Object.keys(supportPlans),
+    ],
+    [
       'mudanza',
       t('Llegar y radicarse', 'Moving to Uruguay', 'Chegada e residência'),
       ['softlanding-residencias', 'softlanding-relocacion', 'softlanding'],
@@ -139,6 +145,88 @@ export default async function ServicesPage({ params }: Props) {
         <summary>{title}</summary>
         <div className="service-body">{body}</div>
       </details>
+    )
+  }
+  const descriptions = {
+    llamada: [
+      t(
+        'Contanos qué estás evaluando y qué dudas tenés. En 20 minutos te ayudamos a ordenar las prioridades de tu mudanza y a elegir el próximo paso.',
+        'Tell us about your plans and questions. In 20 minutes, we’ll help you prioritize your move and decide what to do next.',
+        'Conte seus planos e dúvidas. Em 20 minutos, ajudamos você a definir as prioridades da mudança e a escolher o próximo passo.',
+      ),
+      t(
+        'Pedí la llamada en el formulario. Te escribimos por correo o WhatsApp para acordar día y hora.',
+        'Request a call through the form. We’ll agree on a date and time by email or WhatsApp.',
+        'Peça a conversa pelo formulário. Combinamos o dia e o horário por e-mail ou WhatsApp.',
+      ),
+    ],
+    exploracion: [
+      t(
+        'Antes de mudarte, recorré con alguien de NomadUY la zona donde pensás vivir. Armamos el itinerario según tu presupuesto, tu rutina y las necesidades de tu familia.',
+        'Explore your potential new home with a NomadUY guide before you move. We plan the itinerary around your budget, daily routine and family needs.',
+        'Antes de se mudar, conheça a região com alguém da NomadUY. Montamos o roteiro de acordo com seu orçamento, sua rotina e as necessidades da família.',
+      ),
+      t(
+        'Día 1 · Recorremos barrios, comparamos alquileres y probamos los trayectos al trabajo, al colegio o al centro.',
+        'Day 1 · Tour neighborhoods, compare rents and try the commute to work, school or downtown.',
+        'Dia 1 · Conhecemos os bairros, comparamos aluguéis e testamos os trajetos até o trabalho, a escola ou o centro.',
+      ),
+      t(
+        'Día 2 · Visitamos viviendas, colegios o espacios de trabajo según tus intereses y la disponibilidad. Cerramos con una comparación de las opciones y los próximos pasos.',
+        'Day 2 · Visit homes, schools or workspaces based on your interests and availability. We wrap up by comparing options and planning next steps.',
+        'Dia 2 · Visitamos imóveis, escolas ou espaços de trabalho conforme seu interesse e a disponibilidade. No final, comparamos as opções e definimos os próximos passos.',
+      ),
+      t(
+        'Te enviamos el recorrido y la cotización antes de reservar, con el detalle de los traslados y gastos incluidos.',
+        'Before booking, you’ll receive the itinerary and a quote listing which transport and expenses are included.',
+        'Antes da reserva, enviamos o roteiro e o orçamento com os deslocamentos e as despesas incluídas.',
+      ),
+    ],
+    acompanamiento: [
+      t(
+        'Durante 90 días desde tu llegada a Uruguay, tenés 2 horas de consultas por semana con el equipo de NomadUY para resolver dudas y revisar avances.',
+        'For 90 days after arriving in Uruguay, you get 2 hours of consultations each week with NomadUY to ask questions and review progress.',
+        'Durante 90 dias a partir da chegada ao Uruguai, você tem 2 horas de consultas por semana com a NomadUY para tirar dúvidas e acompanhar o progresso.',
+      ),
+      t(
+        'Primer mes · Armamos un plan de trámites y te orientamos sobre vivienda, salud, conectividad y apertura de cuentas.',
+        'First month · We plan your paperwork and guide you through housing, healthcare, connectivity and opening a bank account.',
+        'Primeiro mês · Organizamos os trâmites e orientamos sobre moradia, saúde, internet e abertura de conta bancária.',
+      ),
+      t(
+        'Segundo mes · Te ayudamos a comparar proveedores y a encontrar colegios, actividades y encuentros para conocer gente.',
+        'Second month · We help you compare providers and find schools, activities and meetups.',
+        'Segundo mês · Ajudamos a comparar fornecedores e encontrar escolas, atividades e encontros para conhecer pessoas.',
+      ),
+      t(
+        'Último mes · Revisamos los pendientes y armamos una agenda de próximos vencimientos y contactos útiles.',
+        'Final month · We review outstanding tasks and put together a calendar of deadlines and a list of useful contacts.',
+        'Último mês · Revisamos as pendências e organizamos uma agenda de prazos e contatos úteis.',
+      ),
+      t(
+        'El plan se cotiza según tu caso. Los honorarios de terceros y las tasas de trámites se presupuestan aparte.',
+        'We quote the plan based on your needs. Third-party fees and government charges are quoted separately.',
+        'O valor depende das suas necessidades. Honorários de terceiros e taxas são orçados à parte.',
+      ),
+    ],
+  }
+  for (const slug of Object.keys(supportPlans) as Array<keyof typeof supportPlans>) {
+    panel(
+      slug,
+      supportPlans[slug][index],
+      <>
+        {descriptions[slug].map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+        <div className="nomad-support-actions">
+          <a href={localizeHref('/ayuda-personalizada?servicio=' + slug + '#consulta', locale)}>
+            {slug === 'llamada'
+              ? t('Solicitar llamada gratuita', 'Request a free call', 'Pedir conversa gratuita')
+              : t('Pedir una cotización', 'Request a quote', 'Pedir orçamento')}{' '}
+            →
+          </a>
+        </div>
+      </>,
     )
   }
   entries.corporaciones = <CorporateLink key="company" locale={locale} />

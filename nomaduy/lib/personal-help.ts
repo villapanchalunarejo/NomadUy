@@ -1,3 +1,17 @@
+export const supportPlans = {
+  llamada: ['Llamada gratuita de 20 minutos', 'Free 20-minute call', 'Conversa gratuita de 20 minutos'],
+  exploracion: [
+    'Visita exploratoria de 2 días en Uruguay',
+    '2-day exploratory visit to Uruguay',
+    'Visita exploratória de 2 dias no Uruguai',
+  ],
+  acompanamiento: [
+    'Acompañamiento durante tus primeros 90 días',
+    'Support for your first 90 days',
+    'Acompanhamento nos primeiros 90 dias',
+  ],
+} as const
+
 export const options = {
   services: [
     ['Residencia legal y visas', 'Legal residency and visas', 'Residência legal e vistos'],
@@ -38,6 +52,7 @@ export const options = {
       'Other requests or help deciding',
       'Outra consulta ou ajuda para escolher',
     ],
+    ...Object.values(supportPlans),
   ],
   reasons: [
     [
