@@ -1,4 +1,6 @@
 'use client'
+
+import {colivings} from '@/lib/colivings'
 import BusinessGuide from './BusinessGuide'
 import { relocationLinks } from '@/lib/relocation-links'
 import NomadContact from '@/components/NomadContact'
@@ -122,7 +124,7 @@ export function TravelContent({ locale }: { locale: string }) {
 export function StayContent() {
   const language = useLocale()
   const t = (text: string) => discoveryCopy(text, language)
-  return <Section id="alojamiento" title="Dónde quedarte al llegar" intro="Buscá un hostel o una estadía temporaria mientras conocés la ciudad y elegís dónde instalarte."><Directory items={stays} /><NomadContact locale={language} topic={t("Dónde quedarte al llegar")} /></Section>
+  return <Section id="alojamiento" title="Dónde quedarte al llegar" intro="Compará hostels, colivings, estadías temporarias y hospitalidad entre viajeros mientras elegís dónde instalarte."><Directory items={[...stays,...colivings(language)]} /><NomadContact locale={language} topic={t("Dónde quedarte al llegar")} /></Section>
 }
 
 const learningKinds = ['Idiomas', 'Lectura y talleres', 'Arte, cerámica y música', 'Cocina y oficios']

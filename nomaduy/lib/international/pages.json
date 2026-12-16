@@ -83,9 +83,55 @@
           "de": "Kläre den passenden Aufenthaltsweg, die Krankenversicherung und bei einer Wohnungssuche die akzeptierte Mietgarantie. Bei Kindern gehören Schule und Anmeldung dazu. Vergleiche Angebote und bestätige Anforderungen direkt bei Behörden und Anbietern.",
           "zh": "确认适合你的居留途径、医疗保障以及租房时可接受的担保方式。有孩子的家庭还需要安排学校和注册。比较服务选项，并直接向政府机构和服务商核实要求。"
         }
+      },
+      {
+        "heading": {
+          "de": "Unterkunft: Coliving und Couchsurfing",
+          "zh": "住宿：共享居住与 Couchsurfing"
+        },
+        "body": {
+          "de": "Vergleiche Coliving mit möblierten Zimmern, Gemeinschaftsbereichen und gegebenenfalls Coworking. Frage nach Mindestdauer, Gesamtkosten, Internet und Hausregeln. Über Couchsurfing kannst du Gastgeber und Reisende kennenlernen; prüfe Profile und Referenzen, bestätige eine Übernachtung direkt mit dem Gastgeber und lies die Plattformbedingungen einschließlich möglicher Gebühren. Eine Anfrage ist keine bestätigte Hotelbuchung.",
+          "zh": "可以考虑提供带家具房间、公共空间及可能含共享办公的 coliving 共享居住方案，并核实最短入住期、总费用、网络和住户规则。Couchsurfing 可用于认识房东和旅行者；应查看个人资料与评价，直接与接待者确认住宿，并了解平台条款和可能的费用。发送请求并不等于酒店预订确认。"
+        }
       }
     ],
-    "links": []
+    "links": [
+      {
+        "label": {
+          "de": "OPTA Coliving · Montevideo",
+          "zh": "OPTA Coliving · 蒙得维的亚"
+        },
+        "href": "https://www.opta.com.uy/"
+      },
+      {
+        "label": {
+          "de": "ZAG Coliving · Punta del Este",
+          "zh": "ZAG Coliving · 埃斯特角城"
+        },
+        "href": "https://zag.uy/"
+      },
+      {
+        "label": {
+          "de": "Boundless Life · Familien",
+          "zh": "Boundless Life · 家庭居住方案"
+        },
+        "href": "https://www.boundless.life/pricing"
+      },
+      {
+        "label": {
+          "de": "FacilRoom · Zimmer und Coliving",
+          "zh": "FacilRoom · 房间与共享居住"
+        },
+        "href": "https://www.facilroom.uy/"
+      },
+      {
+        "label": {
+          "de": "Couchsurfing · Gastgeber und Reisende",
+          "zh": "Couchsurfing · 接待者与旅行者"
+        },
+        "href": "https://www.couchsurfing.com/"
+      }
+    ]
   },
   {
     "path": "/vivir",
@@ -117,6 +163,16 @@
           "de": "Vergleiche Miete, gemeinschaftliche Gebäudekosten, Versorgungsleistungen, Garantie, Vermittlungsgebühr und Kündigungsbedingungen. Besichtige die Unterkunft und lass den Vertrag bei Bedarf prüfen. Überweise keine Anzahlung, ohne Identität und Bedingungen zu kontrollieren.",
           "zh": "比较租金、公寓公共费用、水电网络、担保、佣金和退租条件。看房后再作决定，必要时请专业人士审查合同。支付定金前核实身份和条款。"
         }
+      },
+      {
+        "heading": {
+          "de": "Unterkunft: Coliving und Couchsurfing",
+          "zh": "住宿：共享居住与 Couchsurfing"
+        },
+        "body": {
+          "de": "Vergleiche Coliving mit möblierten Zimmern, Gemeinschaftsbereichen und gegebenenfalls Coworking. Frage nach Mindestdauer, Gesamtkosten, Internet und Hausregeln. Über Couchsurfing kannst du Gastgeber und Reisende kennenlernen; prüfe Profile und Referenzen, bestätige eine Übernachtung direkt mit dem Gastgeber und lies die Plattformbedingungen einschließlich möglicher Gebühren. Eine Anfrage ist keine bestätigte Hotelbuchung.",
+          "zh": "可以考虑提供带家具房间、公共空间及可能含共享办公的 coliving 共享居住方案，并核实最短入住期、总费用、网络和住户规则。Couchsurfing 可用于认识房东和旅行者；应查看个人资料与评价，直接与接待者确认住宿，并了解平台条款和可能的费用。发送请求并不等于酒店预订确认。"
+        }
       }
     ],
     "links": [
@@ -133,6 +189,41 @@
           "zh": "比较乌拉圭不同地区"
         },
         "href": "/vivir/lugares"
+      },
+      {
+        "label": {
+          "de": "OPTA Coliving · Montevideo",
+          "zh": "OPTA Coliving · 蒙得维的亚"
+        },
+        "href": "https://www.opta.com.uy/"
+      },
+      {
+        "label": {
+          "de": "ZAG Coliving · Punta del Este",
+          "zh": "ZAG Coliving · 埃斯特角城"
+        },
+        "href": "https://zag.uy/"
+      },
+      {
+        "label": {
+          "de": "Boundless Life · Familien",
+          "zh": "Boundless Life · 家庭居住方案"
+        },
+        "href": "https://www.boundless.life/pricing"
+      },
+      {
+        "label": {
+          "de": "FacilRoom · Zimmer und Coliving",
+          "zh": "FacilRoom · 房间与共享居住"
+        },
+        "href": "https://www.facilroom.uy/"
+      },
+      {
+        "label": {
+          "de": "Couchsurfing · Gastgeber und Reisende",
+          "zh": "Couchsurfing · 接待者与旅行者"
+        },
+        "href": "https://www.couchsurfing.com/"
       }
     ]
   },
@@ -1292,6 +1383,16 @@
           "de": "Vergleiche Miete, gemeinschaftliche Gebäudekosten, Versorgungsleistungen, Garantie, Vermittlungsgebühr und Kündigungsbedingungen. Besichtige die Unterkunft und lass den Vertrag bei Bedarf prüfen. Überweise keine Anzahlung, ohne Identität und Bedingungen zu kontrollieren.",
           "zh": "比较租金、公寓公共费用、水电网络、担保、佣金和退租条件。看房后再作决定，必要时请专业人士审查合同。支付定金前核实身份和条款。"
         }
+      },
+      {
+        "heading": {
+          "de": "Unterkunft: Coliving und Couchsurfing",
+          "zh": "住宿：共享居住与 Couchsurfing"
+        },
+        "body": {
+          "de": "Vergleiche Coliving mit möblierten Zimmern, Gemeinschaftsbereichen und gegebenenfalls Coworking. Frage nach Mindestdauer, Gesamtkosten, Internet und Hausregeln. Über Couchsurfing kannst du Gastgeber und Reisende kennenlernen; prüfe Profile und Referenzen, bestätige eine Übernachtung direkt mit dem Gastgeber und lies die Plattformbedingungen einschließlich möglicher Gebühren. Eine Anfrage ist keine bestätigte Hotelbuchung.",
+          "zh": "可以考虑提供带家具房间、公共空间及可能含共享办公的 coliving 共享居住方案，并核实最短入住期、总费用、网络和住户规则。Couchsurfing 可用于认识房东和旅行者；应查看个人资料与评价，直接与接待者确认住宿，并了解平台条款和可能的费用。发送请求并不等于酒店预订确认。"
+        }
       }
     ],
     "links": [
@@ -1308,6 +1409,41 @@
           "zh": "比较乌拉圭不同地区"
         },
         "href": "/vivir/lugares"
+      },
+      {
+        "label": {
+          "de": "OPTA Coliving · Montevideo",
+          "zh": "OPTA Coliving · 蒙得维的亚"
+        },
+        "href": "https://www.opta.com.uy/"
+      },
+      {
+        "label": {
+          "de": "ZAG Coliving · Punta del Este",
+          "zh": "ZAG Coliving · 埃斯特角城"
+        },
+        "href": "https://zag.uy/"
+      },
+      {
+        "label": {
+          "de": "Boundless Life · Familien",
+          "zh": "Boundless Life · 家庭居住方案"
+        },
+        "href": "https://www.boundless.life/pricing"
+      },
+      {
+        "label": {
+          "de": "FacilRoom · Zimmer und Coliving",
+          "zh": "FacilRoom · 房间与共享居住"
+        },
+        "href": "https://www.facilroom.uy/"
+      },
+      {
+        "label": {
+          "de": "Couchsurfing · Gastgeber und Reisende",
+          "zh": "Couchsurfing · 接待者与旅行者"
+        },
+        "href": "https://www.couchsurfing.com/"
       }
     ]
   },
