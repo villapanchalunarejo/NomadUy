@@ -1682,5 +1682,25 @@
   "Compará hostels, colivings, estadías temporarias y hospitalidad entre viajeros mientras elegís dónde instalarte.": {
     "en": "Compare hostels, coliving, temporary rentals and traveller hospitality while choosing where to settle.",
     "pt": "Compare hostels, colivings, hospedagens temporárias e hospitalidade entre viajantes enquanto escolhe onde morar."
+  },
+  "Transferencias entre Uruguay y Argentina: podés enviar entre cuentas Prex de ambos países. Puede ser práctico si venís de Argentina o mantenés gastos a ambos lados de la frontera. Antes de confirmar, revisá en la app la cotización, las comisiones, los límites y la habilitación de tu cuenta.": {
+    "en": "Transfers between Uruguay and Argentina: you can send money between Prex accounts in both countries. This can be useful if you come from Argentina or have expenses on both sides of the border. Before confirming, check the exchange rate, fees, limits and your account’s eligibility in the app.",
+    "pt": "Transferências entre Uruguai e Argentina: é possível enviar dinheiro entre contas Prex dos dois países. Pode ser útil se você vem da Argentina ou mantém despesas dos dois lados da fronteira. Antes de confirmar, confira no aplicativo a cotação, as tarifas, os limites e a habilitação da sua conta."
+  },
+  "Pagos en Brasil: desde Prex Uruguay podés usar Prex Brasil para pagar por QR o llave Pix con saldo en reales. Es útil para gastos del otro lado de la frontera. Para traer dinero desde Brasil a Uruguay, verificá aparte con Prex los canales de ingreso habilitados.": {
+    "en": "Payments in Brazil: from Prex Uruguay, you can use Prex Brasil to pay by QR code or Pix key using a balance in Brazilian reais. This can help with expenses across the border. To bring money from Brazil into Uruguay, check separately with Prex which incoming transfer methods are supported.",
+    "pt": "Pagamentos no Brasil: a partir da Prex Uruguai, você pode usar a Prex Brasil para pagar por QR Code ou chave Pix com saldo em reais. Pode ser útil para despesas do outro lado da fronteira. Para trazer dinheiro do Brasil ao Uruguai, confirme separadamente com a Prex quais formas de entrada estão habilitadas."
+  },
+  "Argentina a Uruguay": {
+    "en": "Argentina to Uruguay",
+    "pt": "Argentina para Uruguai"
+  },
+  "Uruguay a Argentina": {
+    "en": "Uruguay to Argentina",
+    "pt": "Uruguai para Argentina"
+  },
+  "Prex Brasil y pagos con Pix": {
+    "en": "Prex Brasil and Pix payments",
+    "pt": "Prex Brasil e pagamentos com Pix"
   }
 }

@@ -93,6 +93,16 @@
           "de": "Vergleiche Coliving mit möblierten Zimmern, Gemeinschaftsbereichen und gegebenenfalls Coworking. Frage nach Mindestdauer, Gesamtkosten, Internet und Hausregeln. Über Couchsurfing kannst du Gastgeber und Reisende kennenlernen; prüfe Profile und Referenzen, bestätige eine Übernachtung direkt mit dem Gastgeber und lies die Plattformbedingungen einschließlich möglicher Gebühren. Eine Anfrage ist keine bestätigte Hotelbuchung.",
           "zh": "可以考虑提供带家具房间、公共空间及可能含共享办公的 coliving 共享居住方案，并核实最短入住期、总费用、网络和住户规则。Couchsurfing 可用于认识房东和旅行者；应查看个人资料与评价，直接与接待者确认住宿，并了解平台条款和可能的费用。发送请求并不等于酒店预订确认。"
         }
+      },
+      {
+        "heading": {
+          "de": "Prex: Argentinien und Pix in Brasilien",
+          "zh": "Prex：阿根廷转账与巴西 Pix 付款"
+        },
+        "body": {
+          "de": "Prex ermöglicht Überweisungen zwischen Prex-Konten in Uruguay und Argentinien. Prüfe Wechselkurs, Gebühren, Limits und Kontofreigabe vor der Bestätigung. Mit Prex Brasil kannst du aus deiner Prex-Uruguay-App Zahlungen per QR-Code oder Pix-Schlüssel aus einem Guthaben in Real tätigen. Kläre separat mit Prex, welche Möglichkeiten für den Geldeingang aus Brasilien nach Uruguay bestehen.",
+          "zh": "Prex 支持乌拉圭和阿根廷的 Prex 账户之间转账。确认前应查看汇率、费用、限额及账户是否已获开通。通过 Prex Uruguay 应用中的 Prex Brasil 功能，可以使用雷亚尔余额以二维码或 Pix 密钥付款。如需从巴西向乌拉圭汇入资金，应另外向 Prex 核实可用的入金渠道。"
+        }
       }
     ],
     "links": [
@@ -130,6 +140,27 @@
           "zh": "Couchsurfing · 接待者与旅行者"
         },
         "href": "https://www.couchsurfing.com/"
+      },
+      {
+        "label": {
+          "de": "Prex: Argentinien nach Uruguay",
+          "zh": "Prex：从阿根廷向乌拉圭转账"
+        },
+        "href": "https://www.prexcard.com/cargasprex"
+      },
+      {
+        "label": {
+          "de": "Prex: Uruguay nach Argentinien",
+          "zh": "Prex：从乌拉圭向阿根廷转账"
+        },
+        "href": "https://www.prexcard.com.ar/centro-de-ayuda/transferencias/transferencias-internacionales/puedo-recibir-plata-desde-el-exterior"
+      },
+      {
+        "label": {
+          "de": "Prex Brasil: Zahlungen mit Pix",
+          "zh": "Prex Brasil：使用 Pix 付款"
+        },
+        "href": "https://www.prexcard.com/pix"
       }
     ]
   },
@@ -453,9 +484,41 @@
           "de": "Rechne deine regelmäßigen Ausgaben in Pesos um und prüfe Gebühren für Überweisungen. Vergleiche Grenzstädte, Montevideo und andere Regionen nach Verkehr, Arbeit, Schulen und Gesundheitsversorgung.",
           "zh": "将固定开销换算成比索，并确认跨境转账费用。根据交通、工作、学校和医疗需求，比较边境城市、蒙得维的亚及其他地区。"
         }
+      },
+      {
+        "heading": {
+          "de": "Prex: Argentinien und Pix in Brasilien",
+          "zh": "Prex：阿根廷转账与巴西 Pix 付款"
+        },
+        "body": {
+          "de": "Prex ermöglicht Überweisungen zwischen Prex-Konten in Uruguay und Argentinien. Prüfe Wechselkurs, Gebühren, Limits und Kontofreigabe vor der Bestätigung. Mit Prex Brasil kannst du aus deiner Prex-Uruguay-App Zahlungen per QR-Code oder Pix-Schlüssel aus einem Guthaben in Real tätigen. Kläre separat mit Prex, welche Möglichkeiten für den Geldeingang aus Brasilien nach Uruguay bestehen.",
+          "zh": "Prex 支持乌拉圭和阿根廷的 Prex 账户之间转账。确认前应查看汇率、费用、限额及账户是否已获开通。通过 Prex Uruguay 应用中的 Prex Brasil 功能，可以使用雷亚尔余额以二维码或 Pix 密钥付款。如需从巴西向乌拉圭汇入资金，应另外向 Prex 核实可用的入金渠道。"
+        }
       }
     ],
-    "links": []
+    "links": [
+      {
+        "label": {
+          "de": "Prex: Argentinien nach Uruguay",
+          "zh": "Prex：从阿根廷向乌拉圭转账"
+        },
+        "href": "https://www.prexcard.com/cargasprex"
+      },
+      {
+        "label": {
+          "de": "Prex: Uruguay nach Argentinien",
+          "zh": "Prex：从乌拉圭向阿根廷转账"
+        },
+        "href": "https://www.prexcard.com.ar/centro-de-ayuda/transferencias/transferencias-internacionales/puedo-recibir-plata-desde-el-exterior"
+      },
+      {
+        "label": {
+          "de": "Prex Brasil: Zahlungen mit Pix",
+          "zh": "Prex Brasil：使用 Pix 付款"
+        },
+        "href": "https://www.prexcard.com/pix"
+      }
+    ]
   },
   {
     "path": "/vivir-en-uruguay/colegios-internacionales",
@@ -1162,6 +1225,16 @@
           "de": "Vergleiche Abhebe- und Wechselgebühren und prüfe bei Prepaidkarten die Voraussetzungen für deinen Ausweis. Buche die erste Fahrt über einen nachvollziehbaren Anbieter und prüfe den Endpreis.",
           "zh": "比较取现及换汇费用，申请预付卡前核实你的证件是否适用。通过可靠渠道安排第一段交通，并确认最终价格。"
         }
+      },
+      {
+        "heading": {
+          "de": "Prex: Argentinien und Pix in Brasilien",
+          "zh": "Prex：阿根廷转账与巴西 Pix 付款"
+        },
+        "body": {
+          "de": "Prex ermöglicht Überweisungen zwischen Prex-Konten in Uruguay und Argentinien. Prüfe Wechselkurs, Gebühren, Limits und Kontofreigabe vor der Bestätigung. Mit Prex Brasil kannst du aus deiner Prex-Uruguay-App Zahlungen per QR-Code oder Pix-Schlüssel aus einem Guthaben in Real tätigen. Kläre separat mit Prex, welche Möglichkeiten für den Geldeingang aus Brasilien nach Uruguay bestehen.",
+          "zh": "Prex 支持乌拉圭和阿根廷的 Prex 账户之间转账。确认前应查看汇率、费用、限额及账户是否已获开通。通过 Prex Uruguay 应用中的 Prex Brasil 功能，可以使用雷亚尔余额以二维码或 Pix 密钥付款。如需从巴西向乌拉圭汇入资金，应另外向 Prex 核实可用的入金渠道。"
+        }
       }
     ],
     "links": [
@@ -1192,6 +1265,27 @@
           "zh": "Midinero"
         },
         "href": "https://www.midinero.com.uy/"
+      },
+      {
+        "label": {
+          "de": "Prex: Argentinien nach Uruguay",
+          "zh": "Prex：从阿根廷向乌拉圭转账"
+        },
+        "href": "https://www.prexcard.com/cargasprex"
+      },
+      {
+        "label": {
+          "de": "Prex: Uruguay nach Argentinien",
+          "zh": "Prex：从乌拉圭向阿根廷转账"
+        },
+        "href": "https://www.prexcard.com.ar/centro-de-ayuda/transferencias/transferencias-internacionales/puedo-recibir-plata-desde-el-exterior"
+      },
+      {
+        "label": {
+          "de": "Prex Brasil: Zahlungen mit Pix",
+          "zh": "Prex Brasil：使用 Pix 付款"
+        },
+        "href": "https://www.prexcard.com/pix"
       }
     ]
   },
