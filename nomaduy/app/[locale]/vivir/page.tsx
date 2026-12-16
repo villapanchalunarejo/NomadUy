@@ -61,12 +61,18 @@ export default async function VivirPage({ params }: { params: Promise<{ locale: 
           <a href={localizeHref('/recursos#costo-de-vida', locale)}>
             {locale === 'en' ? 'Cost of living' : locale === 'pt' ? 'Custo de vida' : 'Costo de vida'} →
           </a>
+          <a href={localizeHref('/guias/encontrar-apartamento#garantias',locale)}>{locale==='en'?'Renting and guarantees':locale==='pt'?'Aluguel e garantias':'Alquiler y garantías'} →</a>
           {topics.map((row) => (
             <a key={row[0]} href={localizeHref('/servicios#' + row[0], locale)}>
               {row[locale === 'en' ? 2 : locale === 'pt' ? 3 : 1]} →
             </a>
           ))}
         </nav>
+        <section className="arrival-card"><details className="topic-fold" id="salud"><summary><h2>{locale==='en'?'Healthcare in Uruguay':locale==='pt'?'Saúde no Uruguai':'Salud en Uruguay'}</h2></summary>
+        <div className="services-shortcuts">
+        <a href={localizeHref('/vivir/salud',locale)}>{locale==='en'?'Compare providers and costs':locale==='pt'?'Comparar prestadores e custos':'Comparar coberturas y costos'} →</a>
+        <a href={localizeHref('/guias/salud-mutualistas',locale)}>ASSE · Fonasa · Mutualistas →</a>
+        <a href={localizeHref('/guias/salud-mutualistas#seguros',locale)}>{locale==='en'?'Private insurance':locale==='pt'?'Seguros privados':'Seguros privados'} →</a></div></details></section>
         <Suspense>
           <PlaceMatcher places={places} />
         </Suspense>

@@ -1,3 +1,15 @@
+import {
+  healthPath,
+  guidePath,
+  rentPath,
+  rentTitle,
+  rentSummary,
+  healthTitle,
+  healthSummary,
+  healthTopics,
+  rentTopics,
+} from './settling'
+import { network } from './health-network'
 import { supportPlans, options } from './personal-help'
 import { education, educationTitle, educationLink, educationURL } from './education'
 import { institutions } from './study'
@@ -295,5 +307,90 @@ export function expandedCatalog(lang: 'es' | 'en' | 'pt') {
     ['/explora', 'Explorá por tema', 'Explore by topic', 'Explore por tema', 'mapa directorio'],
   ]
   for (const [href, ...labels] of pages) add(href, labels[i], guide, labels.join(' '))
+  add(
+    healthPath,
+    healthTitle[i],
+    healthSummary[i],
+    'sistema de salud seguro médico mutualista salud healthcare saude',
+  )
+  add(
+    guidePath,
+    t('Sistema de salud en Uruguay', 'Uruguayan healthcare system', 'Sistema de saúde no Uruguai'),
+    healthSummary[i],
+    'Fonasa mutualistas seguro médico ASSE',
+  )
+  add(
+    rentPath,
+    rentTitle[i],
+    rentSummary[i],
+    'Airbnb apartamentos alquiler casa arrendamiento vivienda aluguel rental apartment',
+  )
+  for (const [path, sections] of [
+    [guidePath, healthTopics],
+    [rentPath, rentTopics],
+  ] as const) {
+    for (const [id, title, body, links] of sections) {
+      add(
+        path + '#' + id,
+        title[i],
+        body[i],
+        title.join(' ') +
+          ' ' +
+          links.map((x) => x[0]).join(' ') +
+          (id === 'deposito'
+            ? ' depósito garantía alquiler efectivo depósito bancario caución BHU cinco meses UI cash security deposit caução'
+            : id === 'seguro'
+              ? ' garantia alquiler aseguradora seguro fianza'
+              : id === 'garantias'
+                ? ' ANDA CGN depósito seguro garantías alquiler extranjeros sin recibo sueldo'
+                : id === 'mental'
+                  ? ' psicólogo terapia psicologia psychology'
+                  : ''),
+      )
+    }
+  }
+  add(
+    healthPath + '#comparador',
+    t(
+      'Comparador de mutualistas por departamento',
+      'Compare providers by department',
+      'Comparar mutualistas por departamento',
+    ),
+    healthSummary[i],
+    network.map((x) => [x.name, ...x.departments].join(' ')).join(' ') +
+      ' cobertura salud interior médicos tickets precios',
+  )
+  add(
+    healthPath + '#gasto-salud',
+    t('Calculadora de gastos de salud', 'Healthcare cost calculator', 'Calculadora de custos de saúde'),
+    healthSummary[i],
+    'gasto mensual familiar salud consulta medicamentos cuotas',
+  )
+  add(
+    '/corporaciones#salud',
+    t(
+      'Salud para empleados y familias',
+      'Employee and family healthcare',
+      'Saúde para funcionários e famílias',
+    ),
+    healthSummary[i],
+    'corporaciones recursos humanos',
+  )
+  add(
+    '/servicios#salud',
+    t(
+      'Ayuda para elegir cobertura médica',
+      'Help choosing health coverage',
+      'Ajuda para escolher cobertura médica',
+    ),
+    healthSummary[i],
+    'asesoramiento personalizado salud',
+  )
+  add(
+    '/ayuda#moviles',
+    t('Teléfonos de emergencias móviles', 'Mobile emergency numbers', 'Telefones de emergências móveis'),
+    'SEMM · UCM · SUAT',
+    '159 147 133 ambulancia emergencia móvil privada',
+  )
   return list
 }

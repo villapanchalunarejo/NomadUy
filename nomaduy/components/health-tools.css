@@ -1,0 +1,114 @@
+.care {
+  margin: 18px 0;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.care p,
+.care h3,
+.care output {
+  display: block;
+  margin: 16px 0;
+}
+.care-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.care label {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.care select,
+.care input,
+.care button {
+  font: inherit;
+  min-height: 46px;
+  border: 1px solid #adc2d9;
+  background: white;
+  color: var(--ink);
+  padding: 10px;
+  border-radius: 11px;
+  width: 100%;
+  margin-top: 6px;
+}
+.care button {
+  width: auto;
+  background: var(--blue);
+  color: white;
+  padding: 10px 22px;
+  cursor: pointer;
+  margin-top: 16px;
+}
+.care-result,
+.care output {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--blue-pale);
+  margin-top: 14px;
+}
+.care output {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.care output small {
+  display: block;
+}
+.care a,
+.care-links a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+.care-table {
+  max-height: 420px;
+  overflow: auto;
+  margin-top: 14px;
+}
+.care table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+.care td,
+.care th {
+  text-align: right;
+  padding: 12px 8px;
+  border-bottom: 1px solid #cddde9;
+}
+.care th:first-child {
+  text-align: left;
+}
+.care thead th {
+  background: var(--blue-pale);
+  position: sticky;
+  top: 0;
+}
+.care-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin: 12px 0;
+}
+@media (max-width: 540px) {
+  .care td,
+  .care th {
+    padding: 10px 3px;
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+  }
+  .care table {
+    table-layout: fixed;
+  }
+  .care th:first-child {
+    width: 32%;
+  }
+  .care thead th {
+    font-size: 0.72rem;
+    hyphens: auto;
+  }
+}

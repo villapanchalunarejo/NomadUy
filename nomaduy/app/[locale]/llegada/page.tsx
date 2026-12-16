@@ -14,7 +14,7 @@ import { localizeHref } from '@/lib/locale'
 const destinations = [
   [links.relocation, links.pets, links.customs],
   ['/guias/primeras-48h', '/explora#apps-transporte', '/vivir#alojamiento'],
-  ['/guias/legal-visas', links.guarantee, links.education, links.labor, '/emprender', '/guias/salud-mutualistas', 'https://tramites.montevideo.gub.uy/node/62633', '/comunidad#recomendar'],
+  ['/guias/legal-visas', '/guias/encontrar-apartamento#garantias', links.education, links.labor, '/emprender', '/guias/salud-mutualistas#afiliacion', 'https://tramites.montevideo.gub.uy/node/62633', '/comunidad#recomendar'],
 ]
 
 const copy = {
@@ -73,6 +73,7 @@ export default async function ArrivalPage({ params }: Props) {
     <main className="main-wrap arrival-wrap">
       <SearchEntry locale={locale} />
       <div className="services-shortcuts">
+        <a href={localizeHref('/vivir/salud',locale)}>{locale==='en'?'Healthcare':locale==='pt'?'Saúde':'Salud'} →</a>
         <a href="#colivings">Colivings ↓</a>
         <a href={localizeHref('/servicios#softlanding', locale)}>{softlandingCopy.arrival[{es:0,en:1,pt:2}[arrivalLocale(locale)]]} →</a>
         <a href={localizeHref('/trabajo', locale)}>

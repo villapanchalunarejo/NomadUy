@@ -1,4 +1,4 @@
-import {copy} from '@/lib/emergencies'
+import { copy } from '@/lib/emergencies'
 import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
@@ -29,29 +29,95 @@ export default async function HelpPage({ params }: Props) {
   setRequestLocale(locale)
   const t = copy[arrivalLocale(locale)]
 
-  return <>
-    <Nav />
-    <header className="page-header page-header-blue">
-      <div className="page-header-inner"><h1>{t.title}</h1><p>{t.intro}</p></div>
-    </header>
-    <main className="main-wrap arrival-wrap">
-      <div className="arrival-grid">
-        {t.cards.map(([title, description, ...labels], index) => (
-          <section className={index === 0 ? 'arrival-card arrival-emergency' : 'arrival-card'} key={title} id={"emergencia-"+index}>
-            <details className="topic-fold"><summary><h2>{title}</h2></summary><p>{description}</p>
-            <ul>{destinations[index].map((href, i) => <li key={href}><a href={href} {...linkTarget(href)}>{labels[i]}</a></li>)}</ul>
-          </details></section>
-        ))}
-      </div>
-      <section className="arrival-card" id="consulados">
-        <details className="topic-fold"><summary><h2>{t.consular}</h2></summary><p>{t.lookup}</p>
-        <Consulates locale={locale} />
-        <a href={links.embassies} {...linkTarget(links.embassies)}>{t.embassy} ↗</a>
-      </details></section>
-      <p><a href={localizeHref('/llegada', locale)}>{t.next} →</a></p>
-      <p className="arrival-checked">{t.checked}</p>
-    </main>
-    <UruguayXXI locale={locale} topics={["entry", "papers", "legal", "health"]} />
+  return (
+    <>
+      <Nav />
+      <header className="page-header page-header-blue">
+        <div className="page-header-inner">
+          <h1>{t.title}</h1>
+          <p>{t.intro}</p>
+        </div>
+      </header>
+      <main className="main-wrap arrival-wrap">
+        <div className="arrival-grid">
+          {t.cards.map(([title, description, ...labels], index) => (
+            <section
+              className={index === 0 ? 'arrival-card arrival-emergency' : 'arrival-card'}
+              key={title}
+              id={'emergencia-' + index}
+            >
+              <details className="topic-fold">
+                <summary>
+                  <h2>{title}</h2>
+                </summary>
+                <p>{description}</p>
+                <ul>
+                  {destinations[index].map((href, i) => (
+                    <li key={href}>
+                      <a href={href} {...linkTarget(href)}>
+                        {labels[i]}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </section>
+          ))}
+        </div>
+        <section className="arrival-card">
+          <details className="topic-fold" id="moviles">
+            <summary>
+              <h2>
+                {locale === 'en'
+                  ? 'Mobile emergency services'
+                  : locale === 'pt'
+                    ? 'Emergências móveis'
+                    : 'Emergencias móviles'}
+              </h2>
+            </summary>
+            <p>
+              {locale === 'en'
+                ? 'Private services. Use the number for your provider and coverage area.'
+                : locale === 'pt'
+                  ? 'Serviços privados. Use o número do seu prestador na área de cobertura.'
+                  : 'Servicios privados. Usá el número de tu prestador según tu zona de cobertura.'}
+            </p>
+            <div className="services-shortcuts">
+              <a href="tel:159">SEMM · 159</a>
+              <a href="tel:147">UCM · 147</a>
+              <a href="tel:133">SUAT · 133</a>
+            </div>
+            <div className="services-shortcuts">
+              <a href={localizeHref('/guias/salud-mutualistas#moviles', locale)}>
+                {locale === 'en'
+                  ? 'Mobile emergency services'
+                  : locale === 'pt'
+                    ? 'Emergências móveis'
+                    : 'Emergencias móviles'}{' '}
+                →
+              </a>
+            </div>
+          </details>
+        </section>
+        <section className="arrival-card" id="consulados">
+          <details className="topic-fold">
+            <summary>
+              <h2>{t.consular}</h2>
+            </summary>
+            <p>{t.lookup}</p>
+            <Consulates locale={locale} />
+            <a href={links.embassies} {...linkTarget(links.embassies)}>
+              {t.embassy} ↗
+            </a>
+          </details>
+        </section>
+        <p>
+          <a href={localizeHref('/llegada', locale)}>{t.next} →</a>
+        </p>
+        <p className="arrival-checked">{t.checked}</p>
+      </main>
+      <UruguayXXI locale={locale} topics={['entry', 'papers', 'legal', 'health']} />
       <Footer />
-  </>
+    </>
+  )
 }

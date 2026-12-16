@@ -115,7 +115,7 @@ export default async function ServicesPage({ params }: Props) {
     [
       'casa',
       t('Vivienda y familia', 'Housing and family', 'Moradia e família'),
-      ['vivienda', 'hogar', 'softlanding-colegios', 'mascotas'],
+      ['vivienda', 'hogar', 'softlanding-colegios','salud', 'mascotas'],
     ],
     [
       'profesion',
@@ -229,6 +229,9 @@ export default async function ServicesPage({ params }: Props) {
       </>,
     )
   }
+  panel('salud',t('Elegir cobertura médica','Choose health coverage','Escolher cobertura de saúde'),<>
+  <p>{t('Te ayudamos a comparar sedes, cuotas, copagos y condiciones para tu familia. La decisión de afiliación corresponde al prestador.','We help compare locations, fees, copays and family coverage. Providers confirm enrollment.','Ajudamos a comparar unidades, mensalidades, coparticipações e condições para a família. O prestador confirma a adesão.')}</p>
+  <div className="services-shortcuts"><a href={localizeHref('/ayuda-personalizada?servicio=salud#consulta',locale)}>{t('Consultar a NomadUY','Ask NomadUY','Consultar a NomadUY')} →</a><a href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')} →</a></div></>)
   entries.corporaciones = <CorporateLink key="company" locale={locale} />
   panel(
     'softlanding',
@@ -262,6 +265,7 @@ export default async function ServicesPage({ params }: Props) {
       heading[index],
       <>
         <p>{description[index]}</p>
+        {id==='vivienda'&&<p><a href={localizeHref('/guias/encontrar-apartamento#garantias',locale)}>{t('Comparar garantías de alquiler','Compare rental guarantees','Comparar garantias de aluguel')} →</a></p>}
         <ul>
           <li className="service-first">
             <NomadContact locale={locale} topic={heading[index]} />

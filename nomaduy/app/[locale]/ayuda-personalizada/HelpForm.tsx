@@ -10,9 +10,10 @@ export default function HelpForm({ i }: { i: number }) {
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get('servicio')
     const plan = Object.entries(supportPlans).find(([slug]) => slug === requested)?.[1]
-    if (!plan) return
+    const serviceIndex = plan ? options.services.indexOf(plan) : options.services.findIndex(row=>row[0] === (requested==='salud'?'Salud y cobertura médica':requested==='vivienda'?'Alquileres, vivienda y garantías':''))
+    if(serviceIndex<0)return
     const box = formRef.current?.querySelector<HTMLInputElement>(
-      'input[name="services"][value="' + options.services.indexOf(plan) + '"]',
+      'input[name="services"][value="' + serviceIndex + '"]',
     )
     if (box) box.checked = true
   }, [])

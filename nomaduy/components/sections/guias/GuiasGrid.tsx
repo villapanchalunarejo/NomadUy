@@ -1,3 +1,4 @@
+import { healthTitle, healthSummary, rentTitle, rentSummary } from '@/lib/settling'
 import { studyTitle, studyIntro } from '@/lib/study'
 import { sanityFetch, guidesQuery } from '@/lib/sanity'
 import { movingGuides, movingPath } from '@/lib/moving-guides'
@@ -53,7 +54,15 @@ export default async function GuiasGrid({ locale }: { locale: string }) {
   return (
     <GuiasGridClient
       guides={[
-        ...guides.filter((g) => g.status === 'ready'),
+        ...guides
+          .filter((g) => g.status === 'ready')
+          .map((g) =>
+            g.slug.current === 'encontrar-apartamento'
+              ? { ...g, title: rentTitle[i], summary: rentSummary[i] }
+              : g.slug.current === 'salud-mutualistas'
+                ? { ...g, title: healthTitle[i], summary: healthSummary[i] }
+                : g,
+          ),
         {
           _id: '/estudiar',
           href: '/estudiar',
