@@ -90,7 +90,7 @@ export default function Camila({ locale, enabled = false }: { locale: ChatLocale
   return <>
     <div className="support-actions" role="group" aria-label="NomadUY">
       <a className="support-personal" href={localizeHref('/ayuda-personalizada',locale)}>
-        {{es:'Ayuda personalizada',en:'Personal support',pt:'Ajuda personalizada'}[locale]}
+        {{de:'Persönliche Unterstützung',zh:'个性化协助',es:'Ayuda personalizada',en:'Personal support',pt:'Ajuda personalizada'}[locale]}
       </a>
       <a className="support-whatsapp" href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer" aria-label={t.whatsapp}>
         <PhoneIcon/><span className="support-full-label">{t.whatsapp}</span><span className="support-short-label">WhatsApp</span>
@@ -108,7 +108,7 @@ export default function Camila({ locale, enabled = false }: { locale: ChatLocale
         </header>
         <div className="camila-transcript" ref={transcript} role="log" aria-live="polite" aria-relevant="additions text" tabIndex={0}>
           <div className="camila-message camila-message-assistant"><p>{t.welcome}</p>
-            <p>{{es:'Si querés que te acompañemos personalmente, podés hablar con el equipo de NomadUY por WhatsApp.',en:'For personal support, you can talk to the NomadUY team on WhatsApp.',pt:'Se quiser ajuda personalizada, fale com a equipe do NomadUY pelo WhatsApp.'}[locale]}</p></div>
+            <p>{{de:'Für persönliche Unterstützung kannst du das NomadUY-Team über WhatsApp kontaktieren.',zh:'如需个性化协助，可以通过 WhatsApp 联系 NomadUY 团队。',es:'Si querés que te acompañemos personalmente, podés hablar con el equipo de NomadUY por WhatsApp.',en:'For personal support, you can talk to the NomadUY team on WhatsApp.',pt:'Se quiser ajuda personalizada, fale com a equipe do NomadUY pelo WhatsApp.'}[locale]}</p></div>
           {messages.length === 0 && <div className="camila-prompts">{t.prompts.map(prompt => <button key={prompt} type="button" onClick={() => void send(prompt)} disabled={loading}>{prompt}<span aria-hidden="true">↗</span></button>)}</div>}
           {messages.map((message, index) => <article key={index} className={'camila-message camila-message-' + message.role} aria-label={message.role === 'assistant' ? 'Camila' : undefined}>
             <AnswerText locale={locale} text={message.content} citations={message.citations}/>
@@ -124,7 +124,7 @@ export default function Camila({ locale, enabled = false }: { locale: ChatLocale
             <textarea ref={input} id="camila-question" value={question} maxLength={MAX_QUESTION} rows={2} placeholder={t.placeholder} onChange={event => setQuestion(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(question) } }}/>
             <button type="submit" disabled={loading || !question.trim()} aria-label={t.send}>↑</button>
           </form>
-          <div className="camila-tools"><a href={localizeHref('/ayuda-personalizada',locale)} onClick={()=>setOpen(false)}>{{es:'Ayuda personalizada',en:'Personal support',pt:'Ajuda personalizada'}[locale]}</a><button type="button" onClick={clear}>{t.clear}</button><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
+          <div className="camila-tools"><a href={localizeHref('/ayuda-personalizada',locale)} onClick={()=>setOpen(false)}>{{de:'Persönliche Unterstützung',zh:'个性化协助',es:'Ayuda personalizada',en:'Personal support',pt:'Ajuda personalizada'}[locale]}</a><button type="button" onClick={clear}>{t.clear}</button><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
           <p className="camila-privacy">{t.privacy}</p>
         </footer>
       </div>

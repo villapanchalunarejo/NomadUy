@@ -1,3 +1,4 @@
+import RelocationQuestions from '@/components/RelocationQuestions'
 import { stories } from '@/lib/stories'
 import { supportPlans } from '@/lib/personal-help'
 import JoinForm from '@/components/sections/comunidad/JoinForm'
@@ -189,7 +190,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </details>
         </div>
-      </main>
+      <RelocationQuestions locale={locale}/></main>
       <Footer />
     </>
   )

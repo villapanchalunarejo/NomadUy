@@ -36,16 +36,19 @@ const concepts = [
   ['caminar', 'senderos', 'senderismo', 'trekking', 'hiking', 'trilhas'],
   ['dinero', 'cambio', 'cajero', 'money', 'atm', 'cash', 'dinheiro', 'cambio'],
 ]
+export function searchTokens(text:string):string[]{
+ const normalized=normalizeSearch(text)
+ if (/\p{Script=Han}/u.test(normalized)) return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(normalized)].filter(s=>s.isWordLike).map(s=>s.segment)
+ return normalized.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+}
 export function searchScore(item: SearchItem, query: string) {
-  const tokens = normalizeSearch(query)
-    .split(/[^a-z0-9]+/)
-    .filter((w) => w)
+  const tokens = searchTokens(query)
   const terms = [...new Set(tokens.filter((w) => (w.length > 1 || w === '2') && !stopWords.has(w)))]
   if (!terms.length) return 0
   const title = normalizeSearch(item.title)
   const text = normalizeSearch([item.title, item.summary, item.keywords, item.kind].join(' '))
-  const words = new Set(text.split(/[^a-z0-9]+/))
-  const heading = new Set(title.split(/[^a-z0-9]+/))
+  const words = new Set(searchTokens(text))
+  const heading = new Set(searchTokens(title))
   let exact = 0
   const score = terms.reduce((sum, term) => {
     const variants = [term]

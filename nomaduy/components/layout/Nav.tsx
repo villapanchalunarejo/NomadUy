@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizeHref } from '@/lib/locale'
+import {internationalPath} from '@/lib/international/paths'
 import { routing } from '@/i18n/routing'
 
 const linkHrefs = [
@@ -21,7 +22,11 @@ const linkHrefs = [
 ] as const
 
 function buildLocalePath(fullPath: string, targetLocale: string): string {
-  const stripped = fullPath.replace(/^\/(es|en|pt)(\/|$)/, '/') || '/'
+  const stripped = fullPath.replace(/^\/(es|en|pt|de|zh)(\/|$)/, '/') || '/'
+  if (targetLocale === 'de' || targetLocale === 'zh') {
+    const destination = internationalPath(stripped)
+    return `/${targetLocale}${destination === '/' ? '' : destination}`
+  }
   if (targetLocale === routing.defaultLocale) return `/es${stripped === '/' ? '' : stripped}`
   return `/${targetLocale}${stripped === '/' ? '' : stripped}`
 }
@@ -41,9 +46,9 @@ function LocaleSwitcher() {
               buildLocalePath(pathname, l) + window.location.search + window.location.hash
           }}
           className={`locale-btn${l === locale ? ' active' : ''}`}
-          aria-label={l.toUpperCase()}
+          aria-label={l === 'zh' ? '中文' : l.toUpperCase()}
         >
-          {l.toUpperCase()}
+          {l === 'zh' ? '中文' : l.toUpperCase()}
         </a>
       ))}
     </div>

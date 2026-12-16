@@ -1,6 +1,6 @@
 import type { SearchItem } from './planner'
 import { normalizeSearch } from './planner'
-import { searchScore } from './search-ranking'
+import { searchScore,searchTokens } from './search-ranking'
 import { safeChatUrl } from './camila'
 
 function decode(text: string) {
@@ -45,7 +45,7 @@ export function pageKnowledge(html: string, href: string): SearchItem[] {
 }
 const filler = new Set('where can could find what which is are how please tell about there near site nomad nomaduy uruguay donde puedo podes hay que como cuales qual quais onde posso voce voce gostaria sobre sitio pagina encontrar buscar favor'.split(' '))
 export function rankKnowledge(items: SearchItem[], query: string) {
-  const terms = normalizeSearch(query).split(/[^a-z0-9]+/).filter(word => !filler.has(word))
+  const terms = searchTokens(query).filter(word => !filler.has(word))
   const focused = terms.join(' ').replace(/coworks|coworkings|coworking/g, 'cowork') || query
   const counts = new Map<string, number>()
   return items.map(item => ({ item, score: searchScore(item, focused) })).filter(row => row.score > 0).sort((a, b) => b.score - a.score).filter(({ item }) => {

@@ -923,3 +923,5 @@
   .rural-tourism-card { grid-template-columns: 1fr; }
   .rural-tourism-image { aspect-ratio: 16 / 7; min-height: 0; }
 }
+
+.relocation-questions{max-width:1000px}.relocation-questions h2{margin-bottom:1.5rem}.relocation-questions details{padding:1.25rem 0;border-bottom:1px solid var(--ink-30)}.relocation-questions h3{font-size:1.3rem;display:inline}.relocation-questions p{margin:1rem 0;line-height:1.75}

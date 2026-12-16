@@ -8,7 +8,7 @@ import './move-plan.css'
 type Props = { locale: ChatLocale; chat?: boolean; compact?: boolean }
 
 export default function MovePlan({ locale, chat, compact }: Props) {
-  const language = { es: 0, en: 1, pt: 2 }[locale]
+  const language = { es: 0, en: 1, pt: 2, de:1, zh:1 }[locale]
   const t = (es: string, en: string, pt: string) => [es, en, pt][language]
   const [origin, setOrigin] = useState('')
   const [budget, setBudget] = useState('')

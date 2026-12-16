@@ -1,0 +1,1556 @@
+[
+  {
+    "path": "/",
+    "title": {
+      "de": "Auswandern nach Uruguay: leben, arbeiten und ankommen",
+      "zh": "移居乌拉圭：生活、工作与安家指南"
+    },
+    "intro": {
+      "de": "NomadUY ist dein kostenloser Wegweiser für einen Umzug nach Uruguay, einen längeren Aufenthalt oder eine Reise. Plane Aufenthalt, Wohnung, Lebenshaltungskosten und die ersten Schritte vor Ort.",
+      "zh": "NomadUY 为计划搬到乌拉圭、短期旅居或来访旅行的人提供免费实用指南，帮助你了解居留、住房、生活成本和抵达后的安排。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Dein Plan für Uruguay",
+          "zh": "制定你的乌拉圭计划"
+        },
+        "body": {
+          "de": "Ob als Expat, digitaler Nomade, Familie oder im Ruhestand: Beginne mit Aufenthaltsdauer, Budget und dem Ort, an dem du leben möchtest. Vergleiche Montevideo, die Küste und Orte im Landesinneren, bevor du langfristig mietest.",
+          "zh": "无论你是外派人士、数字游民、家庭还是退休人士，都可以先确定停留时间、预算和居住地点。在签订长期租约前，比较蒙得维的亚、沿海城镇和内陆地区。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Aufenthalt und praktische Fragen",
+          "zh": "居留与日常安排"
+        },
+        "body": {
+          "de": "Einreise, rechtlicher Aufenthalt und steuerlicher Wohnsitz sind unterschiedliche Themen. Prüfe die Anforderungen bei den zuständigen Behörden. Für den Alltag findest du hier Informationen zu Wohnen, Gesundheit, Verkehr, Mobilfunk, Arbeit und Gemeinschaft.",
+          "zh": "入境、合法居留和税务居民身份属于不同事项，应分别向主管机构确认要求。这里也提供住房、医疗、交通、手机通信、工作和社区活动方面的信息。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Kostenlose Informationen und persönliche Unterstützung",
+          "zh": "免费信息与个性化协助"
+        },
+        "body": {
+          "de": "Der NomadUY-Ratgeber ist kostenlos und soll Menschen zusammenbringen. Wenn du bei der Organisation lieber Unterstützung möchtest, kontaktiere das Team unter info@nomad.com.uy oder per WhatsApp. Zusätzliche Begleitangebote werden gesondert vereinbart und können kostenpflichtig sein.",
+          "zh": "NomadUY 的指南免费开放，也希望帮助新来者建立社区联系。如果你需要协助安排搬迁或落地事项，可以通过 info@nomad.com.uy 或 WhatsApp 联系团队。额外的陪同及协调服务需另行确认，部分服务收费。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/llegada",
+    "title": {
+      "de": "Neu in Uruguay: die ersten Tage organisieren",
+      "zh": "初到乌拉圭：安排抵达后的第一步"
+    },
+    "intro": {
+      "de": "Checkliste für deine Ankunft: Unterkunft, SIM oder eSIM, Geld, Verkehr und wichtige Unterlagen.",
+      "zh": "从临时住宿、SIM 卡和 eSIM，到资金、交通和证件：抵达乌拉圭的实用清单。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Vor der Abreise",
+          "zh": "出发前"
+        },
+        "body": {
+          "de": "Prüfe Pass, gegebenenfalls Einreisevisum sowie Dokumente, die du für einen längeren Aufenthalt brauchst. Frage nach Apostille und Übersetzung. Buche eine erste Unterkunft und kläre die Anreise vom Flughafen, besonders bei einer späten Ankunft.",
+          "zh": "确认护照、可能需要的入境签证以及长期停留所需文件，并核实是否需要附加证明书和翻译。预订初期住宿，提前安排机场到住处的交通，尤其是夜间抵达时。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Die ersten 48 Stunden",
+          "zh": "最初 48 小时"
+        },
+        "body": {
+          "de": "Organisiere Mobilfunk und Internet, prüfe Karten- und Bargeldgebühren und finde eine Apotheke sowie eine medizinische Anlaufstelle in deiner Nähe. Bewahre wichtige Adressen auch offline auf.",
+          "zh": "安排手机和网络，了解银行卡及取现费用，找到附近药房和医疗机构。把重要地址保存在可离线查看的位置。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Der erste Monat",
+          "zh": "第一个月"
+        },
+        "body": {
+          "de": "Kläre den passenden Aufenthaltsweg, die Krankenversicherung und bei einer Wohnungssuche die akzeptierte Mietgarantie. Bei Kindern gehören Schule und Anmeldung dazu. Vergleiche Angebote und bestätige Anforderungen direkt bei Behörden und Anbietern.",
+          "zh": "确认适合你的居留途径、医疗保障以及租房时可接受的担保方式。有孩子的家庭还需要安排学校和注册。比较服务选项，并直接向政府机构和服务商核实要求。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/vivir",
+    "title": {
+      "de": "Wohnen in Uruguay: Städte, Miete und Alltag",
+      "zh": "在乌拉圭生活：城市、租房与日常"
+    },
+    "intro": {
+      "de": "Vergleiche Wohnorte und organisiere eine Unterkunft, die zu deinem Budget und deinem Alltag passt.",
+      "zh": "比较居住城市，寻找符合预算和生活习惯的住所。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Montevideo oder eine andere Region?",
+          "zh": "蒙得维的亚还是其他地区？"
+        },
+        "body": {
+          "de": "Berücksichtige Arbeitswege, Schulen, Gesundheitsversorgung, Nahverkehr und die Jahreszeit. Ein Ferienort kann sich im Winter deutlich anders anfühlen als im Sommer. Ein Probeaufenthalt hilft, den Alltag kennenzulernen.",
+          "zh": "考虑通勤、学校、医疗、公共交通和季节。度假城镇的冬季与夏季可能很不一样，先试住一段时间有助于了解真实生活。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Vor der Unterschrift",
+          "zh": "签约之前"
+        },
+        "body": {
+          "de": "Vergleiche Miete, gemeinschaftliche Gebäudekosten, Versorgungsleistungen, Garantie, Vermittlungsgebühr und Kündigungsbedingungen. Besichtige die Unterkunft und lass den Vertrag bei Bedarf prüfen. Überweise keine Anzahlung, ohne Identität und Bedingungen zu kontrollieren.",
+          "zh": "比较租金、公寓公共费用、水电网络、担保、佣金和退租条件。看房后再作决定，必要时请专业人士审查合同。支付定金前核实身份和条款。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Wohnungen suchen und Mietgarantien verstehen",
+          "zh": "寻找房源并了解租赁担保"
+        },
+        "href": "/guias/encontrar-apartamento"
+      },
+      {
+        "label": {
+          "de": "Orte in Uruguay vergleichen",
+          "zh": "比较乌拉圭不同地区"
+        },
+        "href": "/vivir/lugares"
+      }
+    ]
+  },
+  {
+    "path": "/servicios",
+    "title": {
+      "de": "Relocation Services Uruguay: Unterstützung beim Ankommen",
+      "zh": "乌拉圭搬迁与落地协助服务"
+    },
+    "intro": {
+      "de": "Plane selbst oder frage NomadUY nach persönlicher Unterstützung für deinen Umzug und Alltag in Uruguay.",
+      "zh": "你可以自行安排，也可以向 NomadUY 咨询搬迁和日常落地事项的个性化协助。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Was sich koordinieren lässt",
+          "zh": "可以协调哪些事项"
+        },
+        "body": {
+          "de": "Dazu gehören Orientierung vor Ort, Wohnungssuche, Termine, Kontakte zu Schulen sowie die Vermittlung an Fachleute für Aufenthalt, Recht, Buchhaltung und Unternehmensgründung. Nicht jedes Angebot ist in jeder Stadt verfügbar.",
+          "zh": "协助范围可包括当地生活介绍、寻找住房、预约、学校联系，以及对接居留、法律、会计和创业相关专业人士。不同城市的服务可用性可能不同。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Ein Angebot für deinen Fall",
+          "zh": "根据个人情况确认报价"
+        },
+        "body": {
+          "de": "Beschreibe Zeitraum, Ort, Familiengröße und die Aufgaben, bei denen du Hilfe brauchst. Bitte um eine klare Aufstellung von Leistungsumfang, Honorar, Steuern und Drittkosten. Behördenentscheidungen oder Ergebnisse können nicht garantiert werden.",
+          "zh": "说明时间、地点、家庭人数及需要帮助的具体事项。请对方分别列明服务范围、报酬、税费和第三方费用。任何服务都不应保证政府审批结果。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/vivir-en-uruguay/residencia-para-extranjeros",
+    "title": {
+      "de": "Aufenthaltsgenehmigung Uruguay: Einreise und Residencia",
+      "zh": "乌拉圭居留申请：入境与合法居留"
+    },
+    "intro": {
+      "de": "Prüfe den passenden Aufenthaltsweg und die offiziellen Anforderungen für deine Staatsangehörigkeit.",
+      "zh": "根据你的国籍和个人情况，确认适用的居留途径及官方要求。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Der passende Antrag",
+          "zh": "选择适用的申请途径"
+        },
+        "body": {
+          "de": "Die Möglichkeiten hängen unter anderem von Staatsangehörigkeit, familiären Beziehungen, Aufenthaltsgrund und Dauer ab. Die Regeln für Mercosur-Staatsangehörige sind nicht automatisch auf deutsche oder chinesische Staatsangehörige übertragbar. Prüfe die aktuellen Vorgaben der uruguayischen Migrationsbehörde.",
+          "zh": "可选途径取决于国籍、家庭关系、停留原因和时长等因素。适用于南方共同市场成员国国民的规则，不一定适用于德国或中国国民。请核实乌拉圭移民主管机构的最新要求。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Unterlagen und Termine",
+          "zh": "文件与预约"
+        },
+        "body": {
+          "de": "Kläre, welche Urkunden und Führungszeugnisse du brauchst, welche Gültigkeitsfristen gelten und ob Apostille, Legalisation oder eine in Uruguay anerkannte Übersetzung erforderlich sind. Plane Unterlagen für jedes Familienmitglied separat.",
+          "zh": "确认需要哪些民事文件和无犯罪记录证明、有效期以及是否需要附加证明书、领事认证或乌拉圭认可的翻译。家庭成员的文件应分别准备。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Aufenthalt ist nicht Steueransässigkeit",
+          "zh": "合法居留不等于税务居民身份"
+        },
+        "body": {
+          "de": "Ein Aufenthaltstitel entscheidet nicht allein über deinen steuerlichen Status. Für Fragen zu Einkommen, Renten oder Unternehmen in mehreren Ländern solltest du qualifizierten grenzüberschreitenden Rat einholen.",
+          "zh": "获得居留身份，并不单独决定你的税务居民身份。涉及跨国收入、退休金或企业时，应咨询具备跨境经验的专业人士。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Migrationsbehörde: Daueraufenthalt",
+          "zh": "移民主管机构：永久居留"
+        },
+        "href": "https://www.gub.uy/tramites/residencia-legal-permanente"
+      }
+    ]
+  },
+  {
+    "path": "/vivir-en-uruguay/costo-de-vida-2027",
+    "title": {
+      "de": "Lebenshaltungskosten Uruguay: dein monatliches Budget",
+      "zh": "乌拉圭生活成本：制定月度预算"
+    },
+    "intro": {
+      "de": "Plane Miete, Nebenkosten, Lebensmittel, Verkehr und Gesundheit statt mit einem einzigen Durchschnittswert zu rechnen.",
+      "zh": "分别估算租金、杂费、食品、交通和医疗支出，不要仅依赖一个全国平均数字。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Monatliche Ausgaben",
+          "zh": "每月开销"
+        },
+        "body": {
+          "de": "Erstelle ein Budget in uruguayischen Pesos und halte einmalige Ankunftskosten getrennt. Wohnung, Gebäudekosten, Strom, Wasser, Internet, Essen, Mobilität und Gesundheitsversorgung gehören dazu. Berücksichtige auch Schule, Haustiere oder einen Arbeitsplatz außerhalb der Wohnung.",
+          "zh": "以乌拉圭比索制定预算，把一次性的抵达费用单列。日常项目包括住房、公寓公共费用、水电、网络、食品、交通和医疗，也要考虑学校、宠物或外部办公空间。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Region, Jahreszeit und Wechselkurs",
+          "zh": "地区、季节与汇率"
+        },
+        "body": {
+          "de": "Montevideo, Küstenorte und das Landesinnere haben unterschiedliche Preisstrukturen. Prüfe saisonale Mieten und rechne bei Einkommen in Euro, Dollar oder Real mit einem ungünstigeren Wechselkurs. Hole aktuelle Angebote ein.",
+          "zh": "蒙得维的亚、沿海和内陆的价格结构不同。注意旺季租金；如果收入为欧元、美元或雷亚尔，应模拟较不利的汇率，并获取当前报价。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Budgetrechner und Ressourcen",
+          "zh": "预算工具与资源"
+        },
+        "href": "/recursos"
+      }
+    ]
+  },
+  {
+    "path": "/vivir-en-uruguay/relocalizacion",
+    "title": {
+      "de": "Nach Uruguay umziehen: Relocation und Umzugsplanung",
+      "zh": "搬到乌拉圭：搬迁与安家规划"
+    },
+    "intro": {
+      "de": "Plane deine Relocation nach Uruguay von der ersten Erkundung bis zum Einzug.",
+      "zh": "从首次考察到正式入住，逐步规划你在乌拉圭的搬迁安排。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Mit einem klaren Auftrag starten",
+          "zh": "先明确具体需求"
+        },
+        "body": {
+          "de": "Lege Aufenthaltsdauer, Budget, Arbeitsorte und Bedürfnisse deiner Familie fest. Unterscheide eine erste Orientierungsberatung von Wohnungssuche, Behördenterminen und fortlaufender Begleitung.",
+          "zh": "确定停留时间、预算、工作地点和家庭需求，并区分初步咨询、找房、政府预约和持续陪同等不同服务。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Angebote vergleichen",
+          "zh": "比较服务方案"
+        },
+        "body": {
+          "de": "Frage nach Ansprechpartner, Sprache, Region, Zeitplan und einer schriftlichen Leistungsbeschreibung. Prüfe, ob Immobilienprovision, Übersetzungen, Notariat und offizielle Gebühren im Preis enthalten sind.",
+          "zh": "了解联系人、服务语言、地区、时间表和书面服务内容，并确认报价是否包含房产佣金、翻译、公证及官方费用。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/vivir-en-uruguay/desde-estados-unidos",
+    "title": {
+      "de": "Aus den USA nach Uruguay ziehen",
+      "zh": "从美国移居乌拉圭"
+    },
+    "intro": {
+      "de": "Organisiere Dokumente, Kontozugang, Wohnung und die praktische Verbindung zu den USA.",
+      "zh": "安排证件、账户访问、住房，以及搬迁后与美国相关的日常事务。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Vor dem Umzug",
+          "zh": "搬迁前"
+        },
+        "body": {
+          "de": "Prüfe die Anforderungen für deinen Pass, persönliche Urkunden und den gewählten Aufenthaltsweg. Liste Konten auf, deren Zugang von einer US-Telefonnummer abhängt, und richte alternative Anmeldeverfahren ein, wenn verfügbar.",
+          "zh": "核实你的护照、个人文件及所选居留途径的要求。列出依赖美国手机号登录的账户，并在可用时配置备用验证方式。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Geld und langfristige Planung",
+          "zh": "资金与长期规划"
+        },
+        "body": {
+          "de": "Vergleiche Überweisungskosten, Wechselkurs und Nachweise zur Herkunft von Geldern. Grenzüberschreitende Steuer-, Versicherungs- und Rentenfragen solltest du individuell prüfen lassen.",
+          "zh": "比较汇款费用、汇率和资金来源证明要求，并就跨境税务、保险和退休金问题进行个别咨询。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/vivir-en-uruguay/desde-brasil",
+    "title": {
+      "de": "Von Brasilien nach Uruguay umziehen",
+      "zh": "从巴西搬到乌拉圭"
+    },
+    "intro": {
+      "de": "Plane einen Umzug aus Brasilien mit Dokumenten, Mietbudget und Grenzlogistik.",
+      "zh": "从证件、租房预算到边境交通，规划从巴西搬到乌拉圭。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Staatsangehörigkeit und Aufenthaltsweg",
+          "zh": "国籍与居留途径"
+        },
+        "body": {
+          "de": "Ein Wohnsitz in Brasilien ist nicht dasselbe wie die brasilianische Staatsangehörigkeit. Prüfe die Voraussetzungen des für deinen Pass geltenden Verfahrens; bestätige insbesondere, ob du einen Mercosur-Antrag stellen kannst.",
+          "zh": "在巴西居住不等于拥有巴西国籍。应按你的护照确认申请条件，尤其要核实是否适用南方共同市场相关居留途径。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Alltag und Budget",
+          "zh": "日常生活与预算"
+        },
+        "body": {
+          "de": "Rechne deine regelmäßigen Ausgaben in Pesos um und prüfe Gebühren für Überweisungen. Vergleiche Grenzstädte, Montevideo und andere Regionen nach Verkehr, Arbeit, Schulen und Gesundheitsversorgung.",
+          "zh": "将固定开销换算成比索，并确认跨境转账费用。根据交通、工作、学校和医疗需求，比较边境城市、蒙得维的亚及其他地区。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/vivir-en-uruguay/colegios-internacionales",
+    "title": {
+      "de": "Schulen in Uruguay: mit Kindern umziehen",
+      "zh": "乌拉圭学校：携子女搬迁"
+    },
+    "intro": {
+      "de": "Vergleiche öffentliche und private Schulen nach Sprache, Standort und den Bedürfnissen deiner Kinder.",
+      "zh": "根据语言、地点及孩子的需要，比较公立和私立学校。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Eine passende Schule finden",
+          "zh": "选择适合的学校"
+        },
+        "body": {
+          "de": "Kläre Unterrichtssprache, Jahrgang, Kalender, Betreuungszeiten und freie Plätze direkt mit der Schule. Frage nach Unterstützung beim Spanischlernen und nach der Anerkennung bisheriger Schulzeugnisse.",
+          "zh": "直接向学校确认授课语言、年级、校历、时间和学位情况，并了解西班牙语支持及既往成绩文件的认可要求。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Gesamtkosten und Schulweg",
+          "zh": "总费用与通学"
+        },
+        "body": {
+          "de": "Bitte bei privaten Angeboten um eine Übersicht über Anmeldung, Unterricht, Material, Verpflegung und Transport. Probiere den Schulweg zu den tatsächlichen Unterrichtszeiten aus.",
+          "zh": "咨询私立学校时，应分别了解注册、学费、教材、餐饮和交通费用，并在实际上下学时段测试路线。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/vivir-en-uruguay/vivir-con-hijos",
+    "title": {
+      "de": "Mit der Familie in Uruguay leben",
+      "zh": "在乌拉圭的家庭生活"
+    },
+    "intro": {
+      "de": "Verbinde Wohnung, Schule, Gesundheit und soziale Kontakte zu einem realistischen Familienplan.",
+      "zh": "把住房、学校、医疗和社交安排结合起来，制定实际可行的家庭计划。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Die ersten Wochen",
+          "zh": "最初几周"
+        },
+        "body": {
+          "de": "Plane zunächst eine flexible Unterkunft und Zeit für Schulbesuche. Halte Urkunden, Impfunterlagen und Schulnachweise griffbereit und bestätige die erforderlichen Dokumente bei den jeweiligen Stellen.",
+          "zh": "初期选择灵活住宿，留出访校时间。随身备好个人证件、疫苗记录和学籍材料，并向相关机构核实所需文件。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Im Alltag ankommen",
+          "zh": "融入日常生活"
+        },
+        "body": {
+          "de": "Vergleiche Wege zu Schule und Arbeit, medizinische Versorgung sowie Sport- und Freizeitangebote. Regelmäßige Aktivitäten können Kindern und Erwachsenen helfen, Kontakte aufzubauen.",
+          "zh": "比较学校和工作通勤、医疗及运动休闲资源。固定参加活动，有助于孩子和家长建立当地联系。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/vivir-en-uruguay/jubilarse",
+    "title": {
+      "de": "Ruhestand in Uruguay: Rente, Wohnen und Gesundheit",
+      "zh": "在乌拉圭退休：退休金、住房与医疗"
+    },
+    "intro": {
+      "de": "Prüfe vor einem dauerhaften Umzug die Versorgung, Auszahlung deiner Rente und laufenden Kosten.",
+      "zh": "长期搬迁前，确认医疗保障、退休金领取和持续生活开销。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Gesundheit zuerst klären",
+          "zh": "先确认医疗安排"
+        },
+        "body": {
+          "de": "Lass dir Versicherungsschutz, Aufnahmebedingungen, Wartezeiten, Medikamente und regionale Versorgung schriftlich bestätigen. Eine Absicherung im Herkunftsland gilt nicht automatisch für einen dauerhaften Aufenthalt in Uruguay.",
+          "zh": "书面确认保险范围、加入条件、等待期、药品和地区医疗覆盖。原居住国的医疗保障不一定适用于长期在乌拉圭居住。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Rente und Steuern",
+          "zh": "退休金与税务"
+        },
+        "body": {
+          "de": "Frage den zuständigen Rententräger nach Überweisung, Lebensbescheinigung und Adressänderung. Für die Besteuerung von Renten und grenzüberschreitenden Einkünften ist individueller fachlicher Rat sinnvoll.",
+          "zh": "向退休金发放机构确认汇款、健在证明和地址更新要求。退休金及跨境收入的税务处理应进行个别专业咨询。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Deutsche Rentenversicherung",
+          "zh": "德国养老保险机构"
+        },
+        "href": "https://www.deutsche-rentenversicherung.de/"
+      }
+    ]
+  },
+  {
+    "path": "/vivir-en-uruguay/mudarse-con-mascotas",
+    "title": {
+      "de": "Mit Haustieren nach Uruguay ziehen",
+      "zh": "携宠物搬到乌拉圭"
+    },
+    "intro": {
+      "de": "Plane Einreiseunterlagen, Transport und eine tierfreundliche Unterkunft rechtzeitig.",
+      "zh": "提前安排宠物入境文件、运输和允许宠物入住的住所。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Offizielle Vorgaben",
+          "zh": "官方要求"
+        },
+        "body": {
+          "de": "Prüfe beim uruguayischen Landwirtschaftsministerium und bei der Fluggesellschaft die Anforderungen für Tierart, Herkunft und Reiseroute. Bestätige Fristen für Gesundheitszeugnisse, Impfungen und andere Nachweise vor der Buchung.",
+          "zh": "向乌拉圭农业主管机构及航空公司核实宠物种类、来源国和路线对应的要求，并在预订前确认健康证明、疫苗及其他材料的时限。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Wohnen und Ankunft",
+          "zh": "住房与抵达"
+        },
+        "body": {
+          "de": "Lass dir die Erlaubnis für Haustiere schriftlich bestätigen. Plane Wasser, Ruhe und einen sicheren Transport am Ankunftstag und suche vorab eine Tierarztpraxis in Wohnortnähe.",
+          "zh": "书面确认房东允许养宠物，安排抵达当天的饮水、休息和安全交通，并提前找到住处附近的兽医。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Haustiere: offizielles Einreiseverfahren",
+          "zh": "宠物入境官方程序"
+        },
+        "href": "https://www.gub.uy/tramites/solicitud-ingreso-mascotas-uruguay"
+      }
+    ]
+  },
+  {
+    "path": "/vivir-en-uruguay/autos-y-electricos",
+    "title": {
+      "de": "Auto in Uruguay: mieten, kaufen oder elektrisch fahren",
+      "zh": "乌拉圭用车：租车、购车与电动车"
+    },
+    "intro": {
+      "de": "Vergleiche Gesamtkosten, Führerscheinregeln und deine tatsächlichen Wege.",
+      "zh": "结合实际路线，比较总成本并核实驾驶证要求。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Vor dem Fahren",
+          "zh": "驾驶前"
+        },
+        "body": {
+          "de": "Prüfe die Gültigkeit deines Führerscheins für deinen Aufenthalt und frage bei deiner Intendencia nach einem möglichen Umtausch. Kläre bei Mietwagen Kaution, Selbstbehalt, Versicherung, Kilometer und Grenzübertritte.",
+          "zh": "根据停留情况确认驾驶证有效性，并向当地市政府咨询换证要求。租车前核实押金、保险自付额、公里限制和跨境规定。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Ein realistischer Vergleich",
+          "zh": "实际比较"
+        },
+        "body": {
+          "de": "Rechne Kauf oder Miete, Versicherung, Steuer, Wartung, Parken und Energie zusammen. Bei einem Elektroauto gehören die Lademöglichkeit zu Hause und öffentliche Ladestationen entlang deiner Strecken dazu.",
+          "zh": "将购车或租车、保险、税费、保养、停车和能源支出一起比较。电动车还应考虑住处能否充电，以及常走路线上的公共充电设施。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/vivir-en-uruguay/numero-estados-unidos-sms",
+    "title": {
+      "de": "US-Nummer in Uruguay behalten und SMS-Codes empfangen",
+      "zh": "在乌拉圭保留美国号码并接收验证码"
+    },
+    "intro": {
+      "de": "Vergleiche VNumber, Tello und deinen bisherigen Anbieter, ohne eine allgemeine Bankkompatibilität vorauszusetzen.",
+      "zh": "比较 VNumber、Tello 和现有运营商，但不要假设任何服务都兼容所有银行。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "VNumber und Tello",
+          "zh": "VNumber 与 Tello"
+        },
+        "body": {
+          "de": "VNumber beschreibt sein Angebot als US-Mobilfunknummer ohne VoIP für SMS-Empfang über eine App. Das ist eine Anbieterangabe, kein unabhängiger Test von NomadUY. Tello dokumentiert SMS und Telefonie über Wi-Fi Calling im Ausland. Prüfe bei beiden Aktivierung, Rufnummernmitnahme, Gerätekompatibilität und Kontowiederherstellung.",
+          "zh": "VNumber 自称提供非 VoIP 美国移动号码，通过应用接收短信。这是供应商陈述，并非 NomadUY 独立测试结果。Tello 的资料说明支持在境外通过 Wi-Fi Calling 收发短信和通话。使用前应确认激活、号码转入、设备兼容及账户恢复条件。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Vor der Kündigung testen",
+          "zh": "取消旧号码前先测试"
+        },
+        "body": {
+          "de": "Frage auch deinen bisherigen Anbieter nach SMS über WLAN und den Regeln für einen längeren Auslandsaufenthalt. Kündige die alte Nummer nicht vor einer abgeschlossenen Portierung. Teste deine Bankkonten und richte alternative Verfahren ein, wo verfügbar. Kein Dienst garantiert den Zugang zu jeder Bank.",
+          "zh": "也可以向现有运营商咨询 Wi-Fi 短信及长期境外使用规则。在号码转移完成前不要取消旧号码。测试银行账户，并在支持的情况下设置备用验证方式。任何服务都无法保证访问所有银行。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "VNumber: Anbieterinformationen",
+          "zh": "VNumber 官方介绍"
+        },
+        "href": "https://lp.vnumber.com/en/usa-number"
+      },
+      {
+        "label": {
+          "de": "Tello: US-Nummer im Ausland",
+          "zh": "Tello：境外使用美国号码"
+        },
+        "href": "https://tello.com/us_phone_number_for_abroad/"
+      },
+      {
+        "label": {
+          "de": "T-Mobile: Wi-Fi Calling",
+          "zh": "T-Mobile：Wi-Fi 通话"
+        },
+        "href": "https://www.t-mobile.com/support/coverage/wi-fi-calling-from-t-mobile"
+      }
+    ]
+  },
+  {
+    "path": "/trabajo",
+    "title": {
+      "de": "Arbeiten in Uruguay: Jobs und beruflicher Einstieg",
+      "zh": "在乌拉圭工作：职位与求职准备"
+    },
+    "intro": {
+      "de": "Plane Jobsuche, Bewerbungen und die Anerkennung beruflicher Qualifikationen.",
+      "zh": "规划求职、申请材料及职业资格认可。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Stellen und Kontakte",
+          "zh": "职位与人脉"
+        },
+        "body": {
+          "de": "Nutze mehrere Jobportale und berufliche Netzwerke. Ein spanischer Lebenslauf und ein klares Profil helfen bei der Ansprache. Prüfe, ob dein Beruf eine Zulassung oder Anerkennung benötigt, und bestätige Aufenthalts- und Arbeitsbedingungen.",
+          "zh": "结合多个招聘网站和职业网络寻找机会。准备西班牙语简历和明确的职业介绍，并核实你的职业是否需要许可或学历认可，以及适用的居留和工作条件。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "LinkedIn Jobs",
+          "zh": "LinkedIn 招聘"
+        },
+        "href": "https://www.linkedin.com/jobs/"
+      },
+      {
+        "label": {
+          "de": "Buscojobs Uruguay",
+          "zh": "乌拉圭 Buscojobs"
+        },
+        "href": "https://www.buscojobs.com.uy/"
+      }
+    ]
+  },
+  {
+    "path": "/emprender",
+    "title": {
+      "de": "In Uruguay ein Unternehmen gründen",
+      "zh": "在乌拉圭创业"
+    },
+    "intro": {
+      "de": "Orientierung zu Unternehmensgründung, lokalen Kontakten und Softlanding.",
+      "zh": "了解公司设立、本地联系和创业落地支持。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Vor der Gründung",
+          "zh": "设立公司之前"
+        },
+        "body": {
+          "de": "Beschreibe Geschäft, Kunden, Zahlungsströme und den Ort deiner Tätigkeit. Lass Gesellschaftsform, Buchhaltung, Steuern und Anforderungen der Bank fachlich prüfen. Ein rechtlicher Aufenthalt und eine Unternehmensgründung sind getrennte Verfahren.",
+          "zh": "明确业务、客户、收付款流程及经营地点，并请专业人士评估公司形式、会计、税务和银行要求。个人居留与公司设立属于不同程序。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Uruguay XXI",
+          "zh": "Uruguay XXI 投资促进机构"
+        },
+        "href": "https://www.uruguayxxi.gub.uy/"
+      },
+      {
+        "label": {
+          "de": "ANDE",
+          "zh": "ANDE 创业支持"
+        },
+        "href": "https://www.ande.org.uy/"
+      },
+      {
+        "label": {
+          "de": "Nodo Lunarejo",
+          "zh": "Nodo Lunarejo"
+        },
+        "href": "https://www.nodolunarejo.uy/"
+      }
+    ]
+  },
+  {
+    "path": "/estudiar",
+    "title": {
+      "de": "Studieren und Sprachen lernen in Uruguay",
+      "zh": "在乌拉圭学习与语言课程"
+    },
+    "intro": {
+      "de": "Vergleiche Hochschulen, Sprachkurse und Anforderungen für ausländische Abschlüsse.",
+      "zh": "比较高校、语言课程及外国学历的相关要求。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Bei der Einrichtung nachfragen",
+          "zh": "直接向学校确认"
+        },
+        "body": {
+          "de": "Prüfe Unterrichtssprache, Zugang, Kalender, Gebühren und Anerkennung deiner bisherigen Ausbildung direkt bei der Hochschule oder Schule. Plane Zeit für beglaubigte Dokumente und Übersetzungen ein, falls sie verlangt werden.",
+          "zh": "直接向院校确认授课语言、入学条件、校历、费用及既往学历认可。若要求认证和翻译，应提前留出办理时间。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Universidad de la República",
+          "zh": "共和国大学"
+        },
+        "href": "https://udelar.edu.uy/"
+      },
+      {
+        "label": {
+          "de": "UTEC",
+          "zh": "乌拉圭理工大学 UTEC"
+        },
+        "href": "https://utec.edu.uy/"
+      }
+    ]
+  },
+  {
+    "path": "/comunidad",
+    "title": {
+      "de": "Menschen kennenlernen und Gemeinschaft finden",
+      "zh": "认识新朋友并融入社区"
+    },
+    "intro": {
+      "de": "Kontakte über Aktivitäten, Kurse, Coworking und lokale Veranstaltungen knüpfen.",
+      "zh": "通过活动、课程、共享办公和本地聚会建立联系。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Regelmäßige Aktivitäten helfen",
+          "zh": "定期活动有助于融入"
+        },
+        "body": {
+          "de": "Suche Sprachkurse, Sport, Wandergruppen, Koch- oder Kunstkurse in deiner Stadt. Prüfe Ort, Termin, Sprache und Teilnahmebedingungen direkt beim Veranstalter. Für Treffen mit neuen Menschen wähle zunächst öffentliche Orte.",
+          "zh": "寻找所在城市的语言班、体育活动、徒步小组、烹饪或艺术课程，并向组织者核实地点、时间、语言和参与条件。初次与陌生人见面宜选择公共场所。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Timeleft",
+          "zh": "Timeleft 聚餐活动"
+        },
+        "href": "https://timeleft.com/"
+      },
+      {
+        "label": {
+          "de": "Asados Random",
+          "zh": "Asados Random"
+        },
+        "href": "https://asados.nomad.com.uy/"
+      }
+    ]
+  },
+  {
+    "path": "/conocer-uruguay",
+    "title": {
+      "de": "Uruguay entdecken: Küste, Wein und ländlicher Tourismus",
+      "zh": "探索乌拉圭：海岸、葡萄酒与乡村旅行"
+    },
+    "intro": {
+      "de": "Plane Ausflüge nach Interesse, Region und Verkehrsmittel.",
+      "zh": "按兴趣、地区和交通方式规划旅行。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Mehr als Montevideo",
+          "zh": "不止蒙得维的亚"
+        },
+        "body": {
+          "de": "Entdecke Küstenorte, Colonia, die Sierras, Weinregionen, das Landesinnere und den Norden. Prüfe für Ausflüge ohne Auto den Rückweg und die Verbindung von der Haltestelle zum Ziel. Für Naturgebiete kläre Zugang und gegebenenfalls Begleitung.",
+          "zh": "探索沿海、科洛尼亚、丘陵、葡萄酒产区、内陆和北部。无车旅行时，确认返程及车站到目的地的接驳；前往自然区域前核实开放和向导要求。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Ländlicher und naturnaher Tourismus",
+          "zh": "乡村与自然旅游"
+        },
+        "href": "https://www.turismoruralynatural.uy/"
+      },
+      {
+        "label": {
+          "de": "Montevideo entdecken",
+          "zh": "发现蒙得维的亚"
+        },
+        "href": "https://www.descubrimontevideo.uy/"
+      },
+      {
+        "label": {
+          "de": "Valle del Lunarejo",
+          "zh": "Lunarejo 山谷"
+        },
+        "href": "https://lunarejo.uy/"
+      }
+    ]
+  },
+  {
+    "path": "/recursos",
+    "title": {
+      "de": "Uruguay planen: Budget und praktische Ressourcen",
+      "zh": "乌拉圭规划工具与实用资源"
+    },
+    "intro": {
+      "de": "Ordne Wohnen, Unterlagen, Mobilität und Alltag in einem persönlichen Plan.",
+      "zh": "把住房、证件、交通和日常需求整理成个人计划。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Informationen prüfen",
+          "zh": "核实信息"
+        },
+        "body": {
+          "de": "Nutze NomadUY als Orientierung und bestätige aktuelle Anforderungen, Gebühren, Öffnungszeiten und Verfügbarkeit bei der zuständigen Stelle. Offizielle Links helfen, allgemeine Hinweise von den Regeln für deinen konkreten Fall zu unterscheiden.",
+          "zh": "可用 NomadUY 作为规划参考，但应向相关机构核实当前要求、费用、时间和可用性。官方资料有助于区分一般介绍与适用于你个人情况的规则。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Live in Uruguay",
+          "zh": "Live in Uruguay"
+        },
+        "href": "https://www.liveinuruguay.uy/"
+      },
+      {
+        "label": {
+          "de": "Uruguay XXI",
+          "zh": "Uruguay XXI"
+        },
+        "href": "https://www.uruguayxxi.gub.uy/"
+      }
+    ]
+  },
+  {
+    "path": "/ayuda",
+    "title": {
+      "de": "Hilfe in Uruguay: Notfälle, Konsulate und Unterstützung",
+      "zh": "在乌拉圭需要帮助：紧急情况、领事服务与支持"
+    },
+    "intro": {
+      "de": "Finde den richtigen Kontakt für dringende Situationen und administrative Hilfe.",
+      "zh": "在紧急情况和行政事务中寻找适合的联系渠道。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Akute Gefahr",
+          "zh": "正在发生危险时"
+        },
+        "body": {
+          "de": "Bei einer unmittelbaren Gefahr rufe die uruguayische Notrufnummer 911 an. Bei medizinischen Problemen wende dich an deinen Gesundheitsanbieter und nenne deinen genauen Standort. Für verlorene Pässe und konsularische Fragen kontaktiere die Vertretung deines Landes.",
+          "zh": "遇到即时危险时，拨打乌拉圭紧急电话 911。医疗问题请联系你的医疗服务机构，并提供准确位置。护照遗失和领事事务应联系本国使领馆。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Konsularische Hilfe",
+          "zh": "领事协助"
+        },
+        "body": {
+          "de": "Suche im offiziellen Verzeichnis des Außenministeriums nach der zuständigen Botschaft oder dem Konsulat. Bei seelischen Krisen und Fragen zur Unterstützung von Migranten findest du weiterführende Kontakte in der ausführlichen Hilfeseite.",
+          "zh": "通过外交部官方目录查找负责的使馆或领事馆。心理危机和移民援助的进一步联系方式，可参阅详细帮助页面。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Ausländische Vertretungen in Uruguay",
+          "zh": "外国驻乌拉圭使领馆目录"
+        },
+        "href": "https://www.gub.uy/ministerio-relaciones-exteriores/politicas-y-gestion/representaciones-extranjeras-uruguay"
+      },
+      {
+        "label": {
+          "de": "Deutsche Botschaft Montevideo",
+          "zh": "德国驻蒙得维的亚大使馆"
+        },
+        "href": "https://montevideo.diplo.de/"
+      },
+      {
+        "label": {
+          "de": "Chinesische Botschaft in Uruguay",
+          "zh": "中国驻乌拉圭大使馆"
+        },
+        "href": "https://uy.china-embassy.gov.cn/"
+      }
+    ]
+  },
+  {
+    "path": "/sobre-nomad",
+    "title": {
+      "de": "Über NomadUY: kostenloser Ratgeber und Gemeinschaft",
+      "zh": "关于 NomadUY：免费指南与社区"
+    },
+    "intro": {
+      "de": "Ein kostenloser Wegweiser für Menschen, die nach Uruguay reisen oder hier leben möchten.",
+      "zh": "为来乌拉圭旅行、旅居或定居的人提供免费实用指引。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Wer hinter NomadUY steht",
+          "zh": "谁在维护 NomadUY"
+        },
+        "body": {
+          "de": "Das NomadUY-Team pflegt den Ratgeber. Unser Ziel ist einfach: praktische Informationen für die Ankunft in Uruguay zugänglich machen und Gemeinschaft fördern. Kontakt für Hinweise und Korrekturen: info@nomad.com.uy.",
+          "zh": "指南由 NomadUY 团队维护。我们的目标很简单：为来到乌拉圭的人提供实用信息，并帮助大家建立社区联系。如有建议或更正，请联系 info@nomad.com.uy。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Kostenlos lesen",
+          "zh": "免费阅读"
+        },
+        "body": {
+          "de": "Du kannst die Informationen ohne Gebühr oder Konto nutzen. Persönliche Begleitung und Leistungen Dritter können kostenpflichtig sein. Behördliche Vorgaben und Anbieterbedingungen haben Vorrang.",
+          "zh": "阅读信息无需付费或注册。个性化陪同及第三方服务可能收费，政府规定和服务商条款应以其最新信息为准。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/corporaciones",
+    "title": {
+      "de": "Relocation Uruguay für Unternehmen und internationale Teams",
+      "zh": "面向企业与国际团队的乌拉圭搬迁支持"
+    },
+    "intro": {
+      "de": "Plane die Ankunft von Mitarbeitenden und Familien mit einer abgestimmten lokalen Organisation.",
+      "zh": "协调员工及家庭抵达乌拉圭的本地落地安排。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Leistung und Verantwortung klären",
+          "zh": "明确服务与职责"
+        },
+        "body": {
+          "de": "Beschreibe Zahl der Mitarbeitenden, Zielorte, Termine und die Bedürfnisse begleitender Familien. Vereinbare Verantwortlichkeiten, Datenschutz, Honorar und Drittkosten. Aufenthalts-, Rechts- und Steuerfragen gehören zu entsprechend qualifizierten Fachleuten.",
+          "zh": "说明员工人数、目的地、时间及随迁家庭需求，并约定职责、数据保护、费用及第三方成本。居留、法律和税务事项应由相应专业人士处理。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/vivir/salud",
+    "title": {
+      "de": "Gesundheitsversorgung in Uruguay organisieren",
+      "zh": "安排乌拉圭的医疗保障"
+    },
+    "intro": {
+      "de": "Prüfe Versorgung, Mitgliedschaft und Versicherung passend zu deinem Aufenthalt.",
+      "zh": "按停留情况确认医疗服务、加入条件及保险。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Vor der Anmeldung vergleichen",
+          "zh": "加入前先比较"
+        },
+        "body": {
+          "de": "Frage nach Aufnahmebedingungen, monatlichen Beiträgen, Zuzahlungen, Wartezeiten, Medikamenten und Notfallversorgung. Prüfe die Verfügbarkeit an deinem Wohnort. Übernimm nicht automatisch die Versicherungsbedingungen anderer Personen.",
+          "zh": "核实加入条件、月费、自付费用、等待期、药品和急诊服务，并确认住处附近是否有覆盖。不要直接套用他人的保险或就医条件。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Ministerium für öffentliche Gesundheit",
+          "zh": "乌拉圭公共卫生部"
+        },
+        "href": "https://www.gub.uy/ministerio-salud-publica/"
+      }
+    ]
+  },
+  {
+    "path": "/guias/encontrar-apartamento",
+    "title": {
+      "de": "Eine Wohnung in Uruguay mieten",
+      "zh": "在乌拉圭租房"
+    },
+    "intro": {
+      "de": "Prüfe Wohnung, Mietvertrag und akzeptierte Mietgarantie vor der Zahlung.",
+      "zh": "付款前核实房源、租约和可接受的租赁担保。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Vertrag und Gesamtkosten",
+          "zh": "合同与总成本"
+        },
+        "body": {
+          "de": "Kläre Miete, Gebäudekosten, Laufzeit, Kündigung, Inventar, Haustiere und Garantie. Eine im Ausland übliche Bürgschaft wird nicht automatisch akzeptiert. Vereinbare Besichtigungen und hole bei Bedarf rechtliche Unterstützung ein.",
+          "zh": "确认租金、公寓公共费用、租期、解约、家具清单、宠物和担保。国外常见的担保方式不一定被接受。安排看房，必要时寻求法律协助。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Mercado Libre Immobilien",
+          "zh": "Mercado Libre 房产"
+        },
+        "href": "https://inmuebles.mercadolibre.com.uy/"
+      },
+      {
+        "label": {
+          "de": "InfoCasas",
+          "zh": "InfoCasas 房源"
+        },
+        "href": "https://www.infocasas.com.uy/"
+      }
+    ]
+  },
+  {
+    "path": "/guias/primeras-48h",
+    "title": {
+      "de": "Die ersten 48 Stunden in Uruguay",
+      "zh": "抵达乌拉圭的最初 48 小时"
+    },
+    "intro": {
+      "de": "Mobilfunk, Geld und Transport für deine Ankunft.",
+      "zh": "安排抵达后的手机通信、资金和交通。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "SIM, eSIM und Internet",
+          "zh": "SIM、eSIM 与网络"
+        },
+        "body": {
+          "de": "Prüfe, ob dein Telefon entsperrt und mit der gewünschten SIM oder eSIM kompatibel ist. Frage beim Mobilfunkanbieter nach Ausweisdokumenten, Aktivierung und Abdeckung. Reise-eSIMs bieten häufig nur Daten, keine lokale Telefonnummer.",
+          "zh": "确认手机已解锁，并兼容拟使用的 SIM 或 eSIM。向运营商核实证件、激活和覆盖要求。旅行 eSIM 常常只提供数据，不包含当地电话号码。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Geld und Fahrt zum Ziel",
+          "zh": "资金与抵达交通"
+        },
+        "body": {
+          "de": "Vergleiche Abhebe- und Wechselgebühren und prüfe bei Prepaidkarten die Voraussetzungen für deinen Ausweis. Buche die erste Fahrt über einen nachvollziehbaren Anbieter und prüfe den Endpreis.",
+          "zh": "比较取现及换汇费用，申请预付卡前核实你的证件是否适用。通过可靠渠道安排第一段交通，并确认最终价格。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Antel",
+          "zh": "Antel 电信"
+        },
+        "href": "https://www.antel.com.uy/"
+      },
+      {
+        "label": {
+          "de": "Claro Uruguay",
+          "zh": "Claro 乌拉圭"
+        },
+        "href": "https://www.claro.com.uy/"
+      },
+      {
+        "label": {
+          "de": "Prex",
+          "zh": "Prex"
+        },
+        "href": "https://www.prexcard.com/"
+      },
+      {
+        "label": {
+          "de": "Midinero",
+          "zh": "Midinero"
+        },
+        "href": "https://www.midinero.com.uy/"
+      }
+    ]
+  },
+  {
+    "path": "/comparar-paises",
+    "title": {
+      "de": "Uruguay als Auswanderungsziel vergleichen",
+      "zh": "将乌拉圭与其他移居目的地比较"
+    },
+    "intro": {
+      "de": "Vergleiche Länder anhand deines Budgets, Aufenthaltswegs und Alltags statt nur nach Ranglisten.",
+      "zh": "结合预算、居留途径和日常生活比较国家，而非仅依赖排行榜。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Deine Kriterien",
+          "zh": "你的比较标准"
+        },
+        "body": {
+          "de": "Berücksichtige Sprache, Nähe zur Familie, Gesundheitsversorgung, Bildung, Einkommenswährung und berufliche Möglichkeiten. Prüfe Aufenthaltsrecht und steuerliche Folgen getrennt. Ein Erkundungsaufenthalt kann wichtige Annahmen überprüfen.",
+          "zh": "考虑语言、与家人的距离、医疗、教育、收入币种及职业机会，并分别评估居留权和税务后果。实地考察有助于验证重要假设。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/guias",
+    "title": {
+      "de": "Auswandern nach Uruguay: leben, arbeiten und ankommen",
+      "zh": "移居乌拉圭：生活、工作与安家指南"
+    },
+    "intro": {
+      "de": "NomadUY ist dein kostenloser Wegweiser für einen Umzug nach Uruguay, einen längeren Aufenthalt oder eine Reise. Plane Aufenthalt, Wohnung, Lebenshaltungskosten und die ersten Schritte vor Ort.",
+      "zh": "NomadUY 为计划搬到乌拉圭、短期旅居或来访旅行的人提供免费实用指南，帮助你了解居留、住房、生活成本和抵达后的安排。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Dein Plan für Uruguay",
+          "zh": "制定你的乌拉圭计划"
+        },
+        "body": {
+          "de": "Ob als Expat, digitaler Nomade, Familie oder im Ruhestand: Beginne mit Aufenthaltsdauer, Budget und dem Ort, an dem du leben möchtest. Vergleiche Montevideo, die Küste und Orte im Landesinneren, bevor du langfristig mietest.",
+          "zh": "无论你是外派人士、数字游民、家庭还是退休人士，都可以先确定停留时间、预算和居住地点。在签订长期租约前，比较蒙得维的亚、沿海城镇和内陆地区。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Aufenthalt und praktische Fragen",
+          "zh": "居留与日常安排"
+        },
+        "body": {
+          "de": "Einreise, rechtlicher Aufenthalt und steuerlicher Wohnsitz sind unterschiedliche Themen. Prüfe die Anforderungen bei den zuständigen Behörden. Für den Alltag findest du hier Informationen zu Wohnen, Gesundheit, Verkehr, Mobilfunk, Arbeit und Gemeinschaft.",
+          "zh": "入境、合法居留和税务居民身份属于不同事项，应分别向主管机构确认要求。这里也提供住房、医疗、交通、手机通信、工作和社区活动方面的信息。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Kostenlose Informationen und persönliche Unterstützung",
+          "zh": "免费信息与个性化协助"
+        },
+        "body": {
+          "de": "Der NomadUY-Ratgeber ist kostenlos und soll Menschen zusammenbringen. Wenn du bei der Organisation lieber Unterstützung möchtest, kontaktiere das Team unter info@nomad.com.uy oder per WhatsApp. Zusätzliche Begleitangebote werden gesondert vereinbart und können kostenpflichtig sein.",
+          "zh": "NomadUY 的指南免费开放，也希望帮助新来者建立社区联系。如果你需要协助安排搬迁或落地事项，可以通过 info@nomad.com.uy 或 WhatsApp 联系团队。额外的陪同及协调服务需另行确认，部分服务收费。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/mi-uruguay",
+    "title": {
+      "de": "Auswandern nach Uruguay: leben, arbeiten und ankommen",
+      "zh": "移居乌拉圭：生活、工作与安家指南"
+    },
+    "intro": {
+      "de": "NomadUY ist dein kostenloser Wegweiser für einen Umzug nach Uruguay, einen längeren Aufenthalt oder eine Reise. Plane Aufenthalt, Wohnung, Lebenshaltungskosten und die ersten Schritte vor Ort.",
+      "zh": "NomadUY 为计划搬到乌拉圭、短期旅居或来访旅行的人提供免费实用指南，帮助你了解居留、住房、生活成本和抵达后的安排。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Dein Plan für Uruguay",
+          "zh": "制定你的乌拉圭计划"
+        },
+        "body": {
+          "de": "Ob als Expat, digitaler Nomade, Familie oder im Ruhestand: Beginne mit Aufenthaltsdauer, Budget und dem Ort, an dem du leben möchtest. Vergleiche Montevideo, die Küste und Orte im Landesinneren, bevor du langfristig mietest.",
+          "zh": "无论你是外派人士、数字游民、家庭还是退休人士，都可以先确定停留时间、预算和居住地点。在签订长期租约前，比较蒙得维的亚、沿海城镇和内陆地区。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Aufenthalt und praktische Fragen",
+          "zh": "居留与日常安排"
+        },
+        "body": {
+          "de": "Einreise, rechtlicher Aufenthalt und steuerlicher Wohnsitz sind unterschiedliche Themen. Prüfe die Anforderungen bei den zuständigen Behörden. Für den Alltag findest du hier Informationen zu Wohnen, Gesundheit, Verkehr, Mobilfunk, Arbeit und Gemeinschaft.",
+          "zh": "入境、合法居留和税务居民身份属于不同事项，应分别向主管机构确认要求。这里也提供住房、医疗、交通、手机通信、工作和社区活动方面的信息。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Kostenlose Informationen und persönliche Unterstützung",
+          "zh": "免费信息与个性化协助"
+        },
+        "body": {
+          "de": "Der NomadUY-Ratgeber ist kostenlos und soll Menschen zusammenbringen. Wenn du bei der Organisation lieber Unterstützung möchtest, kontaktiere das Team unter info@nomad.com.uy oder per WhatsApp. Zusätzliche Begleitangebote werden gesondert vereinbart und können kostenpflichtig sein.",
+          "zh": "NomadUY 的指南免费开放，也希望帮助新来者建立社区联系。如果你需要协助安排搬迁或落地事项，可以通过 info@nomad.com.uy 或 WhatsApp 联系团队。额外的陪同及协调服务需另行确认，部分服务收费。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/explora",
+    "title": {
+      "de": "Uruguay entdecken: Küste, Wein und ländlicher Tourismus",
+      "zh": "探索乌拉圭：海岸、葡萄酒与乡村旅行"
+    },
+    "intro": {
+      "de": "Plane Ausflüge nach Interesse, Region und Verkehrsmittel.",
+      "zh": "按兴趣、地区和交通方式规划旅行。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Mehr als Montevideo",
+          "zh": "不止蒙得维的亚"
+        },
+        "body": {
+          "de": "Entdecke Küstenorte, Colonia, die Sierras, Weinregionen, das Landesinnere und den Norden. Prüfe für Ausflüge ohne Auto den Rückweg und die Verbindung von der Haltestelle zum Ziel. Für Naturgebiete kläre Zugang und gegebenenfalls Begleitung.",
+          "zh": "探索沿海、科洛尼亚、丘陵、葡萄酒产区、内陆和北部。无车旅行时，确认返程及车站到目的地的接驳；前往自然区域前核实开放和向导要求。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Ländlicher und naturnaher Tourismus",
+          "zh": "乡村与自然旅游"
+        },
+        "href": "https://www.turismoruralynatural.uy/"
+      },
+      {
+        "label": {
+          "de": "Montevideo entdecken",
+          "zh": "发现蒙得维的亚"
+        },
+        "href": "https://www.descubrimontevideo.uy/"
+      },
+      {
+        "label": {
+          "de": "Valle del Lunarejo",
+          "zh": "Lunarejo 山谷"
+        },
+        "href": "https://lunarejo.uy/"
+      }
+    ]
+  },
+  {
+    "path": "/vivir/lugares",
+    "title": {
+      "de": "Wohnen in Uruguay: Städte, Miete und Alltag",
+      "zh": "在乌拉圭生活：城市、租房与日常"
+    },
+    "intro": {
+      "de": "Vergleiche Wohnorte und organisiere eine Unterkunft, die zu deinem Budget und deinem Alltag passt.",
+      "zh": "比较居住城市，寻找符合预算和生活习惯的住所。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Montevideo oder eine andere Region?",
+          "zh": "蒙得维的亚还是其他地区？"
+        },
+        "body": {
+          "de": "Berücksichtige Arbeitswege, Schulen, Gesundheitsversorgung, Nahverkehr und die Jahreszeit. Ein Ferienort kann sich im Winter deutlich anders anfühlen als im Sommer. Ein Probeaufenthalt hilft, den Alltag kennenzulernen.",
+          "zh": "考虑通勤、学校、医疗、公共交通和季节。度假城镇的冬季与夏季可能很不一样，先试住一段时间有助于了解真实生活。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Vor der Unterschrift",
+          "zh": "签约之前"
+        },
+        "body": {
+          "de": "Vergleiche Miete, gemeinschaftliche Gebäudekosten, Versorgungsleistungen, Garantie, Vermittlungsgebühr und Kündigungsbedingungen. Besichtige die Unterkunft und lass den Vertrag bei Bedarf prüfen. Überweise keine Anzahlung, ohne Identität und Bedingungen zu kontrollieren.",
+          "zh": "比较租金、公寓公共费用、水电网络、担保、佣金和退租条件。看房后再作决定，必要时请专业人士审查合同。支付定金前核实身份和条款。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Wohnungen suchen und Mietgarantien verstehen",
+          "zh": "寻找房源并了解租赁担保"
+        },
+        "href": "/guias/encontrar-apartamento"
+      },
+      {
+        "label": {
+          "de": "Orte in Uruguay vergleichen",
+          "zh": "比较乌拉圭不同地区"
+        },
+        "href": "/vivir/lugares"
+      }
+    ]
+  },
+  {
+    "path": "/ayuda-personalizada",
+    "title": {
+      "de": "Relocation Services Uruguay: Unterstützung beim Ankommen",
+      "zh": "乌拉圭搬迁与落地协助服务"
+    },
+    "intro": {
+      "de": "Plane selbst oder frage NomadUY nach persönlicher Unterstützung für deinen Umzug und Alltag in Uruguay.",
+      "zh": "你可以自行安排，也可以向 NomadUY 咨询搬迁和日常落地事项的个性化协助。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Was sich koordinieren lässt",
+          "zh": "可以协调哪些事项"
+        },
+        "body": {
+          "de": "Dazu gehören Orientierung vor Ort, Wohnungssuche, Termine, Kontakte zu Schulen sowie die Vermittlung an Fachleute für Aufenthalt, Recht, Buchhaltung und Unternehmensgründung. Nicht jedes Angebot ist in jeder Stadt verfügbar.",
+          "zh": "协助范围可包括当地生活介绍、寻找住房、预约、学校联系，以及对接居留、法律、会计和创业相关专业人士。不同城市的服务可用性可能不同。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Ein Angebot für deinen Fall",
+          "zh": "根据个人情况确认报价"
+        },
+        "body": {
+          "de": "Beschreibe Zeitraum, Ort, Familiengröße und die Aufgaben, bei denen du Hilfe brauchst. Bitte um eine klare Aufstellung von Leistungsumfang, Honorar, Steuern und Drittkosten. Behördenentscheidungen oder Ergebnisse können nicht garantiert werden.",
+          "zh": "说明时间、地点、家庭人数及需要帮助的具体事项。请对方分别列明服务范围、报酬、税费和第三方费用。任何服务都不应保证政府审批结果。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/uruguay/mudarse",
+    "title": {
+      "de": "Nach Uruguay umziehen: Relocation und Umzugsplanung",
+      "zh": "搬到乌拉圭：搬迁与安家规划"
+    },
+    "intro": {
+      "de": "Plane deine Relocation nach Uruguay von der ersten Erkundung bis zum Einzug.",
+      "zh": "从首次考察到正式入住，逐步规划你在乌拉圭的搬迁安排。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Mit einem klaren Auftrag starten",
+          "zh": "先明确具体需求"
+        },
+        "body": {
+          "de": "Lege Aufenthaltsdauer, Budget, Arbeitsorte und Bedürfnisse deiner Familie fest. Unterscheide eine erste Orientierungsberatung von Wohnungssuche, Behördenterminen und fortlaufender Begleitung.",
+          "zh": "确定停留时间、预算、工作地点和家庭需求，并区分初步咨询、找房、政府预约和持续陪同等不同服务。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Angebote vergleichen",
+          "zh": "比较服务方案"
+        },
+        "body": {
+          "de": "Frage nach Ansprechpartner, Sprache, Region, Zeitplan und einer schriftlichen Leistungsbeschreibung. Prüfe, ob Immobilienprovision, Übersetzungen, Notariat und offizielle Gebühren im Preis enthalten sind.",
+          "zh": "了解联系人、服务语言、地区、时间表和书面服务内容，并确认报价是否包含房产佣金、翻译、公证及官方费用。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/uruguay/estadia-temporal",
+    "title": {
+      "de": "Neu in Uruguay: die ersten Tage organisieren",
+      "zh": "初到乌拉圭：安排抵达后的第一步"
+    },
+    "intro": {
+      "de": "Checkliste für deine Ankunft: Unterkunft, SIM oder eSIM, Geld, Verkehr und wichtige Unterlagen.",
+      "zh": "从临时住宿、SIM 卡和 eSIM，到资金、交通和证件：抵达乌拉圭的实用清单。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Vor der Abreise",
+          "zh": "出发前"
+        },
+        "body": {
+          "de": "Prüfe Pass, gegebenenfalls Einreisevisum sowie Dokumente, die du für einen längeren Aufenthalt brauchst. Frage nach Apostille und Übersetzung. Buche eine erste Unterkunft und kläre die Anreise vom Flughafen, besonders bei einer späten Ankunft.",
+          "zh": "确认护照、可能需要的入境签证以及长期停留所需文件，并核实是否需要附加证明书和翻译。预订初期住宿，提前安排机场到住处的交通，尤其是夜间抵达时。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Die ersten 48 Stunden",
+          "zh": "最初 48 小时"
+        },
+        "body": {
+          "de": "Organisiere Mobilfunk und Internet, prüfe Karten- und Bargeldgebühren und finde eine Apotheke sowie eine medizinische Anlaufstelle in deiner Nähe. Bewahre wichtige Adressen auch offline auf.",
+          "zh": "安排手机和网络，了解银行卡及取现费用，找到附近药房和医疗机构。把重要地址保存在可离线查看的位置。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Der erste Monat",
+          "zh": "第一个月"
+        },
+        "body": {
+          "de": "Kläre den passenden Aufenthaltsweg, die Krankenversicherung und bei einer Wohnungssuche die akzeptierte Mietgarantie. Bei Kindern gehören Schule und Anmeldung dazu. Vergleiche Angebote und bestätige Anforderungen direkt bei Behörden und Anbietern.",
+          "zh": "确认适合你的居留途径、医疗保障以及租房时可接受的担保方式。有孩子的家庭还需要安排学校和注册。比较服务选项，并直接向政府机构和服务商核实要求。"
+        }
+      }
+    ],
+    "links": []
+  },
+  {
+    "path": "/uruguay/viajar",
+    "title": {
+      "de": "Uruguay entdecken: Küste, Wein und ländlicher Tourismus",
+      "zh": "探索乌拉圭：海岸、葡萄酒与乡村旅行"
+    },
+    "intro": {
+      "de": "Plane Ausflüge nach Interesse, Region und Verkehrsmittel.",
+      "zh": "按兴趣、地区和交通方式规划旅行。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Mehr als Montevideo",
+          "zh": "不止蒙得维的亚"
+        },
+        "body": {
+          "de": "Entdecke Küstenorte, Colonia, die Sierras, Weinregionen, das Landesinnere und den Norden. Prüfe für Ausflüge ohne Auto den Rückweg und die Verbindung von der Haltestelle zum Ziel. Für Naturgebiete kläre Zugang und gegebenenfalls Begleitung.",
+          "zh": "探索沿海、科洛尼亚、丘陵、葡萄酒产区、内陆和北部。无车旅行时，确认返程及车站到目的地的接驳；前往自然区域前核实开放和向导要求。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Ländlicher und naturnaher Tourismus",
+          "zh": "乡村与自然旅游"
+        },
+        "href": "https://www.turismoruralynatural.uy/"
+      },
+      {
+        "label": {
+          "de": "Montevideo entdecken",
+          "zh": "发现蒙得维的亚"
+        },
+        "href": "https://www.descubrimontevideo.uy/"
+      },
+      {
+        "label": {
+          "de": "Valle del Lunarejo",
+          "zh": "Lunarejo 山谷"
+        },
+        "href": "https://lunarejo.uy/"
+      }
+    ]
+  },
+  {
+    "path": "/guias/legal-visas",
+    "title": {
+      "de": "Aufenthaltsgenehmigung Uruguay: Einreise und Residencia",
+      "zh": "乌拉圭居留申请：入境与合法居留"
+    },
+    "intro": {
+      "de": "Prüfe den passenden Aufenthaltsweg und die offiziellen Anforderungen für deine Staatsangehörigkeit.",
+      "zh": "根据你的国籍和个人情况，确认适用的居留途径及官方要求。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Der passende Antrag",
+          "zh": "选择适用的申请途径"
+        },
+        "body": {
+          "de": "Die Möglichkeiten hängen unter anderem von Staatsangehörigkeit, familiären Beziehungen, Aufenthaltsgrund und Dauer ab. Die Regeln für Mercosur-Staatsangehörige sind nicht automatisch auf deutsche oder chinesische Staatsangehörige übertragbar. Prüfe die aktuellen Vorgaben der uruguayischen Migrationsbehörde.",
+          "zh": "可选途径取决于国籍、家庭关系、停留原因和时长等因素。适用于南方共同市场成员国国民的规则，不一定适用于德国或中国国民。请核实乌拉圭移民主管机构的最新要求。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Unterlagen und Termine",
+          "zh": "文件与预约"
+        },
+        "body": {
+          "de": "Kläre, welche Urkunden und Führungszeugnisse du brauchst, welche Gültigkeitsfristen gelten und ob Apostille, Legalisation oder eine in Uruguay anerkannte Übersetzung erforderlich sind. Plane Unterlagen für jedes Familienmitglied separat.",
+          "zh": "确认需要哪些民事文件和无犯罪记录证明、有效期以及是否需要附加证明书、领事认证或乌拉圭认可的翻译。家庭成员的文件应分别准备。"
+        }
+      },
+      {
+        "heading": {
+          "de": "Aufenthalt ist nicht Steueransässigkeit",
+          "zh": "合法居留不等于税务居民身份"
+        },
+        "body": {
+          "de": "Ein Aufenthaltstitel entscheidet nicht allein über deinen steuerlichen Status. Für Fragen zu Einkommen, Renten oder Unternehmen in mehreren Ländern solltest du qualifizierten grenzüberschreitenden Rat einholen.",
+          "zh": "获得居留身份，并不单独决定你的税务居民身份。涉及跨国收入、退休金或企业时，应咨询具备跨境经验的专业人士。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Migrationsbehörde: Daueraufenthalt",
+          "zh": "移民主管机构：永久居留"
+        },
+        "href": "https://www.gub.uy/tramites/residencia-legal-permanente"
+      }
+    ]
+  },
+  {
+    "path": "/guias/salud-mutualistas",
+    "title": {
+      "de": "Gesundheitsversorgung in Uruguay organisieren",
+      "zh": "安排乌拉圭的医疗保障"
+    },
+    "intro": {
+      "de": "Prüfe Versorgung, Mitgliedschaft und Versicherung passend zu deinem Aufenthalt.",
+      "zh": "按停留情况确认医疗服务、加入条件及保险。"
+    },
+    "sections": [
+      {
+        "heading": {
+          "de": "Vor der Anmeldung vergleichen",
+          "zh": "加入前先比较"
+        },
+        "body": {
+          "de": "Frage nach Aufnahmebedingungen, monatlichen Beiträgen, Zuzahlungen, Wartezeiten, Medikamenten und Notfallversorgung. Prüfe die Verfügbarkeit an deinem Wohnort. Übernimm nicht automatisch die Versicherungsbedingungen anderer Personen.",
+          "zh": "核实加入条件、月费、自付费用、等待期、药品和急诊服务，并确认住处附近是否有覆盖。不要直接套用他人的保险或就医条件。"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "de": "Ministerium für öffentliche Gesundheit",
+          "zh": "乌拉圭公共卫生部"
+        },
+        "href": "https://www.gub.uy/ministerio-salud-publica/"
+      }
+    ]
+  }
+]

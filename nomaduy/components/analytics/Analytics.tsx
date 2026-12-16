@@ -14,6 +14,8 @@ declare global {
 
 const consentKey = 'nomaduy-analytics-consent-v1'
 const copy = {
+  de: ['Besuchsmessung', 'Dürfen wir Google Analytics verwenden, um Besuche zu verstehen und NomadUY zu verbessern? Die Zustimmung ist freiwillig.', 'Akzeptieren', 'Ablehnen', 'Analyse-Einstellungen'],
+  zh: ['访问统计', '你是否同意使用 Google Analytics 了解访问情况并改进 NomadUY？此选项为自愿。', '同意', '拒绝', '统计偏好设置'],
   es: ['Medición de visitas', '¿Nos permitís usar Google Analytics para conocer las visitas y mejorar Nomad? Es opcional.', 'Aceptar', 'Rechazar', 'Preferencias de medición'],
   en: ['Visitor analytics', 'May we use Google Analytics to understand visits and improve Nomad? This is optional.', 'Accept', 'Decline', 'Analytics preferences'],
   pt: ['Medição de visitas', 'Podemos usar o Google Analytics para entender as visitas e melhorar o Nomad? É opcional.', 'Aceitar', 'Recusar', 'Preferências de medição'],
@@ -25,7 +27,7 @@ export default function Analytics() {
   const enabled = /^G-[A-Z0-9]+$/.test(measurementId)
   const locale = useLocale()
   const pathname = usePathname()
-  const t = copy[locale === 'en' || locale === 'pt' ? locale : 'es']
+  const t = copy[locale in copy ? locale as keyof typeof copy : 'es']
   const [consent, setConsent] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
   const [ready, setReady] = useState(false)
