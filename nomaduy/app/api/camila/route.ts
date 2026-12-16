@@ -52,7 +52,7 @@ ${knowledge.context}`
     const response = await fetch('https://api.openai.com/v1/responses', {
       method: 'POST', headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: process.env.CAMILA_MODEL || 'gpt-5-mini', store: false, instructions,
+        model: process.env.CAMILA_MODEL || 'gpt-5.4-mini', store: false, instructions,
         tool_choice: verify ? 'required' : 'auto',
         reasoning: { effort: 'low' }, max_output_tokens: 1800, max_tool_calls: 2,
         tools: [{ type: 'web_search', search_context_size: 'low' }],
