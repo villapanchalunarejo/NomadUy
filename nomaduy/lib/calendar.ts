@@ -18,13 +18,21 @@ export async function getUpcomingEvents(): Promise<CalendarEvent[]> {
     const res = await fetch(url, { next: { revalidate: 3600 } })
     if (!res.ok) return []
     const data = await res.json()
-    return (data.items ?? []).map((item: any) => ({
-      id: item.id,
-      title: item.summary ?? 'Evento',
-      start: item.start?.dateTime ?? item.start?.date ?? '',
-      location: item.location,
-      htmlLink: item.htmlLink,
-    }))
+    return (data.items ?? [])
+      .filter(
+        (item: any) =>
+          item.status === 'confirmed' &&
+          item.summary &&
+          item.htmlLink &&
+          (item.start?.dateTime || item.start?.date),
+      )
+      .map((item: any) => ({
+        id: item.id,
+        title: item.summary ?? 'Evento',
+        start: item.start?.dateTime ?? item.start?.date ?? '',
+        location: item.location,
+        htmlLink: item.htmlLink,
+      }))
   } catch {
     return []
   }

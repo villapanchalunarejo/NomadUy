@@ -304,3 +304,12 @@ details {
 section:target > .topic-fold > summary {
   border-color: var(--blue);
 }
+
+/* Keep linked topics closed and mark the summary containing the result. */
+:target > details.topic-fold > summary,
+details.topic-fold:target > summary,
+details.topic-fold:has(:target) > summary,
+details.service-entry:target > summary {
+  box-shadow: inset 4px 0 var(--gold);
+  border-color: var(--gold);
+}

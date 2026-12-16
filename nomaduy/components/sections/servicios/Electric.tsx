@@ -1,17 +1,5 @@
+import {electric} from '@/lib/daily-options'
 import { linkTarget } from '@/lib/link-target'
-
-const electric = [
- ['Changan Lumin','EV',11990],
- ['JMEV 3','31,9 kWh',15990,2026,14490,14990],
- ['Geely EX2','Pro',20790],
- ['BYD Seagull','EV380 GSi',20990,2025,17200,19400],
- ['GAC Aion UT','44,12 kWh',21990],
- ['Dongfeng Nammi','430 EU',22990,'2025–26',18990,19950],
- ['BYD New E2 X','GS',25990,2024,18500,21000],
- ['BYD Yuan Pro','GS',27990,2025,23900,24900],
- ['Geely EX5','Urban',27990,2026,32500,33500],
- ['Volvo EX30','Core E40',39900],
-] as const
 
 export default function Electric({i}:{i:number}){
  const t=(es:string,en:string,pt:string)=>[es,en,pt][i]

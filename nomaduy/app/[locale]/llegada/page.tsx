@@ -22,7 +22,7 @@ const copy = {
     title: 'Recién llegué',
     intro: 'Una lista para preparar tu mudanza y resolver lo esencial durante tu primer mes en Uruguay.',
     services: 'Servicios del día a día',
-    help: 'Necesito ayuda',
+    help: 'Emergencias',
     phases: [
       ['Antes de viajar', 'Confirmá qué documentos necesitás y si requieren apostilla o traducción. Si viajás con una mascota o vas a traer una mudanza, consultá los requisitos de ingreso. Reservá cómo vas a llegar a tu alojamiento si aterrizás de noche.', 'Requisitos para venir a vivir a Uruguay', 'Ingreso de mascotas', 'Aduanas y equipaje'],
       ['Primeras 48 horas', 'Conseguí conexión, ubicá una farmacia y un centro de salud cercanos y resolvé cómo moverte. Compará los requisitos de una tarjeta prepaga y de una cuenta bancaria según lo que necesites.', 'Checklist: chip, eSIM y tarjetas', 'Transporte, taxis y alquiler de autos', 'Alojamiento temporal'],
@@ -33,7 +33,7 @@ const copy = {
     title: 'Just arrived',
     intro: 'A checklist for planning your move and getting settled during your first month in Uruguay.',
     services: 'Everyday services',
-    help: 'I need help',
+    help: 'Emergencies',
     phases: [
       ['Before you travel', 'Check which documents you need and whether they require apostilles or translations. If you are bringing a pet or shipping household goods, check the entry rules. Book a ride to your accommodation if you arrive late at night.', 'Requirements for moving to Uruguay', 'Bringing a pet', 'Customs and luggage'],
       ['First 48 hours', 'Get connected, locate a nearby pharmacy and health centre, and arrange transport. Compare the requirements for a prepaid card and a bank account based on your needs.', 'Checklist: SIM, eSIM and prepaid cards', 'Transport, taxis and car rentals', 'Temporary accommodation'],
@@ -44,7 +44,7 @@ const copy = {
     title: 'Acabei de chegar',
     intro: 'Uma lista para preparar a mudança e resolver o essencial durante seu primeiro mês no Uruguai.',
     services: 'Serviços do dia a dia',
-    help: 'Preciso de ajuda',
+    help: 'Emergências',
     phases: [
       ['Antes de viajar', 'Confira os documentos necessários e se precisam de apostila ou tradução. Se for levar um animal de estimação ou enviar a mudança, consulte as regras de entrada. Reserve o transporte para a hospedagem se chegar tarde da noite.', 'Requisitos para morar no Uruguai', 'Entrada de animais de estimação', 'Alfândega e bagagem'],
       ['Primeiras 48 horas', 'Garanta uma conexão, localize uma farmácia e um centro de saúde próximos e veja como se locomover. Compare os requisitos para obter um cartão pré-pago ou abrir uma conta bancária.', 'Checklist: chip, eSIM e cartões', 'Transporte, táxis e aluguel de carros', 'Hospedagem temporária'],

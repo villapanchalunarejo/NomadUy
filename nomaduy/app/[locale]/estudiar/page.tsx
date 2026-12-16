@@ -1,3 +1,4 @@
+import { education, educationTitle, educationURL, educationLink } from '@/lib/education'
 import { LearningContent } from '@/components/sections/discover/Content'
 import { setRequestLocale } from 'next-intl/server'
 import Nav from '@/components/layout/Nav'
@@ -32,6 +33,22 @@ export default async function StudyPage({ params }: Props) {
         </div>
       </header>
       <main className="main-wrap arrival-wrap study-page">
+        <section className="arrival-card" id="sistema-educativo">
+          <details className="topic-fold">
+            <summary>
+              <h2>{educationTitle[i]}</h2>
+            </summary>
+            {education.map(([heading, body]) => (
+              <div key={heading[i]} style={{ marginBlock: '1.2rem' }}>
+                <h3>{heading[i]}</h3>
+                <p>{body[i]}</p>
+              </div>
+            ))}
+            <a href={educationURL} {...linkTarget(educationURL)}>
+              {educationLink[i]} ↗
+            </a>
+          </details>
+        </section>
         <a className="study-school" href={localizeHref('/vivir-en-uruguay/colegios-internacionales', locale)}>
           <span>
             {

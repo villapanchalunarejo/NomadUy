@@ -1,3 +1,4 @@
+import { expandedCatalog } from './expanded-catalog'
 import { studyTitle, studyIntro } from './study'
 import {movingGuides,movingPath} from './moving-guides'
 import { officialResources } from './uruguay-xxi'
@@ -42,7 +43,7 @@ const curated = [
  ['/trabajo#coworks', ['Coworks', 'Coworking spaces', 'Coworkings'], ['Espacios para trabajar por localidad.', 'Workspaces by location.', 'Espaços de trabalho por localidade.'], 'trabajar remoto work cowork internet trabalhar'],
  ['/recursos#costo-de-vida', ['Costo de vida', 'Cost of living', 'Custo de vida'], ['Calculadora para planear tu presupuesto.', 'Calculator to plan your budget.', 'Calculadora para planejar seu orçamento.'], 'presupuesto budget custo costo money dinero'],
  ['/guias/primeras-48h#fase-1', ['Chip y eSIM', 'SIM and eSIM', 'Chip e eSIM'], ['Conexión al llegar y operadores de telefonía.', 'Getting connected and mobile providers.', 'Conexão na chegada e operadoras de celular.'], 'chip esim sim internet mobile celular'],
- ['/ayuda', ['Necesito ayuda', 'I need help', 'Preciso de ajuda'], ['Emergencias, apoyo a migrantes y denuncias.', 'Emergencies, migrant support and reporting.', 'Emergências, apoio a migrantes e denúncias.'], 'emergency help ayuda ajuda salud crisis'],
+ ['/ayuda', ['Emergencias', 'Emergencies', 'Emergências'], ['Emergencias, apoyo a migrantes y denuncias.', 'Emergencies, migrant support and reporting.', 'Emergências, apoio a migrantes e denúncias.'], 'emergency help ayuda ajuda salud crisis'],
  ['/mi-uruguay#plan', ['Mi plan de mudanza', 'My Uruguay plan', 'Meu plano de mudança'],
   ['Ciudades, presupuesto y próximos pasos.', 'Cities, budget and next steps.', 'Cidades, orçamento e próximos passos.'],
   'plan personalizado mudanza moving relocation mudança presupuesto budget orçamento'],
@@ -66,7 +67,7 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
  const routes = results[2].status === 'fulfilled' ? results[2].value : []
  const catalog: SearchItem[] = curated.map(([href, titles, summaries, keywords]) => ({ href, title: titles[i], summary: summaries[i], keywords, kind: kinds[0][i] }))
  catalog.push({href:'/estudiar',title:studyTitle[i],summary:studyIntro[i],keywords:'universidades estudiar Udelar UTEC ORT UCU UM UDE CLAEH UTU CFE INEFOP carreras educación study colleges cursos',kind:kinds[0][i]})
- for (const g of movingGuides) catalog.push({href:movingPath(g.slug),title:g.title[i],summary:g.intro[i],keywords:g.keywords,kind:kinds[0][i]})
+ for (const g of movingGuides) catalog.push({href:movingPath(g.slug),title:g.title[i],summary:g.intro[i],keywords:[g.keywords,...g.sections.flatMap(section=>[section.heading[i],section.body[i]]),...g.links.map(link=>link[0])].join(" "),kind:kinds[0][i]})
  catalog.push({ href: 'https://www.gub.uy/tramites/solicitud-ingreso-mascotas-uruguay', title: ['Venir con mascotas', 'Arriving with pets', 'Chegar com animais de estimação'][i], summary: ['Requisitos oficiales de ingreso de mascotas.', 'Official pet entry requirements.', 'Requisitos oficiais para entrada de animais.'][i], keywords: 'perro mascota gato cachorro dog pet pets animais', kind: kinds[0][i] })
  for (const { href, title, source, keywords } of Object.values(officialResources(locale))) {
    catalog.push({ href, title, summary: source, keywords, kind: kinds[0][i] })
@@ -102,6 +103,7 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
    catalog.push({href:'/servicios#softlanding-'+category.id,title:category.title[i],summary:category.description[i],keywords:category.title.join(' '),kind:kinds[3][i]})
    for (const link of category.links) catalog.push({href:link.href,title:typeof link.title==='string'?link.title:link.title[i],summary:category.description[i],keywords:category.title.join(' '),kind:kinds[3][i]})
  }
+ catalog.push(...expandedCatalog(arrivalLocale(locale)))
  const unique = new Map<string, SearchItem>()
  for (const item of catalog) {
    const previous = unique.get(item.href)
