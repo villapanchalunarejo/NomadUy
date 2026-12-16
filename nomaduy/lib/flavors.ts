@@ -200,6 +200,27 @@ export const flavors: Flavor[] = [
         ],
       },
       {
+        id: 'casa-tannat',
+        heading: ['Artigas · Casa Tannat en Piedra Pintada', 'Artigas · Casa Tannat in Piedra Pintada', 'Artigas · Casa Tannat em Piedra Pintada'],
+        body: [
+          [
+            'En el valle de la Gruta de la Marcela, cerca de la frontera con Brasil, Casa Tannat ofrece un paseo entre las vides que termina en el mirador con una copa de Tannat o Albariño.',
+            'In the Gruta de la Marcela valley near the Brazilian border, Casa Tannat offers a vineyard walk that ends at the lookout with a glass of Tannat or Albariño.',
+            'No vale da Gruta de la Marcela, perto da fronteira com o Brasil, a Casa Tannat oferece uma caminhada pelo vinhedo que termina no mirante com uma taça de Tannat ou Albariño.',
+          ],
+          [
+            'Si querés comparar estilos, reservá la cata de tres vinos con tablas y pan casero. Preguntá si podés probar el Tannat 398 sin barrica junto al Reserva 717. Para quedarte a almorzar, reservá también en el restaurante.',
+            'To compare styles, book the three-wine tasting with sharing boards and homemade bread. Ask if you can try the unoaked Tannat 398 alongside Reserva 717. Book a table if you plan to stay for lunch.',
+            'Para comparar estilos, reserve a degustação de três vinhos com tábuas de frios e pão caseiro. Pergunte se dá para provar o Tannat 398 sem passagem por barrica ao lado do Reserva 717. Para ficar para o almoço, reserve também uma mesa no restaurante.',
+          ],
+        ],
+        links: [
+          ['Casa Tannat', 'https://www.casatannat.com/reservas'],
+          ['WhatsApp · +598 92 465 056', 'https://wa.me/59892465056'],
+          ['INAVI · Casa Tannat', 'https://www.inavi.com.uy/bodega/casa-tannat/'],
+        ],
+      },
+      {
         id: 'rivera',
         heading: [
           'Rivera · Cerro Chapeu y Viñas del 636',
