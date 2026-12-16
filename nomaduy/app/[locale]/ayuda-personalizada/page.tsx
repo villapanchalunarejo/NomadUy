@@ -47,7 +47,7 @@ export default async function Page({ params }: Props) {
             info@nomad.com.uy
           </a>
         </div>
-        <details className="topic-fold" id="consulta">
+        <details className="topic-fold" id="consulta" open>
           <summary>
             <h2>{['Formulario de contacto', 'Contact form', 'Formulário de contato'][i]}</h2>
           </summary>

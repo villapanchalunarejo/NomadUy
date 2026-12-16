@@ -1,71 +1,19 @@
-import { localizeHref } from '@/lib/locale'
-import { nomadSupport } from '@/lib/softlanding'
+import {localizeHref} from '@/lib/locale'
 
-type Props = { locale: string; topic: string; featured?: boolean }
-
-export default function NomadContact({ locale, topic, featured }: Props) {
-  const i = locale === 'en' ? 1 : locale === 'pt' ? 2 : 0
-  const intro = [
-    'Hola, NomadUY. Me gustaría recibir orientación sobre',
-    'Hi NomadUY, I would like help with',
-    'Olá, NomadUY. Gostaria de orientação sobre',
-  ][i]
-  const message =
-    intro +
-    ' “' +
-    topic +
-    '”. ' +
-    [
-      '¿Qué incluye el acompañamiento y cuánto cuesta?',
-      'What does the service include and how much does it cost?',
-      'O que está incluído no acompanhamento e quanto custa?',
-    ][i]
-  const actions = (
-    <div className="nomad-support-actions">
-      <a
-        className="nomad-support-whatsapp"
-        href={'https://wa.me/59897579380?text=' + encodeURIComponent(message)}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {nomadSupport.whatsapp[i]} ↗
-      </a>
-      <a
-        href={
-          'mailto:info@nomad.com.uy?subject=' +
-          encodeURIComponent('NomadUY · ' + topic) +
-          '&body=' +
-          encodeURIComponent(message)
-        }
-      >
-        info@nomad.com.uy
-      </a>
-      <a href={localizeHref('/ayuda-personalizada#consulta',locale)}>{['Completar formulario','Fill in the form','Preencher formulário'][i]} →</a>
-    </div>
-  )
-  if (featured)
-    return (
-      <section id="apoyo-nomaduy" className="nomad-support-offer" aria-labelledby="nomad-support-title">
-        <div className="softlanding-eyebrow">NOMADUY</div>
-        <h2 id="nomad-support-title">{nomadSupport.title[i]}</h2>
-        <p>{nomadSupport.description[i]}</p>
-        {actions}
-        <p className="nomad-support-terms">{nomadSupport.terms[i]}</p>
-      </section>
-    )
-  return (
-    <div className="nomad-contact" role="group" aria-label={'NomadUY · ' + topic}>
-      <strong>{nomadSupport.title[i]}</strong>
-      <small>
-        {
-          [
-            'NomadUY te confirma el alcance y el costo antes de contratar.',
-            'NomadUY confirms the scope and fee before you book.',
-            'O NomadUY confirma o escopo e o valor antes da contratação.',
-          ][i]
-        }
-      </small>
-      {actions}
-    </div>
-  )
+type Props={locale:string;topic:string;featured?:boolean}
+const copy={
+ es:{title:'¿Preferís que te ayudemos?',description:'NomadUY ofrece apoyo personalizado con costo. Te confirmamos el alcance y el precio antes de contratar.',intro:'Hola, NomadUY. Me gustaría recibir orientación sobre',question:'¿Qué incluye el acompañamiento y cuánto cuesta?',form:'Formulario'},
+ en:{title:'Would you like a hand?',description:'NomadUY offers paid personal support. We confirm the scope and price before you book.',intro:'Hi NomadUY, I would like help with',question:'What does the service include and how much does it cost?',form:'Enquiry form'},
+ pt:{title:'Prefere contar com nossa ajuda?',description:'O NomadUY oferece apoio personalizado pago. Confirmamos o escopo e o valor antes da contratação.',intro:'Olá, NomadUY. Gostaria de orientação sobre',question:'O que está incluído no acompanhamento e quanto custa?',form:'Formulário'},
+ de:{title:'Möchtest du Unterstützung?',description:'NomadUY bietet kostenpflichtige persönliche Unterstützung. Umfang und Preis bestätigen wir vor der Buchung.',intro:'Hallo NomadUY, ich wünsche Unterstützung zu',question:'Was ist enthalten und was kostet die Begleitung?',form:'Anfrageformular'},
+ zh:{title:'需要我们协助吗？',description:'NomadUY 提供收费的个性化协助，服务范围和价格会在确认前告知。',intro:'你好，NomadUY，我希望咨询',question:'请问服务包含哪些内容，费用是多少？',form:'咨询表单'},
+}
+export default function NomadContact({locale,topic,featured}:Props){
+ const t=copy[locale in copy?locale as keyof typeof copy:'es']
+ const message=`${t.intro} “${topic}”. ${t.question}`
+ const formLocale=locale==='de'||locale==='zh'?'en':locale
+ return <aside id={featured?'apoyo-nomaduy':undefined} className="nomad-contact-compact" aria-label={'NomadUY · '+topic}>
+  <strong>{t.title}</strong><p>{t.description}</p>
+  <div className="nomad-contact-links"><a href={'https://wa.me/59897579380?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">WhatsApp</a><a href={'mailto:info@nomad.com.uy?subject='+encodeURIComponent('NomadUY · '+topic)+'&body='+encodeURIComponent(message)}>info@nomad.com.uy</a><a href={localizeHref('/ayuda-personalizada#consulta',formLocale)}>{t.form}{locale==='de'?' (Englisch)':locale==='zh'?'（英文）':''}</a></div>
+ </aside>
 }

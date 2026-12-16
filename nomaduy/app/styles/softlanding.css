@@ -36,3 +36,10 @@
 .nomad-contact .nomad-support-actions { margin: 10px 0 0; gap: 6px 16px; }
 .nomad-contact small { display: block; color: var(--ink-60); margin-top: 6px; }
 .nomad-contact a { overflow-wrap: anywhere; }
+
+.nomad-contact-compact{margin:20px 0;padding:14px 16px;border:1px solid #c5d7ed;border-radius:10px;background:var(--blue-pale);font-size:1rem;line-height:1.5;scroll-margin-top:90px}
+.nomad-contact-compact>strong{display:block;font-family:var(--font-inter),sans-serif;font-size:1rem;line-height:1.4;color:var(--ink)}
+.nomad-contact-compact>p{margin:5px 0 6px;font-size:1rem;line-height:1.5;color:var(--ink-60)}
+.nomad-contact-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
+.nomad-contact-links a{display:inline-flex;align-items:center;min-height:40px;font-size:1rem;font-weight:600;overflow-wrap:anywhere;text-underline-offset:3px}
+@media(max-width:500px){.nomad-contact-compact{padding:12px 14px}.nomad-contact-links{gap:0 14px}.nomad-contact-links a{min-height:44px}}

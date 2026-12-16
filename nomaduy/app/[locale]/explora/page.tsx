@@ -18,7 +18,6 @@ import SearchEntry from '@/components/planner/SearchEntry'
 import Footer from '@/components/layout/Footer'
 import { localizeHref } from '@/lib/locale'
 import { linkTarget } from '@/lib/link-target'
-import { transport } from '@/lib/discover'
 
 const categories = [
   {
@@ -314,35 +313,7 @@ export default async function ExplorePage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-              {id === 'llegada' && (
-                <section className="explore-extra" id="apps-transporte">
-                  <h2>{copy.transport}</h2>
-                  <p>
-                    <a href={localizeHref('/servicios#autos', locale)}>{copy.rent} →</a>
-                  </p>
-                  <ul lang={locale}>
-                    <li>
-                      <a href={localizeHref('/vivir-en-uruguay/autos-y-electricos#electricos', locale)}>
-                        UTE Mueve ·{' '}
-                        {locale === 'en'
-                          ? 'EV charging map'
-                          : locale === 'pt'
-                            ? 'Mapa de carregadores'
-                            : 'Mapa de cargadores'}{' '}
-                        →
-                      </a>
-                    </li>
-                    {transport.map((item) => (
-                      <li key={item.title}>
-                        <a href={item.href} {...linkTarget(item.href)}>
-                          {item.title} <span aria-hidden="true">↗</span>
-                        </a>
-                        <p>{discoveryCopy(item.description, locale)}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
+              {id === 'llegada' && <section className="explore-extra" id="apps-transporte"><a href={localizeHref('/llegada#apps-transporte',locale)}>{copy.transport}</a></section>}
               {id === 'paseos' && (
                 <section className="explore-extra">
                   <a href={localizeHref('/conocer-uruguay#apps-turismo', locale)}>{copy.tourism} →</a>

@@ -103,6 +103,17 @@
           "de": "Prex ermöglicht Überweisungen zwischen Prex-Konten in Uruguay und Argentinien. Prüfe Wechselkurs, Gebühren, Limits und Kontofreigabe vor der Bestätigung. Mit Prex Brasil kannst du aus deiner Prex-Uruguay-App Zahlungen per QR-Code oder Pix-Schlüssel aus einem Guthaben in Real tätigen. Kläre separat mit Prex, welche Möglichkeiten für den Geldeingang aus Brasilien nach Uruguay bestehen.",
           "zh": "Prex 支持乌拉圭和阿根廷的 Prex 账户之间转账。确认前应查看汇率、费用、限额及账户是否已获开通。通过 Prex Uruguay 应用中的 Prex Brasil 功能，可以使用雷亚尔余额以二维码或 Pix 密钥付款。如需从巴西向乌拉圭汇入资金，应另外向 Prex 核实可用的入金渠道。"
         }
+      },
+      {
+        "id": "apps-transporte",
+        "heading": {
+          "de": "Transport-Apps: Taxi, Bus und Mietwagen",
+          "zh": "出行应用：出租车、公交与租车"
+        },
+        "body": {
+          "de": "Für Stadtfahrten gibt es Uber, Cabify und Voy en Taxi. Prüfe das verfügbare Angebot an deinem Standort; Cabify nennt Montevideo und Maldonado, Voy en Taxi beschreibt seinen Dienst für Montevideo. Die offizielle App Cómo Ir hilft bei Busverbindungen in Montevideo. URUBUS bietet die Suche nach Busfahrkarten zu Zielen im ganzen Land; Tres Cruces informiert über die Verbindungen der Terminalstation. Viatik vermittelt Mitfahrgelegenheiten, TripWip Mietwagen. Prüfe Verfügbarkeit, Preis, Abholort und bei Mietwagen Versicherung und Bedingungen.",
+          "zh": "市内出行可以查看 Uber、Cabify 和 Voy en Taxi，具体以当前位置的可用服务为准。Cabify 官方列出蒙得维的亚及马尔多纳多，Voy en Taxi 介绍其蒙得维的亚服务。官方 Cómo Ir 应用可规划蒙得维的亚公交路线。URUBUS 可查询前往全国各地的长途客车票，Tres Cruces 提供总站班次信息，Viatik 用于寻找拼车，TripWip 用于租车。确认前应核实可用性、价格、上车地点，以及租车的保险和条款。"
+        }
       }
     ],
     "links": [
@@ -161,6 +172,62 @@
           "zh": "Prex Brasil：使用 Pix 付款"
         },
         "href": "https://www.prexcard.com/pix"
+      },
+      {
+        "label": {
+          "de": "Uber · Verfügbarkeit",
+          "zh": "Uber · 服务覆盖"
+        },
+        "href": "https://www.uber.com/global/es-es/r/uruguay/cities/"
+      },
+      {
+        "label": {
+          "de": "Cabify · Städte",
+          "zh": "Cabify · 服务城市"
+        },
+        "href": "https://help.cabify.com/hc/es/articles/115000996089--En-qu%C3%A9-ciudades-opera-Cabify"
+      },
+      {
+        "label": {
+          "de": "Voy en Taxi",
+          "zh": "Voy en Taxi 出租车"
+        },
+        "href": "https://www.voyentaxi.com/"
+      },
+      {
+        "label": {
+          "de": "Cómo Ir · öffentliche Verkehrsmittel",
+          "zh": "Cómo Ir · 官方公交应用"
+        },
+        "href": "https://montevideo.gub.uy/tipo/area-tematica/sistema-de-transporte-metropolitano/como-ir"
+      },
+      {
+        "label": {
+          "de": "URUBUS · Busfahrkarten in Uruguay",
+          "zh": "URUBUS · 乌拉圭长途客车票"
+        },
+        "href": "https://www.urubus.com.uy/"
+      },
+      {
+        "label": {
+          "de": "Tres Cruces · Busverbindungen",
+          "zh": "Tres Cruces · 客车班次"
+        },
+        "href": "https://www.trescruces.com.uy/terminal/"
+      },
+      {
+        "label": {
+          "de": "Viatik · Mitfahrgelegenheiten",
+          "zh": "Viatik · 拼车"
+        },
+        "href": "https://www.viatik.com/uy"
+      },
+      {
+        "label": {
+          "de": "TripWip · Mietwagen",
+          "zh": "TripWip · 租车"
+        },
+        "href": "https://tripwip.app/"
       }
     ]
   },

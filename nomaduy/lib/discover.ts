@@ -25,6 +25,7 @@ export const arrivalLinks = {
 }
 
 export const transport: Listing[] = [
+  {title:'Cómo Ir',region:'Montevideo',kind:'Transporte público',description:"App oficial de la Intendencia de Montevideo para planificar recorridos en transporte público, consultar paradas, horarios y ubicación de los ómnibus. Confirmá las opciones disponibles para tu recorrido.",href:'https://montevideo.gub.uy/tipo/area-tematica/sistema-de-transporte-metropolitano/como-ir',label:'Ver la app oficial'},
   {title:'URUBUS',region:'Todo Uruguay',kind:'Ómnibus',description:'Buscá pasajes a destinos de todo Uruguay. Consultá qué empresas venden en la plataforma y compará también el regreso.',href:'https://www.urubus.com.uy/?lang=es',label:'Buscar pasajes'},
   {title:'Tres Cruces',region:'Montevideo',kind:'Terminal',description:'Consultá servicios, partidas y arribos de la terminal de Montevideo. Confirmá con la empresa las paradas intermedias.',href:'https://www.trescruces.com.uy/terminal/',label:'Consultar la terminal'},
   {title:'Viatik',region:'Todo Uruguay',kind:'Viaje compartido',description:'Buscá a alguien que ya haga tu recorrido y coordiná el punto de encuentro y el aporte del viaje en la plataforma.',href:'https://www.viatik.com/uy',label:'Buscar viajes compartidos'},

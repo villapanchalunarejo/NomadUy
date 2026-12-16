@@ -1702,5 +1702,17 @@
   "Prex Brasil y pagos con Pix": {
     "en": "Prex Brasil and Pix payments",
     "pt": "Prex Brasil e pagamentos com Pix"
+  },
+  "App oficial de la Intendencia de Montevideo para planificar recorridos en transporte público, consultar paradas, horarios y ubicación de los ómnibus. Confirmá las opciones disponibles para tu recorrido.": {
+    "en": "The official Montevideo city app for planning public transport routes and checking stops, timetables and bus locations. Check the options available for your journey.",
+    "pt": "Aplicativo oficial da Intendência de Montevidéu para planejar trajetos de transporte público e consultar pontos, horários e localização dos ônibus. Confira as opções disponíveis para seu percurso."
+  },
+  "Transporte público": {
+    "en": "Public transport",
+    "pt": "Transporte público"
+  },
+  "Ver la app oficial": {
+    "en": "View the official app",
+    "pt": "Ver o aplicativo oficial"
   }
 }

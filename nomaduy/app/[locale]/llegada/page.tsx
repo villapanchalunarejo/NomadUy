@@ -1,3 +1,4 @@
+import Transport from '@/components/sections/arrival/Transport'
 import NomadContact from '@/components/NomadContact'
 import UruguayXXI from '@/components/UruguayXXI'
 import { softlandingCopy } from '@/lib/softlanding'
@@ -13,7 +14,7 @@ import { localizeHref } from '@/lib/locale'
 
 const destinations = [
   [links.relocation, links.pets, links.customs],
-  ['/guias/primeras-48h', '/explora#apps-transporte', '/vivir#alojamiento'],
+  ['/guias/primeras-48h', '/llegada#apps-transporte', '/vivir#alojamiento'],
   ['/guias/legal-visas', '/guias/encontrar-apartamento#garantias', links.education, links.labor, '/emprender', '/guias/salud-mutualistas#afiliacion', 'https://tramites.montevideo.gub.uy/node/62633', '/comunidad#recomendar'],
 ]
 
@@ -73,6 +74,7 @@ export default async function ArrivalPage({ params }: Props) {
     <main className="main-wrap arrival-wrap">
       <SearchEntry locale={locale} />
       <div className="services-shortcuts">
+        <a href="#apps-transporte">{{es:"Transporte y apps",en:"Transport apps",pt:"Transporte e aplicativos"}[arrivalLocale(locale)]}</a>
         <a href={localizeHref('/vivir/salud',locale)}>{locale==='en'?'Healthcare':locale==='pt'?'Saúde':'Salud'} →</a>
         <a href="#colivings">Colivings ↓</a>
         <a href={localizeHref('/servicios#softlanding', locale)}>{softlandingCopy.arrival[{es:0,en:1,pt:2}[arrivalLocale(locale)]]} →</a>
@@ -100,6 +102,7 @@ export default async function ArrivalPage({ params }: Props) {
           <li><a href={localizeHref('/vivir-en-uruguay/numero-estados-unidos-sms',locale)}>{{es:'Conservar tu número de EE. UU. y recibir códigos',en:'Keep your US number and receive verification codes',pt:'Manter seu número dos EUA e receber códigos'}[arrivalLocale(locale)]}</a></li>
         </ul>
       </section>
+      <Transport />
       <Colivings />
       <NomadContact locale={locale} topic={t.title} />
     </main>
