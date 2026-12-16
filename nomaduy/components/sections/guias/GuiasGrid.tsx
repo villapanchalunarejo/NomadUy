@@ -8,6 +8,7 @@ import GuiasGridClient from './GuiasGridClient'
 
 // Reuse the cover of a related editorial guide, resolving the latest asset at render time.
 const cards: Record<string, [string, GuideCard['icon'], string, string[]]> = {
+  'numero-estados-unidos-sms': ['llegada', 'airplane', 'primeras-48h', ['Telefonía', 'Connectivity', 'Telefonia']],
   relocalizacion: ['vivienda', 'house', 'encontrar-apartamento', ['Mudanza', 'Moving', 'Mudança']],
   'residencia-para-extranjeros': [
     'legal',
@@ -39,7 +40,7 @@ export default async function GuiasGrid({ locale }: { locale: string }) {
   const guides = records.filter((g) => !flavors.some((f) => f.slug === g.slug.current))
   const i = locale === 'en' ? 1 : locale === 'pt' ? 2 : 0
   const moving = movingGuides.map((g) => {
-    const [category, icon, source, tags] = cards[g.slug]
+    const [category, icon, source, tags] = cards[g.slug] ?? cards.relocalizacion
     return {
       _id: movingPath(g.slug),
       href: movingPath(g.slug),
