@@ -520,5 +520,123 @@ export const movingGuides: {
     ],
     links: [],
   },
+{
+  "slug": "numero-estados-unidos-sms",
+  "topics": [
+    "arrival"
+  ],
+  "related": [
+    0,
+    2,
+    5
+  ],
+  "keywords": "US USA EEUU Estados Unidos SMS OTP 2FA verification bank banking phone number VNumber 011Global Tello T-Mobile VoIP wifi calling portabilidad número estadounidense telefone americano códigos verificación bancos",
+  "title": [
+    "Cómo mantener tu número de EE. UU. y recibir códigos viviendo en Uruguay",
+    "Keep your US number and receive verification codes in Uruguay",
+    "Como manter seu número dos EUA e receber códigos no Uruguai"
+  ],
+  "intro": [
+    "Compará VNumber, Tello y mantener tu operador actual para conservar el acceso a cuentas que usan SMS. Qué comprobar antes de mudarte y cómo preparar una alternativa.",
+    "Compare VNumber, Tello and keeping your current carrier for accounts that use SMS verification. What to check before moving and how to set up a backup.",
+    "Compare VNumber, Tello e a manutenção da sua operadora para contas que usam verificação por SMS. O que conferir antes da mudança e como preparar uma alternativa."
+  ],
+  "sections": [
+    {
+      "heading": [
+        "Por qué conviene planificarlo",
+        "Why plan ahead",
+        "Por que planejar antes"
+      ],
+      "body": [
+        "Si un banco u otra cuenta envía códigos al número estadounidense que tenés registrado, darlo de baja puede complicar el acceso. No todas las instituciones usan SMS ni aplican las mismas reglas a números VoIP. Confirmá los métodos admitidos en cada cuenta: una línea local uruguaya o una eSIM solo de datos no conserva por sí sola tu número de EE. UU.",
+        "If a bank or other account sends codes to your registered US number, cancelling it can make access harder. Institutions differ in their use of SMS and acceptance of VoIP numbers. Check each account’s supported methods: a Uruguayan line or data-only travel eSIM does not by itself preserve your US number.",
+        "Se um banco ou outra conta envia códigos ao número americano cadastrado, cancelar a linha pode dificultar o acesso. As instituições têm regras diferentes sobre SMS e números VoIP. Confira os métodos aceitos em cada conta: uma linha uruguaia ou um eSIM de viagem só de dados não mantém, por si só, seu número dos EUA."
+      ]
+    },
+    {
+      "heading": [
+        "VNumber: número estadounidense por aplicación",
+        "VNumber: a US number through an app",
+        "VNumber: número americano por aplicativo"
+      ],
+      "body": [
+        "VNumber, de 011Global, se presenta como una línea móvil estadounidense no VoIP para recibir códigos desde el exterior mediante su aplicación. Es información del proveedor, no una prueba independiente de NomadUY. Antes de pagar, confirmá si podés conservar tu número, recibir SMS de tu institución y recuperar el acceso si perdés el teléfono.",
+        "VNumber, by 011Global, describes its service as a non-VoIP US mobile line for receiving codes abroad through its app. This is the provider’s claim, not an independent NomadUY test. Before paying, confirm number retention, SMS support for your institution and account recovery if you lose your phone.",
+        "A VNumber, da 011Global, apresenta o serviço como uma linha móvel americana não VoIP para receber códigos no exterior pelo aplicativo. É uma informação do fornecedor, não um teste independente do NomadUY. Antes de pagar, confirme a manutenção do número, o recebimento de SMS da sua instituição e a recuperação de acesso se perder o celular."
+      ]
+    },
+    {
+      "heading": [
+        "Tello: SIM o eSIM con SMS por Wi-Fi",
+        "Tello: SIM or eSIM with texts over Wi-Fi",
+        "Tello: SIM ou eSIM com SMS por Wi-Fi"
+      ],
+      "body": [
+        "Tello documenta el uso de Wi-Fi Calling y mensajes en el exterior, incluidos códigos de verificación. Revisá compatibilidad del equipo, activación, portabilidad y requisitos de configuración antes de viajar. La app My Tello para llamadas no equivale a configurar los SMS por Wi-Fi del teléfono. Probá tus cuentas con la línea elegida.",
+        "Tello documents Wi-Fi Calling and texting abroad, including verification codes. Check device compatibility, activation, number porting and setup requirements before travelling. The My Tello calling app is not the same as setting up your phone’s Wi-Fi texting. Test your accounts with the chosen line.",
+        "A Tello documenta chamadas e SMS por Wi-Fi no exterior, incluindo códigos de verificação. Confira compatibilidade, ativação, portabilidade e configuração antes de viajar. O aplicativo My Tello para chamadas não substitui a configuração de SMS por Wi-Fi do celular. Teste suas contas com a linha escolhida."
+      ]
+    },
+    {
+      "heading": [
+        "Conservar tu operador actual: T-Mobile y otras compañías",
+        "Keep your current carrier: T-Mobile and other networks",
+        "Manter sua operadora: T-Mobile e outras empresas"
+      ],
+      "body": [
+        "También podés consultar si tu plan actual permite llamadas y SMS por Wi-Fi desde Uruguay. T-Mobile publica instrucciones y condiciones para esa función. Preguntá por uso prolongado fuera de EE. UU., costos, roaming y activación previa. Tener Wi-Fi Calling no garantiza que todos los bancos envíen códigos ni que cualquier plan admita vivir en el exterior.",
+        "Ask whether your current plan supports Wi-Fi calls and texts from Uruguay. T-Mobile publishes instructions and conditions for this feature. Check extended overseas use, charges, roaming and any activation needed before departure. Wi-Fi Calling does not guarantee delivery from every bank or mean every plan permits living abroad.",
+        "Consulte se seu plano atual permite chamadas e SMS por Wi-Fi a partir do Uruguai. A T-Mobile publica instruções e condições desse recurso. Confira uso prolongado no exterior, tarifas, roaming e ativação prévia. Wi-Fi Calling não garante códigos de todos os bancos nem significa que qualquer plano permita morar fora dos EUA."
+      ]
+    },
+    {
+      "heading": [
+        "Checklist antes de cancelar o portar tu línea",
+        "Before cancelling or porting your line",
+        "Antes de cancelar ou portar sua linha"
+      ],
+      "body": [
+        "Revisá en qué cuentas figura ese número y probá el inicio de sesión y la recuperación. No canceles la línea antes de completar una portabilidad si querés conservarla. Guardá los datos necesarios para transferirla, verificá que el teléfono esté liberado y configurá un método alternativo cuando la institución lo permita: app autenticadora, passkey o códigos de respaldo. No compartas códigos ni contraseñas con intermediarios.",
+        "List accounts using that number and test sign-in and recovery. If keeping it, do not cancel your line before a number transfer completes. Keep the transfer details, check your phone is unlocked and set up another method where supported: an authenticator app, passkey or backup codes. Never share passwords or verification codes with intermediaries.",
+        "Liste as contas vinculadas ao número e teste o acesso e a recuperação. Para mantê-lo, não cancele a linha antes de concluir a portabilidade. Guarde os dados de transferência, confira se o celular está desbloqueado e configure outro método quando disponível: aplicativo autenticador, passkey ou códigos de recuperação. Não compartilhe senhas nem códigos com intermediários."
+      ]
+    },
+    {
+      "heading": [
+        "Cómo elegir y qué verificamos",
+        "How to choose and what we checked",
+        "Como escolher e o que verificamos"
+      ],
+      "body": [
+        "Compará costo total, renovación, cancelación, soporte, privacidad, portabilidad y recuperación de la cuenta. Consultá directamente con tu banco y probá antes de depender del servicio. La aceptación puede cambiar y no garantizamos compatibilidad universal. Revisión documental: 16 de diciembre de 2026, con fuentes oficiales enlazadas abajo. Estos enlaces no contienen códigos de afiliación ni implican un acuerdo comercial confirmado con NomadUY.",
+        "Compare total cost, renewal, cancellation, support, privacy, number portability and account recovery. Check directly with your bank and test before relying on a service. Acceptance can change; universal compatibility is not guaranteed. Documentation reviewed on 16 December 2026 using the official sources below. These links contain no affiliate codes and do not imply a confirmed commercial partnership with NomadUY.",
+        "Compare custo total, renovação, cancelamento, suporte, privacidade, portabilidade e recuperação da conta. Consulte seu banco e teste antes de depender do serviço. A aceitação pode mudar; não garantimos compatibilidade universal. Revisão documental em 16 de dezembro de 2026, com fontes oficiais abaixo. Os links não contêm códigos de afiliado nem indicam parceria comercial confirmada com o NomadUY."
+      ]
+    }
+  ],
+  "links": [
+    [
+      "VNumber · US mobile number",
+      "https://lp.vnumber.com/en/usa-number"
+    ],
+    [
+      "Tello · US number abroad",
+      "https://tello.com/us_phone_number_for_abroad/"
+    ],
+    [
+      "T-Mobile · Wi-Fi Calling",
+      "https://www.t-mobile.com/support/coverage/wi-fi-calling-from-t-mobile"
+    ],
+    [
+      "Chip y eSIM · SIM and eSIM · Chip e eSIM",
+      "/guias/primeras-48h#fase-1"
+    ],
+    [
+      "Bancos · Banking · Bancos",
+      "/guias/primeras-48h#fase-2"
+    ]
+  ]
+}
 ]
 export const movingPath = (slug: string) => '/vivir-en-uruguay/' + slug

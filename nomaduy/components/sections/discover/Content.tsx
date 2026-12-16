@@ -50,6 +50,7 @@ export function ArrivalDetails({ step }: { step: number }) {
         <dt>Claro</dt><dd>{t("Consultá dónde conseguir el")}{" "}<a href={arrivalLinks.claro} {...linkTarget(arrivalLinks.claro)}>{t("chip Claro")}</a>{" "}{t("y si tu línea puede usar")}{" "}<a href={arrivalLinks.claroEsim} {...linkTarget(arrivalLinks.claroEsim)}>eSIM</a>{t(". Usá Mi Claro para gestionar recargas y paquetes.")}</dd>
         <dt>Tigo</dt><dd>{t("Consultá cómo")}{" "}<a href={arrivalLinks.tigo} {...linkTarget(arrivalLinks.tigo)}>{t("comprar, registrar y activar un chip o eSIM")}</a>{" "}{t("en línea, en comercios autorizados o en tienda. Podés gestionar paquetes desde Mi Tigo.")}</dd>
       </dl>
+      <p><a href={localizeHref('/vivir-en-uruguay/numero-estados-unidos-sms', language)}>{language === 'en' ? 'Keep your US number and receive verification codes in Uruguay' : language === 'pt' ? 'Manter seu número dos EUA e receber códigos no Uruguai' : 'Mantener tu número de EE. UU. y recibir códigos en Uruguay'}</a></p>
     </div>
   )
   if (step === 4) return (
@@ -59,6 +60,7 @@ export function ArrivalDetails({ step }: { step: number }) {
         <dt><a href={arrivalLinks.prex} {...linkTarget(arrivalLinks.prex)}>Prex</a></dt><dd>{t("Prex lista el pasaporte vigente entre los documentos aceptados para solicitar la cuenta. Iniciá la solicitud en sus canales y consultá dónde retirar y cargar la tarjeta. Verificá los costos de retiro y transferencias.")}</dd>
         <dt><a href={arrivalLinks.midinero} {...linkTarget(arrivalLinks.midinero)}>Midinero</a></dt><dd>{t("Para el producto, el emisor lista documentos de Uruguay, Argentina, Brasil y Paraguay. Si solo tenés pasaporte o tu documento es de otro país, confirmá qué admite la modalidad que vas a pedir. Consultá en Midinero o Redpagos por retiro, recarga y comisiones.")}</dd>
       </dl>
+      <p><a href={localizeHref('/vivir-en-uruguay/numero-estados-unidos-sms', language)}>{language === 'en' ? 'Keep your US number and receive verification codes in Uruguay' : language === 'pt' ? 'Manter seu número dos EUA e receber códigos no Uruguai' : 'Mantener tu número de EE. UU. y recibir códigos en Uruguay'}</a></p>
     </div>
   )
   return null

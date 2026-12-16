@@ -93,6 +93,13 @@ export default async function ArrivalPage({ params }: Props) {
           </details></section>
         ))}
       </div>
+      <section className="arrival-card" id="telefonia">
+        <h2>{{es:'Telefonía y conectividad',en:'Phones and connectivity',pt:'Telefonia e conectividade'}[arrivalLocale(locale)]}</h2>
+        <ul>
+          <li><a href={localizeHref('/guias/primeras-48h#fase-1',locale)}>{{es:'Chip y eSIM en Uruguay',en:'SIM and eSIM in Uruguay',pt:'Chip e eSIM no Uruguai'}[arrivalLocale(locale)]}</a></li>
+          <li><a href={localizeHref('/vivir-en-uruguay/numero-estados-unidos-sms',locale)}>{{es:'Conservar tu número de EE. UU. y recibir códigos',en:'Keep your US number and receive verification codes',pt:'Manter seu número dos EUA e receber códigos'}[arrivalLocale(locale)]}</a></li>
+        </ul>
+      </section>
       <Colivings />
       <NomadContact locale={locale} topic={t.title} />
     </main>
