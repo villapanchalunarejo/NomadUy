@@ -1,3 +1,4 @@
+import { flavors, flavorPath } from '@/lib/flavors'
 import { healthTitle, healthSummary, rentTitle, rentSummary } from '@/lib/settling'
 import { studyTitle, studyIntro } from '@/lib/study'
 import { sanityFetch, guidesQuery } from '@/lib/sanity'
@@ -34,7 +35,8 @@ const cards: Record<string, [string, GuideCard['icon'], string, string[]]> = {
   'autos-y-electricos': ['moverse', 'bus', 'moverse-uruguay', ['Calculadora', 'Calculator', 'Calculadora']],
 }
 export default async function GuiasGrid({ locale }: { locale: string }) {
-  const guides = await sanityFetch<GuideCard[]>(guidesQuery, { locale })
+  const records = await sanityFetch<GuideCard[]>(guidesQuery, { locale })
+  const guides = records.filter((g) => !flavors.some((f) => f.slug === g.slug.current))
   const i = locale === 'en' ? 1 : locale === 'pt' ? 2 : 0
   const moving = movingGuides.map((g) => {
     const [category, icon, source, tags] = cards[g.slug]
@@ -75,6 +77,18 @@ export default async function GuiasGrid({ locale }: { locale: string }) {
           tags: [['Universidades', 'Universities', 'Universidades'][i]],
           coverImage: guides.find((g) => g.slug.current === 'barrios-montevideo')?.coverImage,
         },
+        ...flavors.map((f) => ({
+          _id: flavorPath(f.slug),
+          href: flavorPath(f.slug),
+          slug: { current: f.slug },
+          title: f.title[i],
+          summary: f.summary[i],
+          status: 'ready' as const,
+          category: 'sabores',
+          icon: 'heart' as const,
+          tags: [],
+          coverImage: records.find((g) => g.slug.current === f.slug)?.coverImage,
+        })),
         ...moving,
         ...guides.filter((g) => g.status !== 'ready'),
       ]}

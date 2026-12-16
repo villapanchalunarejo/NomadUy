@@ -1,3 +1,4 @@
+import { FlavorLinks } from '@/components/FlavorGuide'
 import ExternalLinks from '@/components/sections/recursos/ExternalLinks'
 import UruguayXXI from '@/components/UruguayXXI'
 import RegionDirectory from '@/components/sections/conocer-uruguay/RegionDirectory'
@@ -78,6 +79,7 @@ export default async function ConocerUruguayPage({
       <Suspense fallback={null}>
         <RoutesSection routes={routes} />
       </Suspense>
+      <section className="main-wrap"><FlavorLinks locale={locale} /></section>
       <TravelContent locale={locale} />
       <ExternalLinks />
       <UruguayXXI locale={locale} topics={["departments", "culture", "life"]} />

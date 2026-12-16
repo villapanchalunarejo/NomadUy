@@ -1,3 +1,4 @@
+import { flavors, flavorPath } from '@/lib/flavors'
 import {
   healthPath,
   guidePath,
@@ -392,5 +393,18 @@ export function expandedCatalog(lang: 'es' | 'en' | 'pt') {
     'SEMM · UCM · SUAT',
     '159 147 133 ambulancia emergencia móvil privada',
   )
+  for (const f of flavors) {
+    const path = flavorPath(f.slug)
+    add(path, f.title[i], f.summary[i], f.sections.map((s) => s.heading[i]).join(' '))
+    for (const s of f.sections) {
+      const body = s.body.map((p) => p[i]).join(' ')
+      add(
+        path + '#' + s.id,
+        s.heading[i],
+        body.length > 160 ? body.slice(0, 157).replace(/ +[^ ]*$/, '') + '…' : body,
+        [f.title[i], body, ...s.links.map((l) => l[0])].join(' '),
+      )
+    }
+  }
   return list
 }

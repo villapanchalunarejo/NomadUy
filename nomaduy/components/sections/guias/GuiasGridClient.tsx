@@ -7,6 +7,10 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
+  Wine,
+  ForkKnife,
+  Leaf,
+  Cow,
   GraduationCap,
   AirplaneTakeoff,
   Scales,
@@ -53,6 +57,12 @@ const iconMap: Record<GuideIcon, Icon> = {
   map: MapTrifold,
 }
 
+const foodCards: Record<string, [Icon, string]> = {
+  'gastronomia-uruguaya': [ForkKnife, 'linear-gradient(125deg,#8c4a25,#db9732)'],
+  'bodegas-y-vinos': [Wine, 'linear-gradient(125deg,#4c1638,#a64b62)'],
+  'olivicultura-y-olivares': [Leaf, 'linear-gradient(125deg,#244637,#879543)'],
+  'carne-uruguaya': [Cow, 'linear-gradient(125deg,#522b25,#bc5c37)'],
+}
 const categoryGradients: Record<string, string> = {
   llegada: '#1B4F8A',
   legal: '#2E7D52',
@@ -74,6 +84,8 @@ export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
   const [active, setActive] = useState<string | null>(null)
 
   const categoryLabels: Record<string, string> = {
+    sabores:
+      locale === 'en' ? 'Flavors of Uruguay' : locale === 'pt' ? 'Sabores do Uruguai' : 'Sabores de Uruguay',
     llegada: t('cat_llegada'),
     legal: t('cat_legal'),
     vivienda: t('cat_vivienda'),
@@ -125,8 +137,10 @@ export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
       <div className="guide-cards">
         {filtered.map((guide) => {
           const s = statusConfig[guide.status] ?? statusConfig.soon
-          const GIcon = guide.slug.current === 'estudiar' ? GraduationCap : (iconMap[guide.icon] ?? Laptop)
-          const bg = categoryGradients[guide.category ?? ''] ?? '#1B4F8A'
+          const food = foodCards[guide.slug.current]
+          const GIcon =
+            food?.[0] ?? (guide.slug.current === 'estudiar' ? GraduationCap : (iconMap[guide.icon] ?? Laptop))
+          const bg = food?.[1] ?? categoryGradients[guide.category ?? ''] ?? '#1B4F8A'
           const href = guide.status === 'ready' ? (guide.href ?? `/guias/${guide.slug.current}`) : null
           const imgUrl = guide.coverImage ? urlFor(guide.coverImage).width(600).height(400).url() : null
 

@@ -1,7 +1,11 @@
+import FlavorGuide from '@/components/FlavorGuide'
+import { flavors, flavorLabels } from '@/lib/flavors'
 import SettlingGuide from '@/components/SettlingGuide'
 import { healthSummary, rentTitle, rentSummary, healthTitle } from '@/lib/settling'
 function customGuide(slug: string, locale: string) {
   const i = locale === 'en' ? 1 : locale === 'pt' ? 2 : 0
+  const f = flavors.find((f) => f.slug === slug)
+  if (f) return { title: f.title[i], summary: f.summary[i] }
   return slug === 'salud-mutualistas'
     ? {
         title: healthTitle[i] + ' · ASSE, Fonasa ' + ['y mutualistas', 'and mutualistas', 'e mutualistas'][i],
@@ -35,7 +39,7 @@ type Props = {
 
 export async function generateStaticParams() {
   const guides = await sanityFetch<{ slug: string }[]>(guideSlugQuery)
-  return guides.map((g) => ({ slug: g.slug }))
+  return Array.from(new Set([...guides, ...flavors].map((g) => g.slug)), (slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -54,7 +58,11 @@ export async function generateMetadata({ params }: Props) {
 export default async function GuidePage({ params }: Props) {
   const { locale, slug } = await params
   setRequestLocale(locale)
-  const guide = await sanityFetch<GuideDetail | null>(guideBySlugQuery, { slug, locale })
+  const flavor = flavors.find((f) => f.slug === slug)
+  const i = locale === 'en' ? 1 : locale === 'pt' ? 2 : 0
+  const guide = flavor
+    ? { title: flavor.title[i], summary: flavor.summary[i], tags: [flavorLabels[i]], body: null }
+    : await sanityFetch<GuideDetail | null>(guideBySlugQuery, { slug, locale })
 
   if (!guide) notFound()
   const updates = guideUpdates(locale)
@@ -115,7 +123,9 @@ export default async function GuidePage({ params }: Props) {
               </Link>
             </p>
           )}
-          {current ? (
+          {flavor ? (
+            <FlavorGuide locale={locale} flavor={flavor} />
+          ) : current ? (
             <SettlingGuide locale={locale} health={slug === 'salud-mutualistas'} />
           ) : isLegal ? (
             <UpdatedLegalGuide locale={locale} />

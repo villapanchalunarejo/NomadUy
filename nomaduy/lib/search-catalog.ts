@@ -1,3 +1,4 @@
+import {flavors} from '@/lib/flavors'
 import { expandedCatalog } from './expanded-catalog'
 import { studyTitle, studyIntro } from './study'
 import {movingGuides,movingPath} from './moving-guides'
@@ -72,7 +73,7 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
  for (const { href, title, source, keywords } of Object.values(officialResources(locale))) {
    catalog.push({ href, title, summary: source, keywords, kind: kinds[0][i] })
  }
- for (const guide of guides.filter(guide => guide.status === 'ready' && !['encontrar-apartamento','salud-mutualistas'].includes(guide.slug.current))) catalog.push({ href: '/guias/' + guide.slug.current, title: guide.title, summary: guide.summary, keywords: [guide.tags?.join(' '), ...(guide.body?.flatMap(block => [...(block.children?.map(child => child.text ?? '') ?? []), ...(block.markDefs?.map(mark => mark.href ?? '') ?? [])]) ?? [])].join(' '), kind: kinds[0][i] })
+ for (const guide of guides.filter(guide => guide.status === 'ready' && !flavors.some(f=>f.slug===guide.slug.current) && !['encontrar-apartamento','salud-mutualistas'].includes(guide.slug.current))) catalog.push({ href: '/guias/' + guide.slug.current, title: guide.title, summary: guide.summary, keywords: [guide.tags?.join(' '), ...(guide.body?.flatMap(block => [...(block.children?.map(child => child.text ?? '') ?? []), ...(block.markDefs?.map(mark => mark.href ?? '') ?? [])]) ?? [])].join(' '), kind: kinds[0][i] })
  for (const place of places) catalog.push({ href: featuredPlaceSlugs.some(slug => slug === place.slug.current) ? '/vivir/lugares/' + place.slug.current : '/vivir?place=' + place.slug.current, title: place.title, summary: place.tagline, keywords: [place.region, JSON.stringify(place.facts ?? []), JSON.stringify(place.links ?? [])].join(' '), kind: kinds[1][i] })
  const routeMap = new Map([...routes, ...regionalRoutes(locale)].map(route => [route.slug.current, route]))
  for (const route of routeMap.values()) catalog.push({ href: '/conocer-uruguay?ruta=' + route.slug.current, title: route.title, summary: route.teaser ?? route.itinerary?.[0]?.content ?? '', keywords: [route.interestLabel, ...route.stops ?? [], ...route.itinerary?.map(day => day.content) ?? [], JSON.stringify([route.stayLinks, route.doLinks, route.eatLinks])].join(' '), kind: kinds[2][i] })
