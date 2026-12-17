@@ -110,13 +110,13 @@ function Navigation({ pathname }: { pathname: string }) {
 
   return (
     <>
-      <nav className="site-nav">
+      <nav className="site-nav editorial-nav">
         <a href={localizeHref('/', locale)} className="nav-logo">
           Nomad<span>UY</span>
         </a>
 
         <ul className="nav-links">
-          {linkHrefs.map((l) => (
+          {linkHrefs.filter(l=>['mi_uruguay','llegar','vivir','conocer','comunidad','servicios'].includes(l.key)).map((l) => (
             <li key={l.href} className={l.key === 'mi_uruguay' ? 'nav-my-uruguay' : undefined}>
               <a aria-current={current(l.href)} href={localizeHref(l.href, locale)}>
                 {t(l.key)}

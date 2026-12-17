@@ -1,4 +1,4 @@
-import Cover from './Cover'
+import EditorialHome from '@/components/sections/home/EditorialHome'
 import NomadContact from '@/components/NomadContact'
 import {notFound,permanentRedirect} from 'next/navigation'
 import {setRequestLocale} from 'next-intl/server'
@@ -20,12 +20,12 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  const home='/'+locale
  return <>
  <header className="intl-header"><a className="intl-brand" href={home}>Nomad<span>UY</span></a><nav className="intl-languages" aria-label={t('Sprache','语言')}>{[['es','Español'],['en','English'],['pt','Português'],['de','Deutsch'],['zh','简体中文']].map(([l,label])=><a key={l} href={l==='es'?'/es'+(path==='/'?'':path):localizeHref(path,l)} lang={l} hrefLang={l} aria-current={l===locale?'page':undefined}>{label}</a>)}</nav><details className="intl-menu"><summary>{t('Menü','菜单')}</summary><nav aria-label={t('Hauptmenü','主菜单')}>{nav.map(([url,de,zh])=><a key={url} href={home+url}>{t(de,zh)}</a>)}</nav></details></header>
- {path==='/'?<Cover locale={locale}/>:<> <header className="page-header page-header-blue intl-hero"><div className="page-header-inner"><p>{t('Kostenloser Ratgeber · NomadUY','免费指南 · NomadUY')}</p><h1>{p.title[locale]}</h1><p>{p.intro[locale]}</p></div></header></>}
- <main className="main-wrap arrival-wrap intl-main">{path!=='/'&&<a href={home}>{t('Alle Themen','所有主题')}</a>}<article className="arrival-card moving-article">{p.sections.map((s,i)=><section key={i} id={'id' in s ? String(s.id) : undefined}><h2>{s.heading[locale]}</h2><p>{s.body[locale]}</p></section>)}</article>
+ {path==='/'?<EditorialHome locale={locale}/>:<> <header className="page-header page-header-blue intl-hero"><div className="page-header-inner"><p>{t('Kostenloser Ratgeber · NomadUY','免费指南 · NomadUY')}</p><h1>{p.title[locale]}</h1><p>{p.intro[locale]}</p></div></header></>}
+ <main className="main-wrap arrival-wrap intl-main">{path!=='/'&&<a href={home}>{t('Alle Themen','所有主题')}</a>}{path!=='/'&&<><article className="arrival-card moving-article">{p.sections.map((s,i)=><section key={i} id={'id' in s ? String(s.id) : undefined}><h2>{s.heading[locale]}</h2><p>{s.body[locale]}</p></section>)}</article>
  {p.links.length>0&&<section className="arrival-card"><h2>{t('Quellen und nächste Schritte','资料来源与下一步')}</h2><ul>{p.links.map(l=><li key={l.href}><a href={localizeHref(l.href,locale)} {...linkTarget(l.href)}>{l.label[locale]}</a></li>)}</ul></section>}
  <NomadContact locale={locale} topic={p.title[locale]}/>
- <p className="intl-editorial">{t('Diese redaktionelle Ausgabe fasst die wichtigsten Schritte auf Deutsch zusammen. Ausführliche Verzeichnisse, Formulare und interaktive Werkzeuge sind auch in der englischen Ausgabe verfügbar.','此中文版整理了主要步骤。英文版还提供更详细的目录、表单和互动工具。')} <a href={path==='/'?'/en':'/en'+path} target="_blank" rel="noopener noreferrer">{t('Englische Ausgabe öffnen','打开英文版')}</a></p>
- {path==='/'&&<Search locale={locale} items={internationalPages.filter(p=>internationalPaths.includes(p.path)&&p.path!=='/').map(p=>({path:p.path,title:p.title[locale],intro:p.intro[locale]}))}/>}
+ </>}<p className="intl-editorial">{t('Diese redaktionelle Ausgabe fasst die wichtigsten Schritte auf Deutsch zusammen. Ausführliche Verzeichnisse, Formulare und interaktive Werkzeuge sind auch in der englischen Ausgabe verfügbar.','此中文版整理了主要步骤。英文版还提供更详细的目录、表单和互动工具。')} <a href={path==='/'?'/en':'/en'+path} target="_blank" rel="noopener noreferrer">{t('Englische Ausgabe öffnen','打开英文版')}</a></p>
+ {path==='/'&&<div id="intl-search"><Search locale={locale} items={internationalPages.filter(p=>internationalPaths.includes(p.path)&&p.path!=='/').map(p=>({path:p.path,title:p.title[locale],intro:p.intro[locale]}))}/></div>}
  </main><footer className="intl-footer"><a href={home+'/sobre-nomad'}>{t('Über NomadUY','关于 NomadUY')}</a><span>{t('NomadUY-Team · kostenloser Ratgeber und Gemeinschaft','NomadUY 团队 · 免费指南与社区')}</span><a href="mailto:info@nomad.com.uy">info@nomad.com.uy</a></footer>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':path==='/'?'WebPage':'Article',headline:p.title[locale],description:p.intro[locale],inLanguage:locale,isAccessibleForFree:true,url:siteOrigin+home+(path==='/'?'':path),publisher:{'@type':'Organization',name:'NomadUY',url:siteOrigin,email:'info@nomad.com.uy'},author:{'@type':'Organization',name:'NomadUY'},dateModified:'2026-12-16'}).replace(/</g,'\\u003c')}}/>
  </>
