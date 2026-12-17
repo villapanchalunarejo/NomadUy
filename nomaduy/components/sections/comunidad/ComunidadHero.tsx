@@ -1,3 +1,4 @@
+import PagePhoto from '@/components/photos/PagePhoto'
 import { getTranslations } from 'next-intl/server'
 
 export default async function ComunidadHero() {
@@ -7,7 +8,7 @@ export default async function ComunidadHero() {
     <header className="page-header page-header-blue">
       <div className="page-header-inner">
         <h1>{t.rich('hero_heading', { em: (chunks) => <em>{chunks}</em> })}</h1>
-        <p>{t('hero_desc')}</p>
+        <p>{t('hero_desc')}</p><PagePhoto/>
       </div>
     </header>
   )
