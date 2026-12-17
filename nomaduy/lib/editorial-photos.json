@@ -1,0 +1,30 @@
+[
+  {
+    "name": "montevideo",
+    "author": "Elemaki",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:04._Playa_Pocitos_Pano.jpg"
+  },
+  {
+    "name": "colonia",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Colonia_del_Sacramento3_-_Uruguay.jpg"
+  },
+  {
+    "name": "piriapolis",
+    "author": "Rafael Pereira",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rambla_de_Piriapolis_Atardecer.jpg"
+  },
+  {
+    "name": "lunarejo",
+    "author": "Analía Mosqueira",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arriba_de_Cerro_Bonito_en_Valle_del_Lunarejo,_Rivera.JPG"
+  }
+]

@@ -1,3 +1,5 @@
+import Image from 'next/image'
+import photos from '@/lib/editorial-photos.json'
 import {
   Compass,
   Suitcase,
@@ -52,40 +54,34 @@ export default async function Hero({ locale }: { locale: string }) {
       ['Apoyo para tu equipo', 'Relocate your team', 'Apoio para sua equipe'],
     ],
   ] as const
+  const photo = photos.find(p => p.name === 'montevideo')!
   return (
-    <section className="welcome-uy">
-      <div className="hero-media" aria-hidden="true">
-        <video autoPlay muted loop playsInline className="hero-video" poster="/images/hero-poster.jpg">
-          <source src="/videos/hero-compressed.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div className="welcome-inner">
-        <div>
-          <span className="welcome-kicker">{t('eyebrow')}</span>
-          <h1>
-            {t('h1_line1')} <br />
-            <em>{t('h1_em')}</em>
-          </h1>
-          <p>{t('subtitle')}</p>
+    <section className="welcome-uy roam-welcome">
+      <div className="roam-cover">
+        <div className="hero-media" aria-hidden="true">
+          <Image src="/images/editorial/montevideo.jpg" alt="" fill priority sizes="100vw" />
         </div>
-        <nav aria-labelledby="stage">
-          <h2 id="stage">
-            {['¿En qué etapa estás?', 'Where are you in your move?', 'Em que etapa você está?'][i]}
-          </h2>
-          <div>
-            {paths.map(([Icon, path, label, detail]) => (
-              <a key={path} href={localizeHref(path, locale)}>
-                <Icon size={27} weight="duotone" aria-hidden />
-                <span>
-                  <strong>{label[i]}</strong>
-                  <small>{detail[i]}</small>
-                </span>
-                <span aria-hidden>→</span>
-              </a>
-            ))}
+        <div className="welcome-inner">
+          <span className="welcome-kicker">{t('eyebrow')}</span>
+          <h1>{t('h1_line1')}<br /><em>{t('h1_em')}</em></h1>
+          <p>{t('subtitle')}</p>
+          <div className="roam-actions">
+            <a href={localizeHref('/llegada',locale)}>{['Organizá tu llegada','Plan your arrival','Organize sua chegada'][i]} →</a>
+            <a href={localizeHref('/conocer-uruguay',locale)}>{['Descubrí Uruguay','Discover Uruguay','Descubra o Uruguai'][i]} →</a>
           </div>
-        </nav>
+        </div>
+        <a className="roam-photo-credit" href={photo.source} target="_blank" rel="noopener noreferrer">Pocitos, Montevideo · {photo.author} · {photo.license}</a>
       </div>
+      <nav className="welcome-stages" aria-labelledby="stage">
+        <h2 id="stage">{['¿En qué etapa estás?','Where are you in your move?','Em que etapa você está?'][i]}</h2>
+        <div>{paths.map(([Icon,path,label,detail])=>(
+          <a key={path} href={localizeHref(path,locale)}>
+            <Icon size={24} weight="regular" aria-hidden />
+            <span><strong>{label[i]}</strong><small>{detail[i]}</small></span>
+            <span aria-hidden>→</span>
+          </a>
+        ))}</div>
+      </nav>
     </section>
   )
 }

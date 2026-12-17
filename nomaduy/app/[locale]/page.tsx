@@ -1,3 +1,4 @@
+import EditorialPlaces from '@/components/sections/home/EditorialPlaces'
 import RelocationQuestions from '@/components/RelocationQuestions'
 import { stories } from '@/lib/stories'
 import { supportPlans } from '@/lib/personal-help'
@@ -76,6 +77,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <strong>{t('Abrir calculadora', 'Open calculator', 'Abrir calculadora')} →</strong>
             </a>
           </div>
+          <EditorialPlaces locale={locale} />
           <section className="uy-band">
             <h2>{t('Conocé nuestros servicios', 'Explore our services', 'Conheça nossos serviços')}</h2>
             <p>
