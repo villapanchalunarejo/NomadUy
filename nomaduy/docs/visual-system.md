@@ -23,3 +23,13 @@ The existing playful palette, logo, gallery and contextual photographs remain.
 
 Do not style white text globally inside light page headers. Preserve Camila,
 WhatsApp, forms, saved items, filters, calculators and country sorting behavior.
+
+## Directory regression, 17 December 2026
+
+Directory cards have heterogeneous content (h3/h4, optional metadata, links only).
+Removed numbered grid child placement from every viewport. Mobile previously
+reset the wildcard selector but the paragraph :not() selector had higher specificity,
+leaving an implicit second track. This compressed headings and links.
+Directories now use normal single-column document flow at every size.
+Run scripts/test-directory-layout.test.mjs to check all legacy/current style layers.
+HTTP route health is a separate check and does not prove visual layout.
