@@ -1,3 +1,4 @@
+import PagePhoto from '@/components/photos/PagePhoto'
 import {HealthBudget} from '@/components/HealthTools'
 import { localizeHref } from '@/lib/locale'
 import UruguayXXI from '@/components/UruguayXXI'
@@ -32,7 +33,7 @@ export default async function MyUruguay({ params, searchParams }: Props) {
  const saved = inputs.favoritos === '1'
  const catalog = await searchCatalog(locale)
  return <><Nav /><header className="page-header page-header-blue"><div className="page-header-inner">
-   <h1>{title}</h1><p>{intro}</p></div></header>
+   <h1>{title}</h1><p>{intro}</p><PagePhoto/></div></header>
    <main className="main-wrap"><div className="main-wrap discovery-actions" style={{paddingBlock: 20}}>
         <a href={localizeHref('/comparar-paises',locale)}>{locale==='en'?'Compare Uruguay with 15 other countries':locale==='pt'?'Compare o Uruguai com outros 15 países':'Compará Uruguay con otros 15 países'} →</a>
       </div>

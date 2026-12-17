@@ -1,3 +1,4 @@
+import PagePhoto from '@/components/photos/PagePhoto'
 import { education, educationTitle, educationURL, educationLink } from '@/lib/education'
 import { LearningContent } from '@/components/sections/discover/Content'
 import { setRequestLocale } from 'next-intl/server'
@@ -30,7 +31,7 @@ export default async function StudyPage({ params }: Props) {
         <div className="page-header-inner">
           <h1>{studyTitle[i]}</h1>
           <p>{studyIntro[i]}</p>
-        </div>
+        <PagePhoto/></div>
       </header>
       <main className="main-wrap arrival-wrap study-page">
         <section className="arrival-card" id="sistema-educativo">

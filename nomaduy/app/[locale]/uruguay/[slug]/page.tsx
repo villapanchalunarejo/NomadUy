@@ -1,3 +1,4 @@
+import PagePhoto from '@/components/photos/PagePhoto'
 import NomadContact from '@/components/NomadContact'
 import UruguayXXI from '@/components/UruguayXXI'
 import { notFound } from 'next/navigation'
@@ -263,7 +264,7 @@ export default async function UruguayGuide({ params }: Props) {
     <Nav />
     <header className="page-header page-header-blue"><div className="page-header-inner">
       <h1>{titles[i]}</h1><p>{intros[i]}</p>
-    </div></header>
+    <PagePhoto/></div></header>
     <main className="main-wrap arrival-wrap">
       <section className="arrival-card intent-summary">
         <p>{nomadIdentity[loc].description}</p>

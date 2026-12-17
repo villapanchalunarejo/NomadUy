@@ -1,3 +1,4 @@
+import PagePhoto from '@/components/photos/PagePhoto'
 import { localizeHref } from '@/lib/locale'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
@@ -62,7 +63,7 @@ export default async function Page({ params }: Props) {
         <div className="page-header-inner">
           <h1>{companyTitle[i]}</h1>
           <p>{companyIntro[i]}</p>
-        </div>
+        <PagePhoto/></div>
       </header>
       <main className="main-wrap arrival-wrap help-wrap">
         <div className="corp-actions">

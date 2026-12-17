@@ -1,3 +1,4 @@
+import PagePhoto from '@/components/photos/PagePhoto'
 import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
 import type { Metadata } from 'next'
@@ -271,7 +272,7 @@ export default async function ExplorePage({ params }: Props) {
         <div className="page-header-inner">
           <h1>{copy.title}</h1>
           <p className="explore-intro">{copy.intro}</p>
-        </div>
+        <PagePhoto/></div>
       </header>
       <main className="main-wrap explore-index">
         <SearchEntry locale={locale} />

@@ -1,3 +1,4 @@
+import PagePhoto from '@/components/photos/PagePhoto'
 import { setRequestLocale } from 'next-intl/server'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
@@ -28,7 +29,7 @@ export default async function AboutNomad({ params }: Props) {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }} />
     <Nav />
-    <header className="page-header page-header-blue"><div className="page-header-inner"><h1>{copy.title}</h1><p>{copy.description}</p></div></header>
+    <header className="page-header page-header-blue"><div className="page-header-inner"><h1>{copy.title}</h1><p>{copy.description}</p><PagePhoto/></div></header>
     <main className="main-wrap arrival-wrap">
       <section className="arrival-card"><details className="topic-fold"><summary><h2>{copy.mission}</h2></summary><p>{copy.scope}</p><p>{copy.community}</p><p>{copy.free}</p>
         <a href={localizeHref('/comunidad#recomendar', locale)} target="_blank" rel="noopener noreferrer">{copy.recommend} →</a>

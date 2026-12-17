@@ -4,27 +4,223 @@
     "author": "Elemaki",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:04._Playa_Pocitos_Pano.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:04._Playa_Pocitos_Pano.jpg",
+    "labels": [
+      "Pocitos · Montevideo",
+      "Pocitos · Montevideo",
+      "Pocitos · Montevideo",
+      "Pocitos · Montevideo",
+      "Pocitos · Montevideo"
+    ]
   },
   {
     "name": "colonia",
     "author": "Diego Delso",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Colonia_del_Sacramento3_-_Uruguay.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Colonia_del_Sacramento3_-_Uruguay.jpg",
+    "labels": [
+      "Colonia del Sacramento",
+      "Colonia del Sacramento",
+      "Colonia del Sacramento",
+      "Colonia del Sacramento",
+      "Colonia del Sacramento"
+    ]
   },
   {
     "name": "piriapolis",
     "author": "Rafael Pereira",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Rambla_de_Piriapolis_Atardecer.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Rambla_de_Piriapolis_Atardecer.jpg",
+    "labels": [
+      "Piriápolis · Maldonado",
+      "Piriápolis · Maldonado",
+      "Piriápolis · Maldonado",
+      "Piriápolis · Maldonado",
+      "Piriápolis · Maldonado"
+    ]
   },
   {
     "name": "lunarejo",
     "author": "Analía Mosqueira",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Arriba_de_Cerro_Bonito_en_Valle_del_Lunarejo,_Rivera.JPG"
+    "source": "https://commons.wikimedia.org/wiki/File:Arriba_de_Cerro_Bonito_en_Valle_del_Lunarejo,_Rivera.JPG",
+    "labels": [
+      "Valle del Lunarejo · Rivera",
+      "Valle del Lunarejo · Rivera",
+      "Valle del Lunarejo · Rivera",
+      "Valle del Lunarejo · Rivera",
+      "Valle del Lunarejo · Rivera"
+    ]
+  },
+  {
+    "name": "cafe",
+    "author": "Rod Waddington from Kergunyah, Australia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cafe,_Early_Morning,_Montevideo,_Uruguay_(6177522815).jpg",
+    "labels": [
+      "Café en Montevideo",
+      "Café in Montevideo",
+      "Café em Montevidéu",
+      "Café in Montevideo",
+      "蒙得维的亚咖啡馆"
+    ]
+  },
+  {
+    "name": "centro",
+    "author": "Felipe Restrepo Acosta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Edificio_Caf%C3%A9_Montevideo._Avenida_18_de_Julio_1300,_esquina_Yaguar%C3%B3n_-_Montevideo.jpg",
+    "labels": [
+      "Centro de Montevideo",
+      "Central Montevideo",
+      "Centro de Montevidéu",
+      "Zentrum von Montevideo",
+      "蒙得维的亚市中心"
+    ]
+  },
+  {
+    "name": "cowork",
+    "author": "Influence Media",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:C4DI_interior_coworking_space_2025.jpg",
+    "labels": [
+      "Espacio de trabajo · foto de referencia",
+      "Workspace · reference photo",
+      "Espaço de trabalho · foto de referência",
+      "Arbeitsplatz · Beispielfoto",
+      "工作空间 · 参考照片"
+    ]
+  },
+  {
+    "name": "cowork-planta",
+    "author": "Dan Gold danielcgold",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Plant_in_a_coworking_space_(Unsplash).jpg",
+    "labels": [
+      "Cowork · foto de referencia",
+      "Coworking · reference photo",
+      "Coworking · foto de referência",
+      "Coworking · Beispielfoto",
+      "共享办公 · 参考照片"
+    ]
+  },
+  {
+    "name": "taller",
+    "author": "Subhashish Panigrahi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pottery_workshop_at_Wikimania_2024_-_02.jpg",
+    "labels": [
+      "Taller de cerámica · foto de referencia",
+      "Pottery workshop · reference photo",
+      "Oficina de cerâmica · foto de referência",
+      "Keramikkurs · Beispielfoto",
+      "陶艺课 · 参考照片"
+    ]
+  },
+  {
+    "name": "asado",
+    "author": "Fernando da Rosa (Fedaro)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Asado_uruguayo_familiar.jpg",
+    "labels": [
+      "Asado uruguayo",
+      "Uruguayan asado",
+      "Churrasco uruguaio",
+      "Uruguayisches Asado",
+      "乌拉圭烤肉"
+    ]
+  },
+  {
+    "name": "candombe",
+    "author": "Larrycox54",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Candombe_Montevideo_Uruguay.jpg",
+    "labels": [
+      "Candombe en Montevideo",
+      "Candombe in Montevideo",
+      "Candombe em Montevidéu",
+      "Candombe in Montevideo",
+      "蒙得维的亚 candombe"
+    ]
+  },
+  {
+    "name": "bus",
+    "author": "Brunovelazquez9",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Busscar-copsa-xa1-solobus.jpg",
+    "labels": [
+      "Ómnibus en Uruguay",
+      "Bus in Uruguay",
+      "Ônibus no Uruguai",
+      "Bus in Uruguay",
+      "乌拉圭巴士"
+    ]
+  },
+  {
+    "name": "telefono",
+    "author": "Maliha Mannan maliha",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Smartphone_and_coffee_(Unsplash).jpg",
+    "labels": [
+      "Celular y café · foto de referencia",
+      "Phone and coffee · reference photo",
+      "Celular e café · foto de referência",
+      "Handy und Kaffee · Beispielfoto",
+      "手机与咖啡 · 参考照片"
+    ]
+  },
+  {
+    "name": "punta-diablo",
+    "author": "Vince Alongi from Delta, B.C., Canada",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Punta_del_Diablo_(_52_of_86_)_-_Flickr_-_Vince_Alongi.jpg",
+    "labels": [
+      "Punta del Diablo · Rocha",
+      "Punta del Diablo · Rocha",
+      "Punta del Diablo · Rocha",
+      "Punta del Diablo · Rocha",
+      "Punta del Diablo · Rocha"
+    ]
+  },
+  {
+    "name": "vivienda",
+    "author": "Wilfredor",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Living_room_in_apartment_of_Condom%C3%ADnio_do_Edif%C3%ADcio_Zaher,_Le_Blond,_Rio_de_Janeiro,_Brazil.jpg",
+    "labels": [
+      "Vivienda · foto de referencia",
+      "Home interior · reference photo",
+      "Moradia · foto de referência",
+      "Wohnraum · Beispielfoto",
+      "住宅内部 · 参考照片"
+    ]
+  },
+  {
+    "name": "la-paloma",
+    "author": "Marcelo Campi",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Faro_Cabo_Santa_Mar%C3%ADa_(vista_a%C3%A9rea).jpg",
+    "labels": [
+      "La Paloma · Rocha",
+      "La Paloma · Rocha",
+      "La Paloma · Rocha",
+      "La Paloma · Rocha",
+      "La Paloma · Rocha"
+    ]
   }
 ]

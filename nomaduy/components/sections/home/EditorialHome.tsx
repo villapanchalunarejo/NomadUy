@@ -1,3 +1,5 @@
+import TopicPhoto from '@/components/photos/TopicPhoto'
+import HomeGallery from '@/components/photos/HomeGallery'
 import Image from 'next/image'
 import { localizeHref } from '@/lib/locale'
 import photos from '@/lib/editorial-photos.json'
@@ -46,16 +48,16 @@ export default function EditorialHome({locale}:{locale:string}){
    <div className="ne-intro-copy"><p className="ne-eyebrow">{t(0)}</p><h1>{t(1)}<br/><em>{t(2)}</em></h1><p className="ne-description">{t(3)}</p>
     <div className="ne-actions"><a className="ne-primary" href={url('/llegada')}>{t(4)} <span aria-hidden>↗</span></a><a href={url('/conocer-uruguay')}>{t(5)} <span aria-hidden>→</span></a></div><p className="ne-note">{t(6)}</p>
    </div>
-   <figure className="ne-cover"><svg className="play-sun" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="17" fill="#f6d86c" stroke="currentColor" strokeWidth="1.5"/><path d="M32 2v8m0 44v8M2 32h8m44 0h8M11 11l6 6m30 30 6 6M11 53l6-6m30-30 6-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg><Image src="/images/editorial/piriapolis.jpg" alt="Piriápolis" width={1100} height={1350} priority sizes="(max-width:800px) 92vw, 52vw"/>{credit('piriapolis')}<span className="ne-place-label">Piriápolis · Maldonado</span></figure>
+   <HomeGallery locale={locale}/>
   </section>
   <div className="ne-search">{i<3?<form action={url('/mi-uruguay')}><label htmlFor="ne-query">{t(7)}</label><div><input id="ne-query" type="search" name="q" maxLength={250} placeholder={t(8)}/><button type="submit">{t(9)} →</button></div></form>:<a href="#intl-search">{t(7)} →</a>}</div>
-  <section className="ne-index"><div className="ne-section-intro"><p className="ne-eyebrow">01 / NOMADUY</p><h2>{t(10)}</h2><p>{t(11)}</p></div><div className="ne-topic-list">{topics.map(([href,title,body],n)=><a key={href} href={url(href)}><span className="ne-number">0{n+1}</span><span><h3>{title[i]}</h3><p>{body[i]}</p></span><span aria-hidden>↗</span></a>)}</div></section>
+  <section className="ne-index"><div className="ne-section-intro"><p className="ne-eyebrow">01 / NOMADUY</p><h2>{t(10)}</h2><p>{t(11)}</p></div><div className="ne-topic-list">{topics.map(([href,title,body],n)=><div className="ne-topic-row" key={href}><TopicPhoto topic={href} locale={locale} variant="small"/><a href={url(href)}><span className="ne-number">0{n+1}</span><span><h3>{title[i]}</h3><p>{body[i]}</p></span><span aria-hidden>↗</span></a></div>)}</div></section>
   <section className="ne-places"><div className="ne-section-intro"><p className="ne-eyebrow">02 / URUGUAY</p><h2>{t(12)}</h2><p>{t(13)}</p><a className="ne-text-link" href={url('/conocer-uruguay')}>{t(14)} →</a></div><div className="ne-photo-pair">
    <figure><a href={url('/vivir')}><Image src="/images/editorial/colonia.jpg" alt="Colonia del Sacramento" width={1000} height={1000} sizes="(max-width:800px) 90vw, 42vw"/><h3>Colonia del Sacramento <span aria-hidden>↗</span></h3></a>{credit('colonia')}</figure>
    <figure><a href={url('/conocer-uruguay')}><Image src="/images/editorial/lunarejo.jpg" alt="Valle del Lunarejo" width={750} height={1000} sizes="(max-width:800px) 75vw, 27vw"/><h3>Valle del Lunarejo <span aria-hidden>↗</span></h3></a>{credit('lunarejo')}</figure>
   </div></section>
-  <section className="ne-plan"><p className="ne-eyebrow">03 / {['TU PLAN','YOUR PLAN','SEU PLANO','DEIN PLAN','你的计划'][i]}</p><h2>{t(15)}</h2><p>{t(16)}</p><div className="ne-actions"><a className="ne-primary" href={toolUrl('/mi-uruguay#plan')}>{t(17)}{i>2?' (EN)':''} ↗</a><a href={toolUrl('/recursos#costo-de-vida')}>{t(18)}{i>2?' (EN)':''} →</a></div></section>
+  <section className="ne-plan"><p className="ne-eyebrow">03 / {['TU PLAN','YOUR PLAN','SEU PLANO','DEIN PLAN','你的计划'][i]}</p><h2>{t(15)}</h2><TopicPhoto topic="plan vivienda" locale={locale} variant="small"/><p>{t(16)}</p><div className="ne-actions"><a className="ne-primary" href={toolUrl('/mi-uruguay#plan')}>{t(17)}{i>2?' (EN)':''} ↗</a><a href={toolUrl('/recursos#costo-de-vida')}>{t(18)}{i>2?' (EN)':''} →</a></div></section>
   <section className="ne-people"><figure><Image src="/images/editorial/montevideo.jpg" alt="Pocitos, Montevideo" width={1600} height={900} sizes="(max-width:800px) 90vw, 48vw"/>{credit('montevideo')}</figure><div><p className="ne-eyebrow">04 / {['COMUNIDAD','COMMUNITY','COMUNIDADE','GEMEINSCHAFT','社区'][i]}</p><h2>{t(22)}</h2><p>{t(23)}</p><div className="ne-actions"><a className="ne-text-link" href={url('/comunidad')}>{t(24)} →</a><a className="ne-text-link" href={toolUrl('/comunidad#recomendar')}>{t(25)}{i>2?' (EN)':''} →</a></div></div></section>
-  <section className="ne-support"><h2>{t(19)}</h2><div><p>{t(20)}</p><a className="ne-text-link" href={url('/servicios')}>{t(21)} →</a><a className="ne-text-link" href="mailto:info@nomad.com.uy">info@nomad.com.uy ↗</a></div></section>
+  <section className="ne-support"><div><TopicPhoto topic="softlanding" locale={locale} variant="small"/><h2>{t(19)}</h2></div><div><p>{t(20)}</p><a className="ne-text-link" href={url('/servicios')}>{t(21)} →</a><a className="ne-text-link" href="mailto:info@nomad.com.uy">info@nomad.com.uy ↗</a></div></section>
  </div>
 }

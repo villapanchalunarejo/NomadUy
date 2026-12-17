@@ -1,3 +1,4 @@
+import PagePhoto from '@/components/photos/PagePhoto'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
 import { pageSeo } from '@/lib/seo'
@@ -31,7 +32,7 @@ export default async function Page({ params }: Props) {
         <div className="page-header-inner">
           <h1>{title[i]}</h1>
           <p>{intro[i]}</p>
-        </div>
+        <PagePhoto/></div>
       </header>
       <main className="main-wrap help-wrap">
         <div className="nomad-support-actions">

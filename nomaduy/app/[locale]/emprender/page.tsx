@@ -1,3 +1,4 @@
+import PagePhoto from '@/components/photos/PagePhoto'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
 import { FounderContent } from '@/components/sections/discover/Content'
@@ -35,7 +36,7 @@ export default async function BusinessPage({ params }: Props) {
         <div className="page-header-inner">
           <h1>{title}</h1>
           <p>{intro}</p>
-        </div>
+        <PagePhoto/></div>
       </header>
       <main id="emprender" className="main-wrap arrival-wrap founder-page">
         <FounderContent locale={locale} />

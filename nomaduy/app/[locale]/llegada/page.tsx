@@ -1,3 +1,5 @@
+import TopicPhoto from '@/components/photos/TopicPhoto'
+import PagePhoto from '@/components/photos/PagePhoto'
 import Transport from '@/components/sections/arrival/Transport'
 import NomadContact from '@/components/NomadContact'
 import UruguayXXI from '@/components/UruguayXXI'
@@ -69,7 +71,7 @@ export default async function ArrivalPage({ params }: Props) {
   return <>
     <Nav />
     <header className="page-header page-header-blue">
-      <div className="page-header-inner"><h1>{t.title}</h1><p>{t.intro}</p></div>
+      <div className="page-header-inner"><h1>{t.title}</h1><p>{t.intro}</p><PagePhoto/></div>
     </header>
     <main className="main-wrap arrival-wrap">
       <SearchEntry locale={locale} />
@@ -86,7 +88,7 @@ export default async function ArrivalPage({ params }: Props) {
       </div>
       <div className="arrival-grid">
         {t.phases.map(([title, description, ...labels], index) => (
-          <section className="arrival-card" key={title}>
+          <section className="arrival-card" key={title}><TopicPhoto topic={title+' llegada'} locale={locale}/>
             <details className="topic-fold"><summary><h2>{title}</h2></summary><p>{description}</p>
             <ul>{destinations[index].map((destination, i) => {
               const href = destination.startsWith('/') ? localizeHref(destination, locale) : destination

@@ -1,3 +1,5 @@
+import TopicPhoto from '@/components/photos/TopicPhoto'
+import PagePhoto from '@/components/photos/PagePhoto'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { pageSeo } from '@/lib/seo'
@@ -43,7 +45,7 @@ export default async function Page({ params }: Props) {
           </a>
           <h1>{g.title[i]}</h1>
           <p>{g.intro[i]}</p>
-        </div>
+        <PagePhoto/></div>
       </header>
       <main className="main-wrap arrival-wrap services-page moving-main">
         <div className="moving-meta">
@@ -70,7 +72,7 @@ export default async function Page({ params }: Props) {
           {g.sections.map(({ heading, body }, j) => (
             <section key={j}>
               <details className="topic-fold"><summary><h2>{heading[i]}</h2></summary>
-              <p>{body[i]}</p>
+              <TopicPhoto topic={slug+' '+heading[i]} locale={locale} variant={j%2===0?'small':'inline'}/><p>{body[i]}</p>
             </details></section>
           ))}
         </article>

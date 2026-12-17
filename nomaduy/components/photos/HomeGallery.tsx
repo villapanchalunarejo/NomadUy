@@ -1,0 +1,17 @@
+'use client'
+import {useState} from 'react'
+import Image from 'next/image'
+import {storyPhotos,photoLanguage} from '@/lib/photo-story'
+const names=['piriapolis','colonia','lunarejo','punta-diablo','montevideo','la-paloma']
+export default function HomeGallery({locale}:{locale:string}){
+ const [index,setIndex]=useState(0),i=photoLanguage(locale),photos=names.map(n=>storyPhotos.find(p=>p.name===n)!),p=photos[index]
+ const t=[['Uruguay en fotos','Foto anterior','Foto siguiente','Ver foto'],['Uruguay in photos','Previous photo','Next photo','View photo'],['Uruguai em fotos','Foto anterior','Próxima foto','Ver foto'],['Uruguay in Bildern','Vorheriges Foto','Nächstes Foto','Foto ansehen'],['乌拉圭影像','上一张','下一张','查看照片']][i]
+ const move=(n:number)=>setIndex(v=>(v+n+photos.length)%photos.length)
+ return <section className="home-gallery" aria-label={t[0]} aria-roledescription={['galería','gallery','galeria','Galerie','画廊'][i]}>
+  <div className="gallery-title"><span>{t[0]}</span><span aria-live="polite">{index+1} / {photos.length}</span></div>
+  <figure className="gallery-main"><Image key={p.name} src={'/images/editorial/'+p.name+'.jpg'} alt={p.labels[i]} width={1200} height={1400} priority sizes="(max-width:800px) 90vw, 52vw"/>
+   <figcaption><strong>{p.labels[i]}</strong><span><a href={p.source} target="_blank" rel="noopener noreferrer">{p.author}</a> · <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">{p.license}</a></span></figcaption>
+  </figure>
+  <div className="gallery-controls"><button type="button" onClick={()=>move(-1)} aria-label={t[1]}>←</button><div className="gallery-thumbs">{photos.map((photo,n)=><button type="button" key={photo.name} aria-label={t[3]+' '+photo.labels[i]} aria-pressed={n===index} onClick={()=>setIndex(n)}><Image src={'/images/editorial/'+photo.name+'.jpg'} alt="" width={120} height={100} sizes="80px"/></button>)}</div><button type="button" onClick={()=>move(1)} aria-label={t[2]}>→</button></div>
+ </section>
+}

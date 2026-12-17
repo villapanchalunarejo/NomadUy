@@ -1,3 +1,5 @@
+import TopicPhoto from '@/components/photos/TopicPhoto'
+import PagePhoto from '@/components/photos/PagePhoto'
 import { groups } from '@/lib/jobs'
 import { CoworkContent } from '@/components/sections/discover/Content'
 import NomadContact from '@/components/NomadContact'
@@ -70,7 +72,7 @@ export default async function JobsPage({ params }: Props) {
         <div className="page-header-inner">
           <h1>{t.title}</h1>
           <p>{t.intro}</p>
-        </div>
+        <PagePhoto/></div>
       </header>
       <main className="main-wrap arrival-wrap">
         <p>{t.tip}</p>
@@ -79,7 +81,7 @@ export default async function JobsPage({ params }: Props) {
             <details className="topic-fold">
               <summary>
                 <h2>{t.groups[i]}</h2>
-              </summary>
+              </summary><TopicPhoto topic={t.groups[i]+' trabajo'} locale={locale} variant="small"/>
               <ul>
                 {group.map(([name, url, ...details]) => (
                   <li key={url}>

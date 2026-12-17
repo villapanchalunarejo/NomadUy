@@ -1,3 +1,5 @@
+import TopicPhoto from '@/components/photos/TopicPhoto'
+import PagePhoto from '@/components/photos/PagePhoto'
 import { supportPlans } from '@/lib/personal-help'
 import CorporateLink from '@/components/CorporateLink'
 import Daily, { topics } from '@/components/sections/servicios/Daily'
@@ -329,7 +331,7 @@ export default async function ServicesPage({ params }: Props) {
         <div className="page-header-inner">
           <h1>{title}</h1>
           <p>{intro}</p>
-        </div>
+        <PagePhoto/></div>
       </header>
       <main className="main-wrap arrival-wrap services-page" id="categorias" aria-label={shortcuts}>
         <div className="service-tools" id="instalarse" style={{ scrollMarginTop: 94 }}>
@@ -341,7 +343,7 @@ export default async function ServicesPage({ params }: Props) {
           </a>
         </div>
         {sections.map(([id, title, ids]) => (
-          <section className="service-group" key={id} id={id}>
+          <section className="service-group" key={id} id={id}><TopicPhoto topic={id} locale={locale} variant="small"/>
             <details className="topic-fold">
               <summary>
                 <h2>{title}</h2>

@@ -1,3 +1,4 @@
+import PagePhoto from '@/components/photos/PagePhoto'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
 import { setRequestLocale } from 'next-intl/server'
@@ -26,7 +27,7 @@ export default async function Health({ params }: Props) {
           <a href={url('/vivir')}>← {t('Vivir en Uruguay', 'Living in Uruguay', 'Morar no Uruguai')}</a>
           <h1>{healthTitle[i]}</h1>
           <p>{healthSummary[i]}</p>
-        </div>
+        <PagePhoto/></div>
       </header>
       <main className="main-wrap arrival-wrap">
         <div className="services-shortcuts">
