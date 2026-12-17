@@ -1,3 +1,4 @@
+import TopicTheme from '@/components/ui/TopicTheme'
 import {Newsreader,Inter} from 'next/font/google'
 import {NextIntlClientProvider} from 'next-intl'
 import {setRequestLocale} from 'next-intl/server'
@@ -9,5 +10,5 @@ const newsreader=Newsreader({variable:'--font-newsreader',subsets:['latin'],weig
 const inter=Inter({variable:'--font-inter',subsets:['latin'],weight:['400','500','600']})
 export default function Layout({children,locale}:{children:React.ReactNode;locale:'de'|'zh'}){
  setRequestLocale(locale)
- return <html lang={locale} className={`${newsreader.variable} ${inter.variable}`}><body><NextIntlClientProvider locale={locale} messages={{}}>{children}<Analytics/><Camila enabled={Boolean(process.env.OPENAI_API_KEY)} locale={locale}/></NextIntlClientProvider></body></html>
+ return <html lang={locale} className={`${newsreader.variable} ${inter.variable}`}><body><NextIntlClientProvider locale={locale} messages={{}}><TopicTheme>{children}</TopicTheme><Analytics/><Camila enabled={Boolean(process.env.OPENAI_API_KEY)} locale={locale}/></NextIntlClientProvider></body></html>
 }

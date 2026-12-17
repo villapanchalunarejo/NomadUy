@@ -1,0 +1,13 @@
+/* Topic colours are shared by homepage links and every translated destination.
+   The boundary generates no box, so page sizing and all existing grids are unchanged. */
+.topic-theme{display:contents}
+[data-topic-theme=arrival]{--topic-pastel:var(--topic-arrival)}
+[data-topic-theme=living]{--topic-pastel:var(--topic-living)}
+[data-topic-theme=discover]{--topic-pastel:var(--topic-discover)}
+[data-topic-theme=work]{--topic-pastel:var(--topic-work)}
+[data-topic-theme=community]{--topic-pastel:var(--topic-community)}
+[data-topic-theme=services]{--topic-pastel:var(--topic-services)}
+[data-topic-theme=resources]{--topic-pastel:var(--topic-resources)}
+.ne-topic-list .ne-topic-row[data-topic-theme]{background:var(--topic-pastel)}
+.ne-topic-row[data-topic-theme] .journal-photo{box-shadow:4px 4px 0 var(--topic-pastel)}
+.page-header-blue .page-label{background:var(--topic-pastel,var(--play-yellow))}

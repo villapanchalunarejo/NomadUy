@@ -1,3 +1,4 @@
+import TopicTheme from '@/components/ui/TopicTheme'
 import SectionLinks from '@/components/SectionLinks'
 import '../styles/sections.css'
 import { Newsreader, Inter } from 'next/font/google'
@@ -40,7 +41,7 @@ export default async function LocaleLayout({
     <html lang={locale} className={`${newsreader.variable} ${inter.variable}`}>
       <body>
         <NextIntlClientProvider messages={messages}>
-          <FavoritesProvider>{children}</FavoritesProvider>
+          <FavoritesProvider><TopicTheme>{children}</TopicTheme></FavoritesProvider>
           <SectionLinks />
           <Analytics />
           <Camila enabled={Boolean(process.env.OPENAI_API_KEY)} key={locale} locale={locale === 'en' || locale === 'pt' ? locale : 'es'} />

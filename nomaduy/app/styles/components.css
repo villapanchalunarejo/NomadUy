@@ -30,8 +30,8 @@
 :is(.topic-fold,.service-entry,.services-cities details){border:1px solid var(--ui-border);border-radius:var(--ui-radius);background:#fff;box-shadow:none;overflow:clip}
 :is(.topic-fold,.service-entry,.services-cities details)>summary,
 :is(.service-group,.discovery-section)>details>summary,
-.relocation-questions .topic-fold>summary{min-height:56px;padding:18px 20px;border:0;border-radius:0;background:var(--blue-pale);color:var(--ink);cursor:pointer;line-height:1.4}
-:is(.topic-fold,.service-entry,.services-cities details)[open]>summary{border-bottom:1px solid var(--ui-border);background:var(--play-mint)}
+.relocation-questions .topic-fold>summary{min-height:56px;padding:18px 20px;border:0;border-radius:0;background:var(--topic-pastel,var(--blue-pale));color:var(--ink);cursor:pointer;line-height:1.4}
+:is(.topic-fold,.service-entry,.services-cities details)[open]>summary{border-bottom:1px solid var(--ui-border);background:var(--topic-pastel,var(--play-mint));box-shadow:inset 3px 0 0 var(--blue)}
 :is(.topic-fold,.service-entry)>summary h2{font-size:clamp(1.25rem,2.5vw,1.65rem);margin:0;color:inherit}
 .topic-fold>:not(summary){margin-inline:20px}
 .topic-fold>:last-child{margin-bottom:20px}

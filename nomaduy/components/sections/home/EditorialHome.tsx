@@ -1,3 +1,4 @@
+import {topicTheme} from '@/lib/topic-theme'
 import TopicPhoto from '@/components/photos/TopicPhoto'
 import HomeGallery from '@/components/photos/HomeGallery'
 import Image from 'next/image'
@@ -51,7 +52,7 @@ export default function EditorialHome({locale}:{locale:string}){
    <HomeGallery locale={locale}/>
   </section>
   <div className="ne-search">{i<3?<form action={url('/mi-uruguay')}><label htmlFor="ne-query">{t(7)}</label><div><input id="ne-query" type="search" name="q" maxLength={250} placeholder={t(8)}/><button type="submit">{t(9)} →</button></div></form>:<a href="#intl-search">{t(7)} →</a>}</div>
-  <section className="ne-index"><div className="ne-section-intro"><p className="ne-eyebrow">01 / NOMADUY</p><h2>{t(10)}</h2><p>{t(11)}</p></div><div className="ne-topic-list">{topics.map(([href,title,body],n)=><div className="ne-topic-row" key={href}><TopicPhoto topic={href} locale={locale} variant="small"/><a href={url(href)}><span className="ne-number">0{n+1}</span><span><h3>{title[i]}</h3><p>{body[i]}</p></span><span aria-hidden>↗</span></a></div>)}</div></section>
+  <section className="ne-index"><div className="ne-section-intro"><p className="ne-eyebrow">01 / NOMADUY</p><h2>{t(10)}</h2><p>{t(11)}</p></div><div className="ne-topic-list">{topics.map(([href,title,body],n)=><div className="ne-topic-row" data-topic-theme={topicTheme(href)} key={href}><TopicPhoto topic={href} locale={locale} variant="small"/><a href={url(href)}><span className="ne-number">0{n+1}</span><span><h3>{title[i]}</h3><p>{body[i]}</p></span><span aria-hidden>↗</span></a></div>)}</div></section>
   <section className="ne-places"><div className="ne-section-intro"><p className="ne-eyebrow">02 / URUGUAY</p><h2>{t(12)}</h2><p>{t(13)}</p><a className="ne-text-link" href={url('/conocer-uruguay')}>{t(14)} →</a></div><div className="ne-photo-pair">
    <figure><a href={url('/vivir')}><Image src="/images/editorial/colonia.jpg" alt="Colonia del Sacramento" width={1000} height={1000} sizes="(max-width:800px) 90vw, 42vw"/><h3>Colonia del Sacramento <span aria-hidden>↗</span></h3></a>{credit('colonia')}</figure>
    <figure><a href={url('/conocer-uruguay')}><Image src="/images/editorial/lunarejo.jpg" alt="Valle del Lunarejo" width={750} height={1000} sizes="(max-width:800px) 75vw, 27vw"/><h3>Valle del Lunarejo <span aria-hidden>↗</span></h3></a>{credit('lunarejo')}</figure>

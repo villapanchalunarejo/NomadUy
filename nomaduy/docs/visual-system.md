@@ -12,7 +12,7 @@ The existing playful palette, logo, gallery and contextual photographs remain.
 - Illustrated cards: common radius, border, restrained shadow, photo ratio and body.
 - Content cards: white surface, same padding/radius; emergency tint remains distinct.
 - Directories: editorial rows rather than enclosing every provider in a large box.
-- Accordions: common summary hit area, closed lilac and open mint state.
+- Accordions: common summary hit area, the same topic pastel in closed/open states, with a blue open indicator.
 - Controls: consistent native fields, focus, pills and primary actions. Never apply
   text-field styles to range sliders, checkboxes or radio buttons.
 - Guide photos: explicit slug-to-photo mapping, shared by covers and page headers.
@@ -33,3 +33,11 @@ leaving an implicit second track. This compressed headings and links.
 Directories now use normal single-column document flow at every size.
 Run scripts/test-directory-layout.test.mjs to check all legacy/current style layers.
 HTTP route health is a separate check and does not prove visual layout.
+
+## Topic colour identity
+
+Homepage entries and destination pages use lib/topic-theme.ts with CSS tokens in
+tokens.css: arrival yellow, living mint, discovery peach, work/business blue,
+community lilac, services pink and resources warm neutral. TopicTheme uses a
+display:contents boundary; it must not introduce spacing or grid tracks.
+The mapping strips locale prefixes so the five editions share topic identity.
