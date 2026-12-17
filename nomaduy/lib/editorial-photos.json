@@ -349,5 +349,118 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_an_electric_car_charging_station.jpg"
+  },
+  {
+    "name": "desde-eeuu",
+    "labels": [
+      "Embarque en Carrasco · Uruguay",
+      "Boarding at Carrasco · Uruguay",
+      "Embarque em Carrasco · Uruguai",
+      "Abflug in Carrasco · Uruguay",
+      "卡拉斯科机场登机区 · 乌拉圭"
+    ],
+    "author": "Felipe Restrepo Acosta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_muelle_de_embarque_del_Aeropuerto_de_Carrasco_de_Montevideo_-_Uruguay.jpg"
+  },
+  {
+    "name": "llegada",
+    "labels": [
+      "Llegada al aeropuerto de Carrasco",
+      "Arriving at Carrasco Airport",
+      "Chegada ao Aeroporto de Carrasco",
+      "Ankunft am Flughafen Carrasco",
+      "抵达卡拉斯科机场"
+    ],
+    "author": "Fadesga",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aeropuerto_de_Carrasco_interior_03.jpg"
+  },
+  {
+    "name": "chivito",
+    "labels": [
+      "Chivito uruguayo",
+      "Uruguayan chivito sandwich",
+      "Chivito uruguaio",
+      "Uruguayisches Chivito-Sandwich",
+      "乌拉圭 chivito 三明治"
+    ],
+    "author": "https://www.flickr.com/photos/mattrubens/",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chivito_al_pan_uruguayo.jpg"
+  },
+  {
+    "name": "mudanza",
+    "labels": [
+      "Mudanza · foto de referencia",
+      "Moving home · reference photo",
+      "Mudança · foto de referência",
+      "Umzug · Beispielfoto",
+      "搬家 · 参考照片"
+    ],
+    "author": "brownpau",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:An_Overview_of_Moving_Companies_and_Their_Use_of_Moving_Boxes.jpg"
+  },
+  {
+    "name": "frontera-brasil",
+    "labels": [
+      "Plaza Internacional · Rivera–Livramento",
+      "International Square · Rivera–Livramento",
+      "Praça Internacional · Rivera–Livramento",
+      "Internationaler Platz · Rivera–Livramento",
+      "国际广场 · 里韦拉—利弗拉门托"
+    ],
+    "author": "Mx. Granger",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Plaza_Internacional.jpg"
+  },
+  {
+    "name": "rambla",
+    "labels": [
+      "Rambla de Montevideo",
+      "Montevideo waterfront",
+      "Rambla de Montevidéu",
+      "Uferpromenade von Montevideo",
+      "蒙得维的亚海滨大道"
+    ],
+    "author": "Marinna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rambla_de_Montevideo_Rambla_en_2020.jpg"
+  },
+  {
+    "name": "aula",
+    "labels": [
+      "Uruguayan American School · Montevideo",
+      "Uruguayan American School · Montevideo",
+      "Uruguayan American School · Montevidéu",
+      "Uruguayan American School · Montevideo",
+      "乌拉圭美国学校 · 蒙得维的亚"
+    ],
+    "author": "Atlas Onsen Evangelos",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Uruguayan_American_School_Downstairs_Flexible_Workspace.jpg"
+  },
+  {
+    "name": "contratos",
+    "labels": [
+      "Documentación legal · foto de referencia",
+      "Legal paperwork · reference photo",
+      "Documentação jurídica · foto de referência",
+      "Rechtliche Unterlagen · Beispielfoto",
+      "法律文件 · 参考照片"
+    ],
+    "author": "Blogtrepreneur",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Legal_Contract_%26_Signature_-_Warm_Tones.jpg",
+    "authorUrl": "https://howtostartablogonline.net/legal"
   }
 ]

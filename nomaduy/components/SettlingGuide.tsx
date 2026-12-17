@@ -1,4 +1,3 @@
-import TopicPhoto from '@/components/photos/TopicPhoto'
 import { healthTopics, rentTopics, healthPath } from '@/lib/settling'
 import { localizeHref } from '@/lib/locale'
 import './health-tools.css'
@@ -23,7 +22,7 @@ export default function SettlingGuide({ locale, health }: { locale: string; heal
           <summary>
             <h2>{title[i]}</h2>
           </summary>
-          {!health&&<TopicPhoto topic={id} name={/garant|contrato|document/.test(id)?'documentos':/costo|presupuesto/.test(id)?'presupuesto':'vivienda'} locale={locale} variant="small"/>}<p>{body[i]}</p>
+          <p>{body[i]}</p>
           {links.length > 0 && (
             <div className="care-links">
               {links.map(([name, href]) =>
