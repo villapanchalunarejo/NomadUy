@@ -57,7 +57,7 @@ body:has(.camila-dialog[open]) { overflow:hidden; }
 
 .camila-answer a:not(.camila-citation) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 
-body > footer, footer:has(.footer-grid) { padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
+body > footer, footer:has(.footer-grid), .nomad-footer { padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
 html { scroll-padding-bottom:90px; }
 @media(max-width:760px) {
  .support-actions { left:10px; right:10px; gap:6px; justify-content:center; }
