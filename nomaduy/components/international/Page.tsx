@@ -1,3 +1,4 @@
+import EditorialFooter from '@/components/layout/EditorialFooter'
 import EditorialHome from '@/components/sections/home/EditorialHome'
 import NomadContact from '@/components/NomadContact'
 import {notFound,permanentRedirect} from 'next/navigation'
@@ -26,7 +27,7 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  <NomadContact locale={locale} topic={p.title[locale]}/>
  </>}<p className="intl-editorial">{t('Diese redaktionelle Ausgabe fasst die wichtigsten Schritte auf Deutsch zusammen. Ausführliche Verzeichnisse, Formulare und interaktive Werkzeuge sind auch in der englischen Ausgabe verfügbar.','此中文版整理了主要步骤。英文版还提供更详细的目录、表单和互动工具。')} <a href={path==='/'?'/en':'/en'+path} target="_blank" rel="noopener noreferrer">{t('Englische Ausgabe öffnen','打开英文版')}</a></p>
  {path==='/'&&<div id="intl-search"><Search locale={locale} items={internationalPages.filter(p=>internationalPaths.includes(p.path)&&p.path!=='/').map(p=>({path:p.path,title:p.title[locale],intro:p.intro[locale]}))}/></div>}
- </main><footer className="intl-footer"><a href={home+'/sobre-nomad'}>{t('Über NomadUY','关于 NomadUY')}</a><span>{t('NomadUY-Team · kostenloser Ratgeber und Gemeinschaft','NomadUY 团队 · 免费指南与社区')}</span><a href="mailto:info@nomad.com.uy">info@nomad.com.uy</a></footer>
+ </main><EditorialFooter locale={locale}/>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':path==='/'?'WebPage':'Article',headline:p.title[locale],description:p.intro[locale],inLanguage:locale,isAccessibleForFree:true,url:siteOrigin+home+(path==='/'?'':path),publisher:{'@type':'Organization',name:'NomadUY',url:siteOrigin,email:'info@nomad.com.uy'},author:{'@type':'Organization',name:'NomadUY'},dateModified:'2026-12-16'}).replace(/</g,'\\u003c')}}/>
  </>
 }

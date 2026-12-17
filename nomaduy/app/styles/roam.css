@@ -103,3 +103,44 @@ html[lang=zh] .nomad-editorial h1 { font-size:clamp(3rem,6vw,6rem);line-height:1
 html[lang=zh] .nomad-editorial h2 { line-height:1.3; }
 
 .page-header-blue h1 em,.guia-page-hero h1 em{color:#1a4b8c}.guia-page-hero .hero-tag{background:#e5e9e6;color:#243239}
+
+/* Editorial directories: the content leads, rather than a wall of identical cards. */
+.discovery-grid { display:block; }
+.discovery-grid .discovery-card { display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,1.5fr);column-gap:46px;row-gap:8px;padding:28px 0;border:0;border-top:1px solid #d8d9d1;border-radius:0;background:transparent;box-shadow:none; }
+.discovery-card>.discovery-meta { grid-column:1;grid-row:1;font-size:.72rem;font-weight:500;letter-spacing:.025em;color:#536168; }
+.discovery-card>h3 { grid-column:1;grid-row:2;font-weight:500;font-size:1.6rem;line-height:1.2;color:#243239; }
+.discovery-card>p:not(.discovery-meta) { grid-column:2;grid-row:1 / span 2;font-size:1rem;line-height:1.65;max-width:63ch;color:#536168; }
+.discovery-card>.save-place { grid-column:1;grid-row:3;justify-self:start;margin:6px 0 0; }
+.discovery-card>.discovery-actions { grid-column:2;grid-row:3;margin-top:4px;gap:4px 20px; }
+.discovery-actions a,.discovery-actions button { font-weight:500;min-height:44px;display:inline-flex;align-items:center; }
+.discovery-filters { gap:20px; }
+.discovery-filters select { border-radius:2px;border-color:#a6b3ad; }
+.topic-fold>summary { border:0;border-bottom:1px solid #d8d9d1;border-radius:0;background:transparent;padding:18px 0; }
+.topic-fold>summary:hover,.topic-fold[open]>summary { background:transparent;border-color:#8a9d99; }
+.discovery-jumps a,.quick-jumps a,.arrival-jumps a { background:transparent;border-radius:0;padding:10px 0;margin-right:18px;border-bottom:1px solid #bfcac4;font-weight:500; }
+.guide-cards .gcard { border:0;border-bottom:1px solid #d8d9d1;background:transparent;border-radius:0;box-shadow:none; }
+.guide-cards .gcard:not(.gcard-soon):hover { transform:none;box-shadow:none; }
+.guide-cards .gcard-body { padding:20px 0; }
+.guide-cards .gcard-body h3 { font-weight:500; }
+.guide-cards .gcard-thumb { border-radius:3px; }
+.discovery-section .arrival-details { background:transparent;border-left:2px solid #c4cec2;border-radius:0;padding:0 0 0 20px; }
+@media(max-width:700px) {
+ .discovery-grid .discovery-card { grid-template-columns:1fr;gap:10px;padding:24px 0; }
+ .discovery-grid .discovery-card>* { grid-column:1;grid-row:auto; }
+ .discovery-grid .discovery-card>h3 { font-size:1.5rem; }
+ .discovery-grid .discovery-card>p:not(.discovery-meta) { font-size:1rem; }
+ .discovery-grid .discovery-card>.save-place { grid-row:4;margin-top:0; }
+ .discovery-grid .discovery-card>.discovery-actions { grid-row:5;margin-top:0; }
+ .discovery-filters { gap:12px; }
+ .discovery-filters>label { flex:1;min-width:min(100%,180px); }
+ .nf-topics a { overflow-wrap:anywhere; }
+}
+
+/* One quiet contact bar instead of three competing coloured bubbles. */
+.support-actions { background:#fff;border:1px solid #cdd4cc;border-radius:5px;padding:5px;gap:2px;box-shadow:0 2px 8px #24323912; }
+.support-actions a,.support-actions button { border:0;border-radius:2px;background:transparent;box-shadow:none;color:#1a4b8c;min-height:44px;padding:9px 12px;font-weight:500; }
+.support-actions .support-personal { color:#243239; }
+.support-actions .support-whatsapp { color:#176d46; }
+.support-actions .support-camila { background:#243c42;color:#fff; }
+.support-actions a:hover,.support-actions button:hover { transform:none;text-decoration:underline;text-underline-offset:3px; }
+@media(max-width:760px) { .support-actions { left:12px;right:12px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:3px; }.support-actions a,.support-actions button { padding:7px 6px;font-size:.75rem;gap:5px; }.support-actions .support-whatsapp,.support-actions .support-camila { flex-direction:row;font-size:.75rem; }.support-actions .support-personal { max-width:none; } }
