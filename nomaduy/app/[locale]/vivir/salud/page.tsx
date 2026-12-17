@@ -32,12 +32,10 @@ export default async function Health({ params }: Props) {
       <main className="main-wrap arrival-wrap">
         <div className="services-shortcuts">
           <a href={url(guidePath)}>
-            {t('Guía del sistema de salud', 'Healthcare guide', 'Guia do sistema de saúde')} →
-          </a>
+            {t('Guía del sistema de salud', 'Healthcare guide', 'Guia do sistema de saúde')}</a>
           <a href={url(guidePath + '#afiliacion')}>
-            {t('Cómo afiliarte', 'How to enroll', 'Como se inscrever')} →
-          </a>
-          <a href={url('/ayuda')}>{t('Emergencias', 'Emergencies', 'Emergências')} →</a>
+            {t('Cómo afiliarte', 'How to enroll', 'Como se inscrever')}</a>
+          <a href={url('/ayuda')}>{t('Emergencias', 'Emergencies', 'Emergências')}</a>
         </div>
         <HealthCompare locale={locale} />
         <HealthBudget locale={locale} />
@@ -61,15 +59,12 @@ export default async function Health({ params }: Props) {
             </p>
             <div className="care-links">
               <a href={compareURL} target="_blank" rel="noopener noreferrer">
-                A Tu Servicio ↗
-              </a>
-              <a href={url(guidePath + '#mutualistas')}>ASSE · Mutualistas →</a>
+                A Tu Servicio</a>
+              <a href={url(guidePath + '#mutualistas')}>ASSE · Mutualistas</a>
               <a href={url(guidePath + '#seguros')}>
-                {t('Seguros privados', 'Private plans', 'Seguros privados')} →
-              </a>
+                {t('Seguros privados', 'Private plans', 'Seguros privados')}</a>
               <a href={url(guidePath + '#moviles')}>
-                {t('Emergencias móviles', 'Mobile emergency services', 'Emergências móveis')} →
-              </a>
+                {t('Emergencias móviles', 'Mobile emergency services', 'Emergências móveis')}</a>
             </div>
           </details>
         </section>
@@ -79,9 +74,7 @@ export default async function Health({ params }: Props) {
               'Quiero que NomadUY me ayude a comparar',
               'Ask NomadUY for help comparing plans',
               'Quero ajuda da NomadUY para comparar',
-            )}{' '}
-            →
-          </a>
+            )}{' '}</a>
         </div>
         <UruguayXXI locale={locale} topics={['health']} />
       </main>

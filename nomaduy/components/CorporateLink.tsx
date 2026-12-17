@@ -14,7 +14,7 @@ export default function CorporateLink({ locale }: { locale: string }) {
           ][i]
         }
       </span>
-      <b>{['Ver cómo funciona', 'How it works', 'Como funciona'][i]} →</b>
+      <b>{['Ver cómo funciona', 'How it works', 'Como funciona'][i]}</b>
     </a>
   )
 }

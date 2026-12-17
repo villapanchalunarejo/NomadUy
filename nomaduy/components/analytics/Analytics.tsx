@@ -99,7 +99,7 @@ export default function Analytics() {
     {consent === 'granted' && <Script id="nomad-ga" src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} strategy="afterInteractive" onReady={() => setReady(true)} />}
     {(consent === 'unknown' || editing) ? <aside className="analytics-consent" aria-label={t[0]}>
       <p>{t[1]}</p>
-      <div><button type="button" onClick={() => choose('granted')}>{t[2]}</button><button type="button" onClick={() => choose('denied')}>{t[3]}</button></div>
-    </aside> : consent && <button type="button" className="analytics-preferences" onClick={() => setEditing(true)}>{t[4]}</button>}
+      <div><button data-button-kind="primary" type="button" onClick={() => choose('granted')}>{t[2]}</button><button data-button-kind="secondary" type="button" onClick={() => choose('denied')}>{t[3]}</button></div>
+    </aside> : consent && <button data-button-kind="secondary" type="button" className="analytics-preferences" onClick={() => setEditing(true)}>{t[4]}</button>}
   </>
 }

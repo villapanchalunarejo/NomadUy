@@ -224,16 +224,14 @@ export default async function ServicesPage({ params }: Props) {
           <a href={localizeHref('/ayuda-personalizada?servicio=' + slug + '#consulta', locale)}>
             {slug === 'llamada'
               ? t('Solicitar llamada gratuita', 'Request a free call', 'Pedir conversa gratuita')
-              : t('Pedir una cotización', 'Request a quote', 'Pedir orçamento')}{' '}
-            →
-          </a>
+              : t('Pedir una cotización', 'Request a quote', 'Pedir orçamento')}{' '}</a>
         </div>
       </>,
     )
   }
   panel('salud',t('Elegir cobertura médica','Choose health coverage','Escolher cobertura de saúde'),<>
   <p>{t('Te ayudamos a comparar sedes, cuotas, copagos y condiciones para tu familia. La decisión de afiliación corresponde al prestador.','We help compare locations, fees, copays and family coverage. Providers confirm enrollment.','Ajudamos a comparar unidades, mensalidades, coparticipações e condições para a família. O prestador confirma a adesão.')}</p>
-  <div className="services-shortcuts"><a href={localizeHref('/ayuda-personalizada?servicio=salud#consulta',locale)}>{t('Consultar a NomadUY','Ask NomadUY','Consultar a NomadUY')} →</a><a href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')} →</a></div></>)
+  <div className="services-shortcuts"><a href={localizeHref('/ayuda-personalizada?servicio=salud#consulta',locale)}>{t('Consultar a NomadUY','Ask NomadUY','Consultar a NomadUY')}</a><a href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')}</a></div></>)
   entries.corporaciones = <CorporateLink key="company" locale={locale} />
   panel(
     'softlanding',
@@ -253,8 +251,7 @@ export default async function ServicesPage({ params }: Props) {
     <>
       <p>{ruralTourism.description[index]}</p>
       <a href={ruralTourism.href} {...linkTarget(ruralTourism.href)}>
-        {ruralTourism.action[index]} ↗
-      </a>
+        {ruralTourism.action[index]}</a>
       <SaveButton
         item={{ href: ruralTourism.href, title: 'Turismo Rural y Natural', kind: ruralTourism.title[index] }}
       />
@@ -267,7 +264,7 @@ export default async function ServicesPage({ params }: Props) {
       heading[index],
       <>
         <p>{description[index]}</p>
-        {id==='vivienda'&&<p><a href={localizeHref('/guias/encontrar-apartamento#garantias',locale)}>{t('Comparar garantías de alquiler','Compare rental guarantees','Comparar garantias de aluguel')} →</a></p>}
+        {id==='vivienda'&&<p><a href={localizeHref('/guias/encontrar-apartamento#garantias',locale)}>{t('Comparar garantías de alquiler','Compare rental guarantees','Comparar garantias de aluguel')}</a></p>}
         <ul>
           <li className="service-first">
             <NomadContact locale={locale} topic={heading[index]} />
@@ -310,8 +307,7 @@ export default async function ServicesPage({ params }: Props) {
                       return (
                         <li key={label}>
                           <a href={href} {...linkTarget(href)}>
-                            {label} ↗
-                          </a>
+                            {label}</a>
                         </li>
                       )
                     })}
@@ -336,11 +332,9 @@ export default async function ServicesPage({ params }: Props) {
       <main className="main-wrap arrival-wrap services-page" id="categorias" aria-label={shortcuts}>
         <div className="service-tools" id="instalarse" style={{ scrollMarginTop: 94 }}>
           <a href={localizeHref('/emprender', locale)}>
-            {t('Emprender en Uruguay', 'Starting a business', 'Empreender no Uruguai')} →
-          </a>
+            {t('Emprender en Uruguay', 'Starting a business', 'Empreender no Uruguai')}</a>
           <a href={localizeHref('/guias#instalarse', locale)}>
-            {t('Ver todas las guías', 'Browse all guides', 'Ver todos os guias')} →
-          </a>
+            {t('Ver todas las guías', 'Browse all guides', 'Ver todos os guias')}</a>
         </div>
         {sections.map(([id, title, ids]) => (
           <section className="service-group" key={id} id={id}><TopicPhoto topic={id} locale={locale} variant="small"/>
@@ -354,7 +348,7 @@ export default async function ServicesPage({ params }: Props) {
         ))}
         <NomadContact locale={locale} topic={softlandingCopy.title[index]} featured />
         <p>
-          <a href={localizeHref('/comunidad#recomendar', locale)}>{recommend} →</a>
+          <a href={localizeHref('/comunidad#recomendar', locale)}>{recommend}</a>
         </p>
       </main>
       <Footer />

@@ -28,6 +28,12 @@ a { color: inherit; text-decoration: none; }
   --topic-community: #e7def5;
   --topic-services: #f5dfe7;
   --topic-resources: #eee9cf;
+  --action-primary: #24459d;
+  --action-secondary: #f6d86c;
+  --action-ink: #202945;
+  --action-radius: 24px;
+  --action-height: 44px;
+  --action-shadow: 2px 2px 0 #202945;
   --ui-border: #b8b6ac;
   --ui-radius: 14px;
   --ui-gap: 20px;

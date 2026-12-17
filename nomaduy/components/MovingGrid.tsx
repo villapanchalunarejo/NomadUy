@@ -15,7 +15,7 @@ export default function MovingGrid({ locale, related }: { locale: string; relate
       <div>
         {rows.map((g) => (
           <a key={g.slug} href={localizeHref(movingPath(g.slug), locale)}>
-            {g.title[i]} <span aria-hidden="true">→</span>
+            {g.title[i]}
           </a>
         ))}
       </div>

@@ -121,7 +121,7 @@ export default function FeaturedGuidesClient({ guides }: Props) {
       </motion.div>
 
       <div className="featured-cta">
-        <Link href={localizeHref('/guias', locale)} className="featured-cta-btn">
+        <Link data-button-kind="primary" href={localizeHref('/guias', locale)} className="featured-cta-btn">
           {t('cta')}
         </Link>
       </div>

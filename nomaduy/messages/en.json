@@ -36,26 +36,26 @@
       "label": "Featured Guides",
       "title": "Everything you need <br/> to get started.",
       "subtitle": "From finding a place to stay to understanding the healthcare system—guides written by people who've been there.",
-      "cta": "See all guides →"
+      "cta": "See all guides"
     },
     "directory": {
       "label": "Directory of Places",
       "title": "Places recommended by <br/> the community.",
       "subtitle": "Coworking spaces, coliving, trusted doctors, and cafes with great Wi-Fi—recommended by people who already live here.",
-      "cta": "View the complete directory →",
+      "cta": "View the complete directory",
       "empty": "Coming soon"
     },
     "explore": {
       "label": "Discover Uruguay",
       "title": "Discover hidden gems that <br/> will surprise you.",
       "subtitle": "Uruguay is small, but there's plenty to explore. From the Atlantic coast to the thermal coast.",
-      "cta": "See all routes →"
+      "cta": "See all routes"
     },
     "resources": {
       "label": "Resources",
       "title": "Calculate your cost of living <br/> in Uruguay.",
       "subtitle": "Estimate how much you need to live comfortably based on your lifestyle: rent, food, transportation, and more.",
-      "cta": "Open calculator →",
+      "cta": "Open calculator",
       "bar_rent": "Rent (Pocitos, 2 bedrooms)",
       "bar_food": "Food and Outings",
       "bar_transport": "Transportation",
@@ -117,7 +117,7 @@
     "join_error": "Something went wrong. Please try again.",
     "events_title": "Upcoming events",
     "events_empty": "There are no events scheduled at this time.",
-    "events_calendar": "View the full calendar →"
+    "events_calendar": "View the full calendar"
   },
   "recursos": {
     "label": "Resources",

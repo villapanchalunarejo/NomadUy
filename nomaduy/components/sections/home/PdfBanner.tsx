@@ -27,7 +27,7 @@ export default async function PdfBanner() {
       </AnimateIn>
       <AnimateIn direction="right" delay={0.1}>
         <div className="pdf-banner-form">
-          <Link href={href} {...linkTarget(href)}>{t('cta')}</Link>
+          <Link data-button-kind="primary" href={href} {...linkTarget(href)}>{t('cta')}</Link>
         </div>
         <div className="pdf-banner-note">{t('note')}</div>
       </AnimateIn>

@@ -172,7 +172,7 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
                 ))}
               </div>
               <div className="otros-cta">
-                <Link href={lugaresHref} className="btn-mostrar-todos">
+                <Link data-button-kind="secondary" href={lugaresHref} className="btn-mostrar-todos">
                   {t('show_all')}
                 </Link>
               </div>

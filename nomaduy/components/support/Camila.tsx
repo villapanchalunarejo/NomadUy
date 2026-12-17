@@ -89,13 +89,13 @@ export default function Camila({ locale, enabled = false }: { locale: ChatLocale
   function submit(event: FormEvent) { event.preventDefault(); void send(question) }
   return <>
     <div className="support-actions" role="group" aria-label="NomadUY">
-      <a className="support-personal" href={localizeHref('/ayuda-personalizada',locale)}>
+      <a data-button-kind="secondary" className="support-personal" href={localizeHref('/ayuda-personalizada',locale)}>
         {{de:'Persönliche Unterstützung',zh:'个性化协助',es:'Ayuda personalizada',en:'Personal support',pt:'Ajuda personalizada'}[locale]}
       </a>
-      <a className="support-whatsapp" href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer" aria-label={t.whatsapp}>
+      <a data-button-kind="secondary" className="support-whatsapp" href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer" aria-label={t.whatsapp}>
         <PhoneIcon/><span className="support-full-label">{t.whatsapp}</span><span className="support-short-label">WhatsApp</span>
       </a>
-      {enabled && <button ref={launcher} type="button" className="support-camila" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open} aria-controls="camila-chat" aria-label={t.open}>
+      {enabled && <button data-button-kind="secondary" ref={launcher} type="button" className="support-camila" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open} aria-controls="camila-chat" aria-label={t.open}>
         <ChatIcon/><span className="support-full-label">{t.open}</span><span className="support-short-label">Camila</span>
       </button>}
     </div>
@@ -104,27 +104,27 @@ export default function Camila({ locale, enabled = false }: { locale: ChatLocale
         <header className="camila-header">
           <div className="camila-avatar" aria-hidden="true">C<span/></div>
           <div><h2 id="camila-title">Camila</h2><p>{t.subtitle}</p></div>
-          <button type="button" onClick={() => setOpen(false)} aria-label={t.close} className="camila-close">×</button>
+          <button data-button-kind="icon" type="button" onClick={() => setOpen(false)} aria-label={t.close} className="camila-close">×</button>
         </header>
         <div className="camila-transcript" ref={transcript} role="log" aria-live="polite" aria-relevant="additions text" tabIndex={0}>
           <div className="camila-message camila-message-assistant"><p>{t.welcome}</p>
             <p>{{de:'Für persönliche Unterstützung kannst du das NomadUY-Team über WhatsApp kontaktieren.',zh:'如需个性化协助，可以通过 WhatsApp 联系 NomadUY 团队。',es:'Si querés que te acompañemos personalmente, podés hablar con el equipo de NomadUY por WhatsApp.',en:'For personal support, you can talk to the NomadUY team on WhatsApp.',pt:'Se quiser ajuda personalizada, fale com a equipe do NomadUY pelo WhatsApp.'}[locale]}</p></div>
-          {messages.length === 0 && <div className="camila-prompts">{t.prompts.map(prompt => <button key={prompt} type="button" onClick={() => void send(prompt)} disabled={loading}>{prompt}<span aria-hidden="true">↗</span></button>)}</div>}
+          {messages.length === 0 && <div className="camila-prompts">{t.prompts.map(prompt => <button data-button-kind="secondary" key={prompt} type="button" onClick={() => void send(prompt)} disabled={loading}>{prompt}</button>)}</div>}
           {messages.map((message, index) => <article key={index} className={'camila-message camila-message-' + message.role} aria-label={message.role === 'assistant' ? 'Camila' : undefined}>
             <AnswerText locale={locale} text={message.content} citations={message.citations}/>
-            {message.sources && message.sources.length > 0 && <div className="camila-sources"><strong>{t.sources}</strong>{message.sources.filter(source => safeChatUrl(source.url)).map(source => <a key={source.url} href={safeChatUrl(source.url)!} target="_blank" rel="noopener noreferrer">{source.title} ↗</a>)}</div>}
-            {message.suggestions && message.suggestions.length > 0 && <div className="camila-sources camila-suggestions"><strong>{t.explore}</strong>{message.suggestions.filter(source => safeChatUrl(source.url)).map(source => <a key={source.url} href={safeChatUrl(source.url)!} target="_blank" rel="noopener noreferrer">{source.title} ↗</a>)}</div>}
+            {message.sources && message.sources.length > 0 && <div className="camila-sources"><strong>{t.sources}</strong>{message.sources.filter(source => safeChatUrl(source.url)).map(source => <a key={source.url} href={safeChatUrl(source.url)!} target="_blank" rel="noopener noreferrer">{source.title}</a>)}</div>}
+            {message.suggestions && message.suggestions.length > 0 && <div className="camila-sources camila-suggestions"><strong>{t.explore}</strong>{message.suggestions.filter(source => safeChatUrl(source.url)).map(source => <a key={source.url} href={safeChatUrl(source.url)!} target="_blank" rel="noopener noreferrer">{source.title}</a>)}</div>}
           </article>)}
           {loading && <p className="camila-thinking" role="status"><span/>{t.thinking}</p>}
-          {error && <div className="camila-error" role="alert"><p>{error}</p><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">{t.whatsapp} ↗</a></div>}
+          {error && <div className="camila-error" role="alert"><p>{error}</p><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">{t.whatsapp}</a></div>}
         </div>
         <footer className="camila-compose">
           <form onSubmit={submit}>
             <label className="camila-sr-only" htmlFor="camila-question">{t.placeholder}</label>
             <textarea ref={input} id="camila-question" value={question} maxLength={MAX_QUESTION} rows={2} placeholder={t.placeholder} onChange={event => setQuestion(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(question) } }}/>
-            <button type="submit" disabled={loading || !question.trim()} aria-label={t.send}>↑</button>
+            <button data-button-kind="icon" type="submit" disabled={loading || !question.trim()} aria-label={t.send}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m21 3-7 18-4-7-7-4 18-7Z"/><path d="m10 14 11-11"/></svg></button>
           </form>
-          <div className="camila-tools"><a href={localizeHref('/ayuda-personalizada',locale)} onClick={()=>setOpen(false)}>{{de:'Persönliche Unterstützung',zh:'个性化协助',es:'Ayuda personalizada',en:'Personal support',pt:'Ajuda personalizada'}[locale]}</a><button type="button" onClick={clear}>{t.clear}</button><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
+          <div className="camila-tools"><a href={localizeHref('/ayuda-personalizada',locale)} onClick={()=>setOpen(false)}>{{de:'Persönliche Unterstützung',zh:'个性化协助',es:'Ayuda personalizada',en:'Personal support',pt:'Ajuda personalizada'}[locale]}</a><button data-button-kind="secondary" type="button" onClick={clear}>{t.clear}</button><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
           <p className="camila-privacy">{t.privacy}</p>
         </footer>
       </div>

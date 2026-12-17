@@ -97,12 +97,12 @@ export default function ExploreUruguay() {
         <div className="rural-tourism-copy">
           <h3>{t('rural_tourism.title')}</h3>
           <p>{t('rural_tourism.description')}</p>
-          <span>{t('rural_tourism.cta')} <span aria-hidden="true">↗</span></span>
+          <span>{t('rural_tourism.cta')} </span>
         </div>
       </a>
       <div className="discovery-actions" lang={locale}>
-        <a href={localizeHref('/conocer-uruguay#cafes', locale)}>{locale === 'en' ? 'Lovely cafés across Uruguay →' : locale === 'pt' ? 'Cafés charmosos no Uruguai →' : 'Cafés lindos de Uruguay →'}</a>
-        <a href={localizeHref('/conocer-uruguay#sin-auto', locale)}>{locale === 'en' ? 'Car-free getaways →' : locale === 'pt' ? 'Passeios sem carro →' : 'Escapadas sin auto →'}</a>
+        <a href={localizeHref('/conocer-uruguay#cafes', locale)}>{locale === 'en' ? "Lovely cafés across Uruguay" : locale === 'pt' ? "Cafés charmosos no Uruguai" : "Cafés lindos de Uruguay"}</a>
+        <a href={localizeHref('/conocer-uruguay#sin-auto', locale)}>{locale === 'en' ? "Car-free getaways" : locale === 'pt' ? "Passeios sem carro" : "Escapadas sin auto"}</a>
       </div>
     </section>
   )

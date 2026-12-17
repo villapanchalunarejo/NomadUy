@@ -58,7 +58,7 @@ export default function MonthlyCosts({ i }: { i: number }) {
           </>
         )}
       </output>
-      <button type="button" onClick={() => set(initial)}>
+      <button data-button-kind="primary" type="button" onClick={() => set(initial)}>
         {['Restablecer ejemplo', 'Reset example', 'Restaurar exemplo'][i]}
       </button>
     </section>

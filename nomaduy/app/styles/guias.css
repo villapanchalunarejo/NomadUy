@@ -490,7 +490,7 @@
 }
 .step-tips ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .step-tips li { font-size: 0.82rem; color: var(--ink-60); display: flex; align-items: flex-start; gap: 8px; }
-.step-tips li::before { content: '→'; color: var(--blue); flex-shrink: 0; font-weight: 600; }
+.step-tips li::before { content: '•'; color: var(--blue); flex-shrink: 0; font-weight: 600; }
 .info-box {
   border-radius: var(--radius-md); padding: 20px 22px;
   margin-top: 8px; border-left: 3px solid;

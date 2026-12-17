@@ -232,7 +232,7 @@ export default function HelpForm({ i }: { i: number }) {
           'Sua consulta é registrada no cadastro privado de clientes do NomadUY e enviada para info@nomad.com.uy. O envio não implica contratação.',
         )}
       </p>
-      <button type="submit" disabled={state === 1}>
+      <button data-button-kind="primary" type="submit" disabled={state === 1}>
         {state === 1
           ? t('Enviando…', 'Sending…', 'Enviando…')
           : t('Enviar consulta', 'Send request', 'Enviar consulta')}

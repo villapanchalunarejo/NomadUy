@@ -40,8 +40,7 @@ export function FlavorLinks({ locale, except }: { locale: string; except?: strin
           .filter((f) => f.slug !== except)
           .map((f) => (
             <a key={f.slug} href={localizeHref(flavorPath(f.slug), locale)}>
-              {f.title[i]} →
-            </a>
+              {f.title[i]}</a>
           ))}
       </div>
     </details>
@@ -65,12 +64,10 @@ export default function FlavorGuide({ locale, flavor }: { locale: string; flavor
               {s.links.map(([name, url]) =>
                 url.startsWith('/') ? (
                   <a key={url} href={localizeHref(url, locale)}>
-                    {name} →
-                  </a>
+                    {name}</a>
                 ) : (
                   <a key={url} href={url} target="_blank" rel="noopener noreferrer">
-                    {name} ↗
-                  </a>
+                    {name}</a>
                 ),
               )}
             </div>

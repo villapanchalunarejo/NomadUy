@@ -8,13 +8,13 @@
   },
   "featured_guides": {
     "title": "Os guias mais lidos",
-    "cta": "Ver todos os guias →"
+    "cta": "Ver todos os guias"
   },
   "categories": {
     "title": "Tudo o que você precisa, organizado.",
     "desc": "Dezesseis seções com guias detalhados sobre todos os aspectos da vida no Uruguai.",
-    "cta": "Ver o guia completo →",
-    "explore": "Explorar →",
+    "cta": "Ver o guia completo",
+    "explore": "Explorar",
     "items": [
       {
         "title": "Primeiros passos e chegada",
@@ -76,13 +76,13 @@
   "explore": {
     "title": "Conhecer o Uruguai",
     "subtitle": "Itinerários de viagem por interesse e duração — desde uma viagem de fim de semana até uma imersão completa.",
-    "cta": "Ver todas as rotas →",
+    "cta": "Ver todas as rotas",
     "rural_tourism": {
       "title": "Turismo Rural e Natural",
       "description": "Descubra o Uruguai rural e encontre ideias para sua próxima viagem.",
       "cta": "Explorar o turismo rural e natural"
     },
-    "see_route": "Ver rota →",
+    "see_route": "Ver rota",
     "items": [
       {
         "title": "Surf e Costa",
@@ -109,7 +109,7 @@
   "resources": {
     "title": "Recursos para planejar sua vida no Uruguai",
     "desc": "Calculadora do custo de vida e links para os melhores recursos externos — tudo em um só lugar.",
-    "cta": "Ver recursos →",
+    "cta": "Ver recursos",
     "card_label": "Custo mensal estimado",
     "card_total": "$1.630",
     "card_sub": "USD · perfil confortável · Montevidéu",
@@ -120,7 +120,7 @@
     "bar_health": "Saúde",
     "bar_varios": "Diversos",
     "external_count": "+ 9 recursos externos",
-    "open_calc": "Abrir calculadora →"
+    "open_calc": "Abrir calculadora"
   },
   "testimonials": {
     "title": "De pessoas como você",
@@ -138,7 +138,7 @@
     "title": "Baixe o guia gratuitamente",
     "desc": "\"Seus primeiros 30 dias no Uruguai\" — tudo o que você precisa saber antes e depois de chegar, em um PDF que você pode levar com você.",
     "email_placeholder": "voce@email.com",
-    "cta": "Baixe gratuitamente →",
+    "cta": "Baixe gratuitamente",
     "note": "Download direto. Disponível off-line."
   }
 }

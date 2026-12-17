@@ -41,3 +41,21 @@ tokens.css: arrival yellow, living mint, discovery peach, work/business blue,
 community lilac, services pink and resources warm neutral. TopicTheme uses a
 display:contents boundary; it must not introduce spacing or grid tracks.
 The mapping strips locale prefixes so the five editions share topic identity.
+
+## Approved action buttons
+
+Use data-button-kind="primary" (blue) or "secondary" (yellow), matching the
+homepage reference: dark outline, 24px rounded corners, small dark offset shadow
+and a 44px minimum target. Icon controls use the secondary palette with a square
+44px target. All styling lives in actions.css; no new feature-specific button
+colours. Cards, thumbnails, table sorting and plain text links are not CTAs.
+Decorative right-pointing Unicode arrows are removed from labels and CSS bullets.
+
+## Flat discovery and search navigation
+
+RegionDirectory prepares lean localized destination/route data for RegionBrowser.
+Five ordinary pressed-state buttons select exactly one visible regional panel,
+with an actual regional photo and open link lists. Keep all panels in server HTML
+and hide inactive panels explicitly with .region-panel[hidden]. No nested details.
+The routes browser and planner suggestions are directly visible. Search prompts
+and saved/search mode selectors use the shared yellow secondary button variant.

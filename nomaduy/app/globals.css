@@ -32,3 +32,7 @@
 @import "./styles/components.css";
 
 @import "./styles/topic-themes.css";
+
+@import "./styles/actions.css";
+
+@import "./styles/region-browser.css";

@@ -56,12 +56,12 @@ export default function Directory({ items, filter = false, map = false }: {
             <p>{t(item.description)}</p>
             {item.href && <SaveButton item={{ href: item.href, title: t(item.title), kind: t(item.kind) }} />}
             <div className="discovery-actions">
-              {item.href && <a href={item.href} {...linkTarget(item.href)}>{t(item.label ?? 'Conocer el lugar')} <span aria-hidden="true">↗</span></a>}
-              {item.socialLink && <a href={item.socialLink.url} {...linkTarget(item.socialLink.url)}>{item.socialLink.label} <span aria-hidden="true">↗</span></a>}
+              {item.href && <a href={item.href} {...linkTarget(item.href)}>{t(item.label ?? 'Conocer el lugar')} </a>}
+              {item.socialLink && <a href={item.socialLink.url} {...linkTarget(item.socialLink.url)}>{item.socialLink.label} </a>}
               {item.map && (map ? <>
-                <button type="button" onClick={() => setSelected(item.map!)} aria-pressed={point?.map === item.map}>{t("Ver en el mapa")}</button>
-                <a href={mapUrl(item.map)} {...linkTarget(mapUrl(item.map))}>{t("Cómo llegar")} <span aria-hidden="true">↗</span></a>
-              </> : <a href={mapUrl(item.map)} {...linkTarget(mapUrl(item.map))}>{t("Ver ubicación")} <span aria-hidden="true">↗</span></a>)}
+                <button data-button-kind="secondary" type="button" onClick={() => setSelected(item.map!)} aria-pressed={point?.map === item.map}>{t("Ver en el mapa")}</button>
+                <a href={mapUrl(item.map)} {...linkTarget(mapUrl(item.map))}>{t("Cómo llegar")} </a>
+              </> : <a href={mapUrl(item.map)} {...linkTarget(mapUrl(item.map))}>{t("Ver ubicación")} </a>)}
             </div>
           </article>
         ))}

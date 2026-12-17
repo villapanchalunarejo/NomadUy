@@ -38,7 +38,7 @@ export function DiscoveryLinks({ items }: { items: [string, string][] }) {
 function RecommendLink({ locale, text }: { locale: string; text: string }) {
   const language = useLocale()
   const t = (text: string) => discoveryCopy(text, language)
-  return <p className="discovery-actions"><a href={localizeHref('/comunidad#recomendar', locale)}>{t(text)} →</a></p>
+  return <p className="discovery-actions"><a href={localizeHref('/comunidad#recomendar', locale)}>{t(text)}</a></p>
 }
 
 export function ArrivalDetails({ step }: { step: number }) {
@@ -94,17 +94,17 @@ export function TravelContent({ locale }: { locale: string }) {
           <article className="discovery-card discovery-highlight">
             <h3>Turisteando</h3>
             <p>{t("App uruguaya para explorar rutas temáticas, actividades e historias de cada destino.")}</p>
-            <div className="discovery-actions">{tourism.map(([title, href]) => <a key={href} href={href} {...linkTarget(href)}>{t(title)} ↗</a>)}</div>
+            <div className="discovery-actions">{tourism.map(([title, href]) => <a key={href} href={href} {...linkTarget(href)}>{t(title)}</a>)}</div>
           </article>
           <article className="discovery-card">
             <h3>Turismo Rural y Natural</h3>
             <p>{t("Buscá alojamientos y experiencias de naturaleza por región.")}</p>
-            <div className="discovery-actions"><a href="https://turismoruralynatural.uy/" {...linkTarget("https://turismoruralynatural.uy/")}>{t("Explorar experiencias ↗")}</a></div>
+            <div className="discovery-actions"><a href="https://turismoruralynatural.uy/" {...linkTarget("https://turismoruralynatural.uy/")}>{t("Explorar experiencias")}</a></div>
           </article>
           <article className="discovery-card">
             <h3>Guru’Guay</h3>
             <p>{['Descubrí destinos y armá tu itinerario con las recomendaciones de Karen Higgs.', 'Discover destinations and plan your itinerary with tips from Karen Higgs.', 'Descubra destinos e monte seu roteiro com as dicas de Karen Higgs.'][i]}</p>
-            <div className="discovery-actions"><a href={guruTravel} {...linkTarget(guruTravel)}>{['Ver guía de viaje', 'Read the travel guide', 'Ver guia de viagem (ES)'][i]} ↗</a></div>
+            <div className="discovery-actions"><a href={guruTravel} {...linkTarget(guruTravel)}>{['Ver guía de viaje', 'Read the travel guide', 'Ver guia de viagem (ES)'][i]}</a></div>
           </article>
         </div>
       </Section>
@@ -167,15 +167,15 @@ export function CultureContent() {
           <li><strong>{t("Colocá la bombilla y cebá.")}</strong>{' '}{t("Apoyala en el hueco húmedo y verté el agua ahí, de a poco. Dejá una parte de la yerba seca para seguir cebando.")}</li>
         </ol>
         <p className="discovery-lede">{t("En una ronda, quien ceba sirve y recibe el mate de vuelta. La bombilla se deja quieta y decir «gracias» suele indicar que no querés otro.")}</p>
-        <div className="discovery-actions"><a href="https://uruguaynatural.com/es/masqueunpais/el-mate-2/" {...linkTarget("https://uruguaynatural.com/es/masqueunpais/el-mate-2/")}>{t("El mate en Uruguay Natural ↗")}</a><a href="https://www.laselva.com.uy/blog/ver/3/asi-se-prepara-el-mate-perfecto" {...linkTarget("https://www.laselva.com.uy/blog/ver/3/asi-se-prepara-el-mate-perfecto")}>{t("Ver cómo se prepara ↗")}</a></div>
+        <div className="discovery-actions"><a href="https://uruguaynatural.com/es/masqueunpais/el-mate-2/" {...linkTarget("https://uruguaynatural.com/es/masqueunpais/el-mate-2/")}>{t("El mate en Uruguay Natural")}</a><a href="https://www.laselva.com.uy/blog/ver/3/asi-se-prepara-el-mate-perfecto" {...linkTarget("https://www.laselva.com.uy/blog/ver/3/asi-se-prepara-el-mate-perfecto")}>{t("Ver cómo se prepara")}</a></div>
       </Section>
       <Section id="futbol-uruguayo" title="Uruguay también se entiende en la cancha" intro="Del baby fútbol de barrio a la Celeste, el fútbol es parte de la vida de clubes, familias e hinchadas. Estos son cuatro puntos de partida para conocerla.">
         <Directory items={football} />
       </Section>
       <Section id="curiosidades" title="Dos historias para entender el país">
         <div className="discovery-grid">
-          <article className="discovery-card"><p className="discovery-meta">{t("Frontera norte")}</p><h3>{t("El portuñol de Rivera")}</h3><p>{t("En la frontera con Brasil conviven el español y el portugués. La Ley General de Educación menciona al portugués del Uruguay entre las lenguas maternas del país. Un paseo por Rivera y la Plaza Internacional permite escuchar esa convivencia en la vida cotidiana.")}</p><div className="discovery-actions"><a href="https://www.impo.com.uy/bases/leyes/18437-2008/40" {...linkTarget("https://www.impo.com.uy/bases/leyes/18437-2008/40")}>{t("Leer el artículo 40 ↗")}</a></div></article>
-          <article className="discovery-card"><p className="discovery-meta">1913–1915</p><h3>{t("Reformas del ciclo batllista")}</h3><p>{t("En 1913, durante el segundo gobierno de José Batlle y Ordóñez, se autorizó el divorcio por sola voluntad de la mujer. En 1915, ya bajo Feliciano Viera, la ley de ocho horas limitó la jornada para los trabajadores comprendidos por la norma.")}</p><div className="discovery-actions"><a href="https://www.impo.com.uy/bases/leyes/4802-1913" {...linkTarget("https://www.impo.com.uy/bases/leyes/4802-1913")}>{t("Divorcio, 1913 ↗")}</a><a href="https://www.impo.com.uy/bases/leyes/5350-1915" {...linkTarget("https://www.impo.com.uy/bases/leyes/5350-1915")}>{t("Ocho horas, 1915 ↗")}</a></div></article>
+          <article className="discovery-card"><p className="discovery-meta">{t("Frontera norte")}</p><h3>{t("El portuñol de Rivera")}</h3><p>{t("En la frontera con Brasil conviven el español y el portugués. La Ley General de Educación menciona al portugués del Uruguay entre las lenguas maternas del país. Un paseo por Rivera y la Plaza Internacional permite escuchar esa convivencia en la vida cotidiana.")}</p><div className="discovery-actions"><a href="https://www.impo.com.uy/bases/leyes/18437-2008/40" {...linkTarget("https://www.impo.com.uy/bases/leyes/18437-2008/40")}>{t("Leer el artículo 40")}</a></div></article>
+          <article className="discovery-card"><p className="discovery-meta">1913–1915</p><h3>{t("Reformas del ciclo batllista")}</h3><p>{t("En 1913, durante el segundo gobierno de José Batlle y Ordóñez, se autorizó el divorcio por sola voluntad de la mujer. En 1915, ya bajo Feliciano Viera, la ley de ocho horas limitó la jornada para los trabajadores comprendidos por la norma.")}</p><div className="discovery-actions"><a href="https://www.impo.com.uy/bases/leyes/4802-1913" {...linkTarget("https://www.impo.com.uy/bases/leyes/4802-1913")}>{t("Divorcio, 1913")}</a><a href="https://www.impo.com.uy/bases/leyes/5350-1915" {...linkTarget("https://www.impo.com.uy/bases/leyes/5350-1915")}>{t("Ocho horas, 1915")}</a></div></article>
         </div>
       </Section>
     </>
@@ -219,9 +219,9 @@ export function MontevideoContent({ locale }: { locale: string }) {
     <h3>Descubrí Montevideo</h3>
     <p>{t("La guía turística de la Intendencia reúne la agenda, los paseos y la información para recorrer la ciudad.")}</p>
     <div className="discovery-actions">
-      <a href="https://www.descubrimontevideo.uy/" {...linkTarget("https://www.descubrimontevideo.uy/")}>{t("Abrir agenda y guía oficial ↗")}</a>
-      <a href="https://www.descubrimontevideo.uy/que-hacer" {...linkTarget("https://www.descubrimontevideo.uy/que-hacer")}>{t("Ver qué hacer ↗")}</a>
-      <a href={localizeHref('/guias/cultura-uruguay#futbol-uruguayo', locale)}>{t("Ruta futbolera →")}</a>
+      <a href="https://www.descubrimontevideo.uy/" {...linkTarget("https://www.descubrimontevideo.uy/")}>{t("Abrir agenda y guía oficial")}</a>
+      <a href="https://www.descubrimontevideo.uy/que-hacer" {...linkTarget("https://www.descubrimontevideo.uy/que-hacer")}>{t("Ver qué hacer")}</a>
+      <a href={localizeHref('/guias/cultura-uruguay#futbol-uruguayo', locale)}>{t("Ruta futbolera")}</a>
     </div>
   </aside>
 }

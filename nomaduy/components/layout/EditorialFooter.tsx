@@ -13,10 +13,10 @@ export default function EditorialFooter({locale}:{locale:string}){
   <div className="nf-inner">
    <div className="nf-top">
     <div className="nf-identity"><a className="nf-logo" href={url('/')}>Nomad <span>UY</span></a><p>{t.intro}</p><small>{t.guide}</small></div>
-    <div className="nf-contact"><h2>{t.missing}</h2><p>{t.write}</p><div><a href="mailto:info@nomad.com.uy">info@nomad.com.uy</a><a href="https://wa.me/59897579380" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div></div>
+    <div className="nf-contact"><h2>{t.missing}</h2><p>{t.write}</p><div><a href="mailto:info@nomad.com.uy">info@nomad.com.uy</a><a href="https://wa.me/59897579380" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
    </div>
    <nav className="nf-topics" aria-label={t.about}>{topics.map((path,i)=><a key={path} href={url(path)}>{t.topics[i]}</a>)}</nav>
-   <div className="nf-bottom"><span>© {new Date().getFullYear()} · {t.team}</span><div><a href={url('/sobre-nomad')}>{t.about}</a><a href="https://www.instagram.com/nomad_uruguay/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href={url('/ayuda')}>{t.help}</a></div></div>
+   <div className="nf-bottom"><span>© {new Date().getFullYear()} · {t.team}</span><div><a href={url('/sobre-nomad')}>{t.about}</a><a href="https://www.instagram.com/nomad_uruguay/" target="_blank" rel="noopener noreferrer">Instagram</a><a href={url('/ayuda')}>{t.help}</a></div></div>
   </div>
  </footer>
 }

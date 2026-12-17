@@ -34,8 +34,7 @@ export default function Softlanding({ locale, topic }: { locale: string; topic?:
               return (
                 <li key={link.href}>
                   <a href={href} {...linkTarget(href)}>
-                    {title} →
-                  </a>
+                    {title}</a>
                   <SaveButton item={{ href: link.href, title, kind: copy.arrival[i] }} />
                 </li>
               )
@@ -90,7 +89,7 @@ export default function Softlanding({ locale, topic }: { locale: string; topic?:
               {...linkTarget(company.href)}
               aria-label={copy.visit[i] + ' · ' + company.name}
             >
-              {copy.visit[i]} <span aria-hidden="true">↗</span>
+              {copy.visit[i]}
             </a>
           </article>
         ))}

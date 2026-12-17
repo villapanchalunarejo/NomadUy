@@ -32,9 +32,9 @@ export default async function AboutNomad({ params }: Props) {
     <header className="page-header page-header-blue"><div className="page-header-inner"><h1>{copy.title}</h1><p>{copy.description}</p><PagePhoto/></div></header>
     <main className="main-wrap arrival-wrap">
       <section className="arrival-card"><details className="topic-fold"><summary><h2>{copy.mission}</h2></summary><p>{copy.scope}</p><p>{copy.community}</p><p>{copy.free}</p>
-        <a href={localizeHref('/comunidad#recomendar', locale)} target="_blank" rel="noopener noreferrer">{copy.recommend} →</a>
+        <a href={localizeHref('/comunidad#recomendar', locale)} target="_blank" rel="noopener noreferrer">{copy.recommend}</a>
       </details></section>
-      <section className="arrival-card"><details className="topic-fold"><summary><h2>{copy.responsibility}</h2></summary><p>{copy.responsibilityText}</p><a href="mailto:info@nomad.com.uy">{copy.contact} →</a></details></section>
+      <section className="arrival-card"><details className="topic-fold"><summary><h2>{copy.responsibility}</h2></summary><p>{copy.responsibilityText}</p><a href="mailto:info@nomad.com.uy">{copy.contact}</a></details></section>
       <section className="arrival-card"><details className="topic-fold"><summary><h2>{copy.editorial}</h2></summary><p>{copy.editorialText}</p></details></section>
     </main><Footer />
   </>

@@ -9,12 +9,10 @@ export default function SettlingGuide({ locale, health }: { locale: string; heal
       {health && (
         <div className="services-shortcuts">
           <a href={url(healthPath + '#comparador')}>
-            {['Comparar coberturas', 'Compare providers', 'Comparar prestadores'][i]} →
-          </a>
+            {['Comparar coberturas', 'Compare providers', 'Comparar prestadores'][i]}</a>
           <a href={url(healthPath + '#gasto-salud')}>
-            {['Estimar gastos', 'Estimate costs', 'Estimar gastos'][i]} →
-          </a>
-          <a href={url('/ayuda')}>{['Emergencias', 'Emergencies', 'Emergências'][i]} →</a>
+            {['Estimar gastos', 'Estimate costs', 'Estimar gastos'][i]}</a>
+          <a href={url('/ayuda')}>{['Emergencias', 'Emergencies', 'Emergências'][i]}</a>
         </div>
       )}
       {(health ? healthTopics : rentTopics).map(([id, title, body, links]) => (
@@ -28,12 +26,10 @@ export default function SettlingGuide({ locale, health }: { locale: string; heal
               {links.map(([name, href]) =>
                 href.startsWith('/') ? (
                   <a href={url(href)} key={href}>
-                    {name} →
-                  </a>
+                    {name}</a>
                 ) : (
                   <a key={href} href={href} target="_blank" rel="noopener noreferrer">
-                    {name} ↗
-                  </a>
+                    {name}</a>
                 ),
               )}
             </div>
@@ -63,9 +59,7 @@ export default function SettlingGuide({ locale, health }: { locale: string; heal
                   'Get help with rentals and guarantees',
                   'Pedir ajuda com aluguel e garantias',
                 ])[i]
-          }{' '}
-          →
-        </a>
+          }{' '}</a>
       </div>
     </div>
   )

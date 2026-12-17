@@ -25,7 +25,7 @@ export default function ResourcesPreview() {
       >
         <h2>{t('title')}</h2>
         <p>{t('desc')}</p>
-        <a href={localizeHref('/recursos', locale)} className="btn-resources">{t('cta')}</a>
+        <a data-button-kind="primary" href={localizeHref('/recursos', locale)} className="btn-resources">{t('cta')}</a>
       </motion.div>
 
       <motion.div

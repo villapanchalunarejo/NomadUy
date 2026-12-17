@@ -36,7 +36,7 @@ export default function ExternalLinks() {
               className="external-link-card"
             >
               <span>{t(key)}</span>
-              <span className="external-link-arrow">↗</span>
+
             </a>
           ))}
         </div>

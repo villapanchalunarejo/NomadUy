@@ -11,7 +11,6 @@ import {
   Briefcase,
   MusicNotes,
   CaretDown,
-  ArrowRight,
 } from '@phosphor-icons/react/dist/ssr'
 import Nav from '@/components/layout/Nav'
 import { discoveryCopy } from '@/lib/discovery-copy'
@@ -277,8 +276,7 @@ export default async function ExplorePage({ params }: Props) {
       <main className="main-wrap explore-index">
         <SearchEntry locale={locale} />
         <a className="explore-entry explore-service-link" href={localizeHref('/servicios', locale)}>
-          {copy.services} →
-        </a>
+          {copy.services}</a>
         {categories.map(({ id, icon: Icon, links }, index) => {
           const [title, description, labels] = copy.categories[index]
           return (
@@ -296,20 +294,20 @@ export default async function ExplorePage({ params }: Props) {
               <ul>
                 {id === 'llegada' && (
                   <li>
-                    <a href={localizeHref('/llegada#colivings', locale)}>Colivings →</a>
+                    <a href={localizeHref('/llegada#colivings', locale)}>Colivings</a>
                   </li>
                 )}
                 {id === 'llegada' && (
                   <li>
                     <a href={localizeHref('/llegada', locale)}>
-                      {copy.arrival} <ArrowRight size={16} aria-hidden="true" />
+                      {copy.arrival}
                     </a>
                   </li>
                 )}
                 {links.map((href, i) => (
                   <li key={href}>
                     <a href={localizeHref(href, locale)}>
-                      {labels[i]} <ArrowRight size={16} aria-hidden="true" />
+                      {labels[i]}
                     </a>
                   </li>
                 ))}
@@ -317,7 +315,7 @@ export default async function ExplorePage({ params }: Props) {
               {id === 'llegada' && <section className="explore-extra" id="apps-transporte"><a href={localizeHref('/llegada#apps-transporte',locale)}>{copy.transport}</a></section>}
               {id === 'paseos' && (
                 <section className="explore-extra">
-                  <a href={localizeHref('/conocer-uruguay#apps-turismo', locale)}>{copy.tourism} →</a>
+                  <a href={localizeHref('/conocer-uruguay#apps-turismo', locale)}>{copy.tourism}</a>
                 </section>
               )}
             </details>

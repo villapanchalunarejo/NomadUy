@@ -9,13 +9,11 @@ export default function BusinessGuide({ locale }: { locale: string }) {
   const resources = officialResources(locale)
   const local = (title: string, path: string) => (
     <a key={path} href={localizeHref(path, locale)}>
-      {title} →
-    </a>
+      {title}</a>
   )
   const ext = (title: string, path: string) => (
     <a key={path} href={path} {...linkTarget(path)}>
-      {title} ↗
-    </a>
+      {title}</a>
   )
   return (
     <div className="business-guide">

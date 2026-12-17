@@ -90,18 +90,18 @@ export const social: Listing[] = [
 ]
 
 export const creators: Listing[] = [
-  {title:'Viver em Uruguai',region:'Brasil → Uruguay',kind:'Vivir en Uruguay',description:'Contenido en portugués para descubrir Uruguay desde la experiencia de vivir acá.',href:'https://www.instagram.com/vivernouruguai/',label:'Instagram'},
+  {title:'Viver em Uruguai',region:"Brasil · Uruguay",kind:'Vivir en Uruguay',description:'Contenido en portugués para descubrir Uruguay desde la experiencia de vivir acá.',href:'https://www.instagram.com/vivernouruguai/',label:'Instagram'},
   {title:'Mateo Experience',region:'Uruguay',kind:'Escapadas',description:'Ideas para recorrer Uruguay y descubrir experiencias y rincones nuevos.',href:'https://www.instagram.com/mateoexperience/',label:'Instagram'},
   {title:'Turista en Uruguay',region:'Uruguay',kind:'Escapadas',description:'Escapadas y paseos por el país contados en español.',href:'https://www.instagram.com/turistaenuruguay/',label:'Instagram'},
   {title:'Paseos en Familia',region:'Uruguay',kind:'Escapadas',description:'Planes para salir con niños y descubrir lugares en familia.',href:'https://www.instagram.com/paseos_en_familia/',label:'Instagram'},
   {title:'Te Partís la Boca',region:'Uruguay',kind:'Gastronomía',description:'Recomendaciones para comer y viajar en español.',href:'https://www.tiktok.com/@tepartislaboca',label:'TikTok'},
-  {title:'Somos Comiendo',region:'Argentina → Uruguay',kind:'Gastronomía',description:'Pareja rosarina radicada en Uruguay. Recorre bares y restaurantes y comparte su mapa y redes.',href:'https://lnk.bio/Somoscomiendo',label:'Redes y mapa'},
-  {title:'Daria',region:'Rusia → Maldonado',kind:'Vivir en Uruguay',description:'Una mirada en español sobre cómo es instalarse y vivir en Maldonado.',href:'https://www.tiktok.com/@dariipixie',label:'TikTok'},
-  {title:'Zuzana · Checa en Uruguay',region:'Chequia → Piriápolis',kind:'Vivir en Uruguay',description:'Su experiencia emprendiendo en gastronomía y haciendo vida en Piriápolis.',href:'https://www.instagram.com/checa_en_uruguay/',label:'Instagram'},
-  {title:'Maddie in Montevideo',region:'Australia → Montevideo',kind:'Vivir en Uruguay',description:'Vida cotidiana, mate y costumbres montevideanas desde una mirada australiana.',href:'https://lnk.bio/maddiemalan',label:'Instagram y TikTok'},
-  {title:'Velu Oliveira',region:'Brasil → Uruguay',kind:'Vivir en Uruguay',description:'Humor en torno a las diferencias entre las costumbres brasileñas y uruguayas.',href:'https://www.tiktok.com/@veluoliiveira',label:'TikTok'},
-  {title:'Uruguai por uma brasileira',region:'Brasil → Uruguay',kind:'Vivir en Uruguay',description:'Relatos y consejos en portugués sobre mudarse y vivir en Uruguay.',href:'https://www.viveruruguay.com/',label:'Sitio de la autora'},
-  {title:'Guru’Guay',region:'Gales → Uruguay',kind:'Vivir en Uruguay',description:'Karen Higgs cuenta cómo es recorrer el país e instalarse, con contenido en inglés y español.',href:'https://www.instagram.com/guruguay1/',label:'Instagram'},
+  {title:'Somos Comiendo',region:"Argentina · Uruguay",kind:'Gastronomía',description:'Pareja rosarina radicada en Uruguay. Recorre bares y restaurantes y comparte su mapa y redes.',href:'https://lnk.bio/Somoscomiendo',label:'Redes y mapa'},
+  {title:'Daria',region:"Rusia · Maldonado",kind:'Vivir en Uruguay',description:'Una mirada en español sobre cómo es instalarse y vivir en Maldonado.',href:'https://www.tiktok.com/@dariipixie',label:'TikTok'},
+  {title:'Zuzana · Checa en Uruguay',region:"Chequia · Piriápolis",kind:'Vivir en Uruguay',description:'Su experiencia emprendiendo en gastronomía y haciendo vida en Piriápolis.',href:'https://www.instagram.com/checa_en_uruguay/',label:'Instagram'},
+  {title:'Maddie in Montevideo',region:"Australia · Montevideo",kind:'Vivir en Uruguay',description:'Vida cotidiana, mate y costumbres montevideanas desde una mirada australiana.',href:'https://lnk.bio/maddiemalan',label:'Instagram y TikTok'},
+  {title:'Velu Oliveira',region:"Brasil · Uruguay",kind:'Vivir en Uruguay',description:'Humor en torno a las diferencias entre las costumbres brasileñas y uruguayas.',href:'https://www.tiktok.com/@veluoliiveira',label:'TikTok'},
+  {title:'Uruguai por uma brasileira',region:"Brasil · Uruguay",kind:'Vivir en Uruguay',description:'Relatos y consejos en portugués sobre mudarse y vivir en Uruguay.',href:'https://www.viveruruguay.com/',label:'Sitio de la autora'},
+  {title:'Guru’Guay',region:"Gales · Uruguay",kind:'Vivir en Uruguay',description:'Karen Higgs cuenta cómo es recorrer el país e instalarse, con contenido en inglés y español.',href:'https://www.instagram.com/guruguay1/',label:'Instagram'},
 ]
 
 export const interiorAgenda: Listing[] = [

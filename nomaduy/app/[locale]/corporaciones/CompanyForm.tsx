@@ -155,7 +155,7 @@ export default function CompanyForm({ i }: { i: number }) {
           'Autorizo o NomadUY a registrar esta consulta de forma privada e entrar em contato por e-mail.',
         )}
       </label>
-      <button type="submit" disabled={status === 1}>
+      <button data-button-kind="primary" type="submit" disabled={status === 1}>
         {status === 1 ? t('Enviando…', 'Sending…', 'Enviando…') : planLabel[i]}
       </button>
       {status === 3 && (

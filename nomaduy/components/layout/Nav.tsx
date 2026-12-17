@@ -66,9 +66,7 @@ function NavSearch() {
       aria-label={t('search')}
     >
       <input type="search" name="q" placeholder={t('search')} aria-label={t('search')} maxLength={250} />
-      <button type="submit" aria-label={t('search')}>
-        →
-      </button>
+      <button data-button-kind="icon" type="submit" aria-label={t('search')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
     </form>
   )
 }
@@ -125,7 +123,7 @@ function Navigation({ pathname }: { pathname: string }) {
             </li>
           ))}
           <li>
-            <a aria-current={current('/guias')} href={localizeHref('/guias', locale)} className="nav-cta">
+            <a data-button-kind="primary" aria-current={current('/guias')} href={localizeHref('/guias', locale)} className="nav-cta">
               {t('guias')}
             </a>
           </li>
@@ -140,7 +138,7 @@ function Navigation({ pathname }: { pathname: string }) {
             {t('need_help')}
           </a>
           <LocaleSwitcher />
-          <button
+          <button data-button-kind="icon"
             ref={menuButton}
             className="nav-hamburger"
             onClick={() => setOpen(!open)}
@@ -172,7 +170,7 @@ function Navigation({ pathname }: { pathname: string }) {
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 300, damping: 32 }}
             >
-              <button
+              <button data-button-kind="icon"
                 className="nav-close"
                 ref={closeButton}
                 aria-label={t('close_menu')}
@@ -195,7 +193,7 @@ function Navigation({ pathname }: { pathname: string }) {
                   </div>
                 ))}
               </div>
-              <a
+              <a data-button-kind="primary"
                 aria-current={current('/guias')}
                 href={localizeHref('/guias', locale)}
                 className="nav-drawer-cta"

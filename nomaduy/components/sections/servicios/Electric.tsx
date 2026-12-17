@@ -5,7 +5,7 @@ import { linkTarget } from '@/lib/link-target'
 
 export default function Electric({i}:{i:number}){
  const t=(es:string,en:string,pt:string)=>[es,en,pt][i]
- const link=(name:string,url:string)=><a href={url} {...linkTarget(url)}>{name} ↗</a>
+ const link=(name:string,url:string)=><a href={url} {...linkTarget(url)}>{name}</a>
  const usd=(n:number)=>n.toLocaleString(['es-UY','en-US','pt-BR'][i])
  return <div className="ev-panel" id="electricos">
  <h3>{t('Autos eléctricos en Uruguay','Electric cars in Uruguay','Carros elétricos no Uruguai')}</h3>

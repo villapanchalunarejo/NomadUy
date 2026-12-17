@@ -61,7 +61,7 @@ export default function UruguayXXI({ locale, topics, guide, hub, inline }: Props
       const { href, title, source } = resources[key]
       return (
         <a key={key} href={href} {...linkTarget(href)} title={source}>
-          {title} <span aria-hidden="true">↗</span>
+          {title}
         </a>
       )
     })
@@ -83,8 +83,7 @@ export default function UruguayXXI({ locale, topics, guide, hub, inline }: Props
               }
             </p>
             <a href="https://www.liveinuruguay.uy/" {...linkTarget('https://www.liveinuruguay.uy/')}>
-              Live in Uruguay ↗
-            </a>
+              Live in Uruguay</a>
           </header>
           <div className="discovery-grid">
             {sections.map(([name, keys]) => (
@@ -104,8 +103,7 @@ export default function UruguayXXI({ locale, topics, guide, hub, inline }: Props
       {links(selected)}
       {!inline && (
         <a href={localizeHref('/recursos#uruguay-xxi', locale)}>
-          {['Ver todos los temas', 'All topics', 'Todos os temas'][i]} →
-        </a>
+          {['Ver todos los temas', 'All topics', 'Todos os temas'][i]}</a>
       )}
     </div>
   )

@@ -93,9 +93,7 @@ export default async function HelpPage({ params }: Props) {
                   ? 'Mobile emergency services'
                   : locale === 'pt'
                     ? 'Emergências móveis'
-                    : 'Emergencias móviles'}{' '}
-                →
-              </a>
+                    : 'Emergencias móviles'}{' '}</a>
             </div>
           </details>
         </section>
@@ -107,12 +105,11 @@ export default async function HelpPage({ params }: Props) {
             <p>{t.lookup}</p>
             <Consulates locale={locale} />
             <a href={links.embassies} {...linkTarget(links.embassies)}>
-              {t.embassy} ↗
-            </a>
+              {t.embassy}</a>
           </details>
         </section>
         <p>
-          <a href={localizeHref('/llegada', locale)}>{t.next} →</a>
+          <a href={localizeHref('/llegada', locale)}>{t.next}</a>
         </p>
         <p className="arrival-checked">{t.checked}</p>
       </main>

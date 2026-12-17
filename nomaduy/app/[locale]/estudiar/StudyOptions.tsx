@@ -48,7 +48,7 @@ export default function StudyOptions({ i }: { i: number }) {
             ))}
           </select>
         </label>
-        <button
+        <button data-button-kind="primary"
           type="button"
           onClick={() => {
             setCity('')
@@ -102,15 +102,12 @@ export default function StudyOptions({ i }: { i: number }) {
                           href="https://udelar.edu.uy/ingresos"
                           {...linkTarget('https://udelar.edu.uy/ingresos')}
                         >
-                          {t('Ingreso a Udelar', 'Admissions', 'Ingresso')} ↗
-                        </a>
+                          {t('Ingreso a Udelar', 'Admissions', 'Ingresso')}</a>
                       )}
                       <a href={x.url} {...linkTarget(x.url)}>
                         {x.name.startsWith('Udelar')
                           ? t('Carreras en el interior', 'Regional programs', 'Cursos no interior')
-                          : t('Ver oferta', 'Explore programs', 'Ver cursos')}{' '}
-                        ↗
-                      </a>
+                          : t('Ver oferta', 'Explore programs', 'Ver cursos')}{' '}</a>
                     </div>
                   </article>
                 ))}

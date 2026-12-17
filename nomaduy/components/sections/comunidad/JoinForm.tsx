@@ -225,7 +225,7 @@ export default function JoinForm() {
         <p className="form-message form-message--error">{errorMsg}</p>
       )}
 
-      <button className="submit-btn" type="submit" disabled={status === 'loading'}>
+      <button data-button-kind="primary" className="submit-btn" type="submit" disabled={status === 'loading'}>
         {status === 'loading' ? t('form_loading') : t('form_submit')}
       </button>
       <p className="form-privacy">{t('form_privacy')}</p>

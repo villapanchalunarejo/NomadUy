@@ -8,13 +8,13 @@
   },
   "featured_guides": {
     "title": "Las guías más leídas",
-    "cta": "Ver todas las guías →"
+    "cta": "Ver todas las guías"
   },
   "categories": {
     "title": "Todo lo que necesitás, organizado.",
     "desc": "Dieciséis secciones con guías en profundidad sobre cada aspecto de vivir en Uruguay.",
-    "cta": "Ver toda la guía →",
-    "explore": "Explorar →",
+    "cta": "Ver toda la guía",
+    "explore": "Explorar",
     "items": [
       {
         "title": "Primeros pasos y llegada",
@@ -76,13 +76,13 @@
   "explore": {
     "title": "Conocer Uruguay",
     "subtitle": "Rutas de viaje por interés y duración — del fin de semana a la inmersión profunda.",
-    "cta": "Ver todas las rutas →",
+    "cta": "Ver todas las rutas",
     "rural_tourism": {
       "title": "Turismo Rural y Natural",
       "description": "Descubrí el Uruguay rural y encontrá ideas para tu próxima escapada.",
       "cta": "Explorar turismo rural y natural"
     },
-    "see_route": "Ver ruta →",
+    "see_route": "Ver ruta",
     "items": [
       {
         "title": "Surf & Costa",
@@ -109,7 +109,7 @@
   "resources": {
     "title": "Recursos para planear tu vida en Uruguay",
     "desc": "Calculadora de costo de vida y links a los mejores recursos externos — todo en un lugar.",
-    "cta": "Ver recursos →",
+    "cta": "Ver recursos",
     "card_label": "Costo mensual estimado",
     "card_total": "$1.630",
     "card_sub": "USD · perfil cómodo · Montevideo",
@@ -120,7 +120,7 @@
     "bar_health": "Salud",
     "bar_varios": "Varios",
     "external_count": "+ 9 recursos externos",
-    "open_calc": "Abrir calculadora →"
+    "open_calc": "Abrir calculadora"
   },
   "testimonials": {
     "title": "De personas como vos",
@@ -138,7 +138,7 @@
     "title": "Descargá la guía gratis",
     "desc": "\"Tus primeros 30 días en Uruguay\" — todo lo que necesitás saber antes y después de llegar, en un PDF que podés llevar con vos.",
     "email_placeholder": "tu@email.com",
-    "cta": "Descargar gratis →",
+    "cta": "Descargar gratis",
     "note": "Descarga directa. Disponible sin conexión."
   }
 }

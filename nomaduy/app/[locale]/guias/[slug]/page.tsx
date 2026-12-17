@@ -109,7 +109,7 @@ export default async function GuidePage({ params }: Props) {
 
           {slug === 'moverse-uruguay' && (
             <p id="apps-transporte">
-              <Link href={localizeHref('/explora#apps-transporte', locale)}>{updates.transport} →</Link>
+              <Link href={localizeHref('/explora#apps-transporte', locale)}>{updates.transport}</Link>
             </p>
           )}
           {slug === 'encontrar-apartamento' && (
@@ -119,9 +119,7 @@ export default async function GuidePage({ params }: Props) {
                   ? 'Rental portals and real estate agencies'
                   : locale === 'pt'
                     ? 'Portais de aluguel e imobiliárias'
-                    : 'Portales de alquiler e inmobiliarias'}{' '}
-                →
-              </Link>
+                    : 'Portales de alquiler e inmobiliarias'}{' '}</Link>
             </p>
           )}
           {flavor ? (

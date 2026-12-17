@@ -87,8 +87,7 @@ export default async function Page({ params }: Props) {
             </details>
           </div>
           <a href="https://www.neway.global/" target="_blank" rel="noopener noreferrer">
-            {['Ver más en Neway', 'See more on Neway', 'Ver mais na Neway'][i]} ↗
-          </a>
+            {['Ver más en Neway', 'See more on Neway', 'Ver mais na Neway'][i]}</a>
         </section>
         <div className="discovery-actions">
           <a href={localizeHref('/mi-uruguay#plan', locale)}>
@@ -98,12 +97,9 @@ export default async function Page({ params }: Props) {
                 'Plan my move to Uruguay',
                 'Planejar minha mudança para o Uruguai',
               ][i]
-            }{' '}
-            →
-          </a>
+            }{' '}</a>
           <a href={localizeHref('/ayuda-personalizada', locale)}>
-            {['Hablar con NomadUY', 'Talk to NomadUY', 'Falar com o NomadUY'][i]} →
-          </a>
+            {['Hablar con NomadUY', 'Talk to NomadUY', 'Falar com o NomadUY'][i]}</a>
         </div>
       </main>
       <Footer />

@@ -55,7 +55,7 @@ export default async function PlaceDetails({ params }: Props) {
           <li><a href={localizeHref('/vivir?place=' + slug, locale)}>{matcher}</a></li>
           <li><a href={localizeHref('/servicios#vivienda', locale)}>{rentals}</a></li>
           <li><a href={localizeHref('/explora#apps-transporte', locale)}>{transport}</a></li>
-          {place.links?.map(({ label, url }) => <li key={url}><a href={url} {...linkTarget(url)}>{label} ↗</a></li>)}
+          {place.links?.map(({ label, url }) => <li key={url}><a href={url} {...linkTarget(url)}>{label}</a></li>)}
         </ul>
       </details></article>
     </main>

@@ -86,8 +86,7 @@ export default async function JobsPage({ params }: Props) {
                 {group.map(([name, url, ...details]) => (
                   <li key={url}>
                     <a href={url} {...linkTarget(url)}>
-                      {name} ↗
-                    </a>{' '}
+                      {name}</a>{' '}
                     — {details[index]}
                   </li>
                 ))}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import {CaretLeft,CaretRight} from '@phosphor-icons/react'
 import { useTranslations, useLocale } from 'next-intl'
 import { localizeHref } from '@/lib/locale'
 import SaveButton from '@/components/planner/Favorites'
@@ -13,6 +14,7 @@ interface RouteModalProps {
 
 export default function RouteModal({ ruta, onClose }: RouteModalProps) {
   const t = useTranslations('conocer')
+  const locale=useLocale()
   const [photoIndex, setPhotoIndex] = useState(0)
   const photos = ruta.photos ?? []
 
@@ -31,7 +33,7 @@ export default function RouteModal({ ruta, onClose }: RouteModalProps) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} aria-label={t('modal_close')}>✕</button>
+        <button data-button-kind="icon" className="modal-close" onClick={onClose} aria-label={t('modal_close')}>✕</button>
 
         {/* Header */}
         <div className="modal-header">
@@ -61,19 +63,19 @@ export default function RouteModal({ ruta, onClose }: RouteModalProps) {
               />
               {photos.length > 1 && (
                 <div className="carousel-controls">
-                  <button
+                  <button data-button-kind="icon"
                     className="carousel-btn"
+                    aria-label={locale==='en'?'Previous photo':locale==='pt'?'Foto anterior':'Foto anterior'}
                     onClick={() => setPhotoIndex((i) => (i - 1 + photos.length) % photos.length)}
                   >
-                    ←
+                    <CaretLeft size={18} aria-hidden="true"/>
                   </button>
                   <span className="carousel-count">{photoIndex + 1} / {photos.length}</span>
-                  <button
+                  <button data-button-kind="icon"
                     className="carousel-btn"
+                    aria-label={locale==='en'?'Next photo':locale==='pt'?'Próxima foto':'Foto siguiente'}
                     onClick={() => setPhotoIndex((i) => (i + 1) % photos.length)}
-                  >
-                    →
-                  </button>
+                  ><CaretRight size={18} aria-hidden="true"/></button>
                 </div>
               )}
             </div>
@@ -135,8 +137,7 @@ function LinkGroup({ title, emoji, links }: { title: string; emoji: string; link
         {links.map((l) => (
           <li key={l._key}>
             <a href={localizeHref(l.url, locale)} target="_blank" rel="noopener noreferrer" className="route-link">
-              {l.label} →
-            </a>
+              {l.label}</a>
           </li>
         ))}
       </ul>

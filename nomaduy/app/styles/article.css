@@ -82,7 +82,7 @@
 }
 
 .portable-text .guide-list li::before {
-  content: '→';
+  content: '•';
   color: var(--blue);
   font-weight: 600;
   flex-shrink: 0;

@@ -1,0 +1,26 @@
+/* A flat regional browser: a visible selector, one photo and open destination lists. */
+.region-browser{border-top:1px solid var(--ui-border);margin-top:36px;padding-top:40px}
+.region-browser-heading{max-width:70ch}
+.region-browser-heading h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:14px}
+.region-switcher{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 36px}
+.region-panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:start;scroll-margin-top:110px}
+.region-panel[hidden]{display:none}
+.region-panel-content{min-width:0}
+.region-panel-content>h3{font-size:2rem;margin:0 0 12px}
+.region-panel-intro{max-width:60ch;margin-bottom:28px;font-size:1.05rem}
+.region-panel-content h4{font:600 1rem/1.5 var(--font-inter),sans-serif;margin:28px 0 14px;color:var(--ink)}
+.region-destinations,.region-routes{list-style:none;padding:0;margin:0}
+.region-destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.region-destinations li,.region-routes li{border-top:1px solid var(--ui-border);padding-top:12px;min-width:0}
+.region-destinations a{font:600 1.4rem/1.25 var(--font-newsreader),serif}
+.region-destinations p{font-size:.92rem;line-height:1.6;margin-top:6px}
+.region-routes li{padding-block:10px}
+.region-panel a,.region-browser-sources a{color:var(--blue);text-decoration:underline;text-underline-offset:4px;overflow-wrap:break-word}
+.region-routes a{display:inline-block;min-height:32px;padding-block:4px;line-height:1.5}
+.region-official{display:inline-block;min-height:44px;margin-top:22px;padding-block:10px}
+.region-panel-photo{margin:0;min-width:0}
+.region-panel-photo>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 var(--play-mint)}
+.region-panel-photo figcaption{display:grid;gap:6px;font-size:.72rem;line-height:1.5;margin-top:14px;color:var(--ink-60)}
+.region-panel-photo figcaption strong{font-weight:500;color:var(--ink)}
+.region-browser-sources{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:32px;border-top:1px solid var(--ui-border);padding-top:16px;font-size:.88rem}
+@media(max-width:760px){.region-panel{grid-template-columns:minmax(0,1fr);gap:24px}.region-panel-photo{grid-row:1}.region-panel-photo>img{aspect-ratio:16/9}.region-switcher{gap:10px}.region-destinations{grid-template-columns:minmax(0,1fr)}}

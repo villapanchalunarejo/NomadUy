@@ -11,7 +11,7 @@ import CarBudget from './CarBudget'
 export default function Daily({locale,i,carsOnly=false,topic}:{locale:string;i:number;carsOnly?:boolean;topic?:string}){
  const t=(es:string,en:string,pt:string)=>[es,en,pt][i]
  const usd=(price:number)=>price.toLocaleString(['es-UY','en-US','pt-BR'][i])
- const link=(title:string,url:string)=><a href={url} {...linkTarget(url)}>{title} ↗</a>
+ const link=(title:string,url:string)=><a href={url} {...linkTarget(url)}>{title}</a>
 
  const map=(q:string)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' Uruguay')
  const listings=dailyListings(i)
@@ -20,15 +20,15 @@ export default function Daily({locale,i,carsOnly=false,topic}:{locale:string;i:n
  return <>
  <p>{t('Compará modelos nuevos y usados y estimá cuánto cuesta mantener un auto.','Compare new and used models and estimate the cost of running a car.','Compare modelos novos e usados e estime os custos de manter um carro.')}</p>
  <div className="services-shortcuts">
- <a href={localizeHref(guide,locale)}>{t('Precios y dónde comprar','Prices and dealers','Preços e onde comprar')} →</a>
- <a href={localizeHref(guide+'#electricos',locale)}>{t('Eléctricos y red de carga','EVs and charging','Elétricos e recarga')} →</a>
- <a href={localizeHref(guide+'#calculadora-auto',locale)}>{t('Calcular gastos','Estimate costs','Calcular custos')} →</a>
+ <a href={localizeHref(guide,locale)}>{t('Precios y dónde comprar','Prices and dealers','Preços e onde comprar')}</a>
+ <a href={localizeHref(guide+'#electricos',locale)}>{t('Eléctricos y red de carga','EVs and charging','Elétricos e recarga')}</a>
+ <a href={localizeHref(guide+'#calculadora-auto',locale)}>{t('Calcular gastos','Estimate costs','Calcular custos')}</a>
  </div><NomadContact locale={locale} topic={topics[0][i+1]}/></>
  }
  return <>
  {(!topic || topic===topics[0][0]) && <section className={topic?undefined:'arrival-card'} id={topic?undefined:topics[0][0]}>
  {!topic && <h2>{topics[0][i+1]}</h2>}
- {!carsOnly && <p><a href={localizeHref('/vivir-en-uruguay/autos-y-electricos',locale)}>{t('Abrir guía de autos y calculadora','Open car guide and calculator','Abrir guia de carros e calculadora')} →</a></p>}
+ {!carsOnly && <p><a href={localizeHref('/vivir-en-uruguay/autos-y-electricos',locale)}>{t('Abrir guía de autos y calculadora','Open car guide and calculator','Abrir guia de carros e calculadora')}</a></p>}
  <h3>{t('Qué pagás al comprar y al circular','Purchase and running costs','Custos de compra e circulação')}</h3>
  <p>{t('Al comprar, pedí el precio final con empadronamiento y chapas o, si es usado, sumá transferencia, escribano y revisión mecánica. Antes de señar, consultá deudas y multas con matrícula y padrón en','Ask for registration and plates in the new car quote. For a used car, budget for transfer, notary and inspection. Before paying a deposit, check outstanding tax and fines with the plate and vehicle registration number at','Peça o valor final com registro e placas. Para usados, inclua transferência, tabelião e revisão mecânica. Antes do sinal, consulte débitos e multas com a placa e o número de registro no')} {link('SUCIVE','https://www.sucive.gub.uy/')}.</p>
  <p>{t('La patente es anual. En 2026, la tasa general de categoría A para autos a combustión es 5% del valor de mercado sin IVA al empadronar un 0 km y 4,5% del valor de mercado para usados. El aforo puede diferir del precio de compra. Los eléctricos tienen otras tasas.','Annual tax for category A combustion cars in 2026 generally uses 5% of market value before VAT at first registration and 4.5% of assessed market value for used cars. This can differ from the purchase price. EV rates differ.','Em 2026, o imposto anual de carros a combustão da categoria A é, em geral, 5% do valor de mercado sem IVA no primeiro registro e 4,5% do valor de mercado para usados. A avaliação pode diferir do preço pago. Elétricos têm outras taxas.')} {link('Congreso de Intendentes','https://www.gub.uy/congreso-intendentes/comunicacion/noticias/congreso-intendentes-aprueba-unanimidad-valor-patente-rodados-para-ano-2026')}</p>

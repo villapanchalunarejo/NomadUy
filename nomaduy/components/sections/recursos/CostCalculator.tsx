@@ -167,7 +167,7 @@ export default function CostCalculator() {
               <div className="presets-label">{t('preset_label')}</div>
               <div className="presets">
                 {presets.map((p, i) => (
-                  <button
+                  <button data-button-kind="secondary"
                     key={p.label}
                     className={`preset-btn${activePreset === i ? ' active' : ''}`}
                     onClick={() => applyPreset(i)}
@@ -181,13 +181,13 @@ export default function CostCalculator() {
               <div className="currency-row">
                 <span>{t('currency_label')}</span>
                 <div className="currency-toggle">
-                  <button
+                  <button data-button-kind="secondary"
                     className={`cur-btn${currency === 'USD' ? ' active' : ''}`}
                     onClick={() => setCurrency('USD')}
                   >
                     {t('currency_usd')}
                   </button>
-                  <button
+                  <button data-button-kind="secondary"
                     className={`cur-btn${currency === 'UYU' ? ' active' : ''}`}
                     onClick={() => setCurrency('UYU')}
                   >
@@ -260,7 +260,7 @@ export default function CostCalculator() {
                   ))}
                 </div>
 
-                <button className="result-cta" onClick={downloadBudget}>
+                <button data-button-kind="primary" className="result-cta" onClick={downloadBudget}>
                   {t('export_btn')}
                 </button>
               </div>
@@ -273,9 +273,7 @@ export default function CostCalculator() {
                 ? 'Calcular também o primeiro mês em pesos'
                 : locale === 'en'
                   ? 'Budget for your first month in pesos'
-                  : 'Calcular también el primer mes en pesos'}{' '}
-              →
-            </a>
+                  : 'Calcular también el primer mes en pesos'}{' '}</a>
           </div>
         </details>
       </section>
@@ -305,9 +303,7 @@ export default function CostCalculator() {
                     </div>
                     <p>{t(keys.desc)}</p>
                   </div>
-                  <span className="tool-arrow" aria-hidden="true">
-                    →
-                  </span>
+
                 </a>
               )
             })}

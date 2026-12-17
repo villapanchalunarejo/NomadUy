@@ -30,13 +30,12 @@ export default function Consulates({ locale }: { locale: string }) {
       <div aria-live="polite">
         {term && (matches.length ? (
           <ul>
-            {matches.map(({ name, href }) => <li key={href}><a href={href} {...linkTarget(href)}>{open} {name} ↗</a></li>)}
+            {matches.map(({ name, href }) => <li key={href}><a href={href} {...linkTarget(href)}>{open} {name}</a></li>)}
           </ul>
         ) : <p>{empty}</p>)}
       </div>
       <a href={officialArrival.consulates} {...linkTarget(officialArrival.consulates)}>
-        {arrivalLocale(locale) === 'es' ? 'Ver todos los consulados' : arrivalLocale(locale) === 'pt' ? 'Ver todos os consulados' : 'Browse all consulates'} ↗
-      </a>
+        {arrivalLocale(locale) === 'es' ? 'Ver todos los consulados' : arrivalLocale(locale) === 'pt' ? 'Ver todos os consulados' : 'Browse all consulates'}</a>
     </div>
   )
 }

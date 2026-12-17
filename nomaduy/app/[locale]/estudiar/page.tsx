@@ -46,8 +46,7 @@ export default async function StudyPage({ params }: Props) {
               </div>
             ))}
             <a href={educationURL} {...linkTarget(educationURL)}>
-              {educationLink[i]} ↗
-            </a>
+              {educationLink[i]}</a>
           </details>
         </section>
         <a className="study-school" href={localizeHref('/vivir-en-uruguay/colegios-internacionales', locale)}>
@@ -67,9 +66,7 @@ export default async function StudyPage({ params }: Props) {
                 'Explore international schools',
                 'Ver guia de escolas internacionais',
               ][i]
-            }{' '}
-            →
-          </strong>
+            }{' '}</strong>
         </a>
         <StudyOptions i={i} />
         <LearningContent locale={locale} />
@@ -94,9 +91,7 @@ export default async function StudyPage({ params }: Props) {
                   'Check private institutions and programs recognized by the Ministry of Education',
                   'Consultar instituições privadas autorizadas e cursos reconhecidos pelo MEC',
                 ][i]
-              }{' '}
-              ↗
-            </a>
+              }{' '}</a>
           </details>
         </section>
         <NomadContact locale={locale} topic={studyTitle[i]} featured />

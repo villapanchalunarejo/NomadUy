@@ -28,7 +28,7 @@ export default async function EventsSection({ events, calendarUrl }: EventsSecti
         <div className="events-text">
 
           <p>{t('events_desc')}</p>
-          <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className="btn-white">
+          <a data-button-kind="secondary" href={calendarUrl} target="_blank" rel="noopener noreferrer" className="btn-white">
             {t('events_calendar')}
           </a>
         </div>

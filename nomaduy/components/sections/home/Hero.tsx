@@ -66,8 +66,8 @@ export default async function Hero({ locale }: { locale: string }) {
           <h1>{t('h1_line1')}<br /><em>{t('h1_em')}</em></h1>
           <p>{t('subtitle')}</p>
           <div className="roam-actions">
-            <a href={localizeHref('/llegada',locale)}>{['Organizá tu llegada','Plan your arrival','Organize sua chegada'][i]} →</a>
-            <a href={localizeHref('/conocer-uruguay',locale)}>{['Descubrí Uruguay','Discover Uruguay','Descubra o Uruguai'][i]} →</a>
+            <a href={localizeHref('/llegada',locale)}>{['Organizá tu llegada','Plan your arrival','Organize sua chegada'][i]}</a>
+            <a href={localizeHref('/conocer-uruguay',locale)}>{['Descubrí Uruguay','Discover Uruguay','Descubra o Uruguai'][i]}</a>
           </div>
         </div>
         <a className="roam-photo-credit" href={photo.source} target="_blank" rel="noopener noreferrer">Pocitos, Montevideo · {photo.author} · {photo.license}</a>
@@ -78,7 +78,7 @@ export default async function Hero({ locale }: { locale: string }) {
           <a key={path} href={localizeHref(path,locale)}>
             <Icon size={24} weight="regular" aria-hidden />
             <span><strong>{label[i]}</strong><small>{detail[i]}</small></span>
-            <span aria-hidden>→</span>
+
           </a>
         ))}</div>
       </nav>

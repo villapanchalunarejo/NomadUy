@@ -157,10 +157,10 @@ export default function Planner({
   return (
     <div className="planner">
       <div className="planner-tabs">
-        <button type="button" aria-pressed={mode === 'search'} onClick={() => setMode('search')}>
+        <button data-button-kind="secondary" type="button" aria-pressed={mode === 'search'} onClick={() => setMode('search')}>
           {t.all}
         </button>
-        <button type="button" aria-pressed={mode === 'saved'} onClick={() => setMode('saved')}>
+        <button data-button-kind="secondary" type="button" aria-pressed={mode === 'saved'} onClick={() => setMode('saved')}>
           {t.saved} {ready ? '(' + items.length + ')' : ''}
         </button>
       </div>
@@ -183,12 +183,12 @@ export default function Planner({
                 placeholder={t.placeholder}
                 maxLength={250}
               />
-              <button type="submit">{locale === 'en' ? 'Search' : 'Buscar'}</button>
+              <button data-button-kind="secondary" type="submit">{locale === 'en' ? 'Search' : 'Buscar'}</button>
             </div>
           </form>
           <div className="planner-prompts">
             {t.prompts.map((prompt) => (
-              <button type="button" key={prompt} onClick={() => setQuery(prompt)}>
+              <button data-button-kind="secondary" type="button" key={prompt} onClick={() => setQuery(prompt)}>
                 {prompt}
               </button>
             ))}
@@ -200,10 +200,10 @@ export default function Planner({
           {error && <p role="alert">{t.storage}</p>}
           {items.length > 0 && (
             <div className="planner-actions">
-              <button type="button" onClick={share}>
+              <button data-button-kind="primary" type="button" onClick={share}>
                 {t.share}
               </button>
-              <button type="button" onClick={download}>
+              <button data-button-kind="primary" type="button" onClick={download}>
                 {t.download}
               </button>
             </div>
@@ -226,14 +226,12 @@ export default function Planner({
         </section>
       )}
       {mode === 'search' && !query.trim() ? (
-        <details className="topic-fold">
-          <summary>
+        <section className="planner-suggested">
             <h2>
               {locale === 'en' ? 'Suggested topics' : locale === 'pt' ? 'Temas sugeridos' : 'Temas sugeridos'}
             </h2>
-          </summary>
           {cards(results)}
-        </details>
+        </section>
       ) : (
         <>
           <p role="status">

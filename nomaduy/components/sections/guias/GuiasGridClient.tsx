@@ -117,7 +117,7 @@ export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
     <main className="main-wrap" id="instalarse" style={{ scrollMarginTop: 76 }}>
       {/* Cat strip */}
       <div className="cat-strip-inline">
-        <button
+        <button data-button-kind="secondary"
           aria-pressed={active === null}
           className={`cat-pill${active === null ? ' active' : ''}`}
           onClick={() => setActive(null)}
@@ -125,7 +125,7 @@ export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
           {t('all')}
         </button>
         {categories.map((cat) => (
-          <button
+          <button data-button-kind="secondary"
             key={cat}
             aria-pressed={active === cat}
             className={`cat-pill${active === cat ? ' active' : ''}`}
@@ -214,7 +214,7 @@ export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
         <p>
           <strong>{t('help_title')}</strong> {t('help_desc')}
         </p>
-        <Link href={localizeHref('/comunidad', locale)} className="help-link">
+        <Link data-button-kind="primary" href={localizeHref('/comunidad', locale)} className="help-link">
           {t('help_cta')}
         </Link>
       </div>

@@ -61,7 +61,7 @@ export default async function CommunityBanner() {
           </a>
         </div>
 
-        <a href={localizeHref('/comunidad', locale)} className="community-cta-btn">Ver todo sobre la comunidad →</a>
+        <a data-button-kind="primary" href={localizeHref('/comunidad', locale)} className="community-cta-btn">Ver todo sobre la comunidad</a>
       </AnimateIn>
 
       <AnimateIn className="community-form community-form-simple" direction="right" delay={0.1}>
@@ -74,11 +74,11 @@ export default async function CommunityBanner() {
           <input id="email" type="email" placeholder="vos@email.com" />
         </div>
 
-        <button className="submit-btn">Quiero unirme →</button>
+        <button data-button-kind="primary" className="submit-btn">Quiero unirme</button>
         <div className="form-privacy">
           <Lock size={12} /> Sin spam. Cancelá cuando quieras.
         </div>
-        <a href={localizeHref('/comunidad', locale)} className="community-form-full-link">Ver todo sobre la comunidad →</a>
+        <a href={localizeHref('/comunidad', locale)} className="community-form-full-link">Ver todo sobre la comunidad</a>
       </AnimateIn>
     </section>
   )

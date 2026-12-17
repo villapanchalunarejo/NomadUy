@@ -252,8 +252,7 @@ export default function MovePlan({ locale, chat, compact }: Props) {
   if (compact)
     return (
       <a className="move-entry" href={localizeHref('/mi-uruguay#plan', locale)}>
-        {title} →
-      </a>
+        {title}</a>
     )
   return (
     <details className="topic-fold plan-fold" id="plan">
@@ -323,7 +322,7 @@ export default function MovePlan({ locale, chat, compact }: Props) {
                 setSetting,
               )}
             </div>
-            <button>{t('Ver mi plan', 'See my plan', 'Ver meu plano')} →</button>
+            <button data-button-kind="primary">{t('Ver mi plan', 'See my plan', 'Ver meu plano')}</button>
           </form>
         ) : (
           <>
@@ -333,8 +332,7 @@ export default function MovePlan({ locale, chat, compact }: Props) {
               {destinations[setting].map(([name, path, why]) => (
                 <article key={name}>
                   <a target="_blank" rel="noopener noreferrer" href={localizeHref(path, locale)}>
-                    {name} →
-                  </a>
+                    {name}</a>
                   <p>{why}</p>
                 </article>
               ))}
@@ -378,7 +376,7 @@ export default function MovePlan({ locale, chat, compact }: Props) {
             </ol>
             <div className="move-actions">
               {chat && (
-                <button
+                <button data-button-kind="primary"
                   onClick={() => window.dispatchEvent(new CustomEvent('nomad:plan', { detail: draft }))}
                 >
                   {t(
@@ -394,10 +392,10 @@ export default function MovePlan({ locale, chat, compact }: Props) {
               <a href={localizeHref('/comparar-paises', locale)}>
                 {t('Comparar países', 'Compare countries', 'Comparar países')}
               </a>
-              <button className="edit-plan" onClick={() => window.print()}>
+              <button data-button-kind="secondary" className="edit-plan" onClick={() => window.print()}>
                 {t('Imprimir o guardar PDF', 'Print or save PDF', 'Imprimir ou salvar PDF')}
               </button>
-              <button className="edit-plan" onClick={() => showResult(false)}>
+              <button data-button-kind="secondary" className="edit-plan" onClick={() => showResult(false)}>
                 {t('Editar', 'Edit', 'Editar')}
               </button>
             </div>

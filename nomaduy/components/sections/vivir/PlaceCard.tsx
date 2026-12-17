@@ -4,7 +4,7 @@ import SaveButton from '@/components/planner/Favorites'
 import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CaretLeft, CaretRight, Coffee, Buildings, ArrowSquareOut } from '@phosphor-icons/react'
+import { CaretLeft, CaretRight } from '@phosphor-icons/react'
 import { useTranslations, useLocale } from 'next-intl'
 import { localizeHref } from '@/lib/locale'
 import PortableTextRenderer from '@/components/sections/guias/PortableTextRenderer'
@@ -13,26 +13,19 @@ import type { PortableTextBlock } from '@portabletext/react'
 
 function LinkButton({ link }: { link: PlaceLink }) {
   const locale = useLocale()
-  const icon =
-    link.category === 'coworking' ? <Buildings size={15} weight="bold" /> :
-    link.category === 'cafe' ? <Coffee size={15} weight="bold" /> :
-    <ArrowSquareOut size={15} weight="bold" />
 
   return (
-    <a
+    <a data-button-kind="secondary"
       href={localizeHref(link.url, locale)}
       target="_blank"
       rel="noopener noreferrer"
       className="place-link-btn"
       data-category={link.category}
     >
-      {link.logo?.url ? (
+      {link.logo?.url && (
         <img src={link.logo.url} alt={link.label} className="place-link-logo" />
-      ) : (
-        <span className="place-link-icon">{icon}</span>
       )}
       {link.label}
-      <ArrowSquareOut size={12} className="place-link-arrow" />
     </a>
   )
 }
@@ -102,10 +95,10 @@ export default function PlaceCard({ place }: { place: Place }) {
 
         {total > 1 && (
           <>
-            <button className="carousel-btn carousel-btn-prev" onClick={prev} aria-label={t('place_prev')}>
+            <button data-button-kind="icon" className="carousel-btn carousel-btn-prev" onClick={prev} aria-label={t('place_prev')}>
               <CaretLeft size={18} weight="bold" />
             </button>
-            <button className="carousel-btn carousel-btn-next" onClick={next} aria-label={t('place_next')}>
+            <button data-button-kind="icon" className="carousel-btn carousel-btn-next" onClick={next} aria-label={t('place_next')}>
               <CaretRight size={18} weight="bold" />
             </button>
             <div className="carousel-dots">

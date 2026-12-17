@@ -68,7 +68,7 @@ export default async function GuiaTimeline() {
             </li>
           ))}
         </ul>
-        <a
+        <a data-button-kind="primary"
           href={`/guides/guia-${locale}.pdf`}
           {...linkTarget(`/guides/guia-${locale}.pdf`)}
           className="toc-pdf-cta"
@@ -118,41 +118,37 @@ export default async function GuiaTimeline() {
                                   ? 'Cash, ATMs and exchange offices'
                                   : locale === 'pt'
                                     ? 'Dinheiro, caixas e casas de câmbio'
-                                    : 'Efectivo, cajeros y casas de cambio'}{' '}
-                                →
-                              </Link>
+                                    : 'Efectivo, cajeros y casas de cambio'}{' '}</Link>
                             </p>
                           )}
                           {step.num === 3 && (
                             <p className="discovery-actions">
                               <Link href={localizeHref('/explora#apps-transporte', locale)}>
                                 {locale === 'en'
-                                  ? 'Uber, Cabify, taxis and other apps →'
+                                  ? "Uber, Cabify, taxis and other apps"
                                   : locale === 'pt'
-                                    ? 'Uber, Cabify, táxis e outros apps →'
-                                    : 'Uber, Cabify, taxis y otras apps →'}
+                                    ? "Uber, Cabify, táxis e outros apps"
+                                    : "Uber, Cabify, taxis y otras apps"}
                               </Link>
                               <Link href={localizeHref('/vivir#alojamiento', locale)}>
                                 {locale === 'en'
-                                  ? 'Where to stay when you arrive →'
+                                  ? "Where to stay when you arrive"
                                   : locale === 'pt'
-                                    ? 'Onde se hospedar ao chegar →'
-                                    : 'Dónde quedarte al llegar →'}
+                                    ? "Onde se hospedar ao chegar"
+                                    : "Dónde quedarte al llegar"}
                               </Link>
                             </p>
                           )}
                           {step.num === 7 && (
                             <p className="discovery-actions">
                               <Link href={localizeHref('/guias/legal-visas', locale)}>
-                                {t('residency_link')} →
-                              </Link>
+                                {t('residency_link')}</Link>
                             </p>
                           )}
                           {step.num === 8 && (
                             <p className="discovery-actions">
                               <Link href={localizeHref('/guias/salud-mutualistas', locale)}>
-                                {t('health_link')} →
-                              </Link>
+                                {t('health_link')}</Link>
                             </p>
                           )}
                           {step.tips && step.num !== 1 && step.num !== 4 && (
@@ -193,14 +189,14 @@ export default async function GuiaTimeline() {
             <p>{t('footer_desc')}</p>
           </div>
           <div className="cta-bar-actions">
-            <Link
+            <Link data-button-kind="primary"
               href={`/guides/guia-${locale}.pdf`}
               {...linkTarget(`/guides/guia-${locale}.pdf`)}
               className="btn-primary"
             >
               {t('footer_download')}
             </Link>
-            <Link href={localizeHref('/comunidad', locale)} className="btn-ghost">
+            <Link data-button-kind="secondary" href={localizeHref('/comunidad', locale)} className="btn-ghost">
               {t('footer_community')}
             </Link>
           </div>

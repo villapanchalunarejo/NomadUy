@@ -38,9 +38,8 @@ function RouteFromQuery({ routes, onSelect }: RoutesSectionProps & { onSelect: (
   const slug = searchParams.get('ruta')
   const route = routes.find((item) => slug && item.slug?.current === slug)
   return route ? (
-    <button className="route-choice" type="button" onClick={() => onSelect(route)}>
-      {route.title} →
-    </button>
+    <button data-button-kind="secondary" className="route-choice" type="button" onClick={() => onSelect(route)}>
+      {route.title}</button>
   ) : null
 }
 
@@ -76,14 +75,12 @@ export default function RoutesSection({ routes }: RoutesSectionProps) {
           <Suspense fallback={null}>
             <RouteFromQuery routes={routes} onSelect={setActiveRoute} />
           </Suspense>
-          <details className="topic-fold">
-            <summary>
+          <div className="routes-browser">
               <h2>{t('routes_heading')}</h2>
-            </summary>
             <div className="routes-section-head">
               <div className="duration-tabs">
                 {durations.map((d) => (
-                  <button
+                  <button data-button-kind="secondary"
                     key={d}
                     className={`dur-btn${activeDuration === d ? ' active' : ''}`}
                     aria-pressed={activeDuration === d}
@@ -156,7 +153,7 @@ export default function RoutesSection({ routes }: RoutesSectionProps) {
                           kind: r.interestLabel ?? 'Ruta',
                         }}
                       />
-                      <button className="route-cta-link">{t('view_route')}</button>
+                      <button data-button-kind="primary" className="route-cta-link">{t('view_route')}</button>
                     </motion.div>
                   )
                 })}
@@ -164,7 +161,7 @@ export default function RoutesSection({ routes }: RoutesSectionProps) {
             </div>
 
             {filtered.length === 0 && <div className="routes-empty">{t('no_routes')}</div>}
-          </details>
+          </div>
         </section>
       </main>
 

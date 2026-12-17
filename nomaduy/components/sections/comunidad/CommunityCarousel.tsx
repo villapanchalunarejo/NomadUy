@@ -1,4 +1,5 @@
 'use client'
+import {CaretLeft,CaretRight} from '@phosphor-icons/react'
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
@@ -87,7 +88,7 @@ export default function CommunityCarousel() {
       </div>
 
       <div className="carousel-controls">
-        <button className="carousel-arrow" onClick={() => go(index - 1)} aria-label={t('carousel_prev')}>←</button>
+        <button data-button-kind="icon" className="carousel-arrow" onClick={() => go(index - 1)} aria-label={t('carousel_prev')}><CaretLeft size={18} aria-hidden="true"/></button>
         <div className="carousel-dots">
           {slides.map((_, i) => (
             <button
@@ -98,7 +99,7 @@ export default function CommunityCarousel() {
             />
           ))}
         </div>
-        <button className="carousel-arrow" onClick={() => go(index + 1)} aria-label={t('carousel_next')}>→</button>
+        <button data-button-kind="icon" className="carousel-arrow" onClick={() => go(index + 1)} aria-label={t('carousel_next')}><CaretRight size={18} aria-hidden="true"/></button>
       </div>
     </section>
   )

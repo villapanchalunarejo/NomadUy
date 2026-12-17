@@ -72,7 +72,7 @@ export default function Recommendations() {
         <label>{t("Enlace (opcional)")}<input name="href" type="url" maxLength={500} placeholder="https://" /></label>
         <label>{t("Tu correo (opcional, no se publica)")}<input name="contact" type="email" maxLength={254} autoComplete="email" /></label>
         <label className="discovery-trap" aria-hidden="true">{t("Sitio web")}<input name="website" tabIndex={-1} autoComplete="off" /></label>
-        <button type="submit" disabled={sending}>{sending ? t("Enviando…") : t("Enviar recomendación")}</button>
+        <button data-button-kind="primary" type="submit" disabled={sending}>{sending ? t("Enviando…") : t("Enviar recomendación")}</button>
         <p role="status">{message}</p>
       </form>
     </details></section>

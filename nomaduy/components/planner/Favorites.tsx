@@ -48,7 +48,7 @@ export default function SaveButton({ item }: { item: SavedItem }) {
   const locale = useLocale()
   const saved = items.some(value => value.href === item.href)
   const labels = locale === 'en' ? ['Save', 'Saved'] : locale === 'pt' ? ['Salvar', 'Salvo'] : ['Guardar', 'Guardado']
-  return <button type="button" className="save-place" disabled={!ready} aria-pressed={saved}
+  return <button data-button-kind="secondary" type="button" className="save-place" disabled={!ready} aria-pressed={saved}
     aria-label={labels[saved ? 1 : 0] + ' ' + item.title}
     onClick={event => { event.stopPropagation(); toggle(item) }}>
     <span aria-hidden="true">{saved ? '♥' : '♡'}</span> {labels[saved ? 1 : 0]}

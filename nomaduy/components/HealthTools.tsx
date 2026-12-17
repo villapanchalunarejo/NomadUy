@@ -81,7 +81,7 @@ export function HealthBudget({ locale }: Props) {
           t('Completá al menos un gasto.', 'Enter at least one cost.', 'Preencha pelo menos um gasto.')
         )}
       </output>
-      <button type="button" onClick={() => set(fields.map(() => ''))}>
+      <button data-button-kind="primary" type="button" onClick={() => set(fields.map(() => ''))}>
         {t('Limpiar', 'Clear', 'Limpar')}
       </button>
     </details>
@@ -252,7 +252,7 @@ export function HealthCompare({ locale }: Props) {
             languages,
           )}
         </div>
-        <button>{t('Ver mis opciones', 'See my options', 'Ver opções')}</button>
+        <button data-button-kind="primary">{t('Ver mis opciones', 'See my options', 'Ver opções')}</button>
       </form>
       {done && (
         <div className="care-result" role="status">
@@ -316,8 +316,7 @@ export function HealthCompare({ locale }: Props) {
             </p>
           )}
           <a href={localizeHref(guidePath + '#afiliacion', locale)}>
-            {t('Consultar requisitos', 'Check requirements', 'Ver requisitos')} →
-          </a>
+            {t('Consultar requisitos', 'Check requirements', 'Ver requisitos')}</a>
         </div>
       )}
       <h3>
@@ -363,12 +362,10 @@ export function HealthCompare({ locale }: Props) {
         </DataTable>
       <p>
         <a href={compareURL} target="_blank" rel="noopener noreferrer">
-          A Tu Servicio · MSP / DATA Uruguay ↗
-        </a>{' '}
+          A Tu Servicio · MSP / DATA Uruguay</a>{' '}
         · 15/12/2026 ·{' '}
         <a href={priceURL} target="_blank" rel="noopener noreferrer">
-          MSP ↗
-        </a>
+          MSP</a>
       </p>
     </details>
   )

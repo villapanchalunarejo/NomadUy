@@ -92,8 +92,8 @@
     "pt": "Encontre hospedagens e experiências na natureza por região."
   },
   "Explorar experiencias ↗": {
-    "en": "Explore experiences ↗",
-    "pt": "Explorar experiências ↗"
+    "en": "Explore experiences",
+    "pt": "Explorar experiências"
   },
   "Un sábado en Montevideo": {
     "en": "A Saturday in Montevideo",
@@ -192,12 +192,12 @@
     "pt": "Na roda, quem prepara serve e recebe a cuia de volta. Não mexa na bomba; dizer “gracias” costuma indicar que você não quer mais."
   },
   "El mate en Uruguay Natural ↗": {
-    "en": "Mate on Uruguay Natural ↗",
-    "pt": "O mate no Uruguay Natural ↗"
+    "en": "Mate on Uruguay Natural",
+    "pt": "O mate no Uruguay Natural"
   },
   "Ver cómo se prepara ↗": {
-    "en": "See how to prepare it ↗",
-    "pt": "Veja como preparar ↗"
+    "en": "See how to prepare it",
+    "pt": "Veja como preparar"
   },
   "Uruguay también se entiende en la cancha": {
     "en": "Get to know Uruguay through football",
@@ -224,8 +224,8 @@
     "pt": "Na fronteira com o Brasil, o espanhol e o português convivem. A Lei Geral de Educação menciona o português do Uruguai entre as línguas maternas do país. Um passeio por Rivera e pela Plaza Internacional permite ouvir essa convivência no dia a dia."
   },
   "Leer el artículo 40 ↗": {
-    "en": "Read Article 40 ↗",
-    "pt": "Ler o artigo 40 ↗"
+    "en": "Read Article 40",
+    "pt": "Ler o artigo 40"
   },
   "Reformas del ciclo batllista": {
     "en": "Reforms of the Batllista era",
@@ -236,20 +236,20 @@
     "pt": "Em 1913, durante o segundo governo de José Batlle y Ordóñez, foi autorizado o divórcio por vontade exclusiva da mulher. Em 1915, já sob Feliciano Viera, a lei das oito horas limitou a jornada dos trabalhadores abrangidos pela norma."
   },
   "Divorcio, 1913 ↗": {
-    "en": "Divorce, 1913 ↗",
-    "pt": "Divórcio, 1913 ↗"
+    "en": "Divorce, 1913",
+    "pt": "Divórcio, 1913"
   },
   "Ocho horas, 1915 ↗": {
-    "en": "Eight-hour day, 1915 ↗",
-    "pt": "Jornada de oito horas, 1915 ↗"
+    "en": "Eight-hour day, 1915",
+    "pt": "Jornada de oito horas, 1915"
   },
   "El portal de Uruguay XXI reúne información para instalarte, buscar alojamiento, aprender español y trabajar en Uruguay.": {
     "en": "Uruguay XXI’s portal brings together information on settling in, finding accommodation, learning Spanish and working in Uruguay.",
     "pt": "O portal da Uruguay XXI reúne informações para se instalar, buscar hospedagem, aprender espanhol e trabalhar no Uruguai."
   },
   "Abrir Live in Uruguay ↗": {
-    "en": "Open Live in Uruguay ↗",
-    "pt": "Abrir Live in Uruguay ↗"
+    "en": "Open Live in Uruguay",
+    "pt": "Abrir Live in Uruguay"
   },
   "Apps para pedir comida": {
     "en": "Food delivery apps",
@@ -292,16 +292,16 @@
     "pt": "O guia turístico da prefeitura reúne a agenda, os passeios e as informações para conhecer a cidade."
   },
   "Abrir agenda y guía oficial ↗": {
-    "en": "Open the official guide and events calendar ↗",
-    "pt": "Abrir agenda e guia oficial ↗"
+    "en": "Open the official guide and events calendar",
+    "pt": "Abrir agenda e guia oficial"
   },
   "Ver qué hacer ↗": {
-    "en": "See things to do ↗",
-    "pt": "Ver o que fazer ↗"
+    "en": "See things to do",
+    "pt": "Ver o que fazer"
   },
   "Ruta futbolera →": {
-    "en": "Football itinerary →",
-    "pt": "Roteiro de futebol →"
+    "en": "Football itinerary",
+    "pt": "Roteiro de futebol"
   },
   "Instagram de Turisteando": {
     "en": "Turisteando on Instagram",
@@ -1416,24 +1416,24 @@
     "pt": "Montevidéu"
   },
   "Brasil → Uruguay": {
-    "en": "Brazil → Uruguay",
-    "pt": "Brasil → Uruguai"
+    "en": "Brazil · Uruguay",
+    "pt": "Brasil · Uruguai"
   },
   "Argentina → Uruguay": {
-    "en": "Argentina → Uruguay",
-    "pt": "Argentina → Uruguai"
+    "en": "Argentina · Uruguay",
+    "pt": "Argentina · Uruguai"
   },
   "Rusia → Maldonado": {
-    "en": "Russia → Maldonado",
-    "pt": "Rússia → Maldonado"
+    "en": "Russia · Maldonado",
+    "pt": "Rússia · Maldonado"
   },
   "Chequia → Piriápolis": {
-    "en": "Czechia → Piriápolis",
-    "pt": "Tchéquia → Piriápolis"
+    "en": "Czechia · Piriápolis",
+    "pt": "Tchéquia · Piriápolis"
   },
   "Gales → Uruguay": {
-    "en": "Wales → Uruguay",
-    "pt": "País de Gales → Uruguai"
+    "en": "Wales · Uruguay",
+    "pt": "País de Gales · Uruguai"
   },
   "Llegada": {
     "en": "Arrival",
@@ -1714,5 +1714,65 @@
   "Ver la app oficial": {
     "en": "View the official app",
     "pt": "Ver o aplicativo oficial"
+  },
+  "Explorar experiencias": {
+    "en": "Explore experiences",
+    "pt": "Explorar experiências"
+  },
+  "El mate en Uruguay Natural": {
+    "en": "Mate on Uruguay Natural",
+    "pt": "O mate no Uruguay Natural"
+  },
+  "Ver cómo se prepara": {
+    "en": "See how to prepare it",
+    "pt": "Veja como preparar"
+  },
+  "Leer el artículo 40": {
+    "en": "Read Article 40",
+    "pt": "Ler o artigo 40"
+  },
+  "Divorcio, 1913": {
+    "en": "Divorce, 1913",
+    "pt": "Divórcio, 1913"
+  },
+  "Ocho horas, 1915": {
+    "en": "Eight-hour day, 1915",
+    "pt": "Jornada de oito horas, 1915"
+  },
+  "Abrir Live in Uruguay": {
+    "en": "Open Live in Uruguay",
+    "pt": "Abrir Live in Uruguay"
+  },
+  "Abrir agenda y guía oficial": {
+    "en": "Open the official guide and events calendar",
+    "pt": "Abrir agenda e guia oficial"
+  },
+  "Ver qué hacer": {
+    "en": "See things to do",
+    "pt": "Ver o que fazer"
+  },
+  "Ruta futbolera": {
+    "en": "Football itinerary",
+    "pt": "Roteiro de futebol"
+  },
+  "Brasil · Uruguay": {
+    "en": "Brazil · Uruguay",
+    "pt": "Brasil · Uruguai"
+  },
+  "Argentina · Uruguay": {
+    "en": "Argentina · Uruguay",
+    "pt": "Argentina · Uruguai"
+  },
+  "Rusia · Maldonado": {
+    "en": "Russia · Maldonado",
+    "pt": "Rússia · Maldonado"
+  },
+  "Chequia · Piriápolis": {
+    "en": "Czechia · Piriápolis",
+    "pt": "Tchéquia · Piriápolis"
+  },
+  "Gales · Uruguay": {
+    "en": "Wales · Uruguay",
+    "pt": "País de Gales · Uruguai"
   }
 }

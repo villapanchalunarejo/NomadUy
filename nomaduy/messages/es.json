@@ -36,26 +36,26 @@
       "label": "Guías destacadas",
       "title": "Todo lo que necesitás<br/>para arrancar.",
       "subtitle": "Desde encontrar alojamiento hasta entender el sistema de salud — guías escritas por personas que ya pasaron por esto.",
-      "cta": "Ver todas las guías →"
+      "cta": "Ver todas las guías"
     },
     "directory": {
       "label": "Directorio de lugares",
       "title": "Espacios probados por<br/>la comunidad.",
       "subtitle": "Coworkings, coliving, médicos de confianza y cafés con buena conexión — recomendados por quienes ya viven acá.",
-      "cta": "Ver directorio completo →",
+      "cta": "Ver directorio completo",
       "empty": "Próximamente"
     },
     "explore": {
       "label": "Conocer Uruguay",
       "title": "Descubrí rincones que<br/>te van a sorprender.",
       "subtitle": "Uruguay es pequeño, pero tiene mucho para explorar. Desde la costa atlántica hasta el litoral termal.",
-      "cta": "Ver todas las rutas →"
+      "cta": "Ver todas las rutas"
     },
     "resources": {
       "label": "Recursos",
       "title": "Calculá tu costo de<br/>vida en Uruguay.",
       "subtitle": "Estimá cuánto necesitás para vivir bien según tu estilo de vida: alquiler, comida, transporte y más.",
-      "cta": "Abrir calculadora →",
+      "cta": "Abrir calculadora",
       "bar_rent": "Alquiler (Pocitos 2 amb.)",
       "bar_food": "Comida y salidas",
       "bar_transport": "Transporte",
@@ -117,7 +117,7 @@
     "join_error": "Algo salió mal. Intentá de nuevo.",
     "events_title": "Próximos eventos",
     "events_empty": "No hay eventos programados por ahora.",
-    "events_calendar": "Ver todo el calendario →"
+    "events_calendar": "Ver todo el calendario"
   },
   "recursos": {
     "label": "Recursos",

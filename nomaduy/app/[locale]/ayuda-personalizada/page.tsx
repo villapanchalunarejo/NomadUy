@@ -36,14 +36,13 @@ export default async function Page({ params }: Props) {
       </header>
       <main className="main-wrap help-wrap">
         <div className="nomad-support-actions">
-          <a
+          <a data-button-kind="secondary"
             className="nomad-support-whatsapp"
             href={whatsappHref(lang)}
             target="_blank"
             rel="noopener noreferrer"
           >
-            WhatsApp ↗
-          </a>
+            WhatsApp</a>
           <a href={'mailto:info@nomad.com.uy?subject=' + encodeURIComponent('NomadUY · ' + title[i])}>
             info@nomad.com.uy
           </a>

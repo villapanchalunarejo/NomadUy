@@ -56,8 +56,7 @@ export default async function Page({ params }: Props) {
             )}
           </time>
           <a href={localizeHref('/ayuda-personalizada', locale)}>
-            NomadUY · {t('Ayuda personalizada', 'Personal support', 'Ajuda personalizada')} →
-          </a>
+            NomadUY · {t('Ayuda personalizada', 'Personal support', 'Ajuda personalizada')}</a>
         </div>
         {cars && (
           <div className="services-shortcuts">
@@ -86,7 +85,7 @@ export default async function Page({ params }: Props) {
                 {g.links.map(([name, url]) => (
                   <li key={url}>
                     <a href={localizeHref(url, locale)} {...linkTarget(url)}>
-                      {name} {url.startsWith('/') ? '→' : '↗'}
+                      {name} {url.startsWith('/') ? "" : ""}
                     </a>
                   </li>
                 ))}

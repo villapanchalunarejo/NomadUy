@@ -127,7 +127,7 @@ export default function Compare({ i }: { i: number }) {
         <h2>{t('¿Qué te importa más?', 'What matters most?', 'O que é mais importante?')}</h2>
         <div className="country-profiles">
           {profiles.map(([title, cols], n) => (
-            <button
+            <button data-button-kind="secondary"
               type="button"
               key={title}
               aria-pressed={profile === n}
@@ -271,8 +271,7 @@ export default function Compare({ i }: { i: number }) {
         {sources.map(([label, url], n) => (
           <a key={url} href={url} target="_blank" rel="noopener noreferrer">
             {label} ·{' '}
-            {[[2, 3, 4], [1], [5], [6], [8], [7], [9], [10], [9]][n].map((k) => labels[k]).join(' / ')} ↗
-          </a>
+            {[[2, 3, 4], [1], [5], [6], [8], [7], [9], [10], [9]][n].map((k) => labels[k]).join(' / ')}</a>
         ))}
       </details>
     </>

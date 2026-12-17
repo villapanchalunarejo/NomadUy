@@ -60,8 +60,7 @@ export default function Colivings() {
                 <p>{item.description}</p>
                 <div className="planner-actions">
                   <a href={item.href} {...linkTarget(item.href)}>
-                    {t[3]} ↗
-                  </a>
+                    {t[3]}</a>
                   <SaveButton item={item} />
                 </div>
               </article>

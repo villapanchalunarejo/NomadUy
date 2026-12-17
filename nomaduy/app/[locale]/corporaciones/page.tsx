@@ -67,11 +67,10 @@ export default async function Page({ params }: Props) {
       </header>
       <main className="main-wrap arrival-wrap help-wrap">
         <div className="corp-actions">
-          <a href="#consulta">{planLabel[i]} ↓</a>
-          <a href={wa.href} target="_blank" rel="noopener noreferrer">
-            WhatsApp ↗
-          </a>
-          <a href="mailto:info@nomad.com.uy?subject=NomadUY%20Corporaciones">info@nomad.com.uy</a>
+          <a data-button-kind="secondary" href="#consulta">{planLabel[i]} ↓</a>
+          <a data-button-kind="secondary" href={wa.href} target="_blank" rel="noopener noreferrer">
+            WhatsApp</a>
+          <a data-button-kind="secondary" href="mailto:info@nomad.com.uy?subject=NomadUY%20Corporaciones">info@nomad.com.uy</a>
         </div>
         <div className="corp-steps">
           {steps.map(([title, copy], n) => (
@@ -89,7 +88,7 @@ export default async function Page({ params }: Props) {
         <section className="arrival-card" id="salud">
         <details className="topic-fold"><summary><h2>{t('Cobertura médica para empleados y familias','Health coverage for employees and families','Cobertura de saúde para funcionários e famílias')}</h2></summary>
         <p>{t('Acompañamos a Recursos Humanos y al empleado para revisar fechas de alta, beneficiarios, opciones de atención por ciudad y costos del plan familiar.','We help HR and employees check start dates, dependents, local providers and family plan costs.','Apoiamos o RH e o funcionário na verificação de datas de adesão, dependentes, rede local e custos do plano familiar.')}</p>
-        <div className="services-shortcuts"><a href="#consulta">{planLabel[i]} →</a><a href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')} →</a></div></details></section>
+        <div className="services-shortcuts"><a href="#consulta">{planLabel[i]}</a><a href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')}</a></div></details></section>
         <section className="arrival-card" id="creditos" style={{ scrollMarginTop: 98 }}>
           <details className="topic-fold">
             <summary>
@@ -143,8 +142,7 @@ export default async function Page({ params }: Props) {
                       locale,
                     )}
                   >
-                    {benefits[n][i]} →
-                  </a>{' '}
+                    {benefits[n][i]}</a>{' '}
                   {copy}
                 </li>
               ))}
@@ -158,7 +156,7 @@ export default async function Page({ params }: Props) {
               )}
             </p>
             <div className="corp-actions">
-              <a href="#consulta">
+              <a data-button-kind="secondary" href="#consulta">
                 {t(
                   'Solicitar una propuesta de créditos',
                   'Request a credit plan',
@@ -217,7 +215,7 @@ export default async function Page({ params }: Props) {
               )}
             </p>
             <div className="corp-actions">
-              <a href="#consulta">
+              <a data-button-kind="secondary" href="#consulta">
                 {t(
                   'Incluir actividades en mi plan',
                   'Add activities to my plan',
@@ -225,12 +223,10 @@ export default async function Page({ params }: Props) {
                 )}{' '}
                 ↓
               </a>
-              <a href={localizeHref('/comunidad', locale)}>
-                {t('Conocer la comunidad', 'Meet the community', 'Conhecer a comunidade')} →
-              </a>
-              <a href={localizeHref('/conocer-uruguay', locale)}>
-                {t('Explorar destinos', 'Explore destinations', 'Explorar destinos')} →
-              </a>
+              <a data-button-kind="secondary" href={localizeHref('/comunidad', locale)}>
+                {t('Conocer la comunidad', 'Meet the community', 'Conhecer a comunidade')}</a>
+              <a data-button-kind="secondary" href={localizeHref('/conocer-uruguay', locale)}>
+                {t('Explorar destinos', 'Explore destinations', 'Explorar destinos')}</a>
             </div>
           </details>
         </section>

@@ -36,26 +36,26 @@
       "label": "Guias em destaque",
       "title": "Tudo o que você precisa <br/> para começar.",
       "subtitle": "Desde encontrar um lugar para morar até entender o sistema de saúde — guias escritos por pessoas que já passaram por isso.",
-      "cta": "Ver todos os guias →"
+      "cta": "Ver todos os guias"
     },
     "directory": {
       "label": "Lista de locais",
       "title": "Lugares recomendados <br/> pela comunidade.",
       "subtitle": "Espaços de coworking, coliving, médicos de confiança e cafés com boa conexão à internet — recomendados por quem já mora aqui.",
-      "cta": "Ver diretório completo →",
+      "cta": "Ver diretório completo",
       "empty": "Em breve"
     },
     "explore": {
       "label": "Conhecer o Uruguai",
       "title": "Descubra recantos que <br/> vão te surpreender.",
       "subtitle": "O Uruguai é pequeno, mas tem muito para explorar. Da costa atlântica até o litoral termal.",
-      "cta": "Ver todas as rotas →"
+      "cta": "Ver todas as rotas"
     },
     "resources": {
       "label": "Recursos",
       "title": "Calcule o custo de vida <br/> no Uruguai.",
       "subtitle": "Calcule quanto você precisa para viver bem, de acordo com seu estilo de vida: aluguel, alimentação, transporte e muito mais.",
-      "cta": "Abrir calculadora →",
+      "cta": "Abrir calculadora",
       "bar_rent": "Aluguel (Pocitos, 2 quartos)",
       "bar_food": "Refeições e passeios",
       "bar_transport": "Transporte",
@@ -117,7 +117,7 @@
     "join_error": "Houve um erro. Tente novamente.",
     "events_title": "Próximos eventos",
     "events_empty": "Não há eventos programados no momento.",
-    "events_calendar": "Ver todo o calendário →"
+    "events_calendar": "Ver todo o calendário"
   },
   "recursos": {
     "label": "Recursos",

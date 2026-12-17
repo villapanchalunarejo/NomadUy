@@ -2,23 +2,42 @@
   "hero_eyebrow": "Comunidad",
   "hero_heading": "Una comunidad de <em>personas reales</em> haciendo vida en Uruguay.",
   "hero_desc": "No somos un foro de turismo. Somos expats, nómadas e inmigrantes que eligieron quedarse — y queremos que tu llegada sea más fácil que la nuestra.",
-
   "groups_eyebrow": "Grupos de interés",
   "groups_heading": "Encontrá tu grupo",
   "groups_desc": "La gente se queda en la comunidad porque encuentra personas con intereses parecidos — no solo conexión de wifi.",
   "group_sports_name": "Deportes & Actividad",
   "group_sports_desc": "Fútbol, running, yoga, padel, ciclismo urbano y más.",
-  "group_sports_tags": ["Fútbol amateur", "Running Rambla", "Yoga", "Pádel", "Ciclismo"],
+  "group_sports_tags": [
+    "Fútbol amateur",
+    "Running Rambla",
+    "Yoga",
+    "Pádel",
+    "Ciclismo"
+  ],
   "group_social_name": "Social & Cultura",
   "group_social_desc": "Intercambio de idiomas, asados comunitarios, tango y salidas culturales.",
-  "group_social_tags": ["Language exchange", "Asado mensual", "Tango", "Cine & Teatro"],
+  "group_social_tags": [
+    "Language exchange",
+    "Asado mensual",
+    "Tango",
+    "Cine & Teatro"
+  ],
   "group_professional_name": "Profesional & Startup",
   "group_professional_desc": "Para emprendedores, freelancers y trabajadores remotos.",
-  "group_professional_tags": ["Emprendedores", "Tech & Startup", "Remote workers", "Co-founders"],
+  "group_professional_tags": [
+    "Emprendedores",
+    "Tech & Startup",
+    "Remote workers",
+    "Co-founders"
+  ],
   "group_life_name": "Vida & Familia",
   "group_life_desc": "Newcomers en general, familias, mujeres y búsqueda de compañeros de depto.",
-  "group_life_tags": ["Newcomers", "Familias con hijos", "Mujeres expats", "Roommates"],
-
+  "group_life_tags": [
+    "Newcomers",
+    "Familias con hijos",
+    "Mujeres expats",
+    "Roommates"
+  ],
   "platforms_eyebrow": "Dónde estamos",
   "platforms_heading": "Elegí cómo conectarte",
   "platforms_desc": "Estamos donde estás vos — sin forzarte a usar una plataforma que no usás.",
@@ -29,7 +48,6 @@
   "platform_forum_desc": "Preguntas & respuestas",
   "platform_available": "Disponible",
   "platform_coming_soon": "Próximamente",
-
   "carousel_eyebrow": "Comunidad",
   "carousel_heading": "Personas reales haciendo vida aquí",
   "carousel_prev": "Anterior",
@@ -37,37 +55,60 @@
   "carousel_slide": "Slide {n}",
   "carousel_alt": "Comunidad NomadUY",
   "quote_martina": "Llegué sin conocer a nadie. A los 15 días ya tenía grupo de running, compañeros de coworking y dos amigos para el asado del fin de semana.",
-  "origin_martina": "Buenos Aires → Pocitos",
+  "origin_martina": "Buenos Aires · Pocitos",
   "quote_carlos": "NomadUY me ayudó a encontrar depto, entender los trámites de residencia y conectar con otros freelancers. Todo en la misma semana.",
-  "origin_carlos": "Ciudad de México → Palermo",
-
+  "origin_carlos": "Ciudad de México · Palermo",
   "features_eyebrow": "Lo que incluye",
   "features_heading": "Todo lo que viene con unirte",
   "features_desc": "Gratis para siempre. Premium más adelante para quien quiera más.",
   "feature_whatsapp_title": "Grupos de WhatsApp",
   "feature_whatsapp_desc": "Acceso inmediato a grupos temáticos: housing, trabajo, legal y newcomers.",
-  "feature_whatsapp_items": ["Grupo general de newcomers", "Housing & alojamiento", "Trabajo remoto & freelance", "Legal & trámites"],
+  "feature_whatsapp_items": [
+    "Grupo general de newcomers",
+    "Housing & alojamiento",
+    "Trabajo remoto & freelance",
+    "Legal & trámites"
+  ],
   "feature_events_title": "Eventos presenciales",
   "feature_events_desc": "Primer jueves de cada mes en Montevideo. El evento que construye comunidad real.",
-  "feature_events_items": ["Venues rotativos en Pocitos y Palermo", "Promedio 40–60 personas", "Networking + drinks"],
+  "feature_events_items": [
+    "Venues rotativos en Pocitos y Palermo",
+    "Promedio 40–60 personas",
+    "Networking + drinks"
+  ],
   "feature_forum_title": "Foro de preguntas",
   "feature_forum_desc": "Un espacio para preguntar y compartir experiencias sobre vivir en Uruguay.",
-  "feature_forum_items": ["Trámites y burocracia", "Barrios y vivienda", "Búsqueda de compañeros de depto"],
+  "feature_forum_items": [
+    "Trámites y burocracia",
+    "Barrios y vivienda",
+    "Búsqueda de compañeros de depto"
+  ],
   "feature_map_title": "Mapa de miembros",
   "feature_map_desc": "Mapa interactivo con la comunidad en Uruguay y el mundo.",
-  "feature_map_items": ["Ver quién está cerca", "Conectar antes de llegar", "Mapa de coworkings y cafés"],
+  "feature_map_items": [
+    "Ver quién está cerca",
+    "Conectar antes de llegar",
+    "Mapa de coworkings y cafés"
+  ],
   "feature_pdf_title": "Guía PDF de bienvenida",
   "feature_pdf_desc": "\"Tus primeras 48 horas en Uruguay\" — descargable, funciona sin internet.",
-  "feature_pdf_items": ["18 pasos ordenados por prioridad", "Actualizada cada trimestre", "En español e inglés"],
+  "feature_pdf_items": [
+    "18 pasos ordenados por prioridad",
+    "Actualizada cada trimestre",
+    "En español e inglés"
+  ],
   "feature_newsletter_title": "Newsletter mensual",
   "feature_newsletter_desc": "Una vez al mes: novedades legales, eventos y nuevas guías.",
-  "feature_newsletter_items": ["Sin spam — solo lo útil", "Cambios en leyes y trámites", "Historias de la comunidad"],
+  "feature_newsletter_items": [
+    "Sin spam — solo lo útil",
+    "Cambios en leyes y trámites",
+    "Historias de la comunidad"
+  ],
   "badge_free": "Gratis",
   "badge_monthly": "Mensual",
   "badge_community": "Comunidad",
   "badge_coming_soon": "Próximamente",
   "badge_newsletter": "Newsletter",
-
   "form_title": "Unirme a NomadUY",
   "form_subtitle": "Gratis para siempre. Sin spam.",
   "form_nombre_label": "Nombre *",
@@ -97,13 +138,12 @@
   "form_error_duplicate": "Este email ya está registrado. ¿Ya sos parte de la comunidad?",
   "form_error_default": "Error inesperado.",
   "form_loading": "Registrando...",
-  "form_submit": "Unirme a la comunidad →",
+  "form_submit": "Unirme a la comunidad",
   "form_privacy": "Sin spam. Accedé a nuestro Whatsapp.",
   "form_success_heading": "¡Bienvenido/a a NomadUY!",
   "form_success_msg": "Ya sos parte de la comunidad. Te mandamos un email de bienvenida en breve.",
-
   "events_heading": "Eventos que crean comunidad real.",
   "events_desc": "Nos juntamos en persona todos los meses. El primer jueves de cada mes en Montevideo — venues rotativos, siempre con buena onda.",
-  "events_calendar": "Ver todo el calendario →",
+  "events_calendar": "Ver todo el calendario",
   "events_empty": "No hay eventos próximos cargados todavía."
 }

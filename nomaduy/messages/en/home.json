@@ -8,13 +8,13 @@
   },
   "featured_guides": {
     "title": "The most-read guides",
-    "cta": "See all guides →"
+    "cta": "See all guides"
   },
   "categories": {
     "title": "Everything you need, all in one place.",
     "desc": "Sixteen sections with in-depth guides on every aspect of living in Uruguay.",
-    "cta": "View the entire guide →",
-    "explore": "Explore →",
+    "cta": "View the entire guide",
+    "explore": "Explore",
     "items": [
       {
         "title": "Getting Started and Arrival",
@@ -76,13 +76,13 @@
   "explore": {
     "title": "Discover Uruguay",
     "subtitle": "Travel itineraries by interest and duration — from weekend getaways to in-depth experiences.",
-    "cta": "See all routes →",
+    "cta": "See all routes",
     "rural_tourism": {
       "title": "Rural and Nature Tourism",
       "description": "Discover rural Uruguay and find ideas for your next getaway.",
       "cta": "Explore rural and nature tourism"
     },
-    "see_route": "View route →",
+    "see_route": "View route",
     "items": [
       {
         "title": "Surfing & Coast",
@@ -109,7 +109,7 @@
   "resources": {
     "title": "Resources for planning your life in Uruguay",
     "desc": "Cost of living calculator and links to the best external resources—all in one place.",
-    "cta": "See resources →",
+    "cta": "See resources",
     "card_label": "Estimated monthly cost",
     "card_total": "$1,630",
     "card_sub": "USD · Comfortable profile · Montevideo",
@@ -120,7 +120,7 @@
     "bar_health": "Health",
     "bar_varios": "Miscellaneous",
     "external_count": "+ 9 external resources",
-    "open_calc": "Open calculator →"
+    "open_calc": "Open calculator"
   },
   "testimonials": {
     "title": "From people like you",
@@ -138,7 +138,7 @@
     "title": "Download the free guide",
     "desc": "\"Your First 30 Days in Uruguay\" — everything you need to know before and after you arrive, in a PDF you can take with you.",
     "email_placeholder": "you@email.com",
-    "cta": "Download for free →",
+    "cta": "Download for free",
     "note": "Direct download. Available offline."
   }
 }
