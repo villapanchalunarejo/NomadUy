@@ -39,6 +39,7 @@ const topics=[
 ] as const
 export default function EditorialHome({locale}:{locale:string}){
  const i=Math.max(0,languages.indexOf(locale)),t=(n:number)=>words[n][i],url=(p:string)=>localizeHref(p,locale)
+ const toolUrl=(path:string)=>i>2?'/en'+path:url(path)
  const credit=(name:string)=>{const p=photos.find(x=>x.name===name)!;return <figcaption><a href={p.source} target="_blank" rel="noopener noreferrer">{p.author}</a> · <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">{p.license}</a></figcaption>}
  return <div className={'nomad-editorial'+(i>2?' nomad-editorial-intl':'')}>
   <section className="ne-intro">
@@ -53,8 +54,8 @@ export default function EditorialHome({locale}:{locale:string}){
    <figure><a href={url('/vivir')}><Image src="/images/editorial/colonia.jpg" alt="Colonia del Sacramento" width={1000} height={1000} sizes="(max-width:800px) 90vw, 42vw"/><h3>Colonia del Sacramento <span aria-hidden>↗</span></h3></a>{credit('colonia')}</figure>
    <figure><a href={url('/conocer-uruguay')}><Image src="/images/editorial/lunarejo.jpg" alt="Valle del Lunarejo" width={750} height={1000} sizes="(max-width:800px) 75vw, 27vw"/><h3>Valle del Lunarejo <span aria-hidden>↗</span></h3></a>{credit('lunarejo')}</figure>
   </div></section>
-  <section className="ne-plan"><p className="ne-eyebrow">03 / {['TU PLAN','YOUR PLAN','SEU PLANO','DEIN PLAN','你的计划'][i]}</p><h2>{t(15)}</h2><p>{t(16)}</p><div className="ne-actions"><a className="ne-primary" href={url('/mi-uruguay#plan')}>{t(17)} ↗</a><a href={url('/recursos#costo-de-vida')}>{t(18)} →</a></div></section>
-  <section className="ne-people"><figure><Image src="/images/editorial/montevideo.jpg" alt="Pocitos, Montevideo" width={1600} height={900} sizes="(max-width:800px) 90vw, 48vw"/>{credit('montevideo')}</figure><div><p className="ne-eyebrow">04 / {['COMUNIDAD','COMMUNITY','COMUNIDADE','GEMEINSCHAFT','社区'][i]}</p><h2>{t(22)}</h2><p>{t(23)}</p><div className="ne-actions"><a className="ne-text-link" href={url('/comunidad')}>{t(24)} →</a><a className="ne-text-link" href={url('/comunidad#recomendar')}>{t(25)} →</a></div></div></section>
+  <section className="ne-plan"><p className="ne-eyebrow">03 / {['TU PLAN','YOUR PLAN','SEU PLANO','DEIN PLAN','你的计划'][i]}</p><h2>{t(15)}</h2><p>{t(16)}</p><div className="ne-actions"><a className="ne-primary" href={toolUrl('/mi-uruguay#plan')}>{t(17)}{i>2?' (EN)':''} ↗</a><a href={toolUrl('/recursos#costo-de-vida')}>{t(18)}{i>2?' (EN)':''} →</a></div></section>
+  <section className="ne-people"><figure><Image src="/images/editorial/montevideo.jpg" alt="Pocitos, Montevideo" width={1600} height={900} sizes="(max-width:800px) 90vw, 48vw"/>{credit('montevideo')}</figure><div><p className="ne-eyebrow">04 / {['COMUNIDAD','COMMUNITY','COMUNIDADE','GEMEINSCHAFT','社区'][i]}</p><h2>{t(22)}</h2><p>{t(23)}</p><div className="ne-actions"><a className="ne-text-link" href={url('/comunidad')}>{t(24)} →</a><a className="ne-text-link" href={toolUrl('/comunidad#recomendar')}>{t(25)}{i>2?' (EN)':''} →</a></div></div></section>
   <section className="ne-support"><h2>{t(19)}</h2><div><p>{t(20)}</p><a className="ne-text-link" href={url('/servicios')}>{t(21)} →</a><a className="ne-text-link" href="mailto:info@nomad.com.uy">info@nomad.com.uy ↗</a></div></section>
  </div>
 }
