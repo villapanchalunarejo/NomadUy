@@ -20,9 +20,9 @@ export default function Daily({locale,i,carsOnly=false,topic}:{locale:string;i:n
  return <>
  <p>{t('Compará modelos nuevos y usados y estimá cuánto cuesta mantener un auto.','Compare new and used models and estimate the cost of running a car.','Compare modelos novos e usados e estime os custos de manter um carro.')}</p>
  <div className="services-shortcuts">
- <a href={localizeHref(guide,locale)}>{t('Precios y dónde comprar','Prices and dealers','Preços e onde comprar')}</a>
- <a href={localizeHref(guide+'#electricos',locale)}>{t('Eléctricos y red de carga','EVs and charging','Elétricos e recarga')}</a>
- <a href={localizeHref(guide+'#calculadora-auto',locale)}>{t('Calcular gastos','Estimate costs','Calcular custos')}</a>
+ <a data-button-kind="secondary" href={localizeHref(guide,locale)}>{t('Precios y dónde comprar','Prices and dealers','Preços e onde comprar')}</a>
+ <a data-button-kind="secondary" href={localizeHref(guide+'#electricos',locale)}>{t('Eléctricos y red de carga','EVs and charging','Elétricos e recarga')}</a>
+ <a data-button-kind="secondary" href={localizeHref(guide+'#calculadora-auto',locale)}>{t('Calcular gastos','Estimate costs','Calcular custos')}</a>
  </div><NomadContact locale={locale} topic={topics[0][i+1]}/></>
  }
  return <>

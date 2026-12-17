@@ -76,14 +76,14 @@ export default async function ArrivalPage({ params }: Props) {
     <main className="main-wrap arrival-wrap">
       <SearchEntry locale={locale} />
       <div className="services-shortcuts">
-        <a href="#apps-transporte">{{es:"Transporte y apps",en:"Transport apps",pt:"Transporte e aplicativos"}[arrivalLocale(locale)]}</a>
-        <a href={localizeHref('/vivir/salud',locale)}>{locale==='en'?'Healthcare':locale==='pt'?'Saúde':'Salud'}</a>
-        <a href="#colivings">Colivings ↓</a>
-        <a href={localizeHref('/servicios#softlanding', locale)}>{softlandingCopy.arrival[{es:0,en:1,pt:2}[arrivalLocale(locale)]]}</a>
-        <a href={localizeHref('/trabajo', locale)}>
+        <a data-button-kind="secondary" href="#apps-transporte">{{es:"Transporte y apps",en:"Transport apps",pt:"Transporte e aplicativos"}[arrivalLocale(locale)]}</a>
+        <a data-button-kind="secondary" href={localizeHref('/vivir/salud',locale)}>{locale==='en'?'Healthcare':locale==='pt'?'Saúde':'Salud'}</a>
+        <a data-button-kind="secondary" href="#colivings">Colivings ↓</a>
+        <a data-button-kind="secondary" href={localizeHref('/servicios#softlanding', locale)}>{softlandingCopy.arrival[{es:0,en:1,pt:2}[arrivalLocale(locale)]]}</a>
+        <a data-button-kind="secondary" href={localizeHref('/trabajo', locale)}>
           {{ es: 'Buscar trabajo', en: 'Find a job', pt: 'Procurar emprego' }[arrivalLocale(locale)]}</a>
-        <a href={localizeHref('/servicios', locale)}>{t.services}</a>
-        <a href={localizeHref('/ayuda', locale)}>{t.help}</a>
+        <a data-button-kind="secondary" href={localizeHref('/servicios', locale)}>{t.services}</a>
+        <a data-button-kind="secondary" href={localizeHref('/ayuda', locale)}>{t.help}</a>
       </div>
       <div className="arrival-grid">
         {t.phases.map(([title, description, ...labels], index) => (

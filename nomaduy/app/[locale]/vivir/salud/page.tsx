@@ -31,11 +31,11 @@ export default async function Health({ params }: Props) {
       </header>
       <main className="main-wrap arrival-wrap">
         <div className="services-shortcuts">
-          <a href={url(guidePath)}>
+          <a data-button-kind="secondary" href={url(guidePath)}>
             {t('Guía del sistema de salud', 'Healthcare guide', 'Guia do sistema de saúde')}</a>
-          <a href={url(guidePath + '#afiliacion')}>
+          <a data-button-kind="secondary" href={url(guidePath + '#afiliacion')}>
             {t('Cómo afiliarte', 'How to enroll', 'Como se inscrever')}</a>
-          <a href={url('/ayuda')}>{t('Emergencias', 'Emergencies', 'Emergências')}</a>
+          <a data-button-kind="secondary" href={url('/ayuda')}>{t('Emergencias', 'Emergencies', 'Emergências')}</a>
         </div>
         <HealthCompare locale={locale} />
         <HealthBudget locale={locale} />
@@ -69,7 +69,7 @@ export default async function Health({ params }: Props) {
           </details>
         </section>
         <div className="services-shortcuts">
-          <a href={url('/ayuda-personalizada?servicio=salud#consulta')}>
+          <a data-button-kind="secondary" href={url('/ayuda-personalizada?servicio=salud#consulta')}>
             {t(
               'Quiero que NomadUY me ayude a comparar',
               'Ask NomadUY for help comparing plans',

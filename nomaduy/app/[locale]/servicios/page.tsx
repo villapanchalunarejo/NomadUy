@@ -221,7 +221,7 @@ export default async function ServicesPage({ params }: Props) {
           <p key={line}>{line}</p>
         ))}
         <div className="nomad-support-actions">
-          <a href={localizeHref('/ayuda-personalizada?servicio=' + slug + '#consulta', locale)}>
+          <a data-button-kind="secondary" href={localizeHref('/ayuda-personalizada?servicio=' + slug + '#consulta', locale)}>
             {slug === 'llamada'
               ? t('Solicitar llamada gratuita', 'Request a free call', 'Pedir conversa gratuita')
               : t('Pedir una cotización', 'Request a quote', 'Pedir orçamento')}{' '}</a>
@@ -231,7 +231,7 @@ export default async function ServicesPage({ params }: Props) {
   }
   panel('salud',t('Elegir cobertura médica','Choose health coverage','Escolher cobertura de saúde'),<>
   <p>{t('Te ayudamos a comparar sedes, cuotas, copagos y condiciones para tu familia. La decisión de afiliación corresponde al prestador.','We help compare locations, fees, copays and family coverage. Providers confirm enrollment.','Ajudamos a comparar unidades, mensalidades, coparticipações e condições para a família. O prestador confirma a adesão.')}</p>
-  <div className="services-shortcuts"><a href={localizeHref('/ayuda-personalizada?servicio=salud#consulta',locale)}>{t('Consultar a NomadUY','Ask NomadUY','Consultar a NomadUY')}</a><a href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')}</a></div></>)
+  <div className="services-shortcuts"><a data-button-kind="secondary" href={localizeHref('/ayuda-personalizada?servicio=salud#consulta',locale)}>{t('Consultar a NomadUY','Ask NomadUY','Consultar a NomadUY')}</a><a data-button-kind="secondary" href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')}</a></div></>)
   entries.corporaciones = <CorporateLink key="company" locale={locale} />
   panel(
     'softlanding',

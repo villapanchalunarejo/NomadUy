@@ -8,11 +8,11 @@ export default function SettlingGuide({ locale, health }: { locale: string; heal
     <div>
       {health && (
         <div className="services-shortcuts">
-          <a href={url(healthPath + '#comparador')}>
+          <a data-button-kind="secondary" href={url(healthPath + '#comparador')}>
             {['Comparar coberturas', 'Compare providers', 'Comparar prestadores'][i]}</a>
-          <a href={url(healthPath + '#gasto-salud')}>
+          <a data-button-kind="secondary" href={url(healthPath + '#gasto-salud')}>
             {['Estimar gastos', 'Estimate costs', 'Estimar gastos'][i]}</a>
-          <a href={url('/ayuda')}>{['Emergencias', 'Emergencies', 'Emergências'][i]}</a>
+          <a data-button-kind="secondary" href={url('/ayuda')}>{['Emergencias', 'Emergencies', 'Emergências'][i]}</a>
         </div>
       )}
       {(health ? healthTopics : rentTopics).map(([id, title, body, links]) => (
@@ -46,7 +46,7 @@ export default function SettlingGuide({ locale, health }: { locale: string; heal
         }
       </p>
       <div className="services-shortcuts">
-        <a href={url('/ayuda-personalizada?servicio=' + (health ? 'salud' : 'vivienda') + '#consulta')}>
+        <a data-button-kind="secondary" href={url('/ayuda-personalizada?servicio=' + (health ? 'salud' : 'vivienda') + '#consulta')}>
           {
             (health
               ? [

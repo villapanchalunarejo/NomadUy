@@ -60,10 +60,10 @@ export default async function Page({ params }: Props) {
         </div>
         {cars && (
           <div className="services-shortcuts">
-            <a href="#calculadora-auto">
+            <a data-button-kind="secondary" href="#calculadora-auto">
               {t('Calcular mis gastos', 'Estimate my costs', 'Calcular meus gastos')} ↓
             </a>
-            <a href="#electricos">{t('Eléctricos y carga', 'EVs and charging', 'Elétricos e recarga')} ↓</a>
+            <a data-button-kind="secondary" href="#electricos">{t('Eléctricos y carga', 'EVs and charging', 'Elétricos e recarga')} ↓</a>
           </div>
         )}
         <article className="arrival-card moving-article">

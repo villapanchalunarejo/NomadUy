@@ -43,7 +43,7 @@ export default async function Page({ params }: Props) {
             rel="noopener noreferrer"
           >
             WhatsApp</a>
-          <a href={'mailto:info@nomad.com.uy?subject=' + encodeURIComponent('NomadUY · ' + title[i])}>
+          <a data-button-kind="secondary" href={'mailto:info@nomad.com.uy?subject=' + encodeURIComponent('NomadUY · ' + title[i])}>
             info@nomad.com.uy
           </a>
         </div>

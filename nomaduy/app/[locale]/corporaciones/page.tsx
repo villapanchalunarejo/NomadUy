@@ -88,7 +88,7 @@ export default async function Page({ params }: Props) {
         <section className="arrival-card" id="salud">
         <details className="topic-fold"><summary><h2>{t('Cobertura médica para empleados y familias','Health coverage for employees and families','Cobertura de saúde para funcionários e famílias')}</h2></summary>
         <p>{t('Acompañamos a Recursos Humanos y al empleado para revisar fechas de alta, beneficiarios, opciones de atención por ciudad y costos del plan familiar.','We help HR and employees check start dates, dependents, local providers and family plan costs.','Apoiamos o RH e o funcionário na verificação de datas de adesão, dependentes, rede local e custos do plano familiar.')}</p>
-        <div className="services-shortcuts"><a href="#consulta">{planLabel[i]}</a><a href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')}</a></div></details></section>
+        <div className="services-shortcuts"><a data-button-kind="secondary" href="#consulta">{planLabel[i]}</a><a data-button-kind="secondary" href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')}</a></div></details></section>
         <section className="arrival-card" id="creditos" style={{ scrollMarginTop: 98 }}>
           <details className="topic-fold">
             <summary>

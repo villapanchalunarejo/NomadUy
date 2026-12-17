@@ -14,7 +14,7 @@ export default async function FeaturesSection() {
     <h2 id="community-overview-title">{t[0]}</h2>
     <p>{t[1]}</p>
     <div className="services-shortcuts">
-      {sections.map((id, i) => <a key={id} href={'#' + id}>{t[i + 2]} ↓</a>)}
+      {sections.map((id, i) => <a data-button-kind="secondary" key={id} href={'#' + id}>{t[i + 2]} ↓</a>)}
     </div>
   </section>
 }

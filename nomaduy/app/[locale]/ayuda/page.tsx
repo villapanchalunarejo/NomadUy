@@ -83,12 +83,12 @@ export default async function HelpPage({ params }: Props) {
                   : 'Servicios privados. Usá el número de tu prestador según tu zona de cobertura.'}
             </p>
             <div className="services-shortcuts">
-              <a href="tel:159">SEMM · 159</a>
-              <a href="tel:147">UCM · 147</a>
-              <a href="tel:133">SUAT · 133</a>
+              <a data-button-kind="secondary" href="tel:159">SEMM · 159</a>
+              <a data-button-kind="secondary" href="tel:147">UCM · 147</a>
+              <a data-button-kind="secondary" href="tel:133">SUAT · 133</a>
             </div>
             <div className="services-shortcuts">
-              <a href={localizeHref('/guias/salud-mutualistas#moviles', locale)}>
+              <a data-button-kind="secondary" href={localizeHref('/guias/salud-mutualistas#moviles', locale)}>
                 {locale === 'en'
                   ? 'Mobile emergency services'
                   : locale === 'pt'

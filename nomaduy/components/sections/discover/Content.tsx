@@ -31,7 +31,7 @@ export function DiscoveryLinks({ items }: { items: [string, string][] }) {
   const language = useLocale()
   const t = (text: string) => discoveryCopy(text, language)
   return <nav className="discovery-jumps" aria-label={t("En esta página")} lang={language}>
-    {items.map(([id, title]) => <a key={id} href={'#' + id}>{t(title)} <span aria-hidden="true">↓</span></a>)}
+    {items.map(([id, title]) => <a data-button-kind="secondary" key={id} href={'#' + id}>{t(title)} <span aria-hidden="true">↓</span></a>)}
   </nav>
 }
 
