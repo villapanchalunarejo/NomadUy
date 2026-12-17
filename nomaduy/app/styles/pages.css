@@ -29,7 +29,7 @@
   font-weight: 700; line-height: 1.15;
   margin-bottom: 14px;
 }
-.page-header p { font-size: 1.05rem; color: #fff !important; max-width: 560px; }
+.page-header p { font-size: 1.05rem; color: inherit; max-width: 560px; }
 
 .page-header-blue  { background: linear-gradient(135deg, var(--blue) 0%, #0f3a62 100%); }
 .guias-header-photo {
