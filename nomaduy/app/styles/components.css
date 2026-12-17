@@ -87,3 +87,7 @@ body .topic-fold>summary h2{color:var(--ink)}
 :is(.btn-secondary,.btn-ghost,.btn-mostrar-todos){border:1px solid var(--blue);border-radius:24px;background:#fff;color:var(--blue);min-height:46px;padding:12px 22px;font:600 .95rem/1.4 var(--font-inter),sans-serif}
 :is(.softlanding-providers,.softlanding-services){gap:var(--ui-gap)}
 @media(max-width:600px){.softlanding-providers,.softlanding-services{grid-template-columns:minmax(0,1fr)}}
+
+/* Account for accordion gutters when a photo is set to full width. */
+.topic-fold>.journal-photo{max-width:calc(100% - 40px)}
+.services-cities details{padding:0}
