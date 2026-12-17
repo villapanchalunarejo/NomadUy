@@ -1,8 +1,8 @@
 /* The two approved NomadUY button variants. Explicit opt-in protects cards,
    gallery thumbnails, table sort headers and other content from button styling.
    Important visual declarations form the migration boundary with legacy feature CSS. */
+body [data-button-kind]{--action-bg:var(--action-primary);--action-fg:#fff}
 body [data-button-kind][data-button-kind]{
- --action-bg:var(--action-primary);--action-fg:#fff;
  background:var(--action-bg)!important;color:var(--action-fg)!important;
  border:1px solid var(--action-ink)!important;border-radius:var(--action-radius)!important;
  box-shadow:var(--action-shadow)!important;
@@ -12,10 +12,10 @@ body [data-button-kind][data-button-kind]{
  text-decoration:none!important;text-align:center;white-space:normal;cursor:pointer;
  transform:none!important;transition:box-shadow .15s ease,transform .15s ease;
 }
-body [data-button-kind=secondary],body [data-button-kind=icon]{--action-bg:var(--action-secondary);--action-fg:var(--action-ink)}
-body [data-button-kind=secondary].active,
-body [data-button-kind=secondary][aria-pressed=true]{--action-bg:var(--action-primary);--action-fg:#fff}
-body [data-button-kind=icon]{width:44px!important;height:44px!important;min-width:44px;flex-shrink:0;padding:10px!important;display:inline-flex;align-items:center;justify-content:center}
+body [data-button-kind=secondary][data-button-kind],body [data-button-kind=icon][data-button-kind]{--action-bg:var(--action-secondary);--action-fg:var(--action-ink)}
+body [data-button-kind=secondary][data-button-kind].active,
+body [data-button-kind=secondary][data-button-kind][aria-pressed=true]{--action-bg:var(--action-primary);--action-fg:#fff}
+body [data-button-kind=icon][data-button-kind]{width:44px!important;height:44px!important;min-width:44px;flex-shrink:0;padding:10px!important;display:inline-flex;align-items:center;justify-content:center}
 body [data-button-kind][data-button-kind] svg{flex-shrink:0}
 body [data-button-kind][data-button-kind]:focus-visible{outline:3px solid var(--action-primary);outline-offset:4px}
 body [data-button-kind][data-button-kind]:disabled{opacity:.5;cursor:default}
@@ -29,7 +29,7 @@ body .support-actions{align-items:stretch}
 @media(prefers-reduced-motion:reduce){body [data-button-kind][data-button-kind]{transition:none}body [data-button-kind][data-button-kind]:hover:not(:disabled){transform:none!important}}
 
 .gallery-controls{grid-template-columns:44px minmax(0,1fr) 44px}
-body [data-button-kind=icon]{font-size:1.35rem!important}
+body [data-button-kind=icon][data-button-kind]{font-size:1.35rem!important}
 
 .planner-search-form,.search-entry{background:#fff;border:1px solid var(--action-ink);border-radius:8px;padding:20px;box-shadow:4px 4px 0 var(--play-lilac)}
 .planner-search-form label{margin-top:0}
