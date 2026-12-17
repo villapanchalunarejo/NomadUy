@@ -1,0 +1,78 @@
+/* NomadUY / Cuaderno de viaje: playful direction, real photography. */
+:root{--cream:#fff9ed;--surface:#f9eedb;--sand:#f9eedb;--ink:#202945;--ink-60:#4d5670;--ink-30:#a7adc0;--blue-pale:#e9e6f7;--green-pale:#e1f1df;--play-coral:#f6b7a3;--play-yellow:#f6d86c;--play-lilac:#ddd2f2;--play-mint:#cce7d6;--play-ink:#202945}
+body{background:var(--cream)}
+.site-nav.editorial-nav{background:#fff9ed;border-bottom:2px solid #202945}
+.editorial-nav .nav-cta{border:1px solid #202945;border-radius:18px;background:#f6d86c;color:#202945!important}
+.nomad-editorial h1,.nomad-editorial h2,.nomad-editorial h3{font-family:var(--font-inter),sans-serif;color:#202945;font-weight:600;letter-spacing:-.045em}
+.ne-intro{position:relative;gap:8%;padding-top:60px;padding-bottom:44px}
+.ne-intro h1{font-family:var(--font-inter),sans-serif;font-size:clamp(3.5rem,6.6vw,7.2rem);line-height:1.04;font-weight:600;max-width:11ch;letter-spacing:-.065em;margin-top:25px}
+.ne-intro h1 em{font-family:var(--font-newsreader),serif;font-weight:500;font-style:italic;color:#24459d;letter-spacing:-.04em}
+.ne-intro .ne-eyebrow{font-size:.74rem!important;letter-spacing:.05em;color:#202945!important;max-width:38ch}
+.ne-description{color:#4d5670!important;max-width:37ch}
+.ne-note{color:#4d5670!important;font-size:.8rem}
+.ne-actions .ne-primary{background:#24459d;border:1px solid #202945;color:#fff;border-radius:25px;box-shadow:3px 3px 0 #202945;padding:13px 22px}
+.ne-actions .ne-primary:hover{box-shadow:1px 1px 0 #202945}
+.ne-actions>a:not(.ne-primary){color:#202945}
+.ne-cover{background:white;padding:12px;border:1px solid #202945;border-radius:7px;box-shadow:9px 9px 0 #cce7d6;transform:rotate(1.5deg)}
+.ne-cover>img{aspect-ratio:5/6;border-radius:2px 42px 2px 2px}
+.ne-cover .ne-place-label{display:inline-block;margin:12px 0 0;padding:7px 12px;background:#f6d86c;color:#202945;border:1px solid #202945;border-radius:2px;font-size:.77rem}
+.nomad-editorial figcaption{font-size:.68rem;color:#4d5670}
+.play-route{position:absolute;width:160px;height:120px;right:41%;top:2px;pointer-events:none;color:#24459d;z-index:1}
+.play-sun{position:absolute;right:10px;top:-27px;width:62px;height:62px;color:#202945;pointer-events:none;z-index:2}
+.ne-search{border:1px solid #202945;border-radius:8px;background:#fff;margin:30px 0 74px;padding:14px 20px;box-shadow:4px 4px 0 #ddd2f2}
+.ne-search button{background:#f6d86c;color:#202945;border:1px solid #202945;border-radius:18px;padding:10px 17px}
+.ne-search input{color:#202945}
+.ne-search label{font-weight:600;color:#202945}
+.ne-section-intro .ne-eyebrow,.ne-plan .ne-eyebrow,.ne-people .ne-eyebrow{letter-spacing:.05em;font-size:.72rem!important;color:#202945!important}
+.ne-section-intro h2{font-size:clamp(2rem,3.4vw,3.7rem);font-weight:600;line-height:1.12}
+.ne-topic-list>a{border-color:#a3a8ac;padding:22px 0;transition:padding-left .15s ease}
+.ne-topic-list>a:hover{padding-left:9px}
+.ne-number{display:grid;place-items:center;border:1px solid #202945;border-radius:50%;width:29px;height:29px;align-self:start;margin-top:1px;padding:0;background:#f6d86c;color:#202945;font-size:.7rem;font-weight:600}
+.ne-topic-list>a:nth-child(2) .ne-number{background:#cce7d6}.ne-topic-list>a:nth-child(3) .ne-number{background:#f6b7a3}.ne-topic-list>a:nth-child(4) .ne-number{background:#ddd2f2}
+.ne-topic-list h3{font-family:var(--font-newsreader),serif;font-size:2rem;font-weight:600}
+.ne-places{border-color:#a3a8ac}
+.ne-photo-pair figure{padding:11px 11px 16px;background:white;border:1px solid #202945;box-shadow:6px 6px 0 #f6b7a3;transform:rotate(-1deg)}
+.ne-photo-pair figure:last-child{box-shadow:6px 6px 0 #ddd2f2;transform:rotate(2deg)}
+.ne-photo-pair h3{font-size:1.25rem;letter-spacing:-.03em;margin-top:15px}
+.ne-plan{background:#f6d86c;border-top:2px dashed #202945;border-bottom:2px dashed #202945}
+.ne-plan h2{font-size:clamp(2.4rem,4vw,4.4rem);font-weight:600;line-height:1.1;max-width:20ch}
+.ne-plan>p:not(.ne-eyebrow){color:#303a52}
+.ne-people figure{padding:11px;background:#fff;border:1px solid #202945;box-shadow:6px 6px 0 #cce7d6}
+.ne-people h2{font-size:clamp(2rem,3.2vw,3.5rem);font-weight:600;line-height:1.15}
+.ne-support{border-top:2px solid #202945}
+.ne-support h2{font-family:var(--font-newsreader),serif;font-size:2.6rem;font-weight:500}
+.page-header-blue,.guia-page-hero{background:#f9eedb;border-bottom:2px solid #202945}
+.page-header-blue :is(h1,h2,p,.page-label),.guia-page-hero :is(h1,h2,p,.guia-breadcrumb){color:#202945}
+.page-header-blue .page-label{padding:6px 10px;background:#f6d86c;border:1px solid #202945;border-radius:3px;color:#202945}
+.page-header-blue h1,.guia-page-hero h1{font-weight:600;letter-spacing:-.035em}
+.discovery-grid .discovery-card{border-color:#c4bfae}
+.discovery-card>h3{color:#202945}.discovery-card>p:not(.discovery-meta){color:#4d5670}
+.discovery-filters select{border:1px solid #202945;background:#fff;border-radius:5px}
+.topic-fold>summary{border-bottom-color:#a3a8ac}
+.nomad-footer{background:#e9e2f2;border-top:2px solid #202945;color:#202945}
+.nf-identity>p,.nf-contact>p,.nf-identity>small,.nf-bottom{color:#414b63}
+.nf-contact h2{font-family:var(--font-inter),sans-serif;font-size:1.35rem;font-weight:600;letter-spacing:-.035em;color:#202945}
+.nf-topics{border-color:#a0a5b1}.nf-topics a{color:#202945}
+.nf-topics a:hover{text-decoration-style:wavy}
+.intl-header{background:#fff9ed;border-bottom:2px solid #202945}
+@media(max-width:800px){
+ .ne-intro{padding-top:36px;gap:35px}
+ .ne-intro h1{font-size:clamp(3.4rem,12vw,5rem);max-width:12ch;line-height:1.05}
+ .ne-cover{width:96%;margin-inline:auto!important;transform:rotate(1deg);box-shadow:6px 6px 0 #cce7d6}
+ .ne-cover>img{aspect-ratio:6/5}
+ .play-route{width:100px;height:75px;top:19px;right:0;opacity:.65}
+ .play-sun{width:47px;height:47px;right:6px;top:-24px}
+ .ne-intro .ne-eyebrow{max-width:calc(100% - 90px)}
+ .ne-search{padding:14px 16px;margin-bottom:52px}
+ .ne-search form>div{gap:7px}
+ .ne-search button{padding:9px 12px;font-size:.8rem}
+ .ne-topic-list>a:hover{padding-left:0}
+ .ne-section-intro h2,.ne-people h2{font-size:2.35rem}
+ .ne-photo-pair{padding:0 4px}
+ .ne-photo-pair figure{transform:none}
+ .ne-photo-pair figure:last-child{transform:rotate(1deg);width:86%}
+ .ne-plan h2{font-size:2.4rem}
+ .ne-support h2{font-size:2.3rem}
+}
+html[lang=zh] .nomad-editorial h1{font-size:clamp(2.8rem,6vw,5.8rem);line-height:1.3;letter-spacing:normal}
+@media(prefers-reduced-motion:reduce){.ne-topic-list>a{transition:none}}

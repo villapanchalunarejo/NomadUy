@@ -5,7 +5,7 @@ const languages=['es','en','pt','de','zh']
 const words=[
  ['La guía para llegar y vivir en Uruguay','A guide to arriving and living in Uruguay','O guia para chegar e morar no Uruguai','Dein Wegweiser zum Leben in Uruguay','抵达与生活指南'],
  ['Uruguay,','Uruguay,','Uruguai,','Uruguay.','乌拉圭，'],
- ['de cerca.','up close.','de perto.','Ganz nah.','慢慢认识。'],
+ ['¿venís?','stay a while.','bora ficar?','Komm vorbei.','来住住吧。'],
  ['Para unos meses o para quedarte. Encontrá información para llegar, buscar casa y empezar a conocer gente.','For a few months or a new home. Find your way around arriving, looking for a place and meeting people.','Por alguns meses ou para ficar. Encontre informações para chegar, buscar uma casa e conhecer pessoas.','Für ein paar Monate oder ein neues Zuhause. Hier findest du Orientierung für Ankunft, Wohnungssuche und neue Kontakte.','无论住几个月，还是长久安家，这里都有抵达、找房与结识新朋友的实用信息。'],
  ['Por dónde empezar','Start here','Por onde começar','Hier anfangen','从这里开始'],
  ['Conocer el país','Explore the country','Conhecer o país','Das Land entdecken','探索这个国家'],
@@ -42,11 +42,11 @@ export default function EditorialHome({locale}:{locale:string}){
  const toolUrl=(path:string)=>i>2?'/en'+path:url(path)
  const credit=(name:string)=>{const p=photos.find(x=>x.name===name)!;return <figcaption><a href={p.source} target="_blank" rel="noopener noreferrer">{p.author}</a> · <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">{p.license}</a></figcaption>}
  return <div className={'nomad-editorial'+(i>2?' nomad-editorial-intl':'')}>
-  <section className="ne-intro">
+  <section className="ne-intro"><svg className="play-route" viewBox="0 0 160 120" fill="none" aria-hidden="true"><path d="M8 95c38 0 6-69 52-66s-4 78 45 57c18-8 24-32 40-35" stroke="currentColor" strokeWidth="2" strokeDasharray="5 6" strokeLinecap="round"/><path d="m132 45 16 5-8 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
    <div className="ne-intro-copy"><p className="ne-eyebrow">{t(0)}</p><h1>{t(1)}<br/><em>{t(2)}</em></h1><p className="ne-description">{t(3)}</p>
     <div className="ne-actions"><a className="ne-primary" href={url('/llegada')}>{t(4)} <span aria-hidden>↗</span></a><a href={url('/conocer-uruguay')}>{t(5)} <span aria-hidden>→</span></a></div><p className="ne-note">{t(6)}</p>
    </div>
-   <figure className="ne-cover"><Image src="/images/editorial/piriapolis.jpg" alt="Piriápolis" width={1100} height={1350} priority sizes="(max-width:800px) 92vw, 52vw"/>{credit('piriapolis')}<span className="ne-place-label">Piriápolis · Maldonado</span></figure>
+   <figure className="ne-cover"><svg className="play-sun" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="17" fill="#f6d86c" stroke="currentColor" strokeWidth="1.5"/><path d="M32 2v8m0 44v8M2 32h8m44 0h8M11 11l6 6m30 30 6 6M11 53l6-6m30-30 6-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg><Image src="/images/editorial/piriapolis.jpg" alt="Piriápolis" width={1100} height={1350} priority sizes="(max-width:800px) 92vw, 52vw"/>{credit('piriapolis')}<span className="ne-place-label">Piriápolis · Maldonado</span></figure>
   </section>
   <div className="ne-search">{i<3?<form action={url('/mi-uruguay')}><label htmlFor="ne-query">{t(7)}</label><div><input id="ne-query" type="search" name="q" maxLength={250} placeholder={t(8)}/><button type="submit">{t(9)} →</button></div></form>:<a href="#intl-search">{t(7)} →</a>}</div>
   <section className="ne-index"><div className="ne-section-intro"><p className="ne-eyebrow">01 / NOMADUY</p><h2>{t(10)}</h2><p>{t(11)}</p></div><div className="ne-topic-list">{topics.map(([href,title,body],n)=><a key={href} href={url(href)}><span className="ne-number">0{n+1}</span><span><h3>{title[i]}</h3><p>{body[i]}</p></span><span aria-hidden>↗</span></a>)}</div></section>
