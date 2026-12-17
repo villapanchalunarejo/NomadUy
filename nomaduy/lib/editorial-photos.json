@@ -222,5 +222,132 @@
       "La Paloma · Rocha",
       "La Paloma · Rocha"
     ]
+  },
+  {
+    "name": "documentos",
+    "labels": [
+      "Pasaporte y documentos · foto de referencia",
+      "Passport and paperwork · reference photo",
+      "Passaporte e documentos · foto de referência",
+      "Reisepass und Unterlagen · Beispielfoto",
+      "护照与文件 · 参考照片"
+    ],
+    "author": "Alex Robert alexrobert",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Passport_documents_desk_(Unsplash).jpg"
+  },
+  {
+    "name": "presupuesto",
+    "labels": [
+      "Planificación del presupuesto · foto de referencia",
+      "Budget planning · reference photo",
+      "Planejamento do orçamento · foto de referência",
+      "Budgetplanung · Beispielfoto",
+      "预算规划 · 参考照片"
+    ],
+    "author": "AnonymousUnknown author",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_(Unsplash).jpg"
+  },
+  {
+    "name": "mascotas",
+    "labels": [
+      "Viajar con mascotas · foto de referencia",
+      "Travelling with pets · reference photo",
+      "Viajar com animais · foto de referência",
+      "Reisen mit Haustieren · Beispielfoto",
+      "携宠旅行 · 参考照片"
+    ],
+    "author": "Rodion Kutsaev frostroomhead",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Earnest_dog_in_the_grass_(Unsplash).jpg"
+  },
+  {
+    "name": "estudios",
+    "labels": [
+      "Estudios y educación · foto de referencia",
+      "Study and education · reference photo",
+      "Estudos e educação · foto de referência",
+      "Lernen und Bildung · Beispielfoto",
+      "学习与教育 · 参考照片"
+    ],
+    "author": "Ben White benwhitephotography",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Open_book_(Unsplash).jpg"
+  },
+  {
+    "name": "vinedos",
+    "labels": [
+      "Viñedos Valente · Montevideo",
+      "Viñedos Valente · Montevideo",
+      "Viñedos Valente · Montevideo",
+      "Viñedos Valente · Montevideo",
+      "Viñedos Valente · Montevideo"
+    ],
+    "author": "Efeland",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vi%C3%B1edos_Valente_39.jpg"
+  },
+  {
+    "name": "oliva",
+    "labels": [
+      "Aceite de oliva · foto de referencia",
+      "Olive oil · reference photo",
+      "Azeite de oliva · foto de referência",
+      "Olivenöl · Beispielfoto",
+      "橄榄油 · 参考照片"
+    ],
+    "author": "Roberta Sorge robertina",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Olive_Oil_(Unsplash).jpg"
+  },
+  {
+    "name": "salud",
+    "labels": [
+      "Salud y atención médica · foto de referencia",
+      "Healthcare · reference photo",
+      "Saúde e atendimento médico · foto de referência",
+      "Gesundheit und Versorgung · Beispielfoto",
+      "医疗与健康 · 参考照片"
+    ],
+    "author": "Jernej Furman from Slovenia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stethoscope_and_globe_on_light_blue_background_(52102422083).jpg"
+  },
+  {
+    "name": "familia",
+    "labels": [
+      "Preparar un viaje en familia · foto de referencia",
+      "Preparing a family trip · reference photo",
+      "Preparar uma viagem em família · foto de referência",
+      "Eine Familienreise vorbereiten · Beispielfoto",
+      "准备家庭旅行 · 参考照片"
+    ],
+    "author": "Familydestinationsguide.com Images",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Father_Packing_Kid%27s_Luggage_for_Holiday.jpg",
+    "authorUrl": "https://familydestinationsguide.com/"
+  },
+  {
+    "name": "electricos",
+    "labels": [
+      "Carga de autos eléctricos · foto de referencia",
+      "Electric vehicle charging · reference photo",
+      "Recarga de carros elétricos · foto de referência",
+      "Elektroauto laden · Beispielfoto",
+      "电动汽车充电 · 参考照片"
+    ],
+    "author": "Ivan Radic",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_an_electric_car_charging_station.jpg"
   }
 ]

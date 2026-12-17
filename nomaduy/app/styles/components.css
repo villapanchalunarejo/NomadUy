@@ -1,0 +1,89 @@
+/* Shared component contract. Feature styles own layout, these own appearance. */
+/* Tables: readable type, common rows, numeric alignment, contained horizontal scroll. */
+.nomad-table.nomad-table{max-width:100%;min-width:0;overflow:auto;overscroll-behavior-inline:contain;border:1px solid var(--ui-border);border-radius:var(--ui-radius);background:#fff;margin-block:18px;isolation:isolate}
+.nomad-table.nomad-table table{width:100%;min-width:520px;table-layout:auto;border-collapse:separate;border-spacing:0;font-size:.94rem;line-height:1.5;font-variant-numeric:tabular-nums;color:var(--ink)}
+.nomad-table.nomad-table :is(th,td){width:auto;padding:14px 16px;border:0;border-bottom:1px solid #dedbd2;text-align:end;background:#fff;overflow-wrap:normal;hyphens:none;font-size:inherit}
+.nomad-table.nomad-table :is(th,td):first-child{text-align:start;width:auto;min-width:160px}
+.nomad-table.nomad-table thead th{background:var(--play-lilac);color:var(--ink);font-size:.88rem;font-weight:650;vertical-align:bottom;position:sticky;top:0;z-index:2}
+.nomad-table.nomad-table tbody tr:last-child>*{border-bottom:0}
+.nomad-table.nomad-table tbody tr:nth-child(even)>*{background:#fffaf0}
+.nomad-table.nomad-table tbody tr:hover>*{background:#f0eef9}
+.nomad-table.nomad-table tbody tr.base>*{background:var(--blue);color:#fff}
+.nomad-table.nomad-table tbody tr.chosen>*{background:var(--play-yellow);color:var(--ink)}
+.nomad-table.country-scroll th:first-child{position:static}
+.nomad-table.nomad-table button{color:inherit;font-size:inherit;min-height:44px}
+.nomad-table.nomad-table small{font-size:.8rem;line-height:1.5}
+/* Three card families: illustrated destination/guide, content surface, directory row. */
+:is(.guide-cards .gcard,.place-grid-card,.place-card,.lugar-card,.dest-card,.route-card){border:1px solid var(--ui-border);border-radius:var(--ui-radius);background:#fff;box-shadow:var(--ui-shadow);overflow:hidden;color:var(--ink);min-width:0}
+.guide-cards .gcard-body,.place-grid-card-body,.lugar-card-body,.dest-card-body{padding:var(--ui-padding)}
+.guide-cards .gcard-thumb{height:auto;aspect-ratio:3/2;border-radius:0}
+:is(.gcard-body h3,.place-grid-title,.lugar-title,.dest-card h3){font:600 1.5rem/1.2 var(--font-newsreader),serif;color:var(--ink)}
+:is(.gcard-body p,.place-grid-tagline,.lugar-tagline,.dest-card p,.tool-card p){font-size:1rem;line-height:1.65;color:var(--ink-60)}
+:is(.arrival-grid,.guide-cards,.tools-grid,.external-links-grid){gap:var(--ui-gap)}
+:is(.arrival-card,.arrival-grid .arrival-card,.country-pair,.softlanding-provider,.tool-card,.external-link-card){border:1px solid var(--ui-border);border-radius:var(--ui-radius);padding:var(--ui-padding);background:#fff;box-shadow:none;min-width:0}
+.arrival-emergency{background:#fff1ed;border-color:#ba7162}
+.discovery-grid .discovery-card{border-color:var(--ui-border);padding-block:26px;box-shadow:none}
+.discovery-card>h3{font:600 1.6rem/1.2 var(--font-newsreader),serif}
+.photo-credit{font-size:.72rem;line-height:1.5;color:var(--ink-60);margin:12px 0 6px;overflow-wrap:anywhere}
+.photo-credit a{text-decoration:underline;text-underline-offset:2px}
+/* Accordions share the same clear state and comfortable hit area. */
+:is(.topic-fold,.service-entry,.services-cities details){border:1px solid var(--ui-border);border-radius:var(--ui-radius);background:#fff;box-shadow:none;overflow:clip}
+:is(.topic-fold,.service-entry,.services-cities details)>summary,
+:is(.service-group,.discovery-section)>details>summary,
+.relocation-questions .topic-fold>summary{min-height:56px;padding:18px 20px;border:0;border-radius:0;background:var(--blue-pale);color:var(--ink);cursor:pointer;line-height:1.4}
+:is(.topic-fold,.service-entry,.services-cities details)[open]>summary{border-bottom:1px solid var(--ui-border);background:var(--play-mint)}
+:is(.topic-fold,.service-entry)>summary h2{font-size:clamp(1.25rem,2.5vw,1.65rem);margin:0;color:inherit}
+.topic-fold>:not(summary){margin-inline:20px}
+.topic-fold>:last-child{margin-bottom:20px}
+.topic-fold>.journal-photo{margin-top:20px}
+/* Inputs retain native radio/range/checkbox behavior. */
+:where(main,.hero-form) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=submit]),select,textarea){font:inherit;font-size:1rem;line-height:1.5;min-height:46px;max-width:100%;border:1px solid #858b9b;border-radius:8px;background:#fff;color:var(--ink);padding:10px 12px;box-sizing:border-box}
+:where(main,.hero-form) textarea{min-height:130px;resize:vertical}
+:where(main,.hero-form) :is(input,select,textarea)[aria-invalid=true]{border-color:#a52d2d;outline-color:#a52d2d}
+:is(.btn-primary,.submit-btn,.care button,.corp-actions a:first-child){background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:24px;min-height:46px;padding:12px 22px;font:600 .95rem/1.4 var(--font-inter),sans-serif;cursor:pointer}
+:is(.cat-pill,.dur-btn,.preset-btn,.country-profiles button,.ev-options button){border-radius:24px;min-height:44px;border:1px solid var(--ui-border);padding:10px 16px;color:var(--ink);background:#fff;font:600 .9rem/1.4 var(--font-inter),sans-serif}
+:is(.cat-pill.active,.dur-btn.active,.preset-btn.active,.country-profiles button[aria-pressed=true],.ev-options button[aria-pressed=true]){background:var(--blue);color:#fff;border-color:var(--blue)}
+:is(.services-shortcuts,.service-menu) a{border:1px solid var(--ui-border);border-radius:8px;background:var(--surface);min-height:48px;padding:14px 16px;line-height:1.45}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button:disabled{cursor:wait;opacity:.65}
+@media(hover:hover){:is(.guide-cards .gcard,.place-grid-card,.route-card,.tool-card,.external-link-card):hover{transform:none;box-shadow:3px 3px 0 var(--play-mint);border-color:var(--blue)}}
+@media(max-width:600px){
+ .guide-cards,.tools-grid,.external-links-grid{grid-template-columns:minmax(0,1fr)}
+ .guide-cards .gcard-thumb{aspect-ratio:16/9}
+ .guide-cards .gcard-body{padding:20px}
+ .nomad-table.nomad-table :is(th,td){padding:12px;font-size:.94rem}
+ .nomad-table.nomad-table thead th{font-size:.86rem}
+ :is(.arrival-grid,.guide-cards,.tools-grid,.external-links-grid)>*{min-width:0}
+ .journal-photo-small{float:none;width:min(100%,300px);margin:20px 0}
+ .services-shortcuts,.service-menu{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){:is(.gcard,.place-grid-card,.route-card,.tool-card,.external-link-card){transition:none}}
+
+/* Consistent destination and route covers, including the full places directory. */
+:is(.place-grid-card-img,.lugar-card-img,.route-card-image){height:auto;aspect-ratio:3/2}
+:is(.place-grid-card-img,.lugar-card-img,.route-card-image) img{width:100%;height:100%;object-fit:cover}
+.route-card-header{padding:20px 20px 10px}
+.route-card h3{font:600 1.5rem/1.2 var(--font-newsreader),serif}
+.route-teaser{font-size:1rem;line-height:1.6;padding-inline:20px}
+.route-meta,.lugar-score-label{font-size:.85rem}
+.lugar-region,.place-grid-region{font-size:.78rem}
+.page-header-blue .lugares-back,.page-header-blue .lugares-back:hover{color:var(--blue)}
+body .topic-fold>summary h2{color:var(--ink)}
+.arrival-card:has(>.topic-fold:only-child),.arrival-card:has(>.topic-fold[open]:only-child){border:0;padding:0;background:transparent}
+@media(max-width:600px){
+ .lugares-grid,.otros-grid,.routes-grid,.destinations-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ :is(.place-grid-card-img,.lugar-card-img,.route-card-image){height:auto;aspect-ratio:16/9}
+ .lugar-title,.place-grid-title{font-size:1.5rem}
+ .lugar-tagline,.place-grid-tagline{font-size:1rem;line-height:1.65}
+ .lugar-card-body,.place-grid-card-body{padding:20px}
+ .lugar-region,.place-grid-region{font-size:.78rem}
+ .lugar-score-label{font-size:.85rem;width:auto}
+}
+
+/* Remaining public content surfaces use the same family, not custom borders. */
+:is(.step-card,.hero-checklist-card,.guide-card,.group-card,.platform-card,.resources-preview-card,.feat-card,.cat-card,.event-card){border:1px solid var(--ui-border);border-radius:var(--ui-radius);box-shadow:none;min-width:0}
+:is(.step-card,.group-card,.platform-card,.event-card){padding:var(--ui-padding)}
+:is(.group-card,.platform-card,.event-card,.guide-card) p{font-size:1rem;line-height:1.65}
+:is(.btn-secondary,.btn-ghost,.btn-mostrar-todos){border:1px solid var(--blue);border-radius:24px;background:#fff;color:var(--blue);min-height:46px;padding:12px 22px;font:600 .95rem/1.4 var(--font-inter),sans-serif}
+:is(.softlanding-providers,.softlanding-services){gap:var(--ui-gap)}
+@media(max-width:600px){.softlanding-providers,.softlanding-services{grid-template-columns:minmax(0,1fr)}}

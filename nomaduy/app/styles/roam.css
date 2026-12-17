@@ -67,8 +67,6 @@ body { -webkit-font-smoothing:antialiased; }
 .ne-support { border-top:1px solid #d8d9d1;display:grid;grid-template-columns:1fr 1fr;gap:12%;padding:44px 0 70px; }
 .ne-support h2 { font-size:2.4rem;line-height:1.15; }
 .ne-support p { max-width:48ch; }
-.relocation-questions .topic-fold { border:0;border-bottom:1px solid #d8d9d1;background:transparent;border-radius:0; }
-.relocation-questions .topic-fold summary { padding-left:0;padding-right:0; }
 .relocation-questions>h2 { font-weight:400;font-size:2.4rem;line-height:1.15; }
 @media(min-width:1280px) { .site-nav.editorial-nav .nav-links { display:flex;gap:0; }.editorial-nav .nav-links a:not(.nav-cta) { font-size:.76rem;padding-inline:9px; }.editorial-nav .nav-search { width:120px; }.site-nav.editorial-nav { padding-inline:3vw; } }
 @media(max-width:1279px) { .site-nav.editorial-nav .nav-links { display:none; } }

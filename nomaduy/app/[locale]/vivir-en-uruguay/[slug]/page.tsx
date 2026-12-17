@@ -1,4 +1,3 @@
-import TopicPhoto from '@/components/photos/TopicPhoto'
 import PagePhoto from '@/components/photos/PagePhoto'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
@@ -72,7 +71,7 @@ export default async function Page({ params }: Props) {
           {g.sections.map(({ heading, body }, j) => (
             <section key={j}>
               <details className="topic-fold"><summary><h2>{heading[i]}</h2></summary>
-              <TopicPhoto topic={slug+' '+heading[i]} locale={locale} variant={j%2===0?'small':'inline'}/><p>{body[i]}</p>
+              <p>{body[i]}</p>
             </details></section>
           ))}
         </article>

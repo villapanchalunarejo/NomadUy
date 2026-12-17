@@ -1,4 +1,6 @@
 'use client'
+
+import DataTable from '@/components/ui/DataTable'
 import { useState } from 'react'
 import { rows } from './data'
 
@@ -200,8 +202,7 @@ export default function Compare({ i }: { i: number }) {
             'Toque na coluna para ordenar e no país para comparar acima. O Uruguai fica fixo.',
           )}
         </p>
-        <div className="country-scroll" tabIndex={0}>
-          <table>
+        <DataTable className="country-scroll" label={t("Comparar países", "Compare countries", "Comparar países")}>
             <thead>
               <tr>
                 <th scope="col">{t('País', 'Country', 'País')}</th>
@@ -249,8 +250,7 @@ export default function Compare({ i }: { i: number }) {
                 </tr>
               ))}
             </tbody>
-          </table>
-        </div>
+          </DataTable>
         <small>
           {t(
             '— Sin dato comparable. Selección editorial de NomadUY, sin puntaje global.',

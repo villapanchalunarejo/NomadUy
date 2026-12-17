@@ -1,3 +1,5 @@
+
+import DataTable from '@/components/ui/DataTable'
 import {electric} from '@/lib/daily-options'
 import { linkTarget } from '@/lib/link-target'
 
@@ -26,9 +28,9 @@ export default function Electric({i}:{i:number}){
  <p>{t('Patente eléctrica de categoría A en 2026. Al empadronar un 0 km se aplica 3% del valor de mercado sin IVA. Para eléctricos usados al 31/12/2025, 2,25% del valor de mercado. Confirmá el importe en SUCIVE.','For category A EVs in 2026, first registration uses 3% of market value before VAT. EVs already used by 31 Dec 2025 use 2.25% of market value. Check SUCIVE.','Para elétricos da categoria A em 2026, o primeiro registro usa 3% do valor de mercado sem IVA. Para usados até 31/12/2025, 2,25% do valor de mercado. Confira no SUCIVE.')}</p>
  <details className="car-prices"><summary>{t('Ver 10 eléctricos · precios en USD','View 10 EVs · prices in USD','Ver 10 elétricos · preços em USD')}</summary>
  <p>{t('0 km al 12/12/2026. Avisos de usados de noviembre y diciembre de 2026. Las versiones pueden diferir, especialmente en el EX5. Para el New E2 X se muestra el E2 anterior. El guion indica que falta una referencia comparable. Antes de comprar, pedí un informe de salud de la batería y verificá la garantía restante.','New prices on 12 Dec 2026. Used listings from Nov–Dec 2026 may cover different trims, especially for the EX5. The New E2 X is shown alongside the earlier E2. A dash means no comparable quote. Ask for a battery health report and check remaining warranty.','Preços novos de 12/12/2026. Anúncios de usados de novembro e dezembro de 2026 podem incluir outras versões, especialmente no EX5. Para o New E2 X mostramos o E2 anterior. O traço indica falta de referência comparável. Peça um laudo da bateria e confira a garantia restante.')}</p>
- <table><thead><tr><th scope="col">{t('Modelo','Model','Modelo')}</th><th scope="col">0 km</th><th scope="col">{t('Usado','Used','Usado')}</th></tr></thead><tbody>
+ <DataTable label={t("Precios de autos en USD","Car prices in USD","Preços de carros em USD")}><thead><tr><th scope="col">{t('Modelo','Model','Modelo')}</th><th scope="col">0 km</th><th scope="col">{t('Usado','Used','Usado')}</th></tr></thead><tbody>
  {electric.map(([name,trim,price,year,min,max])=><tr key={name}><th scope="row">{name}<small>{trim}</small></th><td>{usd(price)}</td><td>{min && max?<>{usd(min)}–<wbr/>{usd(max)}<small>{year}</small></>:'—'}</td></tr>)}
- </tbody></table>
+ </tbody></DataTable>
  <p>{link('Autoblog','https://www.autoblog.com.uy/p/precios-0km.html')} · {link('Drivo','https://www.drivo.com.uy/blog/autos-electricos-usados-uruguay')} · {link('Usado Justo · EX5','https://usadojusto.uy/precio/geely-ex5')}</p>
  </details>
  </div>

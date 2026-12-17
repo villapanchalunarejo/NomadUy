@@ -1,0 +1,25 @@
+# NomadUY visual component contract
+
+The public route templates (home, arrival, guides, moving guides, regions, explore,
+community, resources, services, business, work, education, help, planner, country
+comparison and the German/Chinese editorial routes) share app/styles/components.css.
+The existing playful palette, logo, gallery and contextual photographs remain.
+
+- Tokens: tokens.css owns component border, radius, padding, gap and shadow.
+- Tables: DataTable owns the keyboard-focusable, labelled scroll region. All four
+  price/health/country table implementations use it. Keep semantic headers,
+  sortable country buttons and selected/base rows. Do not shrink text to fit phones.
+- Illustrated cards: common radius, border, restrained shadow, photo ratio and body.
+- Content cards: white surface, same padding/radius; emergency tint remains distinct.
+- Directories: editorial rows rather than enclosing every provider in a large box.
+- Accordions: common summary hit area, closed lilac and open mint state.
+- Controls: consistent native fields, focus, pills and primary actions. Never apply
+  text-field styles to range sliders, checkboxes or radio buttons.
+- Guide photos: explicit slug-to-photo mapping, shared by covers and page headers.
+  Reference photos are labelled as such; credits link to source and licence.
+  Avoid repeated decorative photos between every paragraph.
+- Mobile: one column for resource/guide cards, tables scroll inside their own region,
+  shortcuts stack, small article photos stop floating. Preserve functionality.
+
+Do not style white text globally inside light page headers. Preserve Camila,
+WhatsApp, forms, saved items, filters, calculators and country sorting behavior.

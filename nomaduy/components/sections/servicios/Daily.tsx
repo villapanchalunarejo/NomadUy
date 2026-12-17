@@ -1,3 +1,5 @@
+
+import DataTable from '@/components/ui/DataTable'
 import { topics,cars,dailyListings } from '@/lib/daily-options'
 export { topics }
 import Electric from './Electric'
@@ -36,8 +38,8 @@ export default function Daily({locale,i,carsOnly=false,topic}:{locale:string;i:n
  <p>{t('Incluí cubiertas y service en mantenimiento. Quedan fuera la compra, la financiación y la pérdida de valor.','Include tyres and servicing in maintenance. Purchase, financing and depreciation are excluded.','Inclua pneus e revisões na manutenção. Compra, financiamento e depreciação ficam de fora.')} {link('Súper 95 · URSEA','https://www.gub.uy/unidad-reguladora-servicios-energia-agua/comunicacion/noticias/ursea-determino-valor-del-pmit-poder-ejecutivo-actualizo-pvp-1')}</p>
  <details className="car-prices"><summary>{t('Otros 20 modelos · nuevos y usados en USD','20 more models · new and used in USD','Outros 20 modelos · novos e usados em USD')}</summary>
  <p>{t('0 km según versión al 12/12/2026. Usados según tasación de venta entre particulares al 22/11/2026, con 15.000 km por año. El usado corresponde al modelo en general y puede variar de versión o generación. Confirmá precio y disponibilidad.','New prices by trim on 12 Dec 2026. Used private sale estimates on 22 Nov 2026 assume 15,000 km per year. Used estimates cover the model and may differ in trim or generation. Check prices and availability.','Preços novos por versão em 12/12/2026. Usados estimados para venda particular em 22/11/2026, com 15.000 km por ano. Os usados são por modelo e podem variar em versão ou geração. Confirme preço e disponibilidade.')}</p>
- <table><thead><tr><th scope="col">{t('Modelo','Model','Modelo')}</th><th scope="col">0 km</th><th scope="col">{t('Usado','Used','Usado')}</th></tr></thead>
- <tbody>{cars.map(([model,trim,price,year,used])=><tr key={model}><th scope="row">{model}<small>{trim} · 0 km</small></th><td>{usd(price)}</td><td>{usd(used)}<small>{year}</small></td></tr>)}</tbody></table></details>
+ <DataTable label={t("Precios de autos en USD","Car prices in USD","Preços de carros em USD")}><thead><tr><th scope="col">{t('Modelo','Model','Modelo')}</th><th scope="col">0 km</th><th scope="col">{t('Usado','Used','Usado')}</th></tr></thead>
+ <tbody>{cars.map(([model,trim,price,year,used])=><tr key={model}><th scope="row">{model}<small>{trim} · 0 km</small></th><td>{usd(price)}</td><td>{usd(used)}<small>{year}</small></td></tr>)}</tbody></DataTable></details>
  <p>{link('Autoblog Uruguay · 0 km','https://www.autoblog.com.uy/p/precios-0km.html')} · {link('Drivo · '+t('usados','used','usados'),'https://www.drivo.com.uy/blog/patente-2027-por-marca-y-modelo')}</p>
  <h3>{t('Dónde comprar','Where to buy','Onde comprar')}</h3>
  <p>{link('Car One','https://carone.com.uy/autos-usados-y-0km')} · {link('Automotora 2000','https://automotora2000.uy/categoria-producto/usados/')} · {link('Nissan Uruguay','https://store.nissan.com.uy/home')}</p>

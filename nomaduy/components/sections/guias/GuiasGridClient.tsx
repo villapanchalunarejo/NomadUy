@@ -1,5 +1,7 @@
 'use client'
 
+import {guidePhotoName} from '@/lib/guide-photos'
+import {storyPhotos,photoLanguage} from '@/lib/photo-story'
 import { discoveryCopy } from '@/lib/discovery-copy'
 
 import SaveButton from '@/components/planner/Favorites'
@@ -142,29 +144,30 @@ export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
             food?.[0] ?? (guide.slug.current === 'estudiar' ? GraduationCap : (iconMap[guide.icon] ?? Laptop))
           const bg = food?.[1] ?? categoryGradients[guide.category ?? ''] ?? '#1B4F8A'
           const href = guide.status === 'ready' ? (guide.href ?? `/guias/${guide.slug.current}`) : null
-          const imgUrl = guide.coverImage ? urlFor(guide.coverImage).width(600).height(400).url() : null
+          const cover=storyPhotos.find(p=>p.name===guidePhotoName(guide.slug.current))
+          const imgUrl = cover ? '/images/editorial/'+cover.name+'.jpg' : guide.coverImage ? urlFor(guide.coverImage).width(600).height(400).url() : null
 
           const inner = (
             <>
               {/* Blurred photo + icon */}
-              <div className="gcard-thumb">
+              <div className={"gcard-thumb"+(cover?" gcard-thumb-editorial":"")}>
                 {imgUrl ? (
                   <>
                     <Image
                       src={imgUrl}
-                      alt={guide.title}
+                      alt={cover?.labels[photoLanguage(locale)] ?? guide.title}
                       fill
                       sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
                       style={{ objectFit: 'cover' }}
                     />
-                    <div className="gcard-thumb-overlay" />
+                    {!cover && <div className="gcard-thumb-overlay" />}
                   </>
                 ) : (
                   <div className="gcard-thumb-color" style={{ background: bg }} />
                 )}
-                <div className="gcard-thumb-icon">
+                {!cover && <div className="gcard-thumb-icon">
                   <GIcon size={32} weight="light" color="#fff" />
-                </div>
+                </div>}
               </div>
 
               {/* Text content */}
@@ -196,6 +199,7 @@ export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
               <Link href={localizeHref(href, locale)} className="gcard">
                 {inner}
               </Link>
+              {cover && <p className="photo-credit"><a href={cover.source} target="_blank" rel="noopener noreferrer">{cover.labels[photoLanguage(locale)]}</a> · <a href={'authorUrl' in cover?cover.authorUrl:cover.source} target="_blank" rel="noopener noreferrer">{cover.author}</a> · <a href={cover.licenseUrl} target="_blank" rel="noopener noreferrer">{cover.license}</a></p>}
               <SaveButton item={{ href, title: guide.title, kind: guide.category }} />
             </div>
           ) : (

@@ -1,4 +1,6 @@
 'use client'
+
+import DataTable from '@/components/ui/DataTable'
 import { useState } from 'react'
 import { network, regions } from '@/lib/health-network'
 import { compareURL, priceURL, guidePath } from '@/lib/settling'
@@ -338,8 +340,7 @@ export function HealthCompare({ locale }: Props) {
           ))}
         </select>
       </label>
-      <div className="care-table">
-        <table>
+      <DataTable className="care-table" label={Object.values(labels).join(" / ")}>
           <thead>
             <tr>
               {Object.values(labels).map((l) => (
@@ -359,8 +360,7 @@ export function HealthCompare({ locale }: Props) {
               </tr>
             ))}
           </tbody>
-        </table>
-      </div>
+        </DataTable>
       <p>
         <a href={compareURL} target="_blank" rel="noopener noreferrer">
           A Tu Servicio · MSP / DATA Uruguay ↗

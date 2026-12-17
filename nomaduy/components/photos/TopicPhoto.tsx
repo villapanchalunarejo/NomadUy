@@ -4,6 +4,6 @@ export default function TopicPhoto({topic,locale,name,variant='inline'}:{topic:s
  const p=(name?storyPhotos.find(p=>p.name===name):undefined)??photoForTopic(topic),i=photoLanguage(locale)
  return <figure className={'journal-photo journal-photo-'+variant}>
   <Image src={'/images/editorial/'+p.name+'.jpg'} alt={p.labels[i]} width={1200} height={850} sizes={variant==='small'?'(max-width:700px) 40vw, 220px':'(max-width:700px) 90vw, 50vw'}/>
-  <figcaption><strong>{p.labels[i]}</strong><span><a href={p.source} target="_blank" rel="noopener noreferrer">{p.author}</a> · <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">{p.license}</a></span></figcaption>
+  <figcaption><strong>{p.labels[i]}</strong><span><a href={'authorUrl' in p ? p.authorUrl : p.source} target="_blank" rel="noopener noreferrer">{p.author}</a> · <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">{p.license}</a></span></figcaption>
  </figure>
 }

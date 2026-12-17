@@ -23,7 +23,7 @@ export default function SettlingGuide({ locale, health }: { locale: string; heal
           <summary>
             <h2>{title[i]}</h2>
           </summary>
-          {!health&&<TopicPhoto topic={id+' vivienda'} locale={locale} variant="small"/>}<p>{body[i]}</p>
+          {!health&&<TopicPhoto topic={id} name={/garant|contrato|document/.test(id)?'documentos':/costo|presupuesto/.test(id)?'presupuesto':'vivienda'} locale={locale} variant="small"/>}<p>{body[i]}</p>
           {links.length > 0 && (
             <div className="care-links">
               {links.map(([name, href]) =>

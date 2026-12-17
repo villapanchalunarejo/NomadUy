@@ -46,10 +46,6 @@
 .service-group>.journal-photo-small{margin-top:12px}
 .arrival-grid .arrival-card>.journal-photo{width:100%;margin:0 0 15px;float:none}
 .arrival-grid .arrival-card{background:#fff9ed;border:1px solid #c8c0ac;border-radius:14px 3px 14px 3px}
-.service-group>details>summary,.discovery-section>details>summary{background:#e9e6f7;border-radius:8px 2px 8px 2px;padding:15px 16px;border-bottom:2px solid #202945}
-.service-group:nth-of-type(2n)>details>summary,.discovery-section:nth-of-type(2n)>details>summary{background:#e1f1df}
-.service-group:nth-of-type(3n)>details>summary,.discovery-section:nth-of-type(3n)>details>summary{background:#f9ddc9}
-.service-group>details>summary:hover,.discovery-section>details>summary:hover{filter:brightness(.98)}
 @media(max-width:800px){
  .home-gallery{width:96%;margin:0 auto;box-shadow:6px 6px 0 #cce7d6}
  .gallery-main>img{aspect-ratio:6/5}

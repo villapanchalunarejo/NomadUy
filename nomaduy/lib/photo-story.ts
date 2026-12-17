@@ -1,7 +1,10 @@
 import photos from './editorial-photos.json'
+import {guidePhotoName} from './guide-photos'
 export const storyPhotos=photos
 export const photoLanguage=(locale:string)=>Math.max(0,['es','en','pt','de','zh'].indexOf(locale))
 export function photoForTopic(topic:string){
+ const curated=guidePhotoName(topic)
+ if(curated)return photos.find(p=>p.name===curated)!
  const key=topic.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
  for(const name of ['piriapolis','colonia','lunarejo','montevideo','punta-diablo','la-paloma']){if(key.includes(name))return photos.find(p=>p.name===name)!}
  let names=['colonia','piriapolis','la-paloma','montevideo','lunarejo','punta-diablo']

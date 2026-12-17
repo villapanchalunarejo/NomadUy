@@ -4,7 +4,7 @@ a { color: inherit; text-decoration: none; }
 
 :root {
   /* Brand — Uruguayan flag palette */
-  --blue:       #1A4B8C;
+  --blue:       #24459D;
   --blue-light: #2660A8;
   --blue-pale:  #E8F1FB;
   --gold:       #C8940F;
@@ -21,9 +21,14 @@ a { color: inherit; text-decoration: none; }
   --ink-60:     #4A6280;   /* blue-slate */
   --ink-30:     #8BA4BE;   /* blue-gray muted */
   --white:      #FFFFFF;
+  --ui-border: #b8b6ac;
+  --ui-radius: 14px;
+  --ui-gap: 20px;
+  --ui-padding: clamp(18px, 3vw, 28px);
+  --ui-shadow: 3px 3px 0 #ddd2f2;
   /* Radius */
-  --radius-sm:  6px;
-  --radius-md:  12px;
+  --radius-sm:  8px;
+  --radius-md:  14px;
   --radius-lg:  20px;
   --radius-xl:  32px;
   --ease-out:   cubic-bezier(0.23, 1, 0.32, 1);
