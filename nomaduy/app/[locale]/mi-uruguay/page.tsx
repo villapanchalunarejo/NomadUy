@@ -43,7 +43,7 @@ export default async function MyUruguay({ params, searchParams }: Props) {
  const interests=await memberInterests(localeOf(locale)),showTools=Boolean(query||saved||inputs.buscar==='1')
  return <><Nav /><header className="page-header page-header-blue"><div className="page-header-inner">
    <h1>{title}</h1><p>{intro}</p><PagePhoto/></div></header>
-   <main className="main-wrap">{!showTools&&<section className="mi-uruguay-account"><Account locale={localeOf(locale)} enabled={accountsEnabled()} interests={interests} initialMode={inputs.registro==='1'?'signup':'login'}/></section>}<section id="buscador"><div className="main-wrap discovery-actions" style={{paddingBlock: 20}}>
+   <main className="main-wrap mi-uruguay-page">{!showTools&&<section className="mi-uruguay-account"><Account locale={localeOf(locale)} enabled={accountsEnabled()} interests={interests} initialMode={inputs.registro==='1'?'signup':'login'}/></section>}<section id="buscador"><div className="main-wrap discovery-actions" style={{paddingBlock: 20}}>
         <a href={localizeHref('/comparar-paises',locale)}>{locale==='en'?'Compare Uruguay with 15 other countries':locale==='pt'?'Compare o Uruguai com outros 15 países':'Compará Uruguay con otros 15 países'}</a>
       </div>
       <MovePlan locale={arrivalLocale(locale)} chat={Boolean(process.env.OPENAI_API_KEY)} compact={Boolean(query || saved)} />

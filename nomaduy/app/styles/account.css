@@ -47,3 +47,27 @@
 .account-tabs [data-account-tab=overview]{--member-tab:#f8df78}.account-tabs [data-account-tab=profile]{--member-tab:#dce9f4}.account-tabs [data-account-tab=saved]{--member-tab:#e7dff4}.account-tabs [data-account-tab=links]{--member-tab:#dcefdc}.account-tabs [data-account-tab=tasks]{--member-tab:#f7ddcb}.account-tabs [data-account-tab=services]{--member-tab:#f5dbe3}.account-tabs [data-account-tab=journal]{--member-tab:#d8ece8}
 .account-app .account-tabs button[aria-pressed=true]{transform:translateY(-3px)!important;box-shadow:3px 6px 0 #202945!important;text-decoration:underline!important;text-underline-offset:5px;text-decoration-thickness:2px}
 .account-tabs button:focus-visible{outline:3px solid #24459d;outline-offset:5px}.member-journal>button{margin-bottom:12px}.journal-map{position:relative;max-width:520px;width:100%;border:1.5px solid #202945;border-radius:14px;overflow:hidden;margin:20px auto;background:#dcebe7}.journal-map svg{width:100%;height:auto;display:block}.journal-map.is-picking{cursor:crosshair}.journal-attribution{position:absolute;bottom:0;right:0;background:white;padding:4px 8px;font-size:.875rem}.member-journal .account-records{margin-top:28px}
+
+/* Functional colours throughout Mi Uruguay, including search and saved items. */
+body :is(.mi-uruguay-page,.account-page) [data-button-kind=secondary][data-button-kind]{--action-bg:#fffdf7;--action-fg:#202945}
+.account-app [data-account-panel=overview]{--member-panel:#f8df78}
+.account-app [data-account-panel=profile]{--member-panel:#dce9f4}
+.account-app [data-account-panel=saved]{--member-panel:#e7dff4}
+.account-app [data-account-panel=links]{--member-panel:#dcefdc}
+.account-app [data-account-panel=tasks]{--member-panel:#f7ddcb}
+.account-app [data-account-panel=services]{--member-panel:#f5dbe3}
+.account-app [data-account-panel=journal]{--member-panel:#d8ece8}
+body .account-app [data-account-panel] [data-button-kind=primary][data-button-kind]{--action-bg:var(--member-panel);--action-fg:#202945}
+body .account-app [data-account-panel] .account-summary-item[data-account-tab]{background:var(--member-tab)}
+body .account-app [data-button-kind][data-account-action=whatsapp]{--action-bg:#dcefdc;--action-fg:#202945}
+body .account-app [data-button-kind][data-account-action=pdf]{--action-bg:#e7dff4;--action-fg:#202945}
+body .account-app [data-button-kind][data-account-action=remove]{--action-bg:#f9e8e5;--action-fg:#722323}
+body .account-app .account-auth-layout nav [data-button-kind][aria-pressed=true]{--action-bg:#dce9f4;--action-fg:#202945}
+body .mi-uruguay-page .planner-tabs [data-button-kind][aria-pressed=true]{--action-bg:#dce9f4;--action-fg:#202945}
+body .mi-uruguay-page .planner-search-form [data-button-kind][data-button-kind]{--action-bg:#dce9f4;--action-fg:#202945}
+body .mi-uruguay-page .planner-prompts [data-button-kind]:nth-child(4n+1){--action-bg:#e7dff4;--action-fg:#202945}
+body .mi-uruguay-page .planner-prompts [data-button-kind]:nth-child(4n+2){--action-bg:#dcefdc;--action-fg:#202945}
+body .mi-uruguay-page .planner-prompts [data-button-kind]:nth-child(4n+3){--action-bg:#f7ddcb;--action-fg:#202945}
+body .mi-uruguay-page .planner-prompts [data-button-kind]:nth-child(4n){--action-bg:#d8ece8;--action-fg:#202945}
+body .mi-uruguay-page .save-place[data-button-kind][aria-pressed=true]{--action-bg:#e7dff4;--action-fg:#202945}
+body .mi-uruguay-page .services-shortcuts [data-button-kind][data-button-kind]{--action-bg:#dcefdc;--action-fg:#202945}
