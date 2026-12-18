@@ -99,3 +99,14 @@ test('only retail prices survive projection and changed or withdrawn offers requ
  assert.throws(()=>publicOffers([row,row]))
  assert.equal(offerLabel(publicOffers([{...row,price:undefined}])[0],'A cotizar'),'COORDINACIÓN: '+row.name+' · A cotizar / Caso')
 })
+
+test('journal keeps dates, service contact details and coordinates while rejecting unsafe entries',async()=>{
+ const {recordInput}=await import('../lib/account/model.ts')
+ const entry={id:'journal-test',kind:'note',data:{title:'Peluquería',journalType:'service',date:'2026-12-18',address:'18 de Julio 1000',phone:'+59812345678',instagram:'https://www.instagram.com/example',latitude:-34.9,longitude:-56.2}}
+ const saved=recordInput(entry)
+ assert.equal(saved.data.address,entry.data.address)
+ assert.equal(saved.data.latitude,-34.9)
+ assert.equal(recordInput({...entry,data:{...entry.data,date:''}}),null)
+ assert.equal(recordInput({...entry,data:{...entry.data,latitude:NaN}}),null)
+ assert.equal(recordInput({...entry,data:{...entry.data,instagram:'javascript:alert(1)'}}),null)
+})

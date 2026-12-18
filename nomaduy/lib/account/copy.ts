@@ -1,5 +1,6 @@
 import type {AccountLocale} from './model'
 const rows={
+ journal:['Mi bitácora','My journal','Minha jornada','Mein Tagebuch','我的旅行日志','Мой дневник','Мій щоденник','Мој дневник'],
  title:['Mi Uruguay','My Uruguay','Meu Uruguai','Mein Uruguay','我的乌拉圭',"Мой Уругвай","Мій Уругвай","Мој Уругвај"],
  intro:['Un lugar para organizar tu vida en Uruguay. Tu cuenta es gratuita; los servicios de apoyo pueden tener costo.','A place to organise your life in Uruguay. Your account is free; support services may have a fee.','Um espaço para organizar sua vida no Uruguai. A conta é gratuita; os serviços de apoio podem ter custo.','Organisiere dein Leben in Uruguay. Dein Konto ist kostenlos; Unterstützungsleistungen können kostenpflichtig sein.','在这里安排你在乌拉圭的生活。账户免费，支持服务可能收费。',"Место для организации вашей жизни в Уругвае. Ваша учетная запись бесплатна; Службы поддержки могут взимать плату.","Місце, щоб організувати своє життя в Уругваї. Ваш обліковий запис безкоштовний; служби підтримки можуть бути платними.","Место да организујете свој живот у Уругвају. Ваш налог је бесплатан; услуге подршке могу имати накнаду."],
  signup:['Crear mi cuenta','Create my account','Criar minha conta','Konto erstellen','创建账户',"Создать мою учетную запись","Створити мій акаунт","Креирај мој налог"],
@@ -31,7 +32,8 @@ const rows={
  saved:['Mis guías y lugares','My guides and places','Meus guias e lugares','Meine Ratgeber und Orte','我的指南与地点',"Мои гиды и места","Мої путівники та місця","Моји водичи и места"],
  contacts:['Contactos','Contacts','Contatos','Kontakte','联系人',"Контакты","Контакти","Контакти"],
  housing:['Viviendas','Housing','Moradias','Wohnungen','住房',"Жилье","житло","Становање"],
- links:['Comercios y links','Shops and links','Comércios e links','Geschäfte und Links','商家与链接',"Магазины и ссылки","Магазини та посилання","Продавнице и везе"],
+ links:['Mis lugares y contactos','My places and contacts','Meus lugares e contatos','Meine Orte und Kontakte','我的地点和联系人','Мои места и контакты','Мої місця й контакти','Моја места и контакти'],
+ commerce:['Comercio o servicio','Business or service','Comércio ou serviço','Geschäft oder Service','商家或服务','Организация или услуга','Заклад або послуга','Радња или услуга'],
  tasks:['Mi lista','My checklist','Minha lista','Meine Checkliste','待办事项',"Мой контрольный список","Мій контрольний список","Моја контролна листа"],
  services:['Servicios y solicitudes','Services and requests','Serviços e solicitações','Services und Anfragen','服务与申请',"Услуги и запросы","Послуги та запити","Услуге и захтеви"],
  overview:['Mi espacio','My space','Meu espaço','Mein Bereich','我的空间',"Мое пространство","Мій простір","Мој простор"],
