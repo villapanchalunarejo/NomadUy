@@ -39,3 +39,5 @@
 @media(max-width:760px){.account-page{padding:104px 18px 70px}.account-auth-layout,.account-home-invitation{grid-template-columns:minmax(0,1fr)}.account-home-invitation{margin:36px 20px;padding:24px}.account-fields{grid-template-columns:minmax(0,1fr)}.account-tabs{gap:10px}.account-tabs button{flex:1 1 auto}.account-records>li{display:block}.account-records .account-actions{margin-top:16px}.account-summary-item{padding:18px}}
 @media(max-width:380px){.account-summary{grid-template-columns:minmax(0,1fr)}}
 
+
+.save-control{display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px}.save-control>small{max-width:26ch;color:var(--ink);font-size:.8rem;line-height:1.4}

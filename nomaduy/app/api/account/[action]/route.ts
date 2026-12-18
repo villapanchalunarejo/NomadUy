@@ -17,6 +17,15 @@ export async function GET(request:Request,{params}:Context){
   try{return reply({offers:await loadOffers()})}catch{return failure('catalog',503)}
  }
  if(action==='config')return reply({ready:accountsEnabled(),interests:await memberInterests(lang)})
+ if(action==='favorites'){
+  if(!accountsEnabled())return reply({userId:null,favorites:[]})
+  try{
+   const client=await accountClient(),{data:{user}}=await client.auth.getUser()
+   if(!user)return reply({userId:null,favorites:[]})
+   const {data,error}=await client.from(table).select('data').eq('user_id',user.id).eq('kind','favorite').order('updated_at',{ascending:false}).limit(100)
+   return error?failure('storage',503):reply({userId:user.id,favorites:(data??[]).map(row=>favoriteInput(row.data)).filter(Boolean)})
+  }catch{return failure('unavailable',503)}
+ }
  if(action!=='me')return failure('invalid',404)
  if(!accountsEnabled())return reply({ready:false,user:null,records:[],favorites:[],requests:[]})
  try{

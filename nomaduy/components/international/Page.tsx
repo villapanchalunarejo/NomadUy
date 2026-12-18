@@ -1,3 +1,4 @@
+import SaveButton from '@/components/planner/Favorites'
 import HomeInvitation from '@/components/account/HomeInvitation'
 import TopicPhoto from '@/components/photos/TopicPhoto'
 import EditorialFooter from '@/components/layout/EditorialFooter'
@@ -39,6 +40,7 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  {['/llegada','/vivir-en-uruguay/residencia-para-extranjeros'].includes(path)&&<p className="arrival-card"><a href={home+guidePath}>{t.russiaGuide}</a></p>}
  {path!=='/'&&<a href={home}>{t.allTopics}</a>}
  {path!=='/'&&<>
+ <SaveButton item={{href:home+path,title:p.title[locale],kind:t.freeGuide}}/>
  {isCountryGuide&&<><p className="intl-editorial"><time dateTime="2026-12-18">{t.reviewed}</time></p><nav className="intl-contents" aria-label={t.contents}><strong>{t.contents}</strong><ul>{p.sections.map((s,i)=>'id' in s&&<li key={i}><a href={'#'+s.id}>{s.heading[locale]}</a></li>)}</ul></nav></>}
  <article className="arrival-card moving-article">{p.sections.map((s,i)=><section key={i} id={'id' in s?String(s.id):undefined}><h2>{s.heading[locale]}</h2><p>{s.body[locale]}</p>{'sourceHref' in s&&s.sourceLabel&&<p><a href={s.sourceHref} target="_blank" rel="noopener noreferrer">{s.sourceLabel[locale]}</a></p>}</section>)}</article>
  {p.links.length>0&&<section className="arrival-card"><h2>{t.sources}</h2><ul>{p.links.map(l=><li key={l.href}><a href={localizeHref(l.href,locale)} {...linkTarget(l.href)}>{l.label[locale]}</a></li>)}</ul></section>}

@@ -51,6 +51,7 @@ export default function Account({locale,enabled,interests,initialMode='login'}:{
   if(!response.ok){if(['auth','auth_changed'].includes(result.error)){setState({ready:enabled,user:null,records:[],favorites:[],requests:[]});setProfile(initialProfile(locale));setRecord(null);setChoice('');setService('');setMessage('');setTab('overview')}
    if(result.error==='catalog_changed'){setChoice('');setOffers(null);setRevision(n=>n+1)}
    throw Error(result.error)}
+  if(['login','logout','signup'].includes(action)){window.dispatchEvent(new window.Event('nomad:account'));try{localStorage.setItem('nomaduy-account-change',String(Date.now()))}catch{/* Notifications still reach this tab. */}}
   return result as {ok:boolean;confirmation?:boolean;notificationSent?:boolean;id?:string}
  }
  async function run(work:()=>Promise<void>){
