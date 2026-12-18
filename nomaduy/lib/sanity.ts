@@ -222,3 +222,5 @@ export const assistantRecommendationsQuery = `
     title, description, href, town, region, kind
   }
 `
+
+export const memberInterestsQuery = `*[_type=="memberInterest"] | order(order asc,title asc){key,title,title_en,title_pt,title_de,title_zh,active}`

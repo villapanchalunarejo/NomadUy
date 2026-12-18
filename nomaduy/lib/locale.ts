@@ -17,7 +17,7 @@ export function localizeHref(href: string, locale: string): string {
   if (locale === 'de' || locale === 'zh') {
     const pathname = page.split(/[?#]/)[0]
     const target = internationalAliases[pathname] ?? pathname
-    if (!internationalPaths.includes(target)) return '/en' + (page === '/' ? '' : page)
+    if (!internationalPaths.includes(target) && !['/cuenta','/registro'].includes(target)) return '/en' + (page === '/' ? '' : page)
     return `/${locale}${target === '/' ? '' : target}` + page.slice(pathname.length)
   }
   return locale === DEFAULT_LOCALE ? page : `/${locale}${page === '/' ? '' : page}`

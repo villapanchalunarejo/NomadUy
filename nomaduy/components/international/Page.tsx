@@ -1,3 +1,4 @@
+import HomeInvitation from '@/components/account/HomeInvitation'
 import TopicPhoto from '@/components/photos/TopicPhoto'
 import EditorialFooter from '@/components/layout/EditorialFooter'
 import EditorialHome from '@/components/sections/home/EditorialHome'
@@ -27,6 +28,7 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  {p.links.length>0&&<section className="arrival-card"><h2>{t('Quellen und nächste Schritte','资料来源与下一步')}</h2><ul>{p.links.map(l=><li key={l.href}><a href={localizeHref(l.href,locale)} {...linkTarget(l.href)}>{l.label[locale]}</a></li>)}</ul></section>}
  <NomadContact locale={locale} topic={p.title[locale]}/>
  </>}<p className="intl-editorial">{t('Diese redaktionelle Ausgabe fasst die wichtigsten Schritte auf Deutsch zusammen. Ausführliche Verzeichnisse, Formulare und interaktive Werkzeuge sind auch in der englischen Ausgabe verfügbar.','此中文版整理了主要步骤。英文版还提供更详细的目录、表单和互动工具。')} <a href={path==='/'?'/en':'/en'+path} target="_blank" rel="noopener noreferrer">{t('Englische Ausgabe öffnen','打开英文版')}</a></p>
+ {path==='/'&&<HomeInvitation locale={locale}/>}
  {path==='/'&&<div id="intl-search"><Search locale={locale} items={internationalPages.filter(p=>internationalPaths.includes(p.path)&&p.path!=='/').map(p=>({path:p.path,title:p.title[locale],intro:p.intro[locale]}))}/></div>}
  </main><EditorialFooter locale={locale}/>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':path==='/'?'WebPage':'Article',headline:p.title[locale],description:p.intro[locale],inLanguage:locale,isAccessibleForFree:true,url:siteOrigin+home+(path==='/'?'':path),publisher:{'@type':'Organization',name:'NomadUY',url:siteOrigin,email:'info@nomad.com.uy'},author:{'@type':'Organization',name:'NomadUY'},dateModified:'2026-12-16'}).replace(/</g,'\\u003c')}}/>
