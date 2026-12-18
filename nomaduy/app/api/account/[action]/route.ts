@@ -1,4 +1,5 @@
-import {loadOffers,currentOffer,offerLabel} from '@/lib/account/catalog'
+import {loadOffers} from '@/lib/account/catalog-server'
+import {currentOffer,offerLabel} from '@/lib/account/catalog'
 import {createHash} from 'node:crypto'
 import {accountClient,accountsEnabled,allowAccountRequest,bodyOf,reply,sameOrigin} from '@/lib/account/server'
 import {favoriteInput,localeOf,profileInput,recordInput,text,validEmail,type Profile} from '@/lib/account/model'
@@ -14,7 +15,12 @@ export async function GET(request:Request,{params}:Context){
  const {action}=await params
  const lang=localeOf(new URL(request.url).searchParams.get('locale'))
  if(action==='catalog'){
-  try{return reply({offers:await loadOffers()})}catch{return failure('catalog',503)}
+  try{
+   if(!accountsEnabled())return failure('not_ready',503)
+   const client=await accountClient(),{data:{user}}=await client.auth.getUser()
+   if(!user)return failure('auth',401)
+   return reply({offers:await loadOffers()})
+  }catch{return failure('catalog',503)}
  }
  if(action==='config')return reply({ready:accountsEnabled(),interests:await memberInterests(lang)})
  if(action==='favorites'){
