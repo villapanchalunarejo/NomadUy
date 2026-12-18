@@ -3,7 +3,7 @@ export const doodleColors:Record<TopicTheme,string>={arrival:'#f9e7ab',living:'#
 export const guideDoodles:Record<string,string>={
  'primeras-48h':'suitcase','legal-visas':'passport','residencia-para-extranjeros':'document',
  'encontrar-apartamento':'house','barrios-montevideo':'neighbourhood','relocalizacion':'boxes',
- 'bodegas-y-vinos':'wine','gastronomia-uruguaya':'plate','carne-uruguaya':'grill','olivicultura-y-olivares':'olive',
+ 'hugo-soca':'plate','bodegas-y-vinos':'wine','gastronomia-uruguaya':'plate','carne-uruguaya':'grill','olivicultura-y-olivares':'olive',
  'cultura-uruguay':'drum','moverse-uruguay':'bus','salud-mutualistas':'health','autos-y-electricos':'car',
  'colegios-internacionales':'school','costo-de-vida-2027':'budget','desde-brasil':'bridge','desde-estados-unidos':'globe',
  'jubilarse':'chair','mudarse-con-mascotas':'paw','numero-estados-unidos-sms':'phone','vivir-con-hijos':'family',

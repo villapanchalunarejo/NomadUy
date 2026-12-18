@@ -8,6 +8,43 @@ export const flavorLabels = ['Sabores de Uruguay', 'Flavors of Uruguay', 'Sabore
 export const flavorPath = (slug: string) => '/guias/' + slug
 export const flavors: Flavor[] = [
   {
+    slug: 'hugo-soca',
+    title: ['Hugo Soca: Uruguay en la cocina', 'Hugo Soca: Uruguay through its food', 'Hugo Soca: o Uruguai na cozinha'],
+    summary: ['Cocina casera, productos locales e historias del campo: conocé Uruguay a través de Hugo Soca.', 'Home cooking, local ingredients and rural stories: discover Uruguay through Hugo Soca.', 'Comida caseira, ingredientes locais e histórias do campo: conheça o Uruguai com Hugo Soca.'],
+    sections: [
+      {
+        id: 'cocina-con-identidad',
+        heading: ['Un referente para conocer nuestros sabores', 'A guide to Uruguay’s home cooking', 'Uma referência para conhecer nossos sabores'],
+        body: [[
+          'El chef y comunicador uruguayo Hugo Soca pone en valor la cocina de casa y sus raíces rurales. En su sitio comparte recetas, libros y novedades para acercarte a los sabores del país. Su contenido está principalmente en español.',
+          'Uruguayan chef and presenter Hugo Soca celebrates home cooking and his rural roots. His website brings together recipes, books and news to introduce you to the country’s flavours. Most of his content is in Spanish.',
+          'O chef e comunicador uruguaio Hugo Soca valoriza a comida caseira e suas raízes rurais. Seu site reúne receitas, livros e novidades para conhecer os sabores do país. O conteúdo é principalmente em espanhol.',
+        ]],
+        links: [['Hugo Soca', 'https://www.hugosoca.com/'], ['Hugo Soca · Recetas', 'https://www.hugosoca.com/novedades'], ['Gastronomía uruguaya', '/guias/gastronomia-uruguaya']],
+      },
+      {
+        id: 'tierra-al-plato',
+        heading: ['De la Tierra al Plato', 'De la Tierra al Plato', 'De la Tierra al Plato'],
+        body: [[
+          'En su programa De la Tierra al Plato recorre Uruguay y da lugar a las personas que producen nuestros alimentos. Una referencia para conocer el vínculo entre el campo, los ingredientes y la mesa.',
+          'His programme De la Tierra al Plato explores Uruguay and the people who produce its food. It offers a way to understand the connection between the countryside, ingredients and the table.',
+          'No programa De la Tierra al Plato, ele percorre o Uruguai e apresenta quem produz nossos alimentos. Uma forma de conhecer a ligação entre o campo, os ingredientes e a mesa.',
+        ]],
+        links: [['Hugo Soca · TV', 'https://www.hugosoca.com/tv-medios']],
+      },
+      {
+        id: 'hugo-resto',
+        heading: ['Probar su cocina en Montevideo', 'Try his food in Montevideo', 'Provar sua cozinha em Montevidéu'],
+        body: [[
+          'hugo resto & café está en Héctor Miranda 2432, Punta Carretas, Montevideo. Consultá su carta y las reservas en el sitio oficial antes de ir.',
+          'hugo resto & café is at Héctor Miranda 2432, Punta Carretas, Montevideo. Check its menu and booking details on the official website before visiting.',
+          'O hugo resto & café fica na Héctor Miranda 2432, Punta Carretas, Montevidéu. Consulte o cardápio e as reservas no site oficial antes de ir.',
+        ]],
+        links: [['hugo resto & café', 'https://www.hugosoca.com/restaurante-punta-carretas']],
+      },
+    ],
+  },
+  {
     slug: 'gastronomia-uruguaya',
     title: [
       'Gastronomía uruguaya y recetas de campo',
@@ -50,7 +87,7 @@ export const flavors: Flavor[] = [
           ],
         ],
         links: [
-          ['Hugo Soca · Recetas', 'https://www.hugosoca.com/recetas'],
+          ['Hugo Soca · Recetas', 'https://www.hugosoca.com/novedades'],
           ['Pasta frola', 'https://www.hugosoca.com/novedades/pasta-frola'],
           ['Libros', 'https://www.hugosoca.com/libros-de-hugo-soca/libros'],
         ],
