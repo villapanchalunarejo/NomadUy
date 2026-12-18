@@ -1,3 +1,5 @@
+import AccountPage from '@/components/account/Page'
+import {isEditorialLanguage} from '@/lib/languages'
 import Account from '@/components/account/Account'
 import {accountsEnabled} from '@/lib/account/server'
 import {memberInterests} from '@/lib/account/interests'
@@ -22,7 +24,7 @@ const copy = {
 }
 type Props = {
  params: Promise<{ locale: string }>
- searchParams: Promise<{ q?: string | string[]; favoritos?: string; registro?:string; buscar?:string }>
+ searchParams: Promise<{ q?: string | string[]; favoritos?: string; registro?:string; buscar?:string; portalLocale?:string }>
 }
 export async function generateMetadata({ params }: Props) {
  const { locale } = await params
@@ -31,9 +33,10 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function MyUruguay({ params, searchParams }: Props) {
  const { locale } = await params
+ const inputs = await searchParams
+ if(inputs.portalLocale&&isEditorialLanguage(inputs.portalLocale))return <AccountPage locale={inputs.portalLocale} register={inputs.registro==='1'}/>
  setRequestLocale(locale)
  const [title, intro] = copy[arrivalLocale(locale)]
- const inputs = await searchParams
  const query = (Array.isArray(inputs.q) ? inputs.q[0] : inputs.q ?? '').slice(0, 250)
  const saved = inputs.favoritos === '1'
  const catalog = await searchCatalog(locale)

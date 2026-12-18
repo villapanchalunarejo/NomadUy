@@ -60,8 +60,8 @@ export async function POST(request:Request,{params}:Context){
    if(profile.interests.some(id=>!options.some(i=>i.id===id)))return failure('invalid',400)
    const {data,error}=await client.auth.signUp({email:body.email.trim().toLowerCase(),password:body.password,options:{emailRedirectTo:redirectTo,data:profile}})
    if(error)return failure(error.status===429?'rate':'signup',error.status===429?429:400)
-   if(data.user?.identities?.length)await accountNotice(data.user.id,body.email,profile)
-   return reply({ok:true,confirmation:!data.session,next:accountPath})
+   const notificationSent=data.user?.identities?.length?await accountNotice(data.user.id,body.email,profile):undefined
+   return reply({ok:true,confirmation:!data.session,next:accountPath,...(notificationSent===undefined?{}:{notificationSent})})
   }
   if(action==='login'){
    if(!validEmail(body.email)||typeof body.password!=='string'||body.password.length>128)return failure('invalid',400)

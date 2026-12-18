@@ -49,3 +49,13 @@ test('German and Chinese queries retrieve translated residency and budget conten
   assert.ok(rankKnowledge(items,query).slice(0,3).some(item=>item.href.includes(expected)),query)
  }
 })
+
+test('Mi Uruguay keeps the selected native language and registration query in the unified portal',()=>{
+ for(const locale of ['de','zh','ru','uk','sr']){
+  const response=proxy(new NextRequest('https://www.nomad.com.uy/'+locale+'/mi-uruguay?registro=1&password=1'))
+  const target=new URL(response.headers.get('x-middleware-rewrite')!)
+  assert.equal(target.pathname,'/es/mi-uruguay');assert.equal(target.searchParams.get('portalLocale'),locale)
+  assert.equal(target.searchParams.get('registro'),'1');assert.equal(target.searchParams.get('password'),'1')
+  assert.match(response.headers.get('cache-control')??'',/no-store/)
+ }
+})

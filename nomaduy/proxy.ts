@@ -33,7 +33,17 @@ export function proxy(request: NextRequest) {
   const localeInPath = prefixedLocales.find(
     loc => pathname === `/${loc}` || pathname.startsWith(`/${loc}/`)
   )
-  if (localeInPath) return remember(NextResponse.next(), localeInPath, request)
+  if (localeInPath) {
+    if (isEditorialLanguage(localeInPath) && pathname === `/${localeInPath}/mi-uruguay`) {
+      const destination = request.nextUrl.clone()
+      destination.pathname = '/es/mi-uruguay'
+      destination.searchParams.set('portalLocale', localeInPath)
+      const response = remember(NextResponse.rewrite(destination), localeInPath, request)
+      response.headers.set('Cache-Control', 'private, no-store')
+      return response
+    }
+    return remember(NextResponse.next(), localeInPath, request)
+  }
 
   // Legacy and content-managed links without a prefix retain the visitor’s choice.
   const cookie = request.cookies.get(preferenceCookie)?.value
