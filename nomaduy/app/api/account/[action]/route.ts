@@ -1,3 +1,4 @@
+import {loadOffers,currentOffer,offerLabel} from '@/lib/account/catalog'
 import {createHash} from 'node:crypto'
 import {accountClient,accountsEnabled,allowAccountRequest,bodyOf,reply,sameOrigin} from '@/lib/account/server'
 import {favoriteInput,localeOf,profileInput,recordInput,text,validEmail,type Profile} from '@/lib/account/model'
@@ -12,6 +13,9 @@ const failure=(code:string,status:number)=>reply({error:code},status)
 export async function GET(request:Request,{params}:Context){
  const {action}=await params
  const lang=localeOf(new URL(request.url).searchParams.get('locale'))
+ if(action==='catalog'){
+  try{return reply({offers:await loadOffers()})}catch{return failure('catalog',503)}
+ }
  if(action==='config')return reply({ready:accountsEnabled(),interests:await memberInterests(lang)})
  if(action!=='me')return failure('invalid',404)
  if(!accountsEnabled())return reply({ready:false,user:null,records:[],favorites:[],requests:[]})
@@ -101,7 +105,16 @@ export async function POST(request:Request,{params}:Context){
    return error?failure('storage',503):reply({ok:true})
   }
   if(action==='request'){
-   const service=text(body.service,200,true),message=text(body.message,4000,true)
+   const message=text(body.message,4000,true)
+   let service=''
+   if(body.offer!=null){
+    const item=currentOffer(await loadOffers(),body.offer)
+    if(!item)return failure('catalog_changed',409)
+    service=offerLabel(item,'A cotizar')
+   }else{
+    const subject=text(body.service,165,true)
+    if(subject)service='A cotizar · '+subject.replace(/[\r\n]+/g,' ')
+   }
    if(!service||!message)return failure('invalid',400)
    const {data:profile,error:profileError}=await client.from('nomad_profiles').select(profileFields).eq('id',user.id).single()
    if(profileError||!profile||!user.email)return failure('storage',503)

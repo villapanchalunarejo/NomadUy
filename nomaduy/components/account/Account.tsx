@@ -3,6 +3,7 @@ import {useEffect,useState,type FormEvent} from 'react'
 import {accountCopy,accountPath,type AccountText} from '@/lib/account/copy'
 import {guidePDF,whatsappGroup,recordInput,type AccountLocale,type Profile,type Interest,type MemberRecord} from '@/lib/account/model'
 import {readItems,type SavedItem} from '@/lib/planner'
+import {offerLabel,type Offer} from '@/lib/account/catalog'
 import ProfileFields from './ProfileFields'
 type Member={id:string;email:string}
 type ServiceRequest={id:string;service:string;message:string;status:string;created_at:string}
@@ -18,6 +19,18 @@ export default function Account({locale,enabled,interests,initialMode='login'}:{
  const [mode,setMode]=useState<'login'|'signup'|'recover'>(initialMode),[tab,setTab]=useState<Tab>('overview'),[profile,setProfile]=useState<Profile>(initialProfile(locale))
  const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[repeat,setRepeat]=useState(''),[currentPassword,setCurrentPassword]=useState(''),[consent,setConsent]=useState(false)
  const [recovery,setRecovery]=useState(false),[record,setRecord]=useState<MemberRecord|null>(null),[service,setService]=useState(''),[message,setMessage]=useState('')
+ const [offers,setOffers]=useState<Offer[]|null>(null),[choice,setChoice]=useState('')
+ const [revision,setRevision]=useState(0)
+ const selected=offers?.find(item=>item.id===choice)
+ useEffect(()=>{
+  if(tab!=='services'||!state.user)return
+  const controller=new AbortController()
+  fetch('/api/account/catalog',{cache:'no-store',signal:controller.signal})
+   .then(async r=>{if(!r.ok)throw Error();return r.json()})
+   .then(data=>{if(!controller.signal.aborted)setOffers(data.offers??[])})
+   .catch(()=>{if(!controller.signal.aborted)setOffers([])})
+  return ()=>controller.abort()
+ },[tab,state.user,revision])
  async function refresh(){
   const response=await fetch('/api/account/me',{cache:'no-store',credentials:'same-origin'})
   if(!response.ok)throw Error('unavailable')
@@ -35,14 +48,15 @@ export default function Account({locale,enabled,interests,initialMode='login'}:{
  async function post(action:string,payload:Record<string,unknown>={}){
   const response=await fetch('/api/account/'+action,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({...payload,locale,...(state.user?{expectedUserId:state.user.id}:{})})})
   const result=await response.json()
-  if(!response.ok){if(['auth','auth_changed'].includes(result.error)){setState({ready:enabled,user:null,records:[],favorites:[],requests:[]});setProfile(initialProfile(locale));setRecord(null);setService('');setMessage('');setTab('overview')}
+  if(!response.ok){if(['auth','auth_changed'].includes(result.error)){setState({ready:enabled,user:null,records:[],favorites:[],requests:[]});setProfile(initialProfile(locale));setRecord(null);setChoice('');setService('');setMessage('');setTab('overview')}
+   if(result.error==='catalog_changed'){setChoice('');setOffers(null);setRevision(n=>n+1)}
    throw Error(result.error)}
   return result as {ok:boolean;confirmation?:boolean;notificationSent?:boolean;id?:string}
  }
  async function run(work:()=>Promise<void>){
   if(busy)return
   setBusy(true);setError('');setNotice('')
-  try{await work()}catch(e){const code=e instanceof Error?e.message:'';setError(t(code==='rate'?'rate':code==='login'?'loginError':code==='not_ready'?'unavailable':'error'))}finally{setBusy(false)}
+  try{await work()}catch(e){const code=e instanceof Error?e.message:'';setError(t(code==='catalog_changed'?'catalogChanged':code==='rate'?'rate':code==='login'?'loginError':code==='not_ready'?'unavailable':'error'))}finally{setBusy(false)}
  }
  const submitAuth=(e:FormEvent)=>{e.preventDefault();void run(async()=>{
   if(mode==='signup'&&password!==repeat){setError(t('mismatch'));return}
@@ -65,7 +79,7 @@ export default function Account({locale,enabled,interests,initialMode='login'}:{
  {mode==='signup'&&<><label>{t('repeatPassword')}<input type="password" name="password_confirmation" autoComplete="new-password" required minLength={12} maxLength={128} value={repeat} onChange={e=>setRepeat(e.target.value)}/></label><ProfileFields locale={locale} profile={profile} onChange={setProfile} interests={interests}/><label className="account-check"><input type="checkbox" required checked={consent} onChange={e=>setConsent(e.target.checked)}/>{t('consent')}</label></>}
  <button data-button-kind="primary" type="submit">{t(mode)}</button></fieldset></form></section>
  <aside className="account-sheet account-welcome"><p className="account-eyebrow">NOMADUY</p><h2>{t('title')}</h2><p>{t('privateHelp')}</p><ul>{['profile','saved','contacts','housing','tasks','services'].map(key=><li key={key}>{t(key as AccountText)}</li>)}</ul>{shortcuts}</aside></div>
- :<><div className="account-member-heading"><h2>{profile.first_name} · {t('title')}</h2><button type="button" data-button-kind="secondary" disabled={busy} onClick={()=>void run(async()=>{await post('logout');setState({ready:enabled,user:null,records:[],favorites:[],requests:[]});setProfile(initialProfile(locale));setRecord(null);setEmail('');setPassword('');setRepeat('');setCurrentPassword('');setService('');setMessage('');setNotice('');window.dispatchEvent(new Event('nomad-account-change'))})}>{t('logout')}</button></div>
+ :<><div className="account-member-heading"><h2>{profile.first_name} · {t('title')}</h2><button type="button" data-button-kind="secondary" disabled={busy} onClick={()=>void run(async()=>{await post('logout');setState({ready:enabled,user:null,records:[],favorites:[],requests:[]});setProfile(initialProfile(locale));setRecord(null);setEmail('');setPassword('');setRepeat('');setCurrentPassword('');setChoice('');setService('');setMessage('');setNotice('');window.dispatchEvent(new Event('nomad-account-change'))})}>{t('logout')}</button></div>
  <nav className="account-tabs" aria-label={t('title')}>{tabs.map(key=><button key={key} type="button" data-button-kind="secondary" aria-pressed={tab===key} onClick={()=>{setTab(key);setRecord(null);setNotice('');setError('')}}>{t(key)}</button>)}</nav>
  <section className="account-sheet"><h2>{t(tab)}</h2>
  {tab==='overview'&&<><p>{t('privateHelp')}</p><div className="account-summary">{(['saved','contacts','housing','services'] as const).map(key=><button key={key} type="button" className="account-summary-item" onClick={()=>setTab(key)}><strong>{key==='saved'?state.favorites.length:key==='services'?state.requests.length:state.records.filter(r=>r.kind===(key==='contacts'?'contact':'housing')).length}</strong><span>{t(key)}</span></button>)}</div>{shortcuts}</>}
@@ -81,7 +95,11 @@ export default function Account({locale,enabled,interests,initialMode='login'}:{
  <label>{t('notes')}<textarea maxLength={4000} value={record.data.notes} onChange={e=>setRecord({...record,data:{...record.data,notes:e.target.value}})}/></label><div className="account-actions"><button data-button-kind="primary">{t('save')}</button><button data-button-kind="secondary" type="button" onClick={()=>setRecord(null)}>{t('cancel')}</button></div></fieldset></form>}
  <ul className="account-records">{state.records.filter(r=>tab==='contacts'?r.kind==='contact':tab==='housing'?r.kind==='housing':tab==='tasks'?['task','event','note'].includes(r.kind):['link','commerce'].includes(r.kind)).map(item=><li key={item.id}><div><h3>{item.data.title}</h3>{item.data.url&&<a href={item.data.url} target="_blank" rel="noopener noreferrer">{t('open')}</a>}<p>{[item.data.city,item.data.price,item.data.phone,item.data.email,item.data.date].filter(Boolean).join(' · ')}</p>{item.data.notes&&<p className="account-notes">{item.data.notes}</p>}</div>
  <div className="account-actions">{item.kind==='task'&&<label className="account-check"><input type="checkbox" disabled={busy} checked={item.data.done} onChange={e=>void run(async()=>{await post('record',{record:{...item,data:{...item.data,done:e.target.checked}}});await refresh()})}/>{t('done')}</label>}<button data-button-kind="secondary" disabled={busy} onClick={()=>setRecord(item)}>{t('edit')}</button><button data-button-kind="secondary" disabled={busy} onClick={()=>void run(async()=>{await post('record',{id:item.id,remove:true});await refresh()})}>{t('remove')}</button></div></li>)}</ul></>}
- {tab==='services'&&<><p>{t('serviceHelp')}</p><p className="account-status">{t('catalogPending')}</p><form onSubmit={e=>{e.preventDefault();void run(async()=>{const result=await post('request',{service,message});setService('');setMessage('');await refresh();setNotice(t(result.notificationSent?'sent':'mailPending')+(result.id?' #'+result.id:''))})}}><fieldset disabled={busy} className="account-form-fields"><label>{t('service')}<input required maxLength={200} value={service} onChange={e=>setService(e.target.value)}/></label><label>{t('message')}<textarea required maxLength={4000} value={message} onChange={e=>setMessage(e.target.value)}/></label><button data-button-kind="primary">{t('request')}</button></fieldset></form><h3>{t('requests')}</h3><ul className="account-records">{state.requests.map(item=><li key={item.id}><div><h3>{item.service}</h3><p className="account-notes">{item.message}</p><small>{new Date(item.created_at).toLocaleDateString(locale)} · #{item.id}</small></div><span className="account-request-status">{t((['new','contacted','quoted','accepted','in_progress','completed','cancelled'].includes(item.status)?item.status:'new') as AccountText)}</span></li>)}</ul>{!state.requests.length&&<p>{t('empty')}</p>}</>}
+ {tab==='services'&&<><p>{t('serviceHelp')}</p>{offers?.length===0&&<p className="account-status">{t('catalogPending')}</p>}<form onSubmit={e=>{e.preventDefault();void run(async()=>{const result=await post('request',selected?{offer:selected,message}:{service,message});setChoice('');setService('');setMessage('');await refresh();setNotice(t(result.notificationSent?'sent':'mailPending')+(result.id?' #'+result.id:''))})}}><fieldset disabled={busy} className="account-form-fields"><label>{t('service')}<select value={choice} onChange={e=>setChoice(e.target.value)}>
+ <option value="">{t('customQuote')}</option>
+ {offers?.map(item=><option key={item.id} value={item.id}>{offerLabel(item,t('quote'))}</option>)}
+ </select></label>
+ {selected?<p className="account-status">{offerLabel(selected,t('quote'))}</p>:<label>{t('customQuote')}<input required maxLength={165} value={service} onChange={e=>setService(e.target.value)}/></label>}<label>{t('message')}<textarea required maxLength={4000} value={message} onChange={e=>setMessage(e.target.value)}/></label><button data-button-kind="primary">{t('request')}</button></fieldset></form><h3>{t('requests')}</h3><ul className="account-records">{state.requests.map(item=><li key={item.id}><div><h3>{item.service}</h3><p className="account-notes">{item.message}</p><small>{new Date(item.created_at).toLocaleDateString(locale)} · #{item.id}</small></div><span className="account-request-status">{t((['new','contacted','quoted','accepted','in_progress','completed','cancelled'].includes(item.status)?item.status:'new') as AccountText)}</span></li>)}</ul>{!state.requests.length&&<p>{t('empty')}</p>}</>}
  </section></>}
  </div>
 }

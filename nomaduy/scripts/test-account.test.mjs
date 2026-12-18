@@ -81,3 +81,17 @@ test('member can edit interests and send a request; failed email is not reported
  }
 })
 
+
+test('only retail prices survive projection and changed or withdrawn offers require a new selection',async()=>{
+ const {publicOffers,currentOffer,offerLabel}=await import('../lib/account/catalog.ts')
+ const row={id:'COO01',name:'Primera entrevista y presupuesto 30 min',unit:'Caso',price:40,currency:'USD',cost:1,offers:[{provider:'private'}],note:'internal'}
+ const [item]=publicOffers([row])
+ assert.deepEqual(item,{id:row.id,name:row.name,unit:'Caso',price:40})
+ assert.equal(offerLabel(item,'A cotizar'),row.name+' · USD 40 / Caso')
+ assert.equal(currentOffer([item],row),item)
+ assert.equal(currentOffer([item],{...item,price:1}),undefined)
+ assert.equal(currentOffer([],item),undefined)
+ assert.throws(()=>publicOffers([{...row,currency:'UYU'}]))
+ assert.throws(()=>publicOffers([row,row]))
+ assert.equal(offerLabel(publicOffers([{...row,price:undefined}])[0],'A cotizar'),row.name+' · A cotizar / Caso')
+})
