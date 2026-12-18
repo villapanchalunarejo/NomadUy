@@ -1,9 +1,10 @@
+import {isEditorialLanguage,siteLanguages} from './lib/languages'
 import {preferredLanguage} from './lib/language-preference'
 import {internationalPath} from './lib/international/paths'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-const prefixedLocales = ['en', 'pt', 'de', 'zh']
+const prefixedLocales = siteLanguages.filter(locale=>locale!=='es')
 const defaultLocale = 'es'
 const preferenceCookie = 'NEXT_LOCALE'
 
@@ -38,9 +39,9 @@ export function proxy(request: NextRequest) {
   const cookie = request.cookies.get(preferenceCookie)?.value
   const bot = /bot|crawler|spider|slurp/i.test(request.headers.get('user-agent') ?? '')
   const preferred = preferredLanguage(bot ? null : request.headers.get('accept-language'), cookie)
-  if (preferred && prefixedLocales.includes(preferred)) {
+  if (preferred && preferred!=='es' && prefixedLocales.includes(preferred)) {
     const destination = request.nextUrl.clone()
-    const target = preferred === 'de' || preferred === 'zh' ? internationalPath(pathname) : pathname
+    const target = isEditorialLanguage(preferred) ? internationalPath(pathname) : pathname
     destination.pathname = `/${preferred}${target === '/' ? '' : target}`
     const response = remember(NextResponse.redirect(destination, 307), preferred, request)
     response.headers.set('Vary', 'Accept-Language, Cookie')

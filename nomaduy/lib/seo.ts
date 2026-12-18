@@ -1,4 +1,5 @@
 import {relocationSeo} from './relocation-seo'
+import {editorialLanguages} from './languages'
 import {internationalPaths} from './international/paths'
 import {flavors,flavorPath} from '@/lib/flavors'
 import {movingPath,movingGuides} from './moving-guides'
@@ -13,14 +14,15 @@ export function siteUrl(path: string, locale: string) {
 }
 
 export function languageUrls(path: string) {
-  return { es: siteUrl(path, 'es'), en: siteUrl(path, 'en'), pt: siteUrl(path, 'pt'), ...(internationalPaths.includes(path) ? {de:siteUrl(path,'de'),'zh-Hans':siteUrl(path,'zh')} : {}), 'x-default': siteUrl(path, 'es') }
+  if(path === '/vivir-en-uruguay/desde-rusia-y-bielorrusia')return {...Object.fromEntries(editorialLanguages.map(l=>[l==='zh'?'zh-Hans':l,siteUrl(path,l)])),'x-default':siteUrl(path,'ru')}
+  return { es: siteUrl(path, 'es'), en: siteUrl(path, 'en'), pt: siteUrl(path, 'pt'), ...(internationalPaths.includes(path) ? {de:siteUrl(path,'de'),'zh-Hans':siteUrl(path,'zh'),ru:siteUrl(path,'ru'),uk:siteUrl(path,'uk'),sr:siteUrl(path,'sr')} : {}), 'x-default': siteUrl(path, 'es') }
 }
 
 export function pageSeo(path: string, locale: string, title: string, description: string): Metadata {
   const intent = relocationSeo[path]?.[locale]
   if (intent) [title,description] = intent
   const canonical = siteUrl(path, locale)
-  const shareLocale = { es: 'es_UY', en: 'en_US', pt: 'pt_BR', de: 'de_DE', zh: 'zh_CN' }[locale] ?? 'es_UY'
+  const shareLocale = { es: 'es_UY', en: 'en_US', pt: 'pt_BR', de: 'de_DE', zh: 'zh_CN', ru:'ru_RU', uk:'uk_UA', sr:'sr_RS' }[locale] ?? 'es_UY'
   return {
     title: title + ' — NomadUY',
     description,

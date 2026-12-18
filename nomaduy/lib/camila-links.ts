@@ -2,7 +2,7 @@ import { safeChatUrl, type ChatLocale, type ChatSource } from './camila'
 import { localizeHref } from './locale'
 
 export type CamilaTextPart = { text: string; href?: string }
-const linkPattern = /\[([^\]\n]{1,180})\]\((https?:\/\/[^\s<>]+|\/[^\s<>]+)\)|https?:\/\/[^\s<>]+|(?<![\w/:])\/(?:(?:es|en|pt|de|zh)\/)?(?:servicios|guias|vivir|comunidad|recursos|explora|llegada|mi-uruguay|conocer-uruguay|sobre-nomad|uruguay|ayuda)(?=[/?#\s.,;:!?)]|$)[^\s<>]*|info@nomad\.com\.uy/gi
+const linkPattern = /\[([^\]\n]{1,180})\]\((https?:\/\/[^\s<>]+|\/[^\s<>]+)\)|https?:\/\/[^\s<>]+|(?<![\w/:])\/(?:(?:es|en|pt|de|zh|ru|uk|sr)\/)?(?:servicios|guias|vivir-en-uruguay|vivir|comunidad|recursos|explora|llegada|mi-uruguay|conocer-uruguay|sobre-nomad|uruguay|ayuda)(?=[/?#\s.,;:!?)]|$)[^\s<>]*|info@nomad\.com\.uy/gi
 function cleanBareUrl(value: string) {
   let result = value.replace(/[.,;:!?]+$/, '')
   while (result.endsWith(')') && (result.match(/\)/g)?.length ?? 0) > (result.match(/\(/g)?.length ?? 0)) result = result.slice(0, -1)
@@ -43,7 +43,7 @@ export function withCamilaGuidanceLinks(answer: string, sources: ChatSource[], l
     if (href) unique.set(href, source.title.replace(/[\[\]\r\n]/g, ' ').slice(0, 160))
     if (unique.size === 2) break
   }
-  if (!unique.size) unique.set(camilaLinkUrl('/explora', locale)!, { de:'NomadUY entdecken', zh:'探索 NomadUY', es: 'Explorá NomadUY', en: 'Explore NomadUY', pt: 'Explore o NomadUY' }[locale])
-  const heading = { de:'Nützliche Links:', zh:'实用链接：', es: 'Enlaces útiles para seguir:', en: 'Useful links to get started:', pt: 'Links úteis para continuar:' }[locale]
+  if (!unique.size) unique.set(camilaLinkUrl('/explora', locale)!, { de:'NomadUY entdecken', zh:'探索 NomadUY', es: 'Explorá NomadUY', en: 'Explore NomadUY', pt: 'Explore o NomadUY' ,ru:"Откройте для себя направление NomadUY",uk:"Дослідіть NomadUY",sr:"Истражите NomadUY"}[locale])
+  const heading = { de:'Nützliche Links:', zh:'实用链接：', es: 'Enlaces útiles para seguir:', en: 'Useful links to get started:', pt: 'Links úteis para continuar:' ,ru:"Полезные ссылки для начала:",uk:"Корисні посилання для початку:",sr:"Корисне везе за почетак:"}[locale]
   return answer.trimEnd() + '\n\n' + heading + '\n' + [...unique].map(([url, title]) => `- [${title}](${url})`).join('\n')
 }

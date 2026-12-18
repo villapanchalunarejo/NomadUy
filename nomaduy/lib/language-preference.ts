@@ -1,4 +1,5 @@
-export const supportedLanguages=['es','en','pt','de','zh'] as const
+import {siteLanguages} from './languages'
+export const supportedLanguages=siteLanguages
 export type SiteLanguage=typeof supportedLanguages[number]
 export function preferredLanguage(header:string|null,cookie?:string):SiteLanguage{
  if(supportedLanguages.includes(cookie as SiteLanguage))return cookie as SiteLanguage

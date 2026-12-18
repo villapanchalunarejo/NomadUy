@@ -1,5 +1,6 @@
 import {safeItem,type SavedItem} from '@/lib/planner'
-export const accountLocales=['es','en','pt','de','zh'] as const
+import {siteLanguages} from '@/lib/languages'
+export const accountLocales=siteLanguages
 export type AccountLocale=typeof accountLocales[number]
 export type Profile={first_name:string;last_name:string;phone:string;country:string;city:string;arrival_date:string;language:AccountLocale;interests:string[];newsletter:boolean}
 export type MemberRecord={id:string;kind:'contact'|'housing'|'commerce'|'link'|'task'|'event'|'note';data:{title:string;url:string;notes:string;phone:string;email:string;city:string;price:string;date:string;done:boolean}}

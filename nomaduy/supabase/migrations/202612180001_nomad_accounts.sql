@@ -4,7 +4,7 @@ create table if not exists public.nomad_profiles(
  id uuid primary key references auth.users(id) on delete cascade,
  first_name text not null default '',last_name text not null default '',phone text not null default '',
  country text not null default '',city text not null default '',arrival_date date,
- language text not null default 'es' check(language in ('es','en','pt','de','zh')),
+ language text not null default 'es' check(language in ('es','en','pt','de','zh','ru','uk','sr')),
  interests text[] not null default '{}',newsletter boolean not null default false,
  created_at timestamptz not null default now(),updated_at timestamptz not null default now(),
  check(char_length(first_name)<=80 and char_length(last_name)<=100 and char_length(phone)<=40),
@@ -47,7 +47,7 @@ begin
  begin arriving:=nullif(new.raw_user_meta_data->>'arrival_date','')::date; exception when others then arriving:=null; end;
  insert into public.nomad_profiles(id,first_name,last_name,language,phone,country,city,interests,newsletter,arrival_date)
  values(new.id,left(coalesce(new.raw_user_meta_data->>'first_name',''),80),left(coalesce(new.raw_user_meta_data->>'last_name',''),100),
- case when new.raw_user_meta_data->>'language' in ('es','en','pt','de','zh') then new.raw_user_meta_data->>'language' else 'es' end,
+ case when new.raw_user_meta_data->>'language' in ('es','en','pt','de','zh','ru','uk','sr') then new.raw_user_meta_data->>'language' else 'es' end,
  left(coalesce(new.raw_user_meta_data->>'phone',''),40),left(coalesce(new.raw_user_meta_data->>'country',''),100),left(coalesce(new.raw_user_meta_data->>'city',''),100),
  array(select distinct value from jsonb_array_elements_text(case when jsonb_typeof(new.raw_user_meta_data->'interests')='array' then new.raw_user_meta_data->'interests' else '[]'::jsonb end) where value ~ '^[a-z0-9-]{1,60}$' limit 30),
  coalesce(new.raw_user_meta_data->>'newsletter','false')='true',arriving)

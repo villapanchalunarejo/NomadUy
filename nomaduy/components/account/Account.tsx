@@ -52,7 +52,7 @@ export default function Account({locale,enabled,interests,initialMode='login'}:{
   else if(mode==='signup'&&result.confirmation)setNotice(t('confirm'))
   else {await refresh();window.history.replaceState(null,'',accountPath(locale));window.dispatchEvent(new Event('nomad-account-change'))}
  })}
- const shortcuts=<div className="account-actions"><a data-button-kind="secondary" href={whatsappGroup} target="_blank" rel="noopener noreferrer">{t('whatsapp')}</a><a data-button-kind="secondary" href={guidePDF(locale)} download>{t('pdf')}{(locale==='de'||locale==='zh')&&<small> ({t('pdfEnglish')})</small>}</a></div>
+ const shortcuts=<div className="account-actions"><a data-button-kind="secondary" href={whatsappGroup} target="_blank" rel="noopener noreferrer">{t('whatsapp')}</a><a data-button-kind="secondary" href={guidePDF(locale)} download>{t('pdf')}{(['de','zh','ru','uk','sr'].includes(locale))&&<small> ({t('pdfEnglish')})</small>}</a></div>
  if(loading)return <p role="status" className="account-status">{t('loading')}</p>
  return <div className="account-app" aria-busy={busy}>
  {!enabled&&<p className="account-status" role="status">{t('unavailable')}</p>}

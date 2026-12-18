@@ -1,9 +1,10 @@
 import photos from './editorial-photos.json'
 import {guidePhotoName} from './guide-photos'
 export const storyPhotos=photos
-export const photoLanguage=(locale:string)=>Math.max(0,['es','en','pt','de','zh'].indexOf(locale))
+export const photoLanguage=(locale:string)=>Math.max(0,['es','en','pt','de','zh','ru','uk','sr'].indexOf(locale))
 /** Editorial choices are explicit and language-independent. No random or keyword fallback. */
 export const topicPhotos:Record<string,string>={
+ '/vivir-en-uruguay/desde-rusia-y-bielorrusia':'llegada',
  '/llegada':'llegada','/vivir':'vivienda','/trabajo':'cowork',
  '/estudiar':'udelar-tacuarembo','/emprender':'cowork-planta','/corporaciones':'contratos',
  '/comunidad':'mercado-ferrando','/conocer-uruguay':'quebrada','/explora':'cabo-polonio',
@@ -24,7 +25,7 @@ export const topicPhotos:Record<string,string>={
  'punta-diablo':'punta-diablo','la-paloma':'la-paloma',
 }
 export function photoForTopic(topic:string){
- const key=topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh)(?=\/|$)/,'')||'/'
+ const key=topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,'')||'/'
  const name=topicPhotos[key]??guidePhotoName(key)
  return name?photos.find(photo=>photo.name===name):undefined
 }

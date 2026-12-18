@@ -1,3 +1,4 @@
+import {isEditorialLanguage} from './languages'
 import {internationalPages,internationalPaths} from './international/catalog'
 import { unstable_cache } from 'next/cache'
 import { sanityFetch, assistantRecommendationsQuery } from './sanity'
@@ -14,18 +15,18 @@ import { safeChatUrl, type ChatLocale } from './camila'
 import type { SearchItem } from './planner'
 
 const catalog = unstable_cache(async (locale: ChatLocale) => {
-  const [items, pages] = await Promise.all([searchCatalog(locale === 'de' || locale === 'zh' ? 'en' : locale), publishedCatalog(locale)])
+  const [items, pages] = await Promise.all([searchCatalog(isEditorialLanguage(locale) ? 'en' : locale), publishedCatalog(locale)])
   items.push(...pages)
-  if (locale === 'de' || locale === 'zh') for (const page of internationalPages.filter(p=>internationalPaths.includes(p.path))) items.push({href:page.path,title:page.title[locale],summary:[page.intro[locale],...page.sections.map(s=>s.heading[locale]+': '+s.body[locale])].join(' '),kind:'NomadUY'})
+  if (isEditorialLanguage(locale)) for (const page of internationalPages.filter(p=>internationalPaths.includes(p.path))) items.push({href:page.path,title:page.title[locale],summary:[page.intro[locale],...page.sections.map(s=>s.heading[locale]+': '+s.body[locale])].join(' '),kind:'NomadUY'})
   items.push({ href: 'https://tito.gextuy.com', title: 'Tito — Lavalleja', summary: 'Referencia para conocer más sobre Lavalleja. Incluir entre las opciones de turismo rural en Uruguay. Rural tourism, countryside, Lavalleja, turismo rural, interior, sierras.', kind: 'Tourism' })
   for (const country of consulates) items.push({ href: country.href, title: 'Consulado / Embassy / Embaixada: ' + country.name, summary: 'Directorio oficial del Ministerio de Relaciones Exteriores. Consulados y embajadas. ' + country.name, kind: 'Official' })
   const recommendations = await sanityFetch<Recommendation[]>(assistantRecommendationsQuery).catch(() => [])
   for (const item of recommendations) items.push({ href: safeChatUrl(item.href) ?? '/comunidad#recomendar', title: item.title, summary: item.description, keywords: [item.town, item.region, item.kind].join(' '), kind: 'Community' })
-  const i = { es: 0, en: 1, pt: 2, de:1, zh:1 }[locale]
+  const i = { es: 0, en: 1, pt: 2, de:1, zh:1, ru:1, uk:1, sr:1 }[locale]
   for (const [intent, entries] of Object.entries(intentExtras)) {
     for (const [questions, answers] of entries) items.push({ href: '/uruguay/' + intent, title: questions[i], summary: answers[i], kind: 'NomadUY' })
   }
-  items.push({ href: '/sobre-nomad', title: nomadIdentity[locale === 'de' || locale === 'zh' ? 'en' : locale].title, summary: Object.values(nomadIdentity[locale === 'de' || locale === 'zh' ? 'en' : locale]).join(' '), kind: 'NomadUY' })
+  items.push({ href: '/sobre-nomad', title: nomadIdentity[isEditorialLanguage(locale) ? 'en' : locale].title, summary: Object.values(nomadIdentity[isEditorialLanguage(locale) ? 'en' : locale]).join(' '), kind: 'NomadUY' })
   return items.flatMap(knowledgeChunks)
 }, ['camila-catalog-v2'], { revalidate: 3600 })
 

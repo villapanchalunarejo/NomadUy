@@ -24,7 +24,7 @@ test('every selected asset has a real local photograph, source and licence',()=>
   const photo=storyPhotos.find(p=>p.name===name);assert(photo,name)
   assert(existsSync(new URL('../public/images/editorial/'+name+'.jpg',import.meta.url)),name)
   assert(photo.author&&photo.license&&photo.licenseUrl&&photo.source,name)
-  assert.equal(photo.labels.length,5)
+  assert.equal(photo.labels.length,8)
   assert(photo.labels.every(Boolean))
  }
  const hashes=storyPhotos.map(p=>createHash('sha256').update(readFileSync(new URL('../public/images/editorial/'+p.name+'.jpg',import.meta.url))).digest('hex'))

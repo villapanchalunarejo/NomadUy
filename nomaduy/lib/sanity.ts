@@ -223,4 +223,4 @@ export const assistantRecommendationsQuery = `
   }
 `
 
-export const memberInterestsQuery = `*[_type=="memberInterest"] | order(order asc,title asc){key,title,title_en,title_pt,title_de,title_zh,active}`
+export const memberInterestsQuery = `*[_type=="memberInterest"] | order(order asc,title asc){key,title,title_en,title_pt,title_de,title_zh,title_ru,title_uk,title_sr,active}`

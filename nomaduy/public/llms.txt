@@ -1,6 +1,6 @@
 # NomadUY
 
-> A free guide for people coming to Uruguay for a trip, a temporary stay or a permanent move. Practical information and community in Spanish, English and Portuguese.
+> A free guide for people coming to Uruguay for a trip, a temporary stay or a permanent move. Practical information and community in Spanish, English and Portuguese, with editorial editions in German, Simplified Chinese, Russian, Ukrainian and Serbian (Cyrillic). Some detailed directories and interactive tools are available in English; these links are labelled in the editorial editions.
 
 Maintained by the NomadUY team. Editorial contact: info@nomad.com.uy.
 Access to NomadUY is free; third-party services may charge fees. NomadUY is not a government agency and does not process residency applications. Confirm current requirements, prices and availability with the linked authority or provider.
@@ -34,3 +34,13 @@ Access to NomadUY is free; third-party services may charge fees. NomadUY is not 
 - [Community and recommendations](https://www.nomad.com.uy/en/comunidad)
 - [Help and consular directory](https://www.nomad.com.uy/en/ayuda)
 - [Multilingual sitemap](https://www.nomad.com.uy/sitemap.xml)
+
+## Additional language editions
+- [Русский — переезд и жизнь в Уругвае](https://www.nomad.com.uy/ru)
+- [Українська — переїзд і життя в Уругваї](https://www.nomad.com.uy/uk)
+- [Српски — пресељење и живот у Уругвају](https://www.nomad.com.uy/sr)
+- [Deutsch](https://www.nomad.com.uy/de)
+- [简体中文](https://www.nomad.com.uy/zh)
+
+## Arriving from Russia or Belarus
+- [Переезд в Уругвай из России и Беларуси](https://www.nomad.com.uy/ru/vivir-en-uruguay/desde-rusia-y-bielorrusia) — Russian-language guide. Distinguishes passport-specific entry rules, ordinary residence procedures and free protection/support resources. Links to official sources; no guarantees of entry, refugee status, housing or work.

@@ -10,27 +10,44 @@ import {pageSeo,siteOrigin} from '@/lib/seo'
 import Search from './Search'
 import {localizeHref} from '@/lib/locale'
 import {linkTarget} from '@/lib/link-target'
+import {languageOptions} from '@/lib/languages'
+import easternUI from '@/lib/international/eastern-ui.json'
 export type InternationalProps={params:Promise<{path?:string[]}>}
-const nav=[['/llegada','Ankunft','初到乌拉圭'],['/vivir','Wohnen','生活与住房'],['/trabajo','Arbeit','工作'],['/estudiar','Studium','学习'],['/emprender','Unternehmen','创业'],['/conocer-uruguay','Entdecken','探索'],['/comunidad','Gemeinschaft','社区'],['/servicios','Services','服务'],['/ayuda','Hilfe','需要帮助']]as const
+const nav=['/llegada','/vivir','/trabajo','/estudiar','/emprender','/conocer-uruguay','/comunidad','/servicios','/ayuda']
+const guidePath='/vivir-en-uruguay/desde-rusia-y-bielorrusia'
+const ui={
+ de:{language:'Sprache',menu:'Menü',mainMenu:'Hauptmenü',freeGuide:'Kostenloser Ratgeber · NomadUY',allTopics:'Alle Themen',sources:'Quellen und nächste Schritte',edition:'Diese redaktionelle Ausgabe fasst die wichtigsten Schritte auf Deutsch zusammen. Ausführliche Verzeichnisse, Formulare und interaktive Werkzeuge sind auch in der englischen Ausgabe verfügbar.',english:'Englische Ausgabe öffnen',nav:['Ankunft','Wohnen','Arbeit','Studium','Unternehmen','Entdecken','Gemeinschaft','Services','Hilfe'],russiaGuide:'Umzug aus Russland oder Belarus? Hier findest du die ersten Schritte.',reviewed:'Quellen am 18. Dezember 2026 geprüft. Anforderungen vor der Reise erneut bestätigen.',contents:'Auf dieser Seite'},
+ zh:{language:'语言',menu:'菜单',mainMenu:'主菜单',freeGuide:'免费指南 · NomadUY',allTopics:'所有主题',sources:'资料来源与下一步',edition:'此中文版整理了主要步骤。英文版还提供更详细的目录、表单和互动工具。',english:'打开英文版',nav:['抵达','生活与住房','工作','学习','创业','探索','社区','服务','需要帮助'],russiaGuide:'从俄罗斯或白俄罗斯搬来？先了解这份指南。',reviewed:'资料核查日期：2026年12月18日。安排行程前请再次确认要求。',contents:'本页目录'},
+ ...easternUI,
+}
 export function internationalStaticParams(){return internationalPages.map(p=>({path:p.path==='/'?[]:p.path.slice(1).split('/')}))}
-export async function internationalMetadata({params}:InternationalProps,locale:InternationalLocale){const path='/'+((await params).path??[]).join('/'),p=internationalGuide(path);return p?pageSeo(path,locale,p.title[locale],p.intro[locale]):{}}
+export async function internationalMetadata({params}:InternationalProps,locale:InternationalLocale){
+ const path='/'+((await params).path??[]).join('/'),p=internationalGuide(path)
+ return p?pageSeo(path,locale,p.title[locale],p.intro[locale]):{}
+}
 export default async function Page({params,locale}:{params:InternationalProps['params'];locale:InternationalLocale}){
  setRequestLocale(locale)
  const path='/'+((await params).path??[]).join('/')
  if(internationalAliases[path])permanentRedirect('/'+locale+(internationalAliases[path]==='/'?'':internationalAliases[path]))
  const p=internationalGuide(path);if(!p)notFound()
- const t=(de:string,zh:string)=>locale==='de'?de:zh
- const home='/'+locale
+ const t=ui[locale],home='/'+locale,isCountryGuide=path===guidePath
+ const englishPath=isCountryGuide?'/vivir-en-uruguay/residencia-para-extranjeros':path
  return <>
- <header className="intl-header"><a className="intl-brand" href={home}>Nomad<span>UY</span></a><nav className="intl-languages" aria-label={t('Sprache','语言')}>{[['es','Español'],['en','English'],['pt','Português'],['de','Deutsch'],['zh','简体中文']].map(([l,label])=><a key={l} href={l==='es'?'/es'+(path==='/'?'':path):localizeHref(path,l)} lang={l} hrefLang={l} aria-current={l===locale?'page':undefined}>{label}</a>)}</nav><details className="intl-menu"><summary>{t('Menü','菜单')}</summary><nav aria-label={t('Hauptmenü','主菜单')}>{nav.map(([url,de,zh])=><a key={url} href={home+url}>{t(de,zh)}</a>)}</nav></details></header>
- {path==='/'?<EditorialHome locale={locale}/>:<> <header className="page-header page-header-blue intl-hero"><div className="page-header-inner"><p>{t('Kostenloser Ratgeber · NomadUY','免费指南 · NomadUY')}</p><h1>{p.title[locale]}</h1><p>{p.intro[locale]}</p><TopicPhoto topic={path} locale={locale} variant="header"/></div></header></>}
- <main className="main-wrap arrival-wrap intl-main">{path!=='/'&&<a href={home}>{t('Alle Themen','所有主题')}</a>}{path!=='/'&&<><article className="arrival-card moving-article">{p.sections.map((s,i)=><section key={i} id={'id' in s ? String(s.id) : undefined}><h2>{s.heading[locale]}</h2><p>{s.body[locale]}</p></section>)}</article>
- {p.links.length>0&&<section className="arrival-card"><h2>{t('Quellen und nächste Schritte','资料来源与下一步')}</h2><ul>{p.links.map(l=><li key={l.href}><a href={localizeHref(l.href,locale)} {...linkTarget(l.href)}>{l.label[locale]}</a></li>)}</ul></section>}
+ <header className="intl-header"><a className="intl-brand" href={home}>Nomad<span>UY</span></a><nav className="intl-languages" aria-label={t.language}>{languageOptions.map(([l,label])=><a key={l} href={l==='es'?'/es'+(isCountryGuide?'/llegada':path==='/'?'':path):localizeHref(path,l)} lang={l} hrefLang={l} aria-current={l===locale?'page':undefined}>{label}</a>)}</nav><details className="intl-menu"><summary>{t.menu}</summary><nav aria-label={t.mainMenu}>{nav.map((url,i)=><a key={url} href={home+url}>{t.nav[i]}</a>)}</nav></details></header>
+ {path==='/'?<EditorialHome locale={locale}/>:<header className="page-header page-header-blue intl-hero"><div className="page-header-inner"><p>{t.freeGuide}</p><h1>{p.title[locale]}</h1><p>{p.intro[locale]}</p><TopicPhoto topic={path} locale={locale} variant="header"/></div></header>}
+ <main className="main-wrap arrival-wrap intl-main">
+ {['/llegada','/vivir-en-uruguay/residencia-para-extranjeros'].includes(path)&&<p className="arrival-card"><a href={home+guidePath}>{t.russiaGuide}</a></p>}
+ {path!=='/'&&<a href={home}>{t.allTopics}</a>}
+ {path!=='/'&&<>
+ {isCountryGuide&&<><p className="intl-editorial"><time dateTime="2026-12-18">{t.reviewed}</time></p><nav className="intl-contents" aria-label={t.contents}><strong>{t.contents}</strong><ul>{p.sections.map((s,i)=>'id' in s&&<li key={i}><a href={'#'+s.id}>{s.heading[locale]}</a></li>)}</ul></nav></>}
+ <article className="arrival-card moving-article">{p.sections.map((s,i)=><section key={i} id={'id' in s?String(s.id):undefined}><h2>{s.heading[locale]}</h2><p>{s.body[locale]}</p>{'sourceHref' in s&&s.sourceLabel&&<p><a href={s.sourceHref} target="_blank" rel="noopener noreferrer">{s.sourceLabel[locale]}</a></p>}</section>)}</article>
+ {p.links.length>0&&<section className="arrival-card"><h2>{t.sources}</h2><ul>{p.links.map(l=><li key={l.href}><a href={localizeHref(l.href,locale)} {...linkTarget(l.href)}>{l.label[locale]}</a></li>)}</ul></section>}
  <NomadContact locale={locale} topic={p.title[locale]}/>
- </>}<p className="intl-editorial">{t('Diese redaktionelle Ausgabe fasst die wichtigsten Schritte auf Deutsch zusammen. Ausführliche Verzeichnisse, Formulare und interaktive Werkzeuge sind auch in der englischen Ausgabe verfügbar.','此中文版整理了主要步骤。英文版还提供更详细的目录、表单和互动工具。')} <a href={path==='/'?'/en':'/en'+path} target="_blank" rel="noopener noreferrer">{t('Englische Ausgabe öffnen','打开英文版')}</a></p>
+ </>}
+ <p className="intl-editorial">{t.edition} <a href={englishPath==='/'?'/en':'/en'+englishPath} target="_blank" rel="noopener noreferrer">{t.english}</a></p>
  {path==='/'&&<HomeInvitation locale={locale}/>}
  {path==='/'&&<div id="intl-search"><Search locale={locale} items={internationalPages.filter(p=>internationalPaths.includes(p.path)&&p.path!=='/').map(p=>({path:p.path,title:p.title[locale],intro:p.intro[locale]}))}/></div>}
  </main><EditorialFooter locale={locale}/>
- <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':path==='/'?'WebPage':'Article',headline:p.title[locale],description:p.intro[locale],inLanguage:locale,isAccessibleForFree:true,url:siteOrigin+home+(path==='/'?'':path),publisher:{'@type':'Organization',name:'NomadUY',url:siteOrigin,email:'info@nomad.com.uy'},author:{'@type':'Organization',name:'NomadUY'},dateModified:'2026-12-16'}).replace(/</g,'\\u003c')}}/>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':path==='/'?'WebPage':'Article',headline:p.title[locale],description:p.intro[locale],inLanguage:locale,isAccessibleForFree:true,url:siteOrigin+home+(path==='/'?'':path),publisher:{'@type':'Organization',name:'NomadUY',url:siteOrigin,email:'info@nomad.com.uy'},author:{'@type':'Organization',name:'NomadUY'},...(isCountryGuide?{dateModified:'2026-12-18'}:{})}).replace(/</g,'\\u003c')}}/>
  </>
 }

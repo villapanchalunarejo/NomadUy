@@ -14,6 +14,6 @@ export const guidePhotos: Record<string,string> = {
  'estudiar':'estudios',
 }
 export function guidePhotoName(topic:string){
- const slug=topic.replace(/^\/(es|en|pt|de|zh)(\/|$)/,'/').split('/').filter(Boolean).at(-1) ?? ''
+ const slug=topic.replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(\/|$)/,'/').split('/').filter(Boolean).at(-1) ?? ''
  return guidePhotos[slug]
 }

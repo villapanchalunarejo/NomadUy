@@ -1,4 +1,5 @@
 'use client'
+import {isEditorialLanguage} from '@/lib/languages'
 
 import { useState, useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -22,8 +23,8 @@ const linkHrefs = [
 ] as const
 
 function buildLocalePath(fullPath: string, targetLocale: string): string {
-  const stripped = fullPath.replace(/^\/(es|en|pt|de|zh)(\/|$)/, '/') || '/'
-  if (targetLocale === 'de' || targetLocale === 'zh') {
+  const stripped = fullPath.replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(\/|$)/, '/') || '/'
+  if (isEditorialLanguage(targetLocale)) {
     const destination = internationalPath(stripped)
     return `/${targetLocale}${destination === '/' ? '' : destination}`
   }

@@ -12,7 +12,7 @@ const {localizeHref}=require('../lib/locale.ts')
 const profile={first_name:'Test',last_name:'Member',phone:'',country:'',city:'',arrival_date:'',language:'es',interests:['housing'],newsletter:false}
 const interests=[{id:'housing',label:'Vivienda'},{id:'nature',label:'Naturaleza'}]
 test('disabled registration is honest, collects nothing and exposes no private records',()=>{
- for(const locale of ['es','en','pt','de','zh']){
+ for(const locale of ['es','en','pt','de','zh','ru','uk','sr']){
   const html=renderToStaticMarkup(createElement(Account,{locale,enabled:false,interests,initialMode:'signup'}))
   const doc=new JSDOM(html).window.document
   assert(doc.querySelector('fieldset[disabled]'))
@@ -24,8 +24,8 @@ test('disabled registration is honest, collects nothing and exposes no private r
   assert(!doc.querySelector('a[href="javascript:alert(1)"]'))
  }
 })
-test('account routes preserve all five languages without adding private data to links',()=>{
- for(const locale of ['es','en','pt','de','zh'])for(const path of ['/cuenta','/registro'])
+test('account routes preserve all eight languages without adding private data to links',()=>{
+ for(const locale of ['es','en','pt','de','zh','ru','uk','sr'])for(const path of ['/cuenta','/registro'])
   assert.equal(localizeHref(path,locale),(locale==='es'?'':'/'+locale)+path)
 })
 test('private records reject script links, credentials, invalid dates and oversized interests',()=>{

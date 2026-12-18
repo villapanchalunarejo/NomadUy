@@ -56,7 +56,7 @@ export function organizationData(locale: 'es' | 'en' | 'pt') {
 export function websiteData(locale: 'es' | 'en' | 'pt') {
   return {
     '@type': 'WebSite', '@id': siteOrigin + '/#website', name: 'NomadUY', alternateName: 'Nomad UY',
-    url: siteOrigin, inLanguage: ['es', 'en', 'pt'], description: nomadIdentity[locale].description,
+    url: siteOrigin, inLanguage: ['es', 'en', 'pt', 'de', 'zh', 'ru', 'uk', 'sr'], description: nomadIdentity[locale].description,
     publisher: { '@id': siteOrigin + '/#organization' },
     about: { '@id': siteUrl('/sobre-nomad', locale) + '#page' },
     isAccessibleForFree: true,

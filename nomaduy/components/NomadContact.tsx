@@ -1,3 +1,5 @@
+import easternUI from '@/lib/international/eastern-ui.json'
+import {isEditorialLanguage} from '@/lib/languages'
 import {localizeHref} from '@/lib/locale'
 
 type Props={locale:string;topic:string;featured?:boolean}
@@ -7,13 +9,13 @@ const copy={
  pt:{title:'Prefere contar com nossa ajuda?',description:'O NomadUY oferece apoio personalizado pago. Confirmamos o escopo e o valor antes da contratação.',intro:'Olá, NomadUY. Gostaria de orientação sobre',question:'O que está incluído no acompanhamento e quanto custa?',form:'Formulário'},
  de:{title:'Möchtest du Unterstützung?',description:'NomadUY bietet kostenpflichtige persönliche Unterstützung. Umfang und Preis bestätigen wir vor der Buchung.',intro:'Hallo NomadUY, ich wünsche Unterstützung zu',question:'Was ist enthalten und was kostet die Begleitung?',form:'Anfrageformular'},
  zh:{title:'需要我们协助吗？',description:'NomadUY 提供收费的个性化协助，服务范围和价格会在确认前告知。',intro:'你好，NomadUY，我希望咨询',question:'请问服务包含哪些内容，费用是多少？',form:'咨询表单'},
-}
+ru:{"title":"Хотите руку?","description":"NomadUY предлагает платную персональную поддержку. Мы подтверждаем объем и цену перед бронированием.","intro":"Привет, NomadUY, мне нужна помощь с","question":"Что включает в себя услуга и сколько она стоит?","form":"Форма запроса"},uk:{"title":"Хочеш руку?","description":"NomadUY пропонує платну персональну підтримку. Ми підтверджуємо обсяг і ціну перед бронюванням.","intro":"Привіт NomadUY, мені потрібна допомога","question":"Що включає в себе послуга і скільки вона коштує?","form":"Форма запиту"},sr:{"title":"Желиш ли помоћ?","description":"NomadUY нуди плаћену личну подршку. Потврђујемо обим и цену пре него што резервишете.","intro":"Здраво NomadUY, желео бих да вам помогнем","question":"Шта укључује услуга и колико кошта?","form":"Образац за упит"}}
 export default function NomadContact({locale,topic,featured}:Props){
  const t=copy[locale in copy?locale as keyof typeof copy:'es']
  const message=`${t.intro} “${topic}”. ${t.question}`
- const formLocale=locale==='de'||locale==='zh'?'en':locale
+ const formLocale=isEditorialLanguage(locale)?'en':locale
  return <aside id={featured?'apoyo-nomaduy':undefined} className="nomad-contact-compact" aria-label={'NomadUY · '+topic}>
   <strong>{t.title}</strong><p>{t.description}</p>
-  <div className="nomad-contact-links"><a href={'https://wa.me/59897579380?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">WhatsApp</a><a href={'mailto:info@nomad.com.uy?subject='+encodeURIComponent('NomadUY · '+topic)+'&body='+encodeURIComponent(message)}>info@nomad.com.uy</a><a href={localizeHref('/ayuda-personalizada#consulta',formLocale)}>{t.form}{locale==='de'?' (Englisch)':locale==='zh'?'（英文）':''}</a></div>
+  <div className="nomad-contact-links"><a href={'https://wa.me/59897579380?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">WhatsApp</a><a href={'mailto:info@nomad.com.uy?subject='+encodeURIComponent('NomadUY · '+topic)+'&body='+encodeURIComponent(message)}>info@nomad.com.uy</a><a href={localizeHref('/ayuda-personalizada#consulta',formLocale)}>{locale in easternUI?easternUI[locale as keyof typeof easternUI].englishForm:t.form}{locale==='de'?' (Englisch)':locale==='zh'?'（英文）':''}</a></div>
  </aside>
 }
