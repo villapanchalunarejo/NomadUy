@@ -9,7 +9,7 @@ export async function accountNotice(id:string,email:string,profile:Profile,servi
  const key=createHash('sha256').update('nomad-member-notice:'+id).digest('hex')
  const results=await Promise.allSettled([
   enqueue(key,{name,email,phone:profile.phone,country:profile.country,services:service,text}),
-  resend.emails.send({from:'NomadUY <bienvenida@nomad.com.uy>',to:'info@nomad.com.uy',replyTo:email,subject:'NomadUY · '+service,text},{idempotencyKey:'nomad-member-'+key}),
+  resend.emails.send({from:'NomadUY <info@nomad.com.uy>',to:'info@nomad.com.uy',replyTo:email,subject:'NomadUY · '+service,text},{idempotencyKey:'nomad-member-'+key}),
  ])
  const delivered=results[1].status==='fulfilled'&&!results[1].value.error
  if(results[0].status==='rejected')console.error('NomadUY member intake copy failed.')

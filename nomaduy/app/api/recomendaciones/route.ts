@@ -56,7 +56,7 @@ export async function POST(request: Request) {
       contact ? 'Correo de contacto (privado): ' + contact : '',
     ].filter(Boolean).join('\n')
     const { error: sendError } = await resend.emails.send({
-      from: 'NomadUY <bienvenida@nomad.com.uy>',
+      from: 'NomadUY <info@nomad.com.uy>',
       to: 'info@nomad.com.uy',
       subject: 'NomadUY · Nueva recomendación para revisar',
       text: text + '\n\nRevisar sugerencia: ' + link,

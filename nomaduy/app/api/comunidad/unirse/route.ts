@@ -35,7 +35,7 @@ export async function POST(request: Request) {
 
   // Send welcome email — non-blocking, a failure won't break registration
   resend.emails.send({
-    from: 'NomadUY <bienvenida@nomad.com.uy>',
+    from: 'NomadUY <info@nomad.com.uy>',
     to: email,
     subject: '¡Bienvenido/a a NomadUY! 🇺🇾',
     html: welcomeEmail(nombre),

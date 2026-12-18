@@ -64,7 +64,7 @@ export function welcomeEmail(nombre: string): string {
               </p>
               <p style="margin:16px 0 0;color:#8BA4BE;font-size:11px;text-align:center;">
                 No querés recibir más emails de NomadUY?
-                <a href="mailto:bienvenida@nomad.com.uy?subject=Darme%20de%20baja" style="color:#8BA4BE;">Darse de baja</a>
+                <a href="mailto:info@nomad.com.uy?subject=Darme%20de%20baja" style="color:#8BA4BE;">Darse de baja</a>
               </p>
             </td>
           </tr>

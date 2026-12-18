@@ -138,7 +138,7 @@ export async function POST(req: Request) {
       enqueue(id, { name, email, phone, country, services, text }),
       resend.emails.send(
         {
-          from: 'NomadUY <bienvenida@nomad.com.uy>',
+          from: 'NomadUY <info@nomad.com.uy>',
           to: 'info@nomad.com.uy',
           replyTo: email,
           subject: corporate
