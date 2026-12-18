@@ -101,6 +101,20 @@ export function TravelContent({ locale }: { locale: string }) {
             <p>{t("Buscá alojamientos y experiencias de naturaleza por región.")}</p>
             <div className="discovery-actions"><a href="https://turismoruralynatural.uy/" {...linkTarget("https://turismoruralynatural.uy/")}>{t("Explorar experiencias")}</a></div>
           </article>
+          <article className="discovery-card" id="eduardo-batista">
+            <h3>Contacto · Eduardo Batista</h3>
+            <p>{[
+              'Una mirada cercana para descubrir Uruguay más allá de lo obvio. Eduardo y Patty recorren el país contando sus historias, paisajes y rincones poco conocidos.',
+              'Discover Uruguay beyond the usual sights. Eduardo and Patty travel around the country sharing its stories, landscapes and lesser-known places.',
+              'Descubra o Uruguai além dos roteiros habituais. Eduardo e Patty percorrem o país contando suas histórias e mostrando paisagens e lugares pouco conhecidos.',
+            ][i]}</p>
+            <p>{[
+              'En su sitio encontrás una bitácora gratuita por email y una suscripción con más contenido y recomendaciones para tus salidas. El contenido de Contacto está en español.',
+              'Their website offers a free email travel journal and a paid subscription with more content and trip recommendations. Contacto’s content is in Spanish.',
+              'O site oferece uma newsletter gratuita de viagem e uma assinatura paga com mais conteúdo e dicas de passeios. O conteúdo do Contacto é em espanhol.',
+            ][i]}</p>
+            <div className="discovery-actions"><a href="https://www.contactoeduardobatista.com/" {...linkTarget('https://www.contactoeduardobatista.com/')}>{['Conocer Contacto','Explore Contacto (Spanish)','Conhecer Contacto (espanhol)'][i]}</a></div>
+          </article>
           <article className="discovery-card">
             <h3>Guru’Guay</h3>
             <p>{['Descubrí destinos y armá tu itinerario con las recomendaciones de Karen Higgs.', 'Discover destinations and plan your itinerary with tips from Karen Higgs.', 'Descubra destinos e monte seu roteiro com as dicas de Karen Higgs.'][i]}</p>
