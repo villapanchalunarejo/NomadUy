@@ -1,5 +1,7 @@
 begin;
--- Private member data. Apply once to the live Supabase project before enabling registration.
+-- Private member data. Reviewed before first application to production.
+create schema if not exists nomad_private;
+revoke all on schema nomad_private from public,anon,authenticated;
 create table if not exists public.nomad_profiles(
  id uuid primary key references auth.users(id) on delete cascade,
  first_name text not null default '',last_name text not null default '',phone text not null default '',
@@ -41,7 +43,7 @@ create policy "requests select own" on public.nomad_service_requests for select 
 create policy "requests insert own" on public.nomad_service_requests for insert to authenticated with check(user_id=(select auth.uid()) and status='new');
 create index if not exists nomad_records_by_kind on public.nomad_member_records(user_id,kind,updated_at desc);
 create index if not exists nomad_requests_by_user on public.nomad_service_requests(user_id,created_at desc);
-create or replace function public.nomad_profile_created() returns trigger language plpgsql security definer set search_path=public,pg_temp as $$
+create or replace function nomad_private.nomad_profile_created() returns trigger language plpgsql security definer set search_path='' as $$
 declare arriving date;
 begin
  begin arriving:=nullif(new.raw_user_meta_data->>'arrival_date','')::date; exception when others then arriving:=null; end;
@@ -54,9 +56,9 @@ begin
  on conflict(id) do nothing;
  return new;
 end;$$;
-revoke all on function public.nomad_profile_created() from public;
-create trigger nomad_new_user after insert on auth.users for each row execute function public.nomad_profile_created();
-create or replace function public.nomad_record_limit() returns trigger language plpgsql security definer set search_path=public,pg_temp as $$
+revoke all on function nomad_private.nomad_profile_created() from public;
+create trigger nomad_new_user after insert on auth.users for each row execute function nomad_private.nomad_profile_created();
+create or replace function nomad_private.nomad_record_limit() returns trigger language plpgsql security invoker set search_path='' as $$
 begin
  perform id from public.nomad_profiles where id=new.user_id for update;
  if (select count(*) from public.nomad_member_records where user_id=new.user_id)>=500
@@ -65,7 +67,7 @@ begin
  end if;
  new.updated_at=now();return new;
 end;$$;
-revoke all on function public.nomad_record_limit() from public;
-create trigger nomad_member_record_limit before insert or update on public.nomad_member_records for each row execute function public.nomad_record_limit();
+revoke all on function nomad_private.nomad_record_limit() from public;
+create trigger nomad_member_record_limit before insert or update on public.nomad_member_records for each row execute function nomad_private.nomad_record_limit();
 
 commit;

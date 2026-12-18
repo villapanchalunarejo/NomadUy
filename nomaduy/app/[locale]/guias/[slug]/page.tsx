@@ -1,4 +1,4 @@
-import TopicPhoto from '@/components/photos/TopicPhoto'
+import GuideDoodle from '@/components/illustrations/GuideDoodle'
 import FlavorGuide from '@/components/FlavorGuide'
 import { flavors, flavorLabels } from '@/lib/flavors'
 import SettlingGuide from '@/components/SettlingGuide'
@@ -105,7 +105,7 @@ export default async function GuidePage({ params }: Props) {
 
       <div className="guide-article-wrap">
         <div className="guide-article">
-          <TopicPhoto topic={slug} locale={locale}/><SaveButton item={{ href: '/guias/' + slug, title, kind: 'Guía' }} />
+          <GuideDoodle topic={slug} category={'category' in guide?guide.category:undefined}/><SaveButton item={{ href: '/guias/' + slug, title, kind: 'Guía' }} />
 
           {slug === 'moverse-uruguay' && (
             <p id="apps-transporte">

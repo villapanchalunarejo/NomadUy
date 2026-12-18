@@ -1,0 +1,27 @@
+import {topicTheme,type TopicTheme} from './topic-theme'
+export const doodleColors:Record<TopicTheme,string>={arrival:'#f9e7ab',living:'#dcefdc',discover:'#f7d9c9',work:'#d9eaf5',community:'#e7def5',services:'#f5dfe7',resources:'#eee9cf'}
+export const guideDoodles:Record<string,string>={
+ 'primeras-48h':'suitcase','legal-visas':'passport','residencia-para-extranjeros':'document',
+ 'encontrar-apartamento':'house','barrios-montevideo':'neighbourhood','relocalizacion':'boxes',
+ 'bodegas-y-vinos':'wine','gastronomia-uruguaya':'plate','carne-uruguaya':'grill','olivicultura-y-olivares':'olive',
+ 'cultura-uruguay':'drum','moverse-uruguay':'bus','salud-mutualistas':'health','autos-y-electricos':'car',
+ 'colegios-internacionales':'school','costo-de-vida-2027':'budget','desde-brasil':'bridge','desde-estados-unidos':'globe',
+ 'jubilarse':'chair','mudarse-con-mascotas':'paw','numero-estados-unidos-sms':'phone','vivir-con-hijos':'family',
+ 'estudiar':'book','mate-uruguayo':'mate','carnaval-montevideo':'mask','basquet-uruguay':'basketball',
+ 'futbol-uruguayo':'football','desde-rusia-y-bielorrusia':'compass',
+}
+const guideThemes:Record<string,TopicTheme>={
+ 'estudiar':'work','colegios-internacionales':'living','jubilarse':'resources','mudarse-con-mascotas':'arrival','mate-uruguayo':'discover','carnaval-montevideo':'discover','basquet-uruguay':'discover','futbol-uruguayo':'discover',
+}
+const categoryThemes:Record<string,TopicTheme>={llegada:'arrival',legal:'arrival',vivienda:'living',salud:'living',familia:'living',moverse:'living',finanzas:'resources',trabajo:'work',educacion:'work',idioma:'community',comunidad:'community',servicios:'services',sabores:'discover',cultura:'discover'}
+export function guideDoodle(topic:string,category?:string){
+ const path=topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,'')
+ const slug=path.split('/').filter(Boolean).at(-1)??''
+ const explicit=guideDoodles[slug]
+ const theme=categoryThemes[category??'']??guideThemes[slug]??(explicit?topicTheme('/guias/'+slug):topicTheme(path))
+ return {motif:explicit??'book',theme,color:doodleColors[theme]}
+}
+export function isGuideDoodle(topic:string){
+ const path=topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,'')
+ return /^\/(guias|vivir-en-uruguay)\//.test(path)||Object.hasOwn(guideDoodles,path.split('/').filter(Boolean).at(-1)??'')
+}

@@ -1,81 +1,14 @@
 'use client'
 
-import {guidePhotoName} from '@/lib/guide-photos'
-import {storyPhotos,photoLanguage} from '@/lib/photo-story'
+import GuideDoodle from '@/components/illustrations/GuideDoodle'
 import { discoveryCopy } from '@/lib/discovery-copy'
 
 import SaveButton from '@/components/planner/Favorites'
 import { useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
-import {
-  Wine,
-  ForkKnife,
-  Leaf,
-  Cow,
-  GraduationCap,
-  AirplaneTakeoff,
-  Scales,
-  MapPin,
-  Bus,
-  FirstAid,
-  Bank,
-  Laptop,
-  UsersThree,
-  ChatTeardropText,
-  House,
-  Heart,
-  MapTrifold,
-} from '@phosphor-icons/react'
-import type { Icon } from '@phosphor-icons/react'
-import { createClient } from 'next-sanity'
-import { createImageUrlBuilder } from '@sanity/image-url'
 import { useTranslations, useLocale } from 'next-intl'
 import { localizeHref } from '@/lib/locale'
-import type { GuideCard, GuideIcon } from '@/types'
-
-const _client = createClient({
-  projectId: 'ohjste83',
-  dataset: 'production',
-  apiVersion: '2024-01-01',
-  useCdn: true,
-})
-const _builder = createImageUrlBuilder(_client)
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const urlFor = (source: any) => _builder.image(source)
-
-const iconMap: Record<GuideIcon, Icon> = {
-  airplane: AirplaneTakeoff,
-  scales: Scales,
-  mapPin: MapPin,
-  bus: Bus,
-  firstAid: FirstAid,
-  bank: Bank,
-  laptop: Laptop,
-  usersThree: UsersThree,
-  chatTeardrop: ChatTeardropText,
-  house: House,
-  heart: Heart,
-  map: MapTrifold,
-}
-
-const foodCards: Record<string, [Icon, string]> = {
-  'gastronomia-uruguaya': [ForkKnife, 'linear-gradient(125deg,#8c4a25,#db9732)'],
-  'bodegas-y-vinos': [Wine, 'linear-gradient(125deg,#4c1638,#a64b62)'],
-  'olivicultura-y-olivares': [Leaf, 'linear-gradient(125deg,#244637,#879543)'],
-  'carne-uruguaya': [Cow, 'linear-gradient(125deg,#522b25,#bc5c37)'],
-}
-const categoryGradients: Record<string, string> = {
-  llegada: '#1B4F8A',
-  legal: '#2E7D52',
-  vivienda: '#D4922A',
-  trabajo: '#1B4F8A',
-  moverse: '#2E7D52',
-  salud: '#c0392b',
-  familia: '#8e44ad',
-  finanzas: '#16a085',
-  idioma: '#D4922A',
-}
+import type { GuideCard } from '@/types'
 
 type Tile = Omit<GuideCard, 'readTime' | 'featured' | 'persona' | 'order'> & { href?: string }
 
@@ -139,36 +72,11 @@ export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
       <div className="guide-cards">
         {filtered.map((guide) => {
           const s = statusConfig[guide.status] ?? statusConfig.soon
-          const food = foodCards[guide.slug.current]
-          const GIcon =
-            food?.[0] ?? (guide.slug.current === 'estudiar' ? GraduationCap : (iconMap[guide.icon] ?? Laptop))
-          const bg = food?.[1] ?? categoryGradients[guide.category ?? ''] ?? '#1B4F8A'
           const href = guide.status === 'ready' ? (guide.href ?? `/guias/${guide.slug.current}`) : null
-          const cover=storyPhotos.find(p=>p.name===guidePhotoName(guide.slug.current))
-          const imgUrl = cover ? '/images/editorial/'+cover.name+'.jpg' : guide.coverImage ? urlFor(guide.coverImage).width(600).height(400).url() : null
 
           const inner = (
             <>
-              {/* Blurred photo + icon */}
-              <div className={"gcard-thumb"+(cover?" gcard-thumb-editorial":"")}>
-                {imgUrl ? (
-                  <>
-                    <Image
-                      src={imgUrl}
-                      alt={cover?.labels[photoLanguage(locale)] ?? guide.title}
-                      fill
-                      sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
-                      style={{ objectFit: 'cover' }}
-                    />
-                    {!cover && <div className="gcard-thumb-overlay" />}
-                  </>
-                ) : (
-                  <div className="gcard-thumb-color" style={{ background: bg }} />
-                )}
-                {!cover && <div className="gcard-thumb-icon">
-                  <GIcon size={32} weight="light" color="#fff" />
-                </div>}
-              </div>
+              <div className="gcard-thumb"><GuideDoodle topic={guide.slug.current} category={guide.category} variant="card"/></div>
 
               {/* Text content */}
               <div className="gcard-body">
@@ -199,7 +107,6 @@ export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
               <Link href={localizeHref(href, locale)} className="gcard">
                 {inner}
               </Link>
-              {cover && <p className="photo-credit"><a href={cover.source} target="_blank" rel="noopener noreferrer">{cover.labels[photoLanguage(locale)]}</a> · <a href={'authorUrl' in cover?cover.authorUrl:cover.source} target="_blank" rel="noopener noreferrer">{cover.author}</a> · <a href={cover.licenseUrl} target="_blank" rel="noopener noreferrer">{cover.license}</a></p>}
               <SaveButton item={{ href, title: guide.title, kind: guide.category }} />
             </div>
           ) : (
