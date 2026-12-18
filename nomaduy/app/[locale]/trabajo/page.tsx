@@ -1,4 +1,3 @@
-import TopicPhoto from '@/components/photos/TopicPhoto'
 import PagePhoto from '@/components/photos/PagePhoto'
 import { groups } from '@/lib/jobs'
 import { CoworkContent } from '@/components/sections/discover/Content'
@@ -81,7 +80,7 @@ export default async function JobsPage({ params }: Props) {
             <details className="topic-fold">
               <summary>
                 <h2>{t.groups[i]}</h2>
-              </summary><TopicPhoto topic={t.groups[i]+' trabajo'} locale={locale} variant="small"/>
+              </summary>
               <ul>
                 {group.map(([name, url, ...details]) => (
                   <li key={url}>

@@ -74,3 +74,6 @@
  .journal-photo-inline{width:96%}
 }
 @media(prefers-reduced-motion:reduce){.home-gallery,.journal-photo,.ne-topic-row .journal-photo{transform:none}}
+
+/* Keep the mate and thermos together rather than cropping away the subject. */
+.journal-photo[data-photo="mate"]>img{aspect-ratio:4/5;object-fit:contain}

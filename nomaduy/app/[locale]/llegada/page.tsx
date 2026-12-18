@@ -87,7 +87,7 @@ export default async function ArrivalPage({ params }: Props) {
       </div>
       <div className="arrival-grid">
         {t.phases.map(([title, description, ...labels], index) => (
-          <section className="arrival-card" key={title}><TopicPhoto topic={title+' llegada'} locale={locale}/>
+          <section className="arrival-card" key={title}><TopicPhoto topic={['arrival-before','arrival-48h','arrival-month'][index]} locale={locale}/>
             <details className="topic-fold"><summary><h2>{title}</h2></summary><p>{description}</p>
             <ul>{destinations[index].map((destination, i) => {
               const href = destination.startsWith('/') ? localizeHref(destination, locale) : destination

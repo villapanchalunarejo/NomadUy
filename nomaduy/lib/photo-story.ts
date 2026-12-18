@@ -2,22 +2,29 @@ import photos from './editorial-photos.json'
 import {guidePhotoName} from './guide-photos'
 export const storyPhotos=photos
 export const photoLanguage=(locale:string)=>Math.max(0,['es','en','pt','de','zh'].indexOf(locale))
+/** Editorial choices are explicit and language-independent. No random or keyword fallback. */
+export const topicPhotos:Record<string,string>={
+ '/llegada':'llegada','/vivir':'vivienda','/trabajo':'cowork',
+ '/estudiar':'udelar-tacuarembo','/emprender':'cowork-planta','/corporaciones':'contratos',
+ '/comunidad':'mercado-ferrando','/conocer-uruguay':'quebrada','/explora':'cabo-polonio',
+ '/recursos':'presupuesto','/servicios':'mudanza','/ayuda-personalizada':'documentos',
+ '/vivir/salud':'salud','/uruguay/viajar':'puerto','/uruguay/estadia-temporal':'vivienda','/uruguay/mudarse':'mudanza',
+ 'cafes':'cafe','sin-auto':'terminal-colonia','un-sabado':'mercado-ferrando',
+ 'agenda-interior':'mercedes','alojamiento':'vivienda','cursos-y-talleres':'taller',
+ 'conocer-gente':'encuentro','mate-uruguayo':'mate','futbol-uruguayo':'centenario','curiosidades':'frontera-brasil',
+ 'carnaval-montevideo':'carnaval','basquet-uruguay':'basquet',
+ 'delivery':'mercado-interior','coworks':'cowork-planta','directorio':'contratos',
+ 'espectaculos':'carnaval','nomaduy':'documentos','mudanza':'llegada','casa':'familia',
+ 'profesion':'cowork','finanzas':'banco','vida-diaria':'feria','movilidad':'taxi',
+ 'plan-vivienda':'presupuesto','softlanding':'contratos',
+ 'arrival-before':'documentos','arrival-48h':'telefono','arrival-month':'contratos',
+ 'home-arrival':'desde-eeuu','home-living':'vivienda','home-discover':'puerto',
+ 'home-work':'cowork','home-community':'encuentro','home-plan':'presupuesto','home-support':'contratos',
+ 'piriapolis':'piriapolis','colonia':'colonia','lunarejo':'lunarejo','montevideo':'montevideo',
+ 'punta-diablo':'punta-diablo','la-paloma':'la-paloma',
+}
 export function photoForTopic(topic:string){
- const curated=guidePhotoName(topic)
- if(curated)return photos.find(p=>p.name===curated)!
- const key=topic.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
- for(const name of ['piriapolis','colonia','lunarejo','montevideo','punta-diablo','la-paloma']){if(key.includes(name))return photos.find(p=>p.name===name)!}
- let names=['colonia','piriapolis','la-paloma','montevideo','lunarejo','punta-diablo']
- if(/aloj|viviend|casa|apart|rental|housing|coliving|quedarte/.test(key))names=['vivienda','montevideo','colonia']
- else if(/cowork|trabaj|empleo|work|empren|business|corpor|softlanding/.test(key))names=['cowork','cowork-planta','telefono']
- else if(/idioma|estudi|educa|learn|taller|ceramic|colegio/.test(key))names=['taller','centro']
- else if(/transpor|auto|llegada|viajar|bus|car|arriv/.test(key))names=['bus','montevideo','telefono']
- else if(/chip|esim|telefon|conect/.test(key))names=['telefono']
- else if(/cafe|comida|food|delivery|asado|sabores|gastronom/.test(key))names=['cafe','asado']
- else if(/comunidad|social|gente|evento|cultura|agenda|espectac|mate/.test(key))names=['candombe','cafe','asado','taller']
- else if(/norte|rural|natur|sender|trek|lunarejo/.test(key))names=['lunarejo']
- else if(/rocha|playa|turis|explora|conocer/.test(key))names=['punta-diablo','la-paloma','piriapolis']
- else if(/salud|ayuda|recurso|legal|residen|tramite|banco|finanza|servicio/.test(key))names=['centro','montevideo']
- const sum=Array.from(key).reduce((s,c)=>s+c.charCodeAt(0),0)
- return photos.find(p=>p.name===names[sum%names.length])??photos[0]
+ const key=topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh)(?=\/|$)/,'')||'/'
+ const name=topicPhotos[key]??guidePhotoName(key)
+ return name?photos.find(photo=>photo.name===name):undefined
 }

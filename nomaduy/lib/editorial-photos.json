@@ -476,5 +476,245 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:J34_825_R%C3%ADo_Negro,_MS_21_de_Julio.jpg"
+  },
+  {
+    "name": "mate",
+    "author": "Góngora (atribución de Wikimedia Commons)",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Mate_uruguayo.jpg",
+    "labels": [
+      "Mate uruguayo",
+      "Mate uruguayo",
+      "Mate uruguayo",
+      "Mate uruguayo",
+      "Mate uruguayo"
+    ],
+    "width": 1200,
+    "height": 1600
+  },
+  {
+    "name": "centenario",
+    "author": "Marcelo Campi from Costa de Oro, Uruguay",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Estadio_Centenario_(vista_a%C3%A9rea).jpg",
+    "labels": [
+      "Estadio Centenario · Montevideo",
+      "Estadio Centenario · Montevideo",
+      "Estadio Centenario · Montevideo",
+      "Estadio Centenario · Montevideo",
+      "Estadio Centenario · Montevideo"
+    ],
+    "width": 1200,
+    "height": 674
+  },
+  {
+    "name": "basquet",
+    "author": "Grunn050",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pe%C3%B1arol_basketball_game.jpg",
+    "labels": [
+      "Peñarol–Defensor Sporting · Palacio Peñarol",
+      "Peñarol–Defensor Sporting · Palacio Peñarol",
+      "Peñarol–Defensor Sporting · Palacio Peñarol",
+      "Peñarol–Defensor Sporting · Palacio Peñarol",
+      "Peñarol–Defensor Sporting · Palacio Peñarol"
+    ],
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "name": "carnaval",
+    "author": "Intendencia de Montevideo (fuente original)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Concurso_oficial_de_carnaval_en_el_Teatro_de_Verano_img3218.jpg",
+    "labels": [
+      "Carnaval · Teatro de Verano, Montevideo",
+      "Carnaval · Teatro de Verano, Montevideo",
+      "Carnaval · Teatro de Verano, Montevideo",
+      "Carnaval · Teatro de Verano, Montevideo",
+      "Carnaval · Teatro de Verano, Montevideo"
+    ],
+    "width": 1200,
+    "height": 800
+  },
+  {
+    "name": "banco",
+    "author": "Estudiante1969",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Banco_de_la_Republica_Oriental_del_Uruguay_sucursal_19_de_Junio.jpg",
+    "labels": [
+      "Banco República · Agencia 19 de Junio, Montevideo",
+      "Banco República · Agencia 19 de Junio, Montevideo",
+      "Banco República · Agencia 19 de Junio, Montevideo",
+      "Banco República · Agencia 19 de Junio, Montevideo",
+      "Banco República · Agencia 19 de Junio, Montevideo"
+    ],
+    "width": 1200,
+    "height": 905
+  },
+  {
+    "name": "mercado-ferrando",
+    "author": "Mercadoferrando",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercado_Ferrando.jpg",
+    "labels": [
+      "Mercado Ferrando · Montevideo",
+      "Mercado Ferrando · Montevideo",
+      "Mercado Ferrando · Montevideo",
+      "Mercado Ferrando · Montevideo",
+      "Mercado Ferrando · Montevideo"
+    ],
+    "width": 1200,
+    "height": 800
+  },
+  {
+    "name": "feria",
+    "author": "Marinna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Feria_de_Trist%C3%A1n_Narvaja_en_2025.jpg",
+    "labels": [
+      "Feria de Tristán Narvaja · Montevideo",
+      "Feria de Tristán Narvaja · Montevideo",
+      "Feria de Tristán Narvaja · Montevideo",
+      "Feria de Tristán Narvaja · Montevideo",
+      "Feria de Tristán Narvaja · Montevideo"
+    ],
+    "width": 1200,
+    "height": 2133
+  },
+  {
+    "name": "quebrada",
+    "author": "Carol.TM",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Primera_vista_de_la_Quebrada_de_los_cuervos.JPG",
+    "labels": [
+      "Quebrada de los Cuervos · Treinta y Tres",
+      "Quebrada de los Cuervos · Treinta y Tres",
+      "Quebrada de los Cuervos · Treinta y Tres",
+      "Quebrada de los Cuervos · Treinta y Tres",
+      "Quebrada de los Cuervos · Treinta y Tres"
+    ],
+    "width": 1200,
+    "height": 800
+  },
+  {
+    "name": "udelar-tacuarembo",
+    "author": "Victor.viana.cespedes",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:FachadaUdelarTBO1.jpg",
+    "labels": [
+      "Universidad de la República · Tacuarembó",
+      "Universidad de la República · Tacuarembó",
+      "Universidad de la República · Tacuarembó",
+      "Universidad de la República · Tacuarembó",
+      "Universidad de la República · Tacuarembó"
+    ],
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "name": "cabo-polonio",
+    "author": "Andrés Franchi Ugart…",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cabo_Polonio_Uruguay_VISTA_AEREA_-_panoramio_(2).jpg",
+    "labels": [
+      "Cabo Polonio · Rocha",
+      "Cabo Polonio · Rocha",
+      "Cabo Polonio · Rocha",
+      "Cabo Polonio · Rocha",
+      "Cabo Polonio · Rocha"
+    ],
+    "width": 1200,
+    "height": 849
+  },
+  {
+    "name": "puerto",
+    "author": "Gustavo Marquez",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Harbour_sunset_-_panoramio.jpg",
+    "labels": [
+      "Puerto de Piriápolis · Maldonado",
+      "Puerto de Piriápolis · Maldonado",
+      "Puerto de Piriápolis · Maldonado",
+      "Puerto de Piriápolis · Maldonado",
+      "Puerto de Piriápolis · Maldonado"
+    ],
+    "width": 1200,
+    "height": 795
+  },
+  {
+    "name": "encuentro",
+    "author": "Paula (WDU)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Wikimedistas_de_Uruguay_en_Wikimania_2022.jpg",
+    "labels": [
+      "Wikimedistas de Uruguay · Wikimania 2022",
+      "Wikimedistas de Uruguay · Wikimania 2022",
+      "Wikimedistas de Uruguay · Wikimania 2022",
+      "Wikimedistas de Uruguay · Wikimania 2022",
+      "Wikimedistas de Uruguay · Wikimania 2022"
+    ],
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "name": "taxi",
+    "author": "Intendencia de Montevideo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taxi_de_Montevideo,_Uruguay._432.jpg",
+    "labels": [
+      "Taxi · Montevideo",
+      "Taxi · Montevideo",
+      "Taxi · Montevideo",
+      "Taxi · Montevideo",
+      "Taxi · Montevideo"
+    ],
+    "width": 1200,
+    "height": 800
+  },
+  {
+    "name": "terminal-colonia",
+    "author": "Ypsilon from Finland",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Colonia_bus_terminal.JPG",
+    "labels": [
+      "Terminal de ómnibus · Colonia del Sacramento",
+      "Terminal de ómnibus · Colonia del Sacramento",
+      "Terminal de ómnibus · Colonia del Sacramento",
+      "Terminal de ómnibus · Colonia del Sacramento",
+      "Terminal de ómnibus · Colonia del Sacramento"
+    ],
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "name": "mercado-interior",
+    "author": "Mercadoferrando",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercado_Ferrando_1-49.jpg",
+    "labels": [
+      "Mercado Ferrando · Montevideo",
+      "Mercado Ferrando · Montevideo",
+      "Mercado Ferrando · Montevideo",
+      "Mercado Ferrando · Montevideo",
+      "Mercado Ferrando · Montevideo"
+    ],
+    "width": 1200,
+    "height": 1800
   }
 ]
