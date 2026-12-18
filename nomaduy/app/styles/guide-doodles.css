@@ -16,3 +16,9 @@
 .ne-topic-row:nth-child(2n)>.guide-doodle{transform:rotate(3deg)}
 .ne-topic-row>.guide-doodle svg{max-height:120px;max-width:100%;width:100%;transform:none}
 @media(prefers-reduced-motion:reduce){.ne-topic-row>.guide-doodle{transform:none}}
+
+/* The existing text link also covers its illustration and the full topic row. */
+.ne-topic-list .ne-topic-row{position:relative;isolation:isolate}
+.ne-topic-row>a::after{content:"";position:absolute;inset:0;z-index:2;cursor:pointer}
+.ne-topic-row:has(>a:focus-visible){outline:3px solid var(--action-ink,#202945);outline-offset:4px}
+.ne-topic-row>a:focus-visible{outline:none}
