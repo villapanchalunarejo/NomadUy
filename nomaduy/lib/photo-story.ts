@@ -10,7 +10,7 @@ export const topicPhotos:Record<string,string>={
  '/recursos':'presupuesto','/servicios':'mudanza','/ayuda-personalizada':'documentos',
  '/vivir/salud':'salud','/uruguay/viajar':'puerto','/uruguay/estadia-temporal':'vivienda','/uruguay/mudarse':'mudanza',
  'cafes':'cafe','sin-auto':'terminal-colonia','un-sabado':'mercado-ferrando',
- 'agenda-interior':'mercedes','alojamiento':'vivienda','cursos-y-talleres':'taller',
+ 'agenda-interior':'mercedes','cursos-y-talleres':'taller',
  'conocer-gente':'encuentro','mate-uruguayo':'mate','futbol-uruguayo':'centenario','curiosidades':'frontera-brasil',
  'carnaval-montevideo':'carnaval','basquet-uruguay':'basquet',
  'delivery':'mercado-interior','coworks':'cowork-planta','directorio':'contratos',

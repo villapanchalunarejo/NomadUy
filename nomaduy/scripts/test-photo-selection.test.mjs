@@ -9,6 +9,7 @@ const {guidePhotos}=require('../lib/guide-photos.ts')
 test('photos are selected by exact topic, never guessed from partial words or a hash',()=>{
  assert.equal(photoForTopic('unknown topic'),undefined)
  assert.equal(photoForTopic('/mi-uruguay'),undefined)
+ assert.equal(photoForTopic('alojamiento'),undefined,'Do not duplicate the housing hero in the accommodation directory')
  assert.equal(photoForTopic('culture business food random'),undefined)
  assert.equal(photoForTopic('mate-uruguayo')?.name,'mate')
  assert.equal(photoForTopic('finanzas')?.name,'banco')
@@ -32,7 +33,7 @@ test('every selected asset has a real local photograph, source and licence',()=>
 test('main page photo roles do not reuse the same image within a page',()=>{
  const sets=[
   ['home-arrival','home-living','home-discover','home-work','home-community','home-plan','home-support','piriapolis','colonia','lunarejo','punta-diablo','montevideo','la-paloma'],
-  ['/llegada','arrival-before','arrival-48h','arrival-month','alojamiento'],
+  ['/llegada','arrival-before','arrival-48h','arrival-month'],
   ['/comunidad','conocer-gente','espectaculos'],
   ['/servicios','nomaduy','mudanza','casa','profesion','finanzas','vida-diaria','movilidad'],
  ]
