@@ -13,6 +13,11 @@ export const guideDoodles:Record<string,string>={
 const homeDoodles:Record<string,{motif:string;theme:TopicTheme}>={
  'home-arrival':{motif:'suitcase',theme:'arrival'},'home-living':{motif:'house',theme:'living'},'home-discover':{motif:'compass',theme:'discover'},'home-work':{motif:'laptop',theme:'work'},'home-community':{motif:'people',theme:'community'},
 }
+export const sectionDoodles:Record<string,{motif:string;theme:TopicTheme}>={
+ '/llegada':homeDoodles['home-arrival'],'/vivir':homeDoodles['home-living'],'/conocer-uruguay':homeDoodles['home-discover'],'/explora':homeDoodles['home-discover'],'/trabajo':homeDoodles['home-work'],'/emprender':homeDoodles['home-work'],'/corporaciones':homeDoodles['home-work'],'/comunidad':homeDoodles['home-community'],'/sobre-nomad':homeDoodles['home-community'],
+ '/estudiar':{motif:'book',theme:'work'},'/servicios':{motif:'document',theme:'services'},'/ayuda-personalizada':{motif:'document',theme:'services'},'/recursos':{motif:'budget',theme:'resources'},'/mi-uruguay':{motif:'budget',theme:'resources'},'/comparar-paises':{motif:'globe',theme:'resources'},'/guias':{motif:'book',theme:'resources'},'/vivir/salud':{motif:'health',theme:'living'},'/vivir/lugares':{motif:'neighbourhood',theme:'living'},
+ '/uruguay/viajar':homeDoodles['home-discover'],'/uruguay/estadia-temporal':homeDoodles['home-living'],'/uruguay/mudarse':homeDoodles['home-arrival'],
+}
 const guideThemes:Record<string,TopicTheme>={
  'estudiar':'work','colegios-internacionales':'living','jubilarse':'resources','mudarse-con-mascotas':'arrival','mate-uruguayo':'discover','carnaval-montevideo':'discover','basquet-uruguay':'discover','futbol-uruguayo':'discover',
 }
@@ -20,11 +25,13 @@ const categoryThemes:Record<string,TopicTheme>={llegada:'arrival',legal:'arrival
 export function guideDoodle(topic:string,category?:string){
  const path=topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,'')
  const slug=path.split('/').filter(Boolean).at(-1)??''
- const explicit=guideDoodles[slug]??homeDoodles[slug]?.motif
- const theme=categoryThemes[category??'']??homeDoodles[slug]?.theme??guideThemes[slug]??(explicit?topicTheme('/guias/'+slug):topicTheme(path))
+ const explicit=sectionDoodles[path]?.motif??guideDoodles[slug]??homeDoodles[slug]?.motif
+ const theme=categoryThemes[category??'']??sectionDoodles[path]?.theme??homeDoodles[slug]?.theme??guideThemes[slug]??(explicit?topicTheme('/guias/'+slug):topicTheme(path))
  return {motif:explicit??'book',theme,color:doodleColors[theme]}
 }
 export function isGuideDoodle(topic:string){
  const path=topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,'')
  return /^\/(guias|vivir-en-uruguay)\//.test(path)||Object.hasOwn(guideDoodles,path.split('/').filter(Boolean).at(-1)??'')
 }
+
+export function isSectionDoodle(topic:string){return Object.hasOwn(sectionDoodles,topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,''))}

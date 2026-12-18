@@ -1,3 +1,4 @@
+import GuideDoodle from '@/components/illustrations/GuideDoodle'
 import { topics } from '@/components/sections/servicios/Daily'
 import { localizeHref } from '@/lib/locale'
 import UruguayXXI from '@/components/UruguayXXI'
@@ -46,7 +47,7 @@ export default async function VivirPage({ params }: { params: Promise<{ locale: 
         <div className="page-header-inner">
           <div className="page-label">{t('label')}</div>
           <h1>{t('heading')}</h1>
-          <PageSubtitle>{t('subtitle')}</PageSubtitle>
+          <PageSubtitle>{t('subtitle')}</PageSubtitle><GuideDoodle topic="/vivir" variant="header"/>
         </div>
       </header>
       <main className="main-wrap arrival-wrap living-page">

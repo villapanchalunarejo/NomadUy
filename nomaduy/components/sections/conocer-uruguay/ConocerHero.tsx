@@ -1,3 +1,4 @@
+import GuideDoodle from '@/components/illustrations/GuideDoodle'
 import { getLocale } from 'next-intl/server'
 import PageSubtitle from '@/components/ui/PageSubtitle'
 
@@ -18,6 +19,7 @@ export default async function ConocerHero() {
             ][i]
           }
         </PageSubtitle>
+        <GuideDoodle topic="/conocer-uruguay" variant="header"/>
       </div>
     </header>
   )

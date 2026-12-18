@@ -1,9 +1,9 @@
 import GuideDoodle from '@/components/illustrations/GuideDoodle'
-import {isGuideDoodle} from '@/lib/guide-doodles'
+import {isGuideDoodle,isSectionDoodle} from '@/lib/guide-doodles'
 import Image from 'next/image'
 import {photoForTopic,photoLanguage,storyPhotos} from '@/lib/photo-story'
 export default function TopicPhoto({topic,locale,name,variant='inline'}:{topic:string;locale:string;name?:string;variant?:'inline'|'header'|'small'}){
- if(!name&&isGuideDoodle(topic))return <GuideDoodle topic={topic} variant={variant}/>
+ if(!name&&(isGuideDoodle(topic)||(variant==='header'&&isSectionDoodle(topic))))return <GuideDoodle topic={topic} variant={variant}/>
  const p=name?storyPhotos.find(p=>p.name===name):photoForTopic(topic),i=photoLanguage(locale)
  if(!p)return null
  return <figure className={'journal-photo journal-photo-'+variant} data-photo={p.name}>

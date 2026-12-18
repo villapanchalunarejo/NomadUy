@@ -1,3 +1,4 @@
+import GuideDoodle from '@/components/illustrations/GuideDoodle'
 import { getTranslations, getLocale } from 'next-intl/server'
 import PageSubtitle from '@/components/ui/PageSubtitle'
 
@@ -17,6 +18,7 @@ export default async function RecursosHeader() {
               ? 'Estime seu orçamento e encontre guias, trâmites e fontes oficiais.'
               : 'Estimá tu presupuesto y consultá guías, trámites y fuentes oficiales.'}
         </PageSubtitle>
+        <GuideDoodle topic="/recursos" variant="header"/>
       </div>
     </header>
   )
