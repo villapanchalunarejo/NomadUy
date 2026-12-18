@@ -9,7 +9,7 @@ const Doodle=require('../components/illustrations/GuideDoodle.tsx').default
 const {guideDoodles,guideDoodle}=require('../lib/guide-doodles.ts')
 fs.mkdirSync('public/illustrations/guides',{recursive:true})
 const cells=[]
-for(const [i,slug] of Object.keys(guideDoodles).entries()){
+for(const [i,slug] of [...Object.keys(guideDoodles),'home-work','home-community'].entries()){
  const {color}=guideDoodle(slug)
  const html=renderToStaticMarkup(createElement(Doodle,{topic:slug}))
  let svg=html.match(/<svg[\s\S]*<\/svg>/)[0]

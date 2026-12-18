@@ -10,6 +10,9 @@ export const guideDoodles:Record<string,string>={
  'estudiar':'book','mate-uruguayo':'mate','carnaval-montevideo':'mask','basquet-uruguay':'basketball',
  'futbol-uruguayo':'football','desde-rusia-y-bielorrusia':'compass',
 }
+const homeDoodles:Record<string,{motif:string;theme:TopicTheme}>={
+ 'home-arrival':{motif:'suitcase',theme:'arrival'},'home-living':{motif:'house',theme:'living'},'home-discover':{motif:'compass',theme:'discover'},'home-work':{motif:'laptop',theme:'work'},'home-community':{motif:'people',theme:'community'},
+}
 const guideThemes:Record<string,TopicTheme>={
  'estudiar':'work','colegios-internacionales':'living','jubilarse':'resources','mudarse-con-mascotas':'arrival','mate-uruguayo':'discover','carnaval-montevideo':'discover','basquet-uruguay':'discover','futbol-uruguayo':'discover',
 }
@@ -17,8 +20,8 @@ const categoryThemes:Record<string,TopicTheme>={llegada:'arrival',legal:'arrival
 export function guideDoodle(topic:string,category?:string){
  const path=topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,'')
  const slug=path.split('/').filter(Boolean).at(-1)??''
- const explicit=guideDoodles[slug]
- const theme=categoryThemes[category??'']??guideThemes[slug]??(explicit?topicTheme('/guias/'+slug):topicTheme(path))
+ const explicit=guideDoodles[slug]??homeDoodles[slug]?.motif
+ const theme=categoryThemes[category??'']??homeDoodles[slug]?.theme??guideThemes[slug]??(explicit?topicTheme('/guias/'+slug):topicTheme(path))
  return {motif:explicit??'book',theme,color:doodleColors[theme]}
 }
 export function isGuideDoodle(topic:string){
