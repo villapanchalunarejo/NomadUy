@@ -114,21 +114,10 @@ function Navigation({ pathname }: { pathname: string }) {
           Nomad<span>UY</span>
         </a>
 
-        <ul className="nav-links">
-          {linkHrefs.filter(l=>['mi_uruguay','llegar','vivir','conocer','comunidad','servicios'].includes(l.key)).map((l) => (
-            <li key={l.href} className={l.key === 'mi_uruguay' ? 'nav-my-uruguay' : undefined}>
-              <a aria-current={current(l.href)} href={localizeHref(l.href, locale)}>
-                {t(l.key)}
-              </a>
-              {l.key === 'mi_uruguay' && <NavSearch />}
-            </li>
-          ))}
-          <li>
-            <a data-button-kind="primary" aria-current={current('/guias')} href={localizeHref('/guias', locale)} className="nav-cta">
-              {t('guias')}
-            </a>
-          </li>
-        </ul>
+        <div className="nav-quick-access">
+          <a aria-current={current('/mi-uruguay')} href={localizeHref('/mi-uruguay', locale)}>{t('mi_uruguay')}</a>
+          <NavSearch />
+        </div>
 
         <div className="nav-right">
           <a
