@@ -1,6 +1,4 @@
-import {accountCopy} from '@/lib/account/copy'
-import AccountPage from '@/components/account/Page'
+import {redirectAccount,type AccountSearch} from '@/lib/account/redirect'
 export const dynamic='force-dynamic'
-export const metadata={title:accountCopy('zh')('signup')+' · NomadUY',robots:{index:false,follow:false}}
-export default function Page(){return <AccountPage locale="zh" register/>}
-
+export const metadata={robots:{index:false,follow:false}}
+export default function Page({searchParams}:{searchParams:Promise<AccountSearch>}){return redirectAccount('zh',true,searchParams)}

@@ -9,6 +9,7 @@ const require=createRequire(import.meta.url)
 const Account=require('../components/account/Account.tsx').default
 const {profileInput,recordInput,safePrivateURL,guidePDF}=require('../lib/account/model.ts')
 const {localizeHref}=require('../lib/locale.ts')
+const {accountPath}=require('../lib/account/copy.ts')
 const profile={first_name:'Test',last_name:'Member',phone:'',country:'',city:'',arrival_date:'',language:'es',interests:['housing'],newsletter:false}
 const interests=[{id:'housing',label:'Vivienda'},{id:'nature',label:'Naturaleza'}]
 test('disabled registration is honest, collects nothing and exposes no private records',()=>{
@@ -25,8 +26,11 @@ test('disabled registration is honest, collects nothing and exposes no private r
  }
 })
 test('account routes preserve all eight languages without adding private data to links',()=>{
- for(const locale of ['es','en','pt','de','zh','ru','uk','sr'])for(const path of ['/cuenta','/registro'])
+ for(const locale of ['es','en','pt','de','zh','ru','uk','sr'])for(const path of ['/cuenta','/registro','/mi-uruguay'])
   assert.equal(localizeHref(path,locale),(locale==='es'?'':'/'+locale)+path)
+})
+test('registration and sign-in share Mi Uruguay in every language',()=>{
+ for(const locale of ['es','en','pt','de','zh','ru','uk','sr']){const prefix=locale==='es'?'':'/'+locale;assert.equal(accountPath(locale),prefix+'/mi-uruguay');assert.equal(accountPath(locale,'/cuenta'),prefix+'/mi-uruguay');assert.equal(accountPath(locale,'/registro'),prefix+'/mi-uruguay?registro=1')}
 })
 test('private records reject script links, credentials, invalid dates and oversized interests',()=>{
  assert.equal(safePrivateURL('javascript:alert(1)'),null)

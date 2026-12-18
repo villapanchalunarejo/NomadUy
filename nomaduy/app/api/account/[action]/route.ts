@@ -51,7 +51,7 @@ export async function POST(request:Request,{params}:Context){
  if(!accountsEnabled())return failure('not_ready',503)
  try{
   const client=await accountClient(),locale=localeOf(body.locale)
-  const accountPath=(locale==='es'?'':'/'+locale)+'/cuenta'
+  const accountPath=(locale==='es'?'':'/'+locale)+'/mi-uruguay'
   const redirectTo='https://www.nomad.com.uy/api/account/callback?locale='+locale
   if(action==='signup'){
    const profile=profileInput(body.profile)

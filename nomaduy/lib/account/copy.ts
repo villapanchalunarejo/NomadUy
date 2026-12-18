@@ -83,5 +83,5 @@ const rows={
 } as const
 export type AccountText=keyof typeof rows
 export function accountCopy(locale:AccountLocale){const index=['es','en','pt','de','zh','ru','uk','sr'].indexOf(locale);return (key:AccountText)=>rows[key][index]}
-export const accountPath=(locale:AccountLocale,path='/cuenta')=>(locale==='es'?'':'/'+locale)+path
+export const accountPath=(locale:AccountLocale,path='/mi-uruguay')=>(locale==='es'?'':'/'+locale)+(path==='/cuenta'?'/mi-uruguay':path==='/registro'?'/mi-uruguay?registro=1':path)
 

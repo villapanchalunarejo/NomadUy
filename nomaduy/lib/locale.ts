@@ -18,7 +18,7 @@ export function localizeHref(href: string, locale: string): string {
   if (isEditorialLanguage(locale)) {
     const pathname = page.split(/[?#]/)[0]
     const target = internationalAliases[pathname] ?? pathname
-    if (!internationalPaths.includes(target) && !['/cuenta','/registro'].includes(target)) return '/en' + (page === '/' ? '' : page)
+    if (!internationalPaths.includes(target) && !['/cuenta','/registro','/mi-uruguay'].includes(target)) return '/en' + (page === '/' ? '' : page)
     return `/${locale}${target === '/' ? '' : target}` + page.slice(pathname.length)
   }
   if(page.split(/[?#]/)[0]==='/vivir-en-uruguay/desde-rusia-y-bielorrusia')return localizeHref('/llegada',locale)

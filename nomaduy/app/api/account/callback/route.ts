@@ -5,7 +5,7 @@ import {localeOf} from '@/lib/account/model'
 export const dynamic='force-dynamic'
 export async function GET(request:Request){
  const url=new URL(request.url),locale=localeOf(url.searchParams.get('locale'))
- const destination=new URL((locale==='es'?'':'/'+locale)+'/cuenta','https://www.nomad.com.uy')
+ const destination=new URL((locale==='es'?'':'/'+locale)+'/mi-uruguay','https://www.nomad.com.uy')
  const headers={'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'}
  if(!accountsEnabled()){destination.searchParams.set('authError','1');return NextResponse.redirect(destination,{headers})}
  try{
