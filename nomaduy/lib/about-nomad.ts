@@ -2,6 +2,26 @@ import {siteLanguages,type SiteLanguage} from './languages'
 const titles=['Quiénes somos','Who we are','Quem somos','Wer wir sind','关于我们','Кто мы','Хто ми','Ко смо ми']
 export const aboutTitle=(locale:string)=>titles[Math.max(0,siteLanguages.indexOf(locale as SiteLanguage))]
 export const founderLinkedIn='https://uy.linkedin.com/in/juanesuarez'
+export const founderVentures=[
+ {name:'Encanto de las Ánimas',href:'https://encantodelasanimas.com/'},
+ {name:'Villa Pancha del Lunarejo',href:'https://villapancha.uy/'},
+ {name:'Arkano Software',href:'https://arkanosoft.com/'},
+ {name:'Nodo Lunarejo',href:'https://nodolunarejo.uy/'},
+ {name:'SISU Digital',href:'https://sisu.digital/'},
+ {name:'MATH Latam',href:'https://math.group/es/'},
+ {name:'Asados Random',href:'https://asados.nomad.com.uy/'},
+ {name:'NomadUY',href:'https://www.nomad.com.uy/'},
+] as const
+const projectsAndValues=[
+ 'También trabajo desde SISU Digital y MATH Latam, conectando tecnología, negocios y expansión regional. Hoy estoy construyendo Encanto de las Ánimas. Valoro la asociatividad: conectar personas, compartir capacidades y construir proyectos en conjunto. Esa forma de trabajar también está en el origen de NomadUY y de su red de partners.',
+ 'Through SISU Digital and MATH Latam, I also connect technology, business and regional expansion. I am currently building Encanto de las Ánimas. I value collaboration: bringing people together, sharing capabilities and building projects jointly. That approach is also at the heart of NomadUY and its partner network.',
+ 'Também atuo por meio da SISU Digital e da MATH Latam, conectando tecnologia, negócios e expansão regional. Hoje estou construindo o Encanto de las Ánimas. Valorizo o associativismo: conectar pessoas, compartilhar capacidades e construir projetos em conjunto. Essa forma de trabalhar também está na origem do NomadUY e de sua rede de parceiros.',
+ 'Mit SISU Digital und MATH Latam verbinde ich außerdem Technologie, Unternehmen und regionale Expansion. Derzeit baue ich Encanto de las Ánimas auf. Ich schätze Zusammenarbeit: Menschen verbinden, Fähigkeiten teilen und gemeinsam Projekte gestalten. Dieser Ansatz prägt auch NomadUY und sein Partnernetzwerk.',
+ '我也通过 SISU Digital 和 MATH Latam 连接科技、商业和区域拓展。目前，我正在建设 Encanto de las Ánimas。我重视合作：连接人与人、分享各自的能力、共同打造项目。这也是 NomadUY 及其合作伙伴网络的初衷。',
+ 'Через SISU Digital и MATH Latam я также связываю технологии, бизнес и региональное развитие. Сейчас я строю Encanto de las Ánimas. Я ценю сотрудничество: объединять людей, делиться возможностями и создавать совместные проекты. Этот подход лежит и в основе NomadUY и его партнёрской сети.',
+ 'Через SISU Digital і MATH Latam я також поєдную технології, бізнес і регіональний розвиток. Зараз я будую Encanto de las Ánimas. Ціную співпрацю: об’єднувати людей, ділитися можливостями й створювати спільні проєкти. Цей підхід лежить і в основі NomadUY та його партнерської мережі.',
+ 'Кроз SISU Digital и MATH Latam повезујем технологију, пословање и регионално ширење. Тренутно градим Encanto de las Ánimas. Ценим удруживање: повезивање људи, дељење знања и способности и заједничко стварање пројеката. Тај приступ је и у основи NomadUY и његове мреже партнера.',
+]
 const bios={
  es:[
   'Soy Juan Esteban Suárez, emprendedor uruguayo y fundador de NomadUY. Mi trayectoria une tecnología, turismo y hospitalidad: cofundé Arkano Software y he trabajado en la expansión de empresas por América Latina. También he servido a la cámara de tecnología de Uruguay y fui directivo de la cámara de turismo rural del país.',
@@ -45,4 +65,4 @@ const categories=[
  ['Agencias, alojamientos y experiencias turísticas','Travel agencies, accommodation and experiences','Agências, hospedagens e experiências turísticas','Reiseagenturen, Unterkünfte und Erlebnisse','旅行社、住宿和旅游体验','Турагентства, размещение и впечатления','Туристичні агенції, проживання й враження','Туристичке агенције, смештај и искуства'],
  ['Softlanding empresarial','Business soft landing','Softlanding empresarial','Unternehmerischer Markteinstieg','企业落地服务','Выход бизнеса на рынок','Вихід бізнесу на ринок','Подршка уласку предузећа на тржиште'],
 ]
-export function aboutCopy(locale:string){const lang=siteLanguages.includes(locale as SiteLanguage)?locale as SiteLanguage:'es',i=siteLanguages.indexOf(lang);return {title:titles[i],bio:bios[lang],partners:partnerTitles[i],partnerBody:partnerBodies[i],categories:categories.map(c=>c[i]),contact:['Contactanos','Contact us','Fale com a gente','Kontakt','联系我们','Свяжитесь с нами','Зв’яжіться з нами','Контактирајте нас'][i],formNote:([null,null,null,'Das Kontaktformular ist auf Englisch.','联系表单使用英语。','Контактная форма на английском языке.','Контактна форма англійською мовою.','Контакт образац је на енглеском језику.'] as const)[i]}}
+export function aboutCopy(locale:string){const lang=siteLanguages.includes(locale as SiteLanguage)?locale as SiteLanguage:'es',i=siteLanguages.indexOf(lang);return {title:titles[i],bio:[...bios[lang],projectsAndValues[i]],partners:partnerTitles[i],partnerBody:partnerBodies[i],categories:categories.map(c=>c[i]),contact:['Contactanos','Contact us','Fale com a gente','Kontakt','联系我们','Свяжитесь с нами','Зв’яжіться з нами','Контактирајте нас'][i],formNote:([null,null,null,'Das Kontaktformular ist auf Englisch.','联系表单使用英语。','Контактная форма на английском языке.','Контактна форма англійською мовою.','Контакт образац је на енглеском језику.'] as const)[i]}}
