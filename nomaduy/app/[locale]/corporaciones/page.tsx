@@ -1,3 +1,4 @@
+import BusinessLinks from '@/components/partners/BusinessLinks'
 import PagePhoto from '@/components/photos/PagePhoto'
 import { localizeHref } from '@/lib/locale'
 import Nav from '@/components/layout/Nav'
@@ -66,6 +67,8 @@ export default async function Page({ params }: Props) {
         <PagePhoto/></div>
       </header>
       <main className="main-wrap arrival-wrap help-wrap">
+        <BusinessLinks locale={locale} current="corporaciones"/>
+        <p><a href={localizeHref('/partners',locale)} target="_blank" rel="noopener noreferrer">{t('¿Derivás clientes a Uruguay? Conocé nuestra propuesta para partners.','Referring clients to Uruguay? Explore our partner proposal.','Indica clientes ao Uruguai? Conheça nossa proposta para parceiros.')}</a></p>
         <div className="corp-actions">
           <a data-button-kind="secondary" href="#consulta">{planLabel[i]} ↓</a>
           <a data-button-kind="secondary" href={wa.href} target="_blank" rel="noopener noreferrer">

@@ -1,0 +1,802 @@
+[
+  {
+    "id": "arrival",
+    "title": [
+      "Paquetes legales de llegada",
+      "Legal arrival packages",
+      "Pacotes jurídicos de chegada"
+    ],
+    "services": [
+      [
+        "Paquete de llegada individual",
+        "Individual arrival package",
+        "Pacote de chegada individual"
+      ],
+      [
+        "Paquete de llegada en pareja",
+        "Couple arrival package",
+        "Pacote de chegada para casal"
+      ],
+      [
+        "Paquete de llegada familiar",
+        "Family arrival package",
+        "Pacote de chegada familiar"
+      ],
+      [
+        "Adulto adicional no Mercosur",
+        "Additional non-Mercosur adult",
+        "Adulto adicional não Mercosul"
+      ]
+    ]
+  },
+  {
+    "id": "res",
+    "title": [
+      "Residencia e inmigración",
+      "Residency and immigration",
+      "Residência e imigração"
+    ],
+    "services": [
+      [
+        "Evaluación de opciones migratorias",
+        "Assessment of immigration options",
+        "Avaliação de opções migratórias"
+      ],
+      [
+        "Residencia Mercosur: análisis, solicitud y seguimiento",
+        "Mercosur residency: analysis, application and follow-up",
+        "Residência Mercosul: análise, solicitação e acompanhamento"
+      ],
+      [
+        "Residencia no Mercosur: análisis, solicitud y seguimiento",
+        "Non-Mercosur residency: analysis, application and follow-up",
+        "Residência não Mercosul: análise, solicitação e acompanhamento"
+      ],
+      [
+        "Cónyuge o familiar adicional",
+        "Additional spouse or family member",
+        "Cônjuge ou familiar adicional"
+      ],
+      [
+        "Asesoramiento legal para nómades digitales",
+        "Legal advice for digital nomads",
+        "Orientação jurídica para nômades digitais"
+      ],
+      [
+        "Asesoramiento sobre residencia fiscal",
+        "Tax residency advice",
+        "Orientação sobre residência fiscal"
+      ],
+      [
+        "Renovación de documentos y regularización",
+        "Document renewals and regularization",
+        "Renovação de documentos e regularização"
+      ]
+    ]
+  },
+  {
+    "id": "jur",
+    "title": [
+      "Vivienda, familia y asesoramiento jurídico personal",
+      "Housing, family and personal legal advice",
+      "Moradia, família e orientação jurídica pessoal"
+    ],
+    "services": [
+      [
+        "Consulta jurídica inicial para extranjeros",
+        "Initial legal consultation for foreign nationals",
+        "Consulta jurídica inicial para estrangeiros"
+      ],
+      [
+        "Derechos y obligaciones en Uruguay",
+        "Rights and obligations in Uruguay",
+        "Direitos e obrigações no Uruguai"
+      ],
+      [
+        "Revisión de contrato de alquiler",
+        "Lease review",
+        "Revisão de contrato de aluguel"
+      ],
+      [
+        "Redacción de contrato de alquiler",
+        "Lease drafting",
+        "Elaboração de contrato de aluguel"
+      ],
+      [
+        "Asesoramiento legal para comprar una propiedad",
+        "Legal advice for a property purchase",
+        "Orientação jurídica para compra de imóvel"
+      ],
+      [
+        "Preparación de poderes",
+        "Preparation of powers of attorney",
+        "Preparação de procurações"
+      ],
+      [
+        "Asuntos de familia y patrimonio",
+        "Family and property matters",
+        "Questões familiares e patrimoniais"
+      ],
+      [
+        "Asesoramiento sucesorio",
+        "Inheritance advice",
+        "Orientação sucessória"
+      ],
+      [
+        "Asesoramiento sobre contratación laboral",
+        "Employment contracting advice",
+        "Orientação sobre contratação de funcionários"
+      ],
+      [
+        "Revisión de contrato de servicios",
+        "Service contract review",
+        "Revisão de contrato de prestação de serviços"
+      ]
+    ]
+  },
+  {
+    "id": "business-legal",
+    "title": [
+      "Empresas, emprendedores e inversores",
+      "Companies, entrepreneurs and investors",
+      "Empresas, empreendedores e investidores"
+    ],
+    "services": [
+      [
+        "Asesoramiento sobre estructuras societarias",
+        "Advice on corporate structures",
+        "Orientação sobre estruturas societárias"
+      ],
+      [
+        "Asesoramiento previo a constituir SAS, SRL o SA",
+        "Pre-incorporation advice: SAS, SRL or SA",
+        "Orientação prévia à constituição de SAS, SRL ou SA"
+      ],
+      [
+        "Constitución de SAS: coordinación jurídica",
+        "SAS incorporation: legal coordination",
+        "Constituição de SAS: coordenação jurídica"
+      ],
+      [
+        "Constitución de SRL o SA: coordinación jurídica",
+        "SRL or SA incorporation: legal coordination",
+        "Constituição de SRL ou SA: coordenação jurídica"
+      ],
+      [
+        "Acuerdo de accionistas",
+        "Shareholders’ agreement",
+        "Acordo de acionistas"
+      ],
+      [
+        "Redacción o revisión de estatutos",
+        "Drafting or review of company bylaws",
+        "Elaboração ou revisão de estatutos"
+      ],
+      [
+        "Contrato comercial nacional",
+        "Domestic commercial contract",
+        "Contrato comercial nacional"
+      ],
+      [
+        "Contrato comercial internacional",
+        "International commercial contract",
+        "Contrato comercial internacional"
+      ],
+      [
+        "Contrato de servicios internacionales",
+        "International services agreement",
+        "Contrato de serviços internacionais"
+      ],
+      [
+        "Asesoramiento en propiedad intelectual y marcas",
+        "Intellectual property and trademark advice",
+        "Orientação sobre propriedade intelectual e marcas"
+      ],
+      [
+        "Instalación de empresa extranjera",
+        "Establishment of a foreign company",
+        "Instalação de empresa estrangeira"
+      ],
+      [
+        "Asesoramiento legal para inversiones",
+        "Legal advice for investments",
+        "Orientação jurídica para investimentos"
+      ],
+      [
+        "Representación jurídica de una empresa",
+        "Legal representation of a company",
+        "Representação jurídica de empresa"
+      ]
+    ]
+  },
+  {
+    "id": "cross-border",
+    "title": [
+      "Uruguay–Brasil y operaciones internacionales",
+      "Uruguay–Brazil and international operations",
+      "Uruguai–Brasil e operações internacionais"
+    ],
+    "services": [
+      [
+        "Evaluación jurídica de una operación binacional",
+        "Legal assessment of a binational operation",
+        "Avaliação jurídica de operação binacional"
+      ],
+      [
+        "Revisión de contratos Uruguay–Brasil",
+        "Uruguay–Brazil contract review",
+        "Revisão de contratos Uruguai–Brasil"
+      ],
+      [
+        "Opciones de instalación comercial en Uruguay",
+        "Commercial establishment options in Uruguay",
+        "Opções de instalação comercial no Uruguai"
+      ],
+      [
+        "Estructura y contrato para servicios transfronterizos",
+        "Structure and contract for cross-border services",
+        "Estrutura e contrato para serviços transfronteiriços"
+      ],
+      [
+        "Coordinación con profesionales en Brasil",
+        "Coordination with professionals in Brazil",
+        "Coordenação com profissionais no Brasil"
+      ]
+    ]
+  },
+  {
+    "id": "legal-plans",
+    "title": [
+      "Acompañamiento jurídico mensual",
+      "Monthly legal support",
+      "Acompanhamento jurídico mensal"
+    ],
+    "services": [
+      [
+        "Plan Emprendedor",
+        "Entrepreneur",
+        "Plano Empreendedor"
+      ],
+      [
+        "Plan Profesional / Empresa",
+        "Professional / Company",
+        "Plano Profissional / Empresa"
+      ],
+      [
+        "Plan Empresa Plus",
+        "Company Plus",
+        "Plano Empresa Plus"
+      ],
+      [
+        "Hora adicional del plan Emprendedor",
+        "Entrepreneur — additional hour",
+        "Hora adicional do plano Empreendedor"
+      ],
+      [
+        "Hora adicional del plan Profesional / Empresa",
+        "Professional / Company — additional hour",
+        "Hora adicional do plano Profissional / Empresa"
+      ],
+      [
+        "Hora adicional del plan Empresa Plus",
+        "Company Plus — additional hour",
+        "Hora adicional do plano Empresa Plus"
+      ]
+    ]
+  },
+  {
+    "id": "con",
+    "title": [
+      "Asesoramiento fiscal y registro de actividad",
+      "Tax advice and business registration",
+      "Orientação fiscal e registro de atividade"
+    ],
+    "services": [
+      [
+        "Consulta contable y de estructura empresarial",
+        "Accounting and business structure consultation",
+        "Consulta contábil e de estrutura empresarial"
+      ],
+      [
+        "Revisión de residencia fiscal y solicitud de certificado",
+        "Tax residency review and certificate application",
+        "Análise de residência fiscal e solicitação de certificado"
+      ],
+      [
+        "Inscripción de empresa unipersonal",
+        "Sole proprietorship registration",
+        "Registro de empresa unipessoal"
+      ],
+      [
+        "Inscripción o modificación en DGI o BPS",
+        "DGI or BPS registration or amendment",
+        "Registro ou alteração na DGI ou no BPS"
+      ],
+      [
+        "Configuración de facturación electrónica",
+        "Electronic invoicing setup",
+        "Configuração de faturamento eletrônico"
+      ],
+      [
+        "Consulta fiscal para exportadores de servicios",
+        "Tax consultation for service exporters",
+        "Consulta fiscal para exportadores de serviços"
+      ],
+      [
+        "Consulta fiscal sobre software y trabajo remoto",
+        "Tax consultation for software and remote work",
+        "Consulta fiscal sobre software e trabalho remoto"
+      ]
+    ]
+  },
+  {
+    "id": "recurring",
+    "title": [
+      "Contabilidad, declaraciones y nómina",
+      "Accounting, tax returns and payroll",
+      "Contabilidade, declarações e folha de pagamento"
+    ],
+    "services": [
+      [
+        "Contabilidad mensual de empresa activa",
+        "Monthly accounting for an active company",
+        "Contabilidade mensal de empresa ativa"
+      ],
+      [
+        "Contabilidad mensual de unipersonal",
+        "Monthly accounting for a sole proprietor",
+        "Contabilidade mensal de empresa unipessoal"
+      ],
+      [
+        "Liquidación y declaraciones de impuestos",
+        "Tax calculations and returns",
+        "Apuração e declarações de impostos"
+      ],
+      [
+        "Liquidación de sueldos y registro de empleados",
+        "Payroll and employee registration",
+        "Folha de pagamento e registro de funcionários"
+      ]
+    ]
+  },
+  {
+    "id": "advisory",
+    "title": [
+      "Consultas, constitución y balances",
+      "Additional consultations, company setup and annual accounts",
+      "Consultas, constituição e balanços"
+    ],
+    "services": [
+      [
+        "Consulta contable inicial",
+        "Initial accounting consultation",
+        "Consulta contábil inicial"
+      ],
+      [
+        "Asesoramiento contable para constituir SAS",
+        "Accounting advice for SAS formation",
+        "Orientação contábil para constituição de SAS"
+      ],
+      [
+        "Asesoramiento contable para constituir SRL o SA",
+        "Accounting advice for SRL or SA formation",
+        "Orientação contábil para constituição de SRL ou SA"
+      ],
+      [
+        "Certificación de ingresos",
+        "Income certification",
+        "Certificação de renda"
+      ],
+      [
+        "Asesoramiento fiscal internacional Uruguay–Brasil",
+        "International tax advice for Uruguay and Brazil",
+        "Orientação fiscal internacional Uruguai–Brasil"
+      ],
+      [
+        "Estados contables y cierre anual",
+        "Annual accounts and year-end closing",
+        "Demonstrações contábeis e encerramento anual"
+      ],
+      [
+        "Tiempo adicional de asesoramiento",
+        "Additional advisory time",
+        "Tempo adicional de assessoria"
+      ]
+    ]
+  },
+  {
+    "id": "rel",
+    "title": [
+      "Vivienda, colegios e instalación",
+      "Housing, schools and settling in",
+      "Moradia, escolas e instalação"
+    ],
+    "services": [
+      [
+        "Consulta inicial de relocation",
+        "Initial relocation consultation",
+        "Consulta inicial de relocation"
+      ],
+      [
+        "Plan de mudanza personalizado y seguimiento",
+        "Personalized moving plan and follow-up",
+        "Plano de mudança personalizado e acompanhamento"
+      ],
+      [
+        "Recorrido de barrios y orientación local",
+        "Neighborhood tour and local orientation",
+        "Visita a bairros e orientação local"
+      ],
+      [
+        "Búsqueda de alojamiento temporal",
+        "Short-term accommodation search",
+        "Busca de hospedagem temporária"
+      ],
+      [
+        "Búsqueda de alquiler de largo plazo",
+        "Long-term rental search",
+        "Busca de aluguel de longo prazo"
+      ],
+      [
+        "Visitas acompañadas a propiedades",
+        "Accompanied property viewings",
+        "Visitas acompanhadas a imóveis"
+      ],
+      [
+        "Negociación de alquiler y apoyo con garantías",
+        "Lease negotiation and rental guarantee assistance",
+        "Negociação de aluguel e apoio com garantias"
+      ],
+      [
+        "Búsqueda y apoyo para comprar una propiedad",
+        "Property search and purchase support",
+        "Busca e apoio na compra de imóvel"
+      ],
+      [
+        "Selección de colegios",
+        "School shortlist",
+        "Seleção de escolas"
+      ],
+      [
+        "Visitas a colegios y apoyo en inscripciones",
+        "School visits and enrollment support",
+        "Visitas a escolas e apoio em matrículas"
+      ],
+      [
+        "Alta de electricidad, agua y servicios",
+        "Electricity, water and utility setup",
+        "Ativação de energia, água e serviços"
+      ],
+      [
+        "Configuración de celular, SIM e internet",
+        "Mobile phone, SIM and internet setup",
+        "Configuração de celular, SIM e internet"
+      ],
+      [
+        "Búsqueda de muebles y equipamiento para el hogar",
+        "Furniture and home equipment sourcing",
+        "Busca de móveis e equipamentos para casa"
+      ],
+      [
+        "Administración de propiedades",
+        "Property management",
+        "Administração de imóveis"
+      ],
+      [
+        "Búsqueda de personal doméstico y cuidadores",
+        "Search for household staff and caregivers",
+        "Busca de profissionais domésticos e cuidadores"
+      ]
+    ]
+  },
+  {
+    "id": "coo",
+    "title": [
+      "Coordinación de casos",
+      "Case coordination",
+      "Coordenação de casos"
+    ],
+    "services": [
+      [
+        "Entrevista inicial y propuesta",
+        "Initial interview and quote",
+        "Entrevista inicial e proposta"
+      ],
+      [
+        "Coordinación integral del caso",
+        "Coordination of the full case",
+        "Coordenação completa do caso"
+      ],
+      [
+        "Asistencia personal continua",
+        "Ongoing personal assistance",
+        "Assistência pessoal contínua"
+      ],
+      [
+        "Apoyo bilingüe con trámites y citas",
+        "Bilingual help with local paperwork and appointments",
+        "Apoio bilíngue com documentos e agendamentos"
+      ]
+    ]
+  },
+  {
+    "id": "paq",
+    "title": [
+      "Paquetes de relocation",
+      "Relocation packages",
+      "Pacotes de relocation"
+    ],
+    "services": [
+      [
+        "Relocation individual",
+        "Individual relocation",
+        "Relocation individual"
+      ],
+      [
+        "Relocation en pareja",
+        "Relocation for a couple",
+        "Relocation para casal"
+      ],
+      [
+        "Relocation familiar con búsqueda de colegios",
+        "Family relocation with school search",
+        "Relocation familiar com busca de escolas"
+      ]
+    ]
+  },
+  {
+    "id": "dom",
+    "title": [
+      "Direcciones comerciales y correspondencia",
+      "Business addresses and mail",
+      "Endereços comerciais e correspondência"
+    ],
+    "services": [
+      [
+        "Dirección comercial o registrada",
+        "Business or registered address",
+        "Endereço comercial ou registrado"
+      ],
+      [
+        "Recepción y custodia de correspondencia",
+        "Mail receipt and safekeeping",
+        "Recebimento e guarda de correspondência"
+      ],
+      [
+        "Digitalización y reenvío de correspondencia",
+        "Mail scanning and forwarding",
+        "Digitalização e encaminhamento de correspondência"
+      ],
+      [
+        "Opciones de domicilio para solicitar residencia",
+        "Address options for a residency application",
+        "Opções de endereço para solicitação de residência"
+      ],
+      [
+        "Coworking y oficinas en Montevideo o Punta del Este",
+        "Coworking and office space in Montevideo or Punta del Este",
+        "Coworking e escritórios em Montevidéu ou Punta del Este"
+      ]
+    ]
+  },
+  {
+    "id": "ban",
+    "title": [
+      "Bancos e inversiones",
+      "Banking and investment",
+      "Bancos e investimentos"
+    ],
+    "services": [
+      [
+        "Presentación a bancos y solicitudes de cuenta personal",
+        "Bank introductions and personal account applications",
+        "Apresentação a bancos e solicitação de conta pessoal"
+      ],
+      [
+        "Solicitudes de cuenta bancaria empresarial",
+        "Business bank account applications",
+        "Solicitação de conta bancária empresarial"
+      ],
+      [
+        "Apoyo bancario para no residentes",
+        "Banking support for non-residents",
+        "Apoio bancário para não residentes"
+      ],
+      [
+        "Orientación sobre transferencias internacionales y cambio",
+        "Guidance on international transfers and foreign exchange",
+        "Orientação sobre transferências internacionais e câmbio"
+      ],
+      [
+        "Medios de pago y opciones de tarjetas",
+        "Payment methods and card options",
+        "Meios de pagamento e opções de cartões"
+      ],
+      [
+        "Presentación a inversores y corredores",
+        "Introductions to investors and brokers",
+        "Apresentação a investidores e corretores"
+      ],
+      [
+        "Orientación sobre inversión inmobiliaria",
+        "Real estate investment orientation",
+        "Orientação sobre investimento imobiliário"
+      ]
+    ]
+  },
+  {
+    "id": "lab",
+    "title": [
+      "Apoyo laboral",
+      "Career support",
+      "Apoio profissional"
+    ],
+    "services": [
+      [
+        "Presentación a empleadores y reclutadores",
+        "Introductions to employers and recruiters",
+        "Apresentação a empregadores e recrutadores"
+      ],
+      [
+        "Adaptación de CV y perfil de LinkedIn",
+        "CV and LinkedIn profile adaptation",
+        "Adaptação de currículo e perfil do LinkedIn"
+      ],
+      [
+        "Preparación de entrevistas laborales",
+        "Interview coaching",
+        "Preparação para entrevistas de emprego"
+      ],
+      [
+        "Reconocimiento de títulos y cualificaciones",
+        "Recognition of qualifications and degrees",
+        "Reconhecimento de diplomas e qualificações"
+      ]
+    ]
+  },
+  {
+    "id": "vid",
+    "title": [
+      "Salud, seguros y logística de mudanza",
+      "Healthcare, insurance and moving logistics",
+      "Saúde, seguros e logística de mudança"
+    ],
+    "services": [
+      [
+        "Afiliación a seguro de salud o mutualista",
+        "Health insurance or mutualista enrollment",
+        "Adesão a seguro de saúde ou mutualista"
+      ],
+      [
+        "Apoyo con seguro de vivienda y vehículo",
+        "Home and vehicle insurance assistance",
+        "Apoio com seguro residencial e de veículo"
+      ],
+      [
+        "Coordinación de mudanzas internacionales y aduanas",
+        "International moves and customs coordination",
+        "Coordenação de mudanças internacionais e alfândega"
+      ],
+      [
+        "Traslado internacional de mascotas",
+        "International pet relocation",
+        "Transporte internacional de animais de estimação"
+      ],
+      [
+        "Apoyo para alquilar, comprar o arrendar un vehículo",
+        "Vehicle rental, purchase or leasing support",
+        "Apoio para alugar, comprar ou fazer leasing de veículo"
+      ],
+      [
+        "Solicitud y reconocimiento de licencia de conducir",
+        "Driver’s license applications and recognition",
+        "Solicitação e reconhecimento de carteira de motorista"
+      ],
+      [
+        "Traslado desde aeropuerto o puerto a Montevideo",
+        "Airport or port transfer to Montevideo",
+        "Traslado de aeroporto ou porto a Montevidéu"
+      ]
+    ]
+  },
+  {
+    "id": "via",
+    "title": [
+      "Visitas exploratorias",
+      "Exploratory visits",
+      "Visitas exploratórias"
+    ],
+    "services": [
+      [
+        "Visita exploratoria a Montevideo",
+        "Montevideo scouting visit",
+        "Visita exploratória a Montevidéu"
+      ],
+      [
+        "Visita exploratoria a Punta del Este",
+        "Punta del Este scouting visit",
+        "Visita exploratória a Punta del Este"
+      ]
+    ]
+  },
+  {
+    "id": "soc",
+    "title": [
+      "Comunidad e idioma",
+      "Community and language",
+      "Comunidade e idioma"
+    ],
+    "services": [
+      [
+        "Presentación a grupos y contactos locales",
+        "Introductions to local groups and contacts",
+        "Apresentação a grupos e contatos locais"
+      ],
+      [
+        "Asados Random y encuentros locales",
+        "Asados Random and local gatherings",
+        "Asados Random e encontros locais"
+      ],
+      [
+        "Eventos profesionales y networking",
+        "Professional events and networking",
+        "Eventos profissionais e networking"
+      ],
+      [
+        "Actividades culturales y deportivas",
+        "Cultural and sports activities",
+        "Atividades culturais e esportivas"
+      ],
+      [
+        "Clases individuales de español",
+        "Individual Spanish lessons",
+        "Aulas individuais de espanhol"
+      ],
+      [
+        "Clases grupales de español",
+        "Group Spanish lessons",
+        "Aulas de espanhol em grupo"
+      ]
+    ]
+  },
+  {
+    "id": "emp",
+    "title": [
+      "Entrada a mercados y negocios internacionales",
+      "Market entry and international business",
+      "Entrada em mercados e negócios internacionais"
+    ],
+    "services": [
+      [
+        "Entrada a mercados de América Latina",
+        "Market entry in Latin America",
+        "Entrada em mercados da América Latina"
+      ],
+      [
+        "Reuniones de negocios en Uruguay y Brasil",
+        "Business meetings in Uruguay and Brazil",
+        "Reuniões de negócios no Uruguai e no Brasil"
+      ],
+      [
+        "Coordinación de importaciones y exportaciones",
+        "Import and export coordination",
+        "Coordenação de importações e exportações"
+      ],
+      [
+        "Apoyo en tesorería y financiamiento del comercio",
+        "Treasury and trade finance support",
+        "Apoio em tesouraria e financiamento do comércio"
+      ],
+      [
+        "Inversión, instalación local y zonas francas",
+        "Investment, local setup and free trade zones",
+        "Investimento, instalação local e zonas francas"
+      ],
+      [
+        "Expansión internacional y desarrollo de negocios",
+        "International expansion and business development",
+        "Expansão internacional e desenvolvimento de negócios"
+      ]
+    ]
+  }
+]

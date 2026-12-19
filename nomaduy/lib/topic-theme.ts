@@ -3,7 +3,7 @@ export type TopicTheme = 'arrival'|'living'|'discover'|'work'|'community'|'servi
 export function topicTheme(pathname:string):TopicTheme{
  const path=pathname.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,'') || '/'
  const slug=path.split('/').filter(Boolean).at(-1) ?? ''
- if(/^\/(trabajo|emprender|corporaciones|estudiar)(\/|$)/.test(path)||['colegios-internacionales'].includes(slug))return 'work'
+ if(/^\/(trabajo|emprender|corporaciones|partners|estudiar)(\/|$)/.test(path)||['colegios-internacionales'].includes(slug))return 'work'
  if(/^\/(comunidad)(\/|$)/.test(path))return 'community'
  if(/^\/(conocer-uruguay|explora)(\/|$)/.test(path)||['hugo-soca','bodegas-y-vinos','carne-uruguaya','gastronomia-uruguaya','olivicultura-y-olivares','cultura-uruguay'].includes(slug))return 'discover'
  if(/^\/(llegada)(\/|$)/.test(path)||['desde-rusia-y-bielorrusia','primeras-48h','legal-visas','residencia-para-extranjeros','desde-brasil','desde-estados-unidos','relocalizacion','numero-estados-unidos-sms'].includes(slug))return 'arrival'
