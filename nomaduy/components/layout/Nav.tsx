@@ -20,6 +20,7 @@ const linkHrefs = [
   { href: '/comunidad', key: 'comunidad' },
   { href: '/servicios', key: 'servicios' },
   { href: '/corporaciones', key: 'corporaciones' },
+  { href: '/sobre-nomad', key: 'about' },
 ] as const
 
 function buildLocalePath(fullPath: string, targetLocale: string): string {

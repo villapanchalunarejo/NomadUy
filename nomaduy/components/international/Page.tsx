@@ -1,3 +1,5 @@
+import AboutStory from '@/components/about/AboutStory'
+import {aboutTitle} from '@/lib/about-nomad'
 import SaveButton from '@/components/planner/Favorites'
 import HomeInvitation from '@/components/account/HomeInvitation'
 import TopicPhoto from '@/components/photos/TopicPhoto'
@@ -34,12 +36,13 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  const t=ui[locale],home='/'+locale,isCountryGuide=path===guidePath
  const englishPath=isCountryGuide?'/vivir-en-uruguay/residencia-para-extranjeros':path
  return <>
- <header className="intl-header"><a className="intl-brand" href={home}>Nomad<span>UY</span></a><nav className="intl-languages" aria-label={t.language}>{languageOptions.map(([l,label])=><a key={l} href={l==='es'?'/es'+(isCountryGuide?'/llegada':path==='/'?'':path):localizeHref(path,l)} lang={l} hrefLang={l} aria-current={l===locale?'page':undefined}>{label}</a>)}</nav><details className="intl-menu"><summary>{t.menu}</summary><nav aria-label={t.mainMenu}>{nav.map((url,i)=><a key={url} href={home+url}>{t.nav[i]}</a>)}</nav></details></header>
- {path==='/'?<EditorialHome locale={locale}/>:<header className="page-header page-header-blue intl-hero"><div className="page-header-inner"><p>{t.freeGuide}</p><h1>{p.title[locale]}</h1><p>{p.intro[locale]}</p><TopicPhoto topic={path} locale={locale} variant="header"/></div></header>}
+ <header className="intl-header"><a className="intl-brand" href={home}>Nomad<span>UY</span></a><nav className="intl-languages" aria-label={t.language}>{languageOptions.map(([l,label])=><a key={l} href={l==='es'?'/es'+(isCountryGuide?'/llegada':path==='/'?'':path):localizeHref(path,l)} lang={l} hrefLang={l} aria-current={l===locale?'page':undefined}>{label}</a>)}</nav><details className="intl-menu"><summary>{t.menu}</summary><nav aria-label={t.mainMenu}>{nav.map((url,i)=><a key={url} href={home+url}>{t.nav[i]}</a>)}<a href={home+'/sobre-nomad'}>{aboutTitle(locale)}</a></nav></details></header>
+ {path==='/'?<EditorialHome locale={locale}/>:<header className="page-header page-header-blue intl-hero"><div className="page-header-inner"><p>{t.freeGuide}</p><h1>{path==='/sobre-nomad'?aboutTitle(locale):p.title[locale]}</h1><p>{p.intro[locale]}</p><TopicPhoto topic={path} locale={locale} variant="header"/></div></header>}
  <main className="main-wrap arrival-wrap intl-main">
  {['/llegada','/vivir-en-uruguay/residencia-para-extranjeros'].includes(path)&&<p className="arrival-card"><a href={home+guidePath}>{t.russiaGuide}</a></p>}
  {path!=='/'&&<a href={home}>{t.allTopics}</a>}
- {path!=='/'&&<>
+ {path==='/sobre-nomad'&&<AboutStory locale={locale}/>}
+ {path!=='/'&&path!=='/sobre-nomad'&&<>
  <SaveButton item={{href:home+path,title:p.title[locale],kind:t.freeGuide}}/>
  {isCountryGuide&&<><p className="intl-editorial"><time dateTime="2026-12-18">{t.reviewed}</time></p><nav className="intl-contents" aria-label={t.contents}><strong>{t.contents}</strong><ul>{p.sections.map((s,i)=>'id' in s&&<li key={i}><a href={'#'+s.id}>{s.heading[locale]}</a></li>)}</ul></nav></>}
  <article className="arrival-card moving-article">{p.sections.map((s,i)=><section key={i} id={'id' in s?String(s.id):undefined}><h2>{s.heading[locale]}</h2><p>{s.body[locale]}</p>{'sourceHref' in s&&s.sourceLabel&&<p><a href={s.sourceHref} target="_blank" rel="noopener noreferrer">{s.sourceLabel[locale]}</a></p>}</section>)}</article>
