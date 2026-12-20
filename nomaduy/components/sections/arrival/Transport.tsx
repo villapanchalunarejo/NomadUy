@@ -1,4 +1,5 @@
 'use client'
+import PreviewCard from '@/components/ui/PreviewCard'
 import {useLocale} from 'next-intl'
 import {transport} from '@/lib/discover'
 import {localizeHref} from '@/lib/locale'
@@ -11,5 +12,5 @@ const copy={
 export default function Transport(){
  const locale=useLocale(),t=copy[locale==='en'||locale==='pt'?locale:'es']
  const group=(titles:string[])=>titles.flatMap(title=>transport.filter(item=>item.title===title))
- return <section id="apps-transporte" className="arrival-transport"><h2>{t.title}</h2><p>{t.intro}</p><h3>{t.city}</h3><Directory items={group(['Uber','Cabify','Voy en Taxi','Cómo Ir'])}/><h3>{t.country}</h3><Directory items={group(['URUBUS','Tres Cruces','Viatik'])}/><h3>{t.car}</h3><Directory items={group(['TripWip'])}/><p><a href={localizeHref('/servicios#autos',locale)}>{t.more}</a></p></section>
+ return <PreviewCard id="apps-transporte" className="arrival-transport"><summary><h2>{t.title}</h2></summary><p>{t.intro}</p><h3>{t.city}</h3><Directory items={group(['Uber','Cabify','Voy en Taxi','Cómo Ir'])}/><h3>{t.country}</h3><Directory items={group(['URUBUS','Tres Cruces','Viatik'])}/><h3>{t.car}</h3><Directory items={group(['TripWip'])}/><p><a href={localizeHref('/servicios#autos',locale)}>{t.more}</a></p></PreviewCard>
 }

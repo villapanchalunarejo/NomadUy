@@ -1,6 +1,4 @@
 import PreviewCard from '@/components/ui/PreviewCard'
-import TopicPhoto from '@/components/photos/TopicPhoto'
-import PagePhoto from '@/components/photos/PagePhoto'
 import Transport from '@/components/sections/arrival/Transport'
 import NomadContact from '@/components/NomadContact'
 import UruguayXXI from '@/components/UruguayXXI'
@@ -72,14 +70,14 @@ export default async function ArrivalPage({ params }: Props) {
   return <>
     <Nav />
     <header className="page-header page-header-blue">
-      <div className="page-header-inner"><h1>{t.title}</h1><p>{t.intro}</p><PagePhoto/></div>
+      <div className="page-header-inner"><h1>{t.title}</h1><p>{t.intro}</p></div>
     </header>
-    <main className="main-wrap arrival-wrap">
+    <main className="main-wrap arrival-wrap arrival-page">
       <SearchEntry locale={locale} />
       <div className="services-shortcuts">
         <a data-button-kind="secondary" href="#apps-transporte">{{es:"Transporte y apps",en:"Transport apps",pt:"Transporte e aplicativos"}[arrivalLocale(locale)]}</a>
         <a data-button-kind="secondary" href={localizeHref('/vivir/salud',locale)}>{locale==='en'?'Healthcare':locale==='pt'?'Saúde':'Salud'}</a>
-        <a data-button-kind="secondary" href="#colivings">Colivings ↓</a>
+        <a data-button-kind="secondary" href="#colivings">Colivings</a>
         <a data-button-kind="secondary" href={localizeHref('/servicios#softlanding', locale)}>{softlandingCopy.arrival[{es:0,en:1,pt:2}[arrivalLocale(locale)]]}</a>
         <a data-button-kind="secondary" href={localizeHref('/trabajo', locale)}>
           {{ es: 'Buscar trabajo', en: 'Find a job', pt: 'Procurar emprego' }[arrivalLocale(locale)]}</a>
@@ -88,24 +86,23 @@ export default async function ArrivalPage({ params }: Props) {
       </div>
       <div className="arrival-grid">
         {t.phases.map(([title, description, ...labels], index) => (
-          <section className="arrival-card" key={title}><TopicPhoto topic={['arrival-before','arrival-48h','arrival-month'][index]} locale={locale}/>
-            <PreviewCard className="topic-fold"><summary><h2>{title}</h2></summary><p>{description}</p>
+          <PreviewCard className="topic-fold" key={title}><summary><h2>{title}</h2></summary><p>{description}</p>
             <ul>{destinations[index].map((destination, i) => {
               const href = destination.startsWith('/') ? localizeHref(destination, locale) : destination
               return <li key={href}><a href={href} {...linkTarget(href)}>{labels[i]}</a></li>
             })}</ul>
-          </PreviewCard></section>
+          </PreviewCard>
         ))}
-      </div>
-      <section className="arrival-card" id="telefonia">
-        <h2>{{es:'Telefonía y conectividad',en:'Phones and connectivity',pt:'Telefonia e conectividade'}[arrivalLocale(locale)]}</h2>
+      <PreviewCard id="telefonia">
+        <summary><h2>{{es:'Telefonía y conectividad',en:'Phones and connectivity',pt:'Telefonia e conectividade'}[arrivalLocale(locale)]}</h2></summary><p>{{es:'Chip, eSIM y recursos para mantenerte conectado al llegar a Uruguay.',en:'SIM, eSIM and resources to stay connected when you arrive in Uruguay.',pt:'Chip, eSIM e recursos para ficar conectado ao chegar ao Uruguai.'}[arrivalLocale(locale)]}</p>
         <ul>
           <li><a href={localizeHref('/guias/primeras-48h#fase-1',locale)}>{{es:'Chip y eSIM en Uruguay',en:'SIM and eSIM in Uruguay',pt:'Chip e eSIM no Uruguai'}[arrivalLocale(locale)]}</a></li>
           <li><a href={localizeHref('/vivir-en-uruguay/numero-estados-unidos-sms',locale)}>{{es:'Conservar tu número de EE. UU. y recibir códigos',en:'Keep your US number and receive verification codes',pt:'Manter seu número dos EUA e receber códigos'}[arrivalLocale(locale)]}</a></li>
         </ul>
-      </section>
+      </PreviewCard>
       <Transport />
       <Colivings />
+      </div>
       <NomadContact locale={locale} topic={t.title} />
     </main>
     <UruguayXXI locale={locale} topics={["arrival", "papers", "housing", "health", "school"]} />
