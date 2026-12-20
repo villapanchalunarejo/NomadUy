@@ -24,7 +24,7 @@ export function pageSeo(path: string, locale: string, title: string, description
   const intent = relocationSeo[path]?.[locale]
   if (intent) [title,description] = intent
   const audience = audienceContent[locale as keyof typeof audienceContent]
-  const intentPath = ({"/conocer-uruguay":"/uruguay/viajar", "/vivir-en-uruguay/relocalizacion":"/uruguay/mudarse"} as Record<string,string>)[path] ?? path
+  const intentPath = path
   const audienceIndex = audiencePaths.findIndex(p => p === intentPath)
   if (audience && audienceIndex >= 0) [title, description] = [audience[2][audienceIndex], audience[3][audienceIndex]]
   if (audience && path === '/') {
@@ -33,8 +33,8 @@ export function pageSeo(path: string, locale: string, title: string, description
   }
   const cityCopy = cityCostCopy[locale as keyof typeof cityCostCopy]
   if (cityCopy && path === '/vivir-en-uruguay/costo-de-vida-2027') [title, description] = [cityCopy[4], cityCopy[5]]
-  if (cityCopy && ['/vivir', '/vivir/lugares'].includes(path)) [title, description] = [cityCopy[6], cityCopy[7]]
-  if (cityCopy && ['/servicios', '/vivir-en-uruguay/relocalizacion'].includes(path)) title = cityCopy[8]
+  if (cityCopy && path === '/vivir') [title, description] = [cityCopy[6], cityCopy[7]]
+  if (cityCopy && path === '/servicios') title = cityCopy[8]
   const canonical = siteUrl(path, locale)
   const shareLocale = { es: 'es_UY', en: 'en_US', pt: 'pt_BR', de: 'de_DE', zh: 'zh_CN', ru:'ru_RU', uk:'uk_UA', sr:'sr_RS' }[locale] ?? 'es_UY'
   return {

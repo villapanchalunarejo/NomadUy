@@ -2081,11 +2081,11 @@
   {
     "path": "/guias",
     "title": {
-      "de": "Auswandern nach Uruguay: leben, arbeiten und ankommen",
-      "zh": "移居乌拉圭：生活、工作与安家指南",
-      "ru": "Эмиграция в Уругвай: живи, работай и приезжай",
-      "uk": "Еміграція в Уругвай: жити, працювати і приїхати",
-      "sr": "Емигрирање у Уругвај: живи, ради и стиже"
+      "de": "Ratgeber für das Leben in Uruguay",
+      "zh": "乌拉圭实用指南",
+      "ru": "Путеводители по жизни в Уругвае",
+      "uk": "Путівники з життя в Уругваї",
+      "sr": "Водичи за живот у Уругвају"
     },
     "intro": {
       "de": "NomadUY ist dein kostenloser Wegweiser für einen Umzug nach Uruguay, einen längeren Aufenthalt oder eine Reise. Plane Aufenthalt, Wohnung, Lebenshaltungskosten und die ersten Schritte vor Ort.",

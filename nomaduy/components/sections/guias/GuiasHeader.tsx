@@ -1,4 +1,3 @@
-import GuideDoodle from '@/components/illustrations/GuideDoodle'
 import { getTranslations } from 'next-intl/server'
 import PageSubtitle from '@/components/ui/PageSubtitle'
 
@@ -11,7 +10,7 @@ export default async function GuiasHeader() {
         <div className="page-label">{t('label')}</div>
         <h1>{t('title')}</h1>
         <PageSubtitle>{t('subtitle')}</PageSubtitle>
-        <GuideDoodle topic="/guias" variant="header"/>
+
       </div>
     </header>
   )

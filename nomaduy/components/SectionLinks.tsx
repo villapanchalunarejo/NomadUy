@@ -10,7 +10,7 @@ export default function SectionLinks() {
     // Keep the destination in view without selecting a topic for the reader.
     function collapse() {
       document.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((panel) => {
-        panel.open = false
+        if (!panel.hasAttribute('data-default-open')) panel.open = false
       })
     }
     function position() {

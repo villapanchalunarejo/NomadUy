@@ -37,6 +37,7 @@ function Slider({ label, value, minLabel, maxLabel, onChange }: SliderProps) {
       </div>
       <input
         type="range"
+        aria-label={label}
         min={1}
         max={5}
         step={1}
@@ -94,7 +95,7 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
   }
 
   return (
-    <PreviewCard className="topic-fold matcher-wrap" id="comparar-lugares" open>
+    <PreviewCard className="topic-fold matcher-wrap" id="comparar-lugares" open data-default-open>
       <summary>
         <h2>
           {t('matcher_heading')}
@@ -159,7 +160,7 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
       {others.length > 0 && (
         <section className="otros-section">
           <div className="otros-inner">
-            <PreviewCard className="topic-fold" open>
+            <PreviewCard className="topic-fold" open data-default-open>
               <summary>
                 <h2 className="otros-title">{t('others_heading')}</h2>
               </summary>

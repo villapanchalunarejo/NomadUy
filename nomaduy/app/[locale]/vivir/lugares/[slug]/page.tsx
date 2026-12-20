@@ -1,3 +1,5 @@
+import PortableTextRenderer from '@/components/sections/guias/PortableTextRenderer'
+import type {PortableTextBlock} from '@portabletext/react'
 import Image from 'next/image'
 import PlacePhotoCredit from '@/components/photos/PlacePhotoCredit'
 import PreviewCard from '@/components/ui/PreviewCard'
@@ -7,7 +9,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
-import { regionalPlaces, featuredPlaceSlugs } from '@/lib/regional-places'
+import { allPlaces } from '@/lib/regional-places'
 import { pageSeo } from '@/lib/seo'
 import { localizeHref } from '@/lib/locale'
 import { linkTarget } from '@/lib/link-target'
@@ -20,19 +22,19 @@ const copy = {
 }
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
-export function generateStaticParams() {
-  return featuredPlaceSlugs.map(slug => ({ slug }))
+export async function generateStaticParams() {
+  return (await allPlaces('es')).map(place => ({ slug: place.slug.current }))
 }
 export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
-  const place = regionalPlaces(locale).find(item => item.slug.current === slug)
+  const place = (await allPlaces(locale)).find(item => item.slug.current === slug)
   if (!place) return {}
-  return pageSeo('/vivir/lugares/' + slug, locale, place.title + ', Uruguay: ' + copy[arrivalLocale(locale)][0].toLocaleLowerCase(locale), place.tagline + '. ' + place.description)
+  return pageSeo('/vivir/lugares/' + slug, locale, place.title + ', Uruguay: ' + copy[arrivalLocale(locale)][0].toLocaleLowerCase(locale), place.tagline + '. ' + (place.description ?? ''))
 }
 export default async function PlaceDetails({ params }: Props) {
   const { locale, slug } = await params
   setRequestLocale(locale)
-  const place = regionalPlaces(locale).find(item => item.slug.current === slug)
+  const place = (await allPlaces(locale)).find(item => item.slug.current === slug)
   if (!place) notFound()
   const [topic, back, matcher, scale, rentals, transport] = copy[arrivalLocale(locale)]
   const t = await getTranslations('vivir')
@@ -48,7 +50,8 @@ export default async function PlaceDetails({ params }: Props) {
       <article className="arrival-card">
         <SaveButton item={{ href: '/vivir/lugares/' + slug, title: place.title, kind: place.region }} />
         <PreviewCard className="topic-fold"><summary><h2>{topic}</h2></summary>
-        <p>{place.description}</p>
+        <p>{place.description ?? place.tagline}</p>
+        {place.facts?.length ? <PortableTextRenderer value={place.facts as PortableTextBlock[]} /> : null}
         <ul>
           <li>{t('score_costo')} <strong>{place.costOfLiving}/5</strong></li>
           <li>{t('score_urbano')} <strong>{place.urbanRural}/5</strong></li>

@@ -1,3 +1,5 @@
+import ServiceDirectory from '@/components/sections/servicios/ServiceDirectory'
+import {Children,isValidElement} from 'react'
 import HelpForm from '../ayuda-personalizada/HelpForm'
 import '../ayuda-personalizada/help.css'
 import PreviewCard from '@/components/ui/PreviewCard'
@@ -83,6 +85,10 @@ export async function generateMetadata({ params }: Props) {
   return pageSeo('/servicios', locale, title, intro)
 }
 
+function serviceText(node:ReactNode):string {
+  if(typeof node==='string'||typeof node==='number')return String(node)
+  return Children.toArray(node).map(child=>isValidElement<{children?:ReactNode}>(child)?serviceText(child.props.children):'').join(' ')
+}
 export default async function ServicesPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -339,11 +345,7 @@ export default async function ServicesPage({ params }: Props) {
           <a href={localizeHref('/guias#instalarse', locale)}>
             {t('Ver todas las guías', 'Browse all guides', 'Ver todos os guias')}</a>
         </div>
-        {sections.map(([id, title, ids]) => (
-          <section className="service-group" key={id} id={id}>
-            <h2>{title}</h2><div className="service-cards-grid">{ids.map((key) => entries[key])}</div>
-          </section>
-        ))}
+        <ServiceDirectory locale={locale} groups={sections.map(([id,title,ids])=>({id,title,theme:({nomaduy:'services',mudanza:'arrival',casa:'living',profesion:'work',finanzas:'resources','vida-diaria':'living',movilidad:'discover'} as const)[id],items:ids.filter(key=>entries[key]).map(key=>({id:key,search:serviceText(entries[key]),content:entries[key]}))}))}/>
         <PreviewCard id="consulta" className="help-wrap" preview={t('Contanos qué necesitás y te confirmamos el alcance y el precio antes de contratar.','Tell us what you need. We confirm scope and pricing before you book.','Conte o que precisa. Confirmamos o escopo e o preço antes da contratação.')}>
           <summary><h2>{t('Consultar por un servicio','Ask about a service','Consultar um serviço')}</h2></summary><HelpForm i={index}/>
         </PreviewCard>
