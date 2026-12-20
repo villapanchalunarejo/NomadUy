@@ -1,3 +1,4 @@
+import MonthlyCosts from '@/components/MonthlyCosts'
 import {mainNavigation,navigationLabel} from '@/lib/navigation'
 import PreviewCard from '@/components/ui/PreviewCard'
 import RelocationQuestions from './RelocationQuestions'
@@ -58,7 +59,7 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  {p.links.length>0&&<section className="arrival-card"><h2>{t.sources}</h2><ul>{p.links.map(l=><li key={l.href}><a href={localizeHref(l.href,locale)} {...linkTarget(l.href)}>{l.label[locale]}</a></li>)}</ul></section>}
  <NomadContact locale={locale} topic={p.title[locale]}/>
  </>}
- {path==='/vivir-en-uruguay/costo-de-vida-2027'&&<CityCosts locale={locale}/>}
+ {path==='/vivir-en-uruguay/costo-de-vida-2027'&&<><MonthlyCosts locale={locale}/><CityCosts locale={locale}/></>}
  <p className="intl-editorial">{t.edition} <a href={englishPath==='/'?'/en':'/en'+englishPath} target="_blank" rel="noopener noreferrer">{t.english}</a></p>
  {path==='/'&&<RelocationQuestions locale={locale}/>}
  {path==='/'&&<HomeInvitation locale={locale}/>}

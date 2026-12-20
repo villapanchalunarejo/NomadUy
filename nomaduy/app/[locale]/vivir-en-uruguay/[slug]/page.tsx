@@ -76,7 +76,7 @@ export default async function Page({ params }: Props) {
             </PreviewCard></section>
           ))}
         </article>
-        {slug === 'costo-de-vida-2027' && <><MonthlyCosts i={i} /><CityCosts locale={locale}/></>}
+        {slug === 'costo-de-vida-2027' && <><MonthlyCosts i={i} locale={locale} /><CityCosts locale={locale}/></>}
         {cars ? (
           <Daily locale={locale} i={i} carsOnly />
         ) : (

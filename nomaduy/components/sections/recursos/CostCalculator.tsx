@@ -1,6 +1,8 @@
 'use client'
 
 import PreviewCard from '@/components/ui/PreviewCard'
+import CurrencySwitch from './CurrencySwitch'
+import {useUsdQuote} from './useUsdQuote'
 import CityCosts from '@/components/CityCosts'
 
 import { linkTarget } from '@/lib/link-target'
@@ -10,7 +12,7 @@ import type { Icon } from '@phosphor-icons/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizeHref } from '@/lib/locale'
 
-const UYU_TO_USD = 38.5
+
 
 const presetValues = [
   { values: { alquiler: 350, comida: 200, transporte: 40, ocio: 60, salud: 50, varios: 100 } },
@@ -100,6 +102,7 @@ const toolKeys = [
 export default function CostCalculator() {
   const t = useTranslations('recursos')
   const locale = useLocale()
+  const fx = useUsdQuote()
   const guideLocale = locale === 'en' || locale === 'pt' ? locale : 'es'
   const toolLinks = [
     '/guides/guia-' + guideLocale + '.pdf',
@@ -137,8 +140,8 @@ export default function CostCalculator() {
   const total = Object.values(values).reduce((s, v) => s + v, 0)
   const display = (usd: number) =>
     currency === 'USD'
-      ? `$${Math.round(usd).toLocaleString()}`
-      : `$${Math.round(usd * UYU_TO_USD).toLocaleString()} UYU`
+      ? `USD ${Math.round(usd).toLocaleString(locale)}`
+      : fx.quote ? `UYU ${Math.round(usd * fx.quote.rate).toLocaleString(locale)}` : '—'
 
   function downloadBudget() {
     const text = [
@@ -181,23 +184,7 @@ export default function CostCalculator() {
                 ))}
               </div>
 
-              <div className="currency-row">
-                <span>{t('currency_label')}</span>
-                <div className="currency-toggle">
-                  <button data-button-kind="secondary"
-                    className={`cur-btn${currency === 'USD' ? ' active' : ''}`}
-                    onClick={() => setCurrency('USD')}
-                  >
-                    {t('currency_usd')}
-                  </button>
-                  <button data-button-kind="secondary"
-                    className={`cur-btn${currency === 'UYU' ? ' active' : ''}`}
-                    onClick={() => setCurrency('UYU')}
-                  >
-                    {t('currency_uyu')}
-                  </button>
-                </div>
-              </div>
+              <CurrencySwitch locale={locale} currency={currency} onChange={setCurrency} {...fx}/>
 
               <div className="sliders-section">
                 {sliderConfig.map((s) => (
