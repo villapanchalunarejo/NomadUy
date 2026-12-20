@@ -1,5 +1,3 @@
-import TopicPhoto from '@/components/photos/TopicPhoto'
-import PagePhoto from '@/components/photos/PagePhoto'
 import { supportPlans } from '@/lib/personal-help'
 import CorporateLink from '@/components/CorporateLink'
 import Daily, { topics } from '@/components/sections/servicios/Daily'
@@ -144,7 +142,7 @@ export default async function ServicesPage({ params }: Props) {
   function panel(id: string, title: string, body: ReactNode) {
     entries[id] = (
       <details className="service-entry" id={id} key={id}>
-        <summary>{title}</summary>
+        <summary><span className="service-card-title">{title}</span><span className="service-card-toggle">{t("Ver detalle", "View details", "Ver detalhes")}</span></summary>
         <div className="service-body">{body}</div>
       </details>
     )
@@ -232,7 +230,7 @@ export default async function ServicesPage({ params }: Props) {
   panel('salud',t('Elegir cobertura médica','Choose health coverage','Escolher cobertura de saúde'),<>
   <p>{t('Te ayudamos a comparar sedes, cuotas, copagos y condiciones para tu familia. La decisión de afiliación corresponde al prestador.','We help compare locations, fees, copays and family coverage. Providers confirm enrollment.','Ajudamos a comparar unidades, mensalidades, coparticipações e condições para a família. O prestador confirma a adesão.')}</p>
   <div className="services-shortcuts"><a data-button-kind="secondary" href={localizeHref('/ayuda-personalizada?servicio=salud#consulta',locale)}>{t('Consultar a NomadUY','Ask NomadUY','Consultar a NomadUY')}</a><a data-button-kind="secondary" href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')}</a></div></>)
-  entries.corporaciones = <CorporateLink key="company" locale={locale} />
+  panel("corporaciones", t("Servicios para empresas y equipos", "Services for companies and teams", "Serviços para empresas e equipes"), <CorporateLink locale={locale} />)
   panel(
     'softlanding',
     t('Proveedores de softlanding', 'Soft landing providers', 'Empresas de soft landing'),
@@ -326,8 +324,8 @@ export default async function ServicesPage({ params }: Props) {
       <header className="page-header page-header-blue">
         <div className="page-header-inner">
           <h1>{title}</h1>
-          <p>{intro}</p>
-        <PagePhoto/></div>
+          <p>{intro}</p><p>{t("La guía es gratuita. Si necesitás acompañamiento, podemos coordinar servicios pagos con presupuesto previo. Elegí una tarjeta para conocer las opciones y cómo consultar.", "The guide is free. If you need personal support, we can coordinate paid services with a quote agreed in advance. Open a card to explore the options and contact us.", "O guia é gratuito. Se precisar de acompanhamento, podemos coordenar serviços pagos com orçamento prévio. Abra um cartão para conhecer as opções e falar conosco.")}</p>
+        </div>
       </header>
       <main className="main-wrap arrival-wrap services-page" id="categorias" aria-label={shortcuts}>
         <div className="service-tools" id="instalarse" style={{ scrollMarginTop: 94 }}>
@@ -337,13 +335,8 @@ export default async function ServicesPage({ params }: Props) {
             {t('Ver todas las guías', 'Browse all guides', 'Ver todos os guias')}</a>
         </div>
         {sections.map(([id, title, ids]) => (
-          <section className="service-group" key={id} id={id}><TopicPhoto topic={id} locale={locale} variant="small"/>
-            <details className="topic-fold">
-              <summary>
-                <h2>{title}</h2>
-              </summary>
-              {ids.map((key) => entries[key])}
-            </details>
+          <section className="service-group" key={id} id={id}>
+            <h2>{title}</h2><div className="service-cards-grid">{ids.map((key) => entries[key])}</div>
           </section>
         ))}
         <NomadContact locale={locale} topic={softlandingCopy.title[index]} featured />

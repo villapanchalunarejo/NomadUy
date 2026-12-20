@@ -1,3 +1,4 @@
+import {audienceContent,audiencePaths} from './audience-content'
 import {relocationSeo} from './relocation-seo'
 import {editorialLanguages} from './languages'
 import {internationalPaths} from './international/paths'
@@ -21,6 +22,14 @@ export function languageUrls(path: string) {
 export function pageSeo(path: string, locale: string, title: string, description: string): Metadata {
   const intent = relocationSeo[path]?.[locale]
   if (intent) [title,description] = intent
+  const audience = audienceContent[locale as keyof typeof audienceContent]
+  const intentPath = ({"/conocer-uruguay":"/uruguay/viajar", "/vivir-en-uruguay/relocalizacion":"/uruguay/mudarse"} as Record<string,string>)[path] ?? path
+  const audienceIndex = audiencePaths.findIndex(p => p === intentPath)
+  if (audience && audienceIndex >= 0) [title, description] = [audience[2][audienceIndex], audience[3][audienceIndex]]
+  if (audience && path === '/') {
+    title = audience[2][3] + ' | ' + audience[2][2]
+    description = audience[1] + ' ' + audience[2][3] + '. ' + audience[2][4] + '.'
+  }
   const canonical = siteUrl(path, locale)
   const shareLocale = { es: 'es_UY', en: 'en_US', pt: 'pt_BR', de: 'de_DE', zh: 'zh_CN', ru:'ru_RU', uk:'uk_UA', sr:'sr_RS' }[locale] ?? 'es_UY'
   return {

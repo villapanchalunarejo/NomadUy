@@ -1,3 +1,4 @@
+import AudiencePaths from '@/components/AudiencePaths'
 import BusinessLinks from '@/components/partners/BusinessLinks'
 import PartnersContent from '@/components/partners/PartnersContent'
 import {businessMenuLabel,partnersTitle,partnersIntro} from '@/lib/partners'
@@ -56,6 +57,7 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  </>}
  <p className="intl-editorial">{t.edition} <a href={englishPath==='/'?'/en':'/en'+englishPath} target="_blank" rel="noopener noreferrer">{t.english}</a></p>
  {path==='/'&&<HomeInvitation locale={locale}/>}
+ {path==='/'&&<AudiencePaths locale={locale}/>}
  {path==='/'&&<div id="intl-search"><Search locale={locale} items={internationalPages.filter(p=>internationalPaths.includes(p.path)&&p.path!=='/').map(p=>({path:p.path,title:p.title[locale],intro:p.intro[locale]}))}/></div>}
  </main><EditorialFooter locale={locale}/>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':path==='/'?'WebPage':'Article',headline:p.title[locale],description:p.intro[locale],inLanguage:locale,isAccessibleForFree:true,url:siteOrigin+home+(path==='/'?'':path),publisher:{'@type':'Organization',name:'NomadUY',url:siteOrigin,email:'info@nomad.com.uy'},author:{'@type':'Organization',name:'NomadUY'},...(isCountryGuide?{dateModified:'2026-12-18'}:{})}).replace(/</g,'\\u003c')}}/>
