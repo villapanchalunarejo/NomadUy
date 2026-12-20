@@ -4,7 +4,7 @@ import {CaretLeft,CaretRight} from '@phosphor-icons/react'
 import {useState} from 'react'
 import Image from 'next/image'
 import {storyPhotos,photoLanguage} from '@/lib/photo-story'
-const names=['piriapolis','colonia','lunarejo','punta-diablo','montevideo','la-paloma']
+const names=['piriapolis','colonia','lunarejo','punta-diablo','montevideo','la-paloma','cabo-polonio','quebrada','mercedes','vinedos','frontera-brasil']
 export default function HomeGallery({locale}:{locale:string}){
  const [index,setIndex]=useState(0),i=photoLanguage(locale),photos=names.map(n=>storyPhotos.find(p=>p.name===n)!),p=photos[index]
  const ui=locale in easternUI?easternUI[locale as keyof typeof easternUI]:null

@@ -1,4 +1,6 @@
 'use client'
+import RoutePhotoCredit from '@/components/photos/RoutePhotoCredit'
+
 
 import { useEffect, useState } from 'react'
 import {CaretLeft,CaretRight} from '@phosphor-icons/react'
@@ -61,6 +63,7 @@ export default function RouteModal({ ruta, onClose }: RouteModalProps) {
                 alt={photos[photoIndex].alt ?? ruta.title}
                 className="carousel-img"
               />
+              <RoutePhotoCredit photo={photos[photoIndex]} locale={locale}/>
               {photos.length > 1 && (
                 <div className="carousel-controls">
                   <button data-button-kind="icon"

@@ -1,3 +1,4 @@
+import {withRoutePhoto} from '@/lib/route-photos'
 import { FlavorLinks } from '@/components/FlavorGuide'
 import ExternalLinks from '@/components/sections/recursos/ExternalLinks'
 import UruguayXXI from '@/components/UruguayXXI'
@@ -69,6 +70,8 @@ export default async function ConocerUruguayPage({
     const extra = regionalReferences([route.title, route.slug.current, ...(route.stops ?? [])].join(' '), locale)
     return { ...route, doLinks: [...(route.doLinks ?? []).filter(link => !extra.some(item => item.url === link.url)), ...extra.map((link, index) => ({ ...link, _key: 'regional-reference-' + index }))] }
   })
+
+  routes = routes.map(withRoutePhoto)
 
   return (
     <>

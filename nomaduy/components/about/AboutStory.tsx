@@ -1,10 +1,11 @@
 import {aboutCopy,founderLinkedIn,founderVentures} from '@/lib/about-nomad'
 import HelpForm from '@/app/[locale]/ayuda-personalizada/HelpForm'
 import '@/app/[locale]/ayuda-personalizada/help.css'
-const venturePattern=new RegExp('('+founderVentures.map(v=>v.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g')
+const biographyReferences=[...founderVentures,{name:'Enseña Uruguay',href:'https://ensenauruguay.org/'}]
+const venturePattern=new RegExp('('+biographyReferences.map(v=>v.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g')
 function linkedBiography(text:string){
  return text.split(venturePattern).map((part,i)=>{
-  const venture=founderVentures.find(v=>v.name===part)
+  const venture=biographyReferences.find(v=>v.name===part)
   return venture?<a key={i} href={venture.href} target="_blank" rel="noopener noreferrer">{part}</a>:part
  })
 }

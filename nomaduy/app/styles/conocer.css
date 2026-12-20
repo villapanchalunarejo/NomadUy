@@ -295,3 +295,5 @@
 
 .route-activity-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-block: 0 16px; font-weight: 600; color: var(--ink); }
 .route-activity-filter select { max-width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--ink-30); border-radius: var(--radius-sm); background: var(--white); color: var(--ink); font: inherit; }
+
+.route-photo-credit{font-size:.72rem;line-height:1.45;color:var(--ink-60);padding:7px 14px 0;margin:0;overflow-wrap:anywhere}.route-photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}.modal-carousel .route-photo-credit{padding:10px 0}.route-card-image img{display:block;width:100%;height:100%;object-fit:cover}

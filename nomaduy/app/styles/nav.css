@@ -227,3 +227,6 @@
 .nav-quick-access>a{white-space:nowrap;color:var(--ink);font-size:.9rem;text-decoration:none;padding-block:12px}
 .nav-quick-access .nav-search{width:clamp(150px,18vw,240px)}
 @media(max-width:1020px){.site-nav .nav-quick-access{display:none}}
+
+/* Put the single menu before the logo and open its drawer from the left. */
+.site-nav .nav-brand-group{display:flex;align-items:center;gap:16px;flex-shrink:0}.nav-drawer{left:0;right:auto;box-shadow:8px 0 48px rgba(26,26,46,.14)}@media(max-width:600px){.site-nav .nav-brand-group{gap:10px}}@media(max-width:380px){.site-nav .nav-brand-group{gap:8px}.site-nav .nav-brand-group .nav-logo{font-size:1.1rem}}

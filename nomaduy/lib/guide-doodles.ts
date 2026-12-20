@@ -15,7 +15,7 @@ const homeDoodles:Record<string,{motif:string;theme:TopicTheme}>={
 }
 export const sectionDoodles:Record<string,{motif:string;theme:TopicTheme}>={
  '/llegada':homeDoodles['home-arrival'],'/vivir':homeDoodles['home-living'],'/conocer-uruguay':homeDoodles['home-discover'],'/explora':homeDoodles['home-discover'],'/trabajo':homeDoodles['home-work'],'/emprender':homeDoodles['home-work'],'/corporaciones':homeDoodles['home-work'],'/partners':homeDoodles['home-work'],'/comunidad':homeDoodles['home-community'],'/sobre-nomad':homeDoodles['home-community'],
- '/estudiar':{motif:'book',theme:'work'},'/servicios':{motif:'document',theme:'services'},'/ayuda-personalizada':{motif:'document',theme:'services'},'/recursos':{motif:'budget',theme:'resources'},'/mi-uruguay':{motif:'budget',theme:'resources'},'/comparar-paises':{motif:'globe',theme:'resources'},'/guias':{motif:'book',theme:'resources'},'/vivir/salud':{motif:'health',theme:'living'},'/vivir/lugares':{motif:'neighbourhood',theme:'living'},
+ '/ayuda':{motif:'health',theme:'services'},'/estudiar':{motif:'book',theme:'work'},'/servicios':{motif:'document',theme:'services'},'/ayuda-personalizada':{motif:'document',theme:'services'},'/recursos':{motif:'budget',theme:'resources'},'/mi-uruguay':{motif:'budget',theme:'resources'},'/comparar-paises':{motif:'globe',theme:'resources'},'/guias':{motif:'book',theme:'resources'},'/vivir/salud':{motif:'health',theme:'living'},'/vivir/lugares':{motif:'neighbourhood',theme:'living'},
  '/uruguay/viajar':homeDoodles['home-discover'],'/uruguay/estadia-temporal':homeDoodles['home-living'],'/uruguay/mudarse':homeDoodles['home-arrival'],
 }
 const guideThemes:Record<string,TopicTheme>={

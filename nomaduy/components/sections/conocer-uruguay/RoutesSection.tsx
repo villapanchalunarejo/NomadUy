@@ -1,9 +1,11 @@
 'use client'
+import RoutePhotoCredit from '@/components/photos/RoutePhotoCredit'
+
 
 import { Suspense, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import SaveButton from '@/components/planner/Favorites'
 import type { Ruta } from '@/types'
 import RouteModal from './RouteModal'
@@ -45,6 +47,7 @@ function RouteFromQuery({ routes, onSelect }: RoutesSectionProps & { onSelect: (
 
 export default function RoutesSection({ routes }: RoutesSectionProps) {
   const t = useTranslations('conocer')
+  const locale = useLocale()
   const [activeRoute, setActiveRoute] = useState<Ruta | null>(null)
 
   const durations = [t('duration_all'), t('duration_1day'), t('duration_weekend'), t('duration_4to7')]
@@ -117,9 +120,9 @@ export default function RoutesSection({ routes }: RoutesSectionProps) {
                       onClick={() => setActiveRoute(r)}
                     >
                       {r.coverImage?.url && (
-                        <div className="route-card-image">
-                          <img src={r.coverImage.url} alt={r.coverImage.alt ?? r.title} />
-                        </div>
+                        <><div className="route-card-image">
+                          <img src={r.coverImage.url} alt={r.coverImage.alt ?? r.title} loading="lazy" decoding="async" />
+                        </div><RoutePhotoCredit photo={r.coverImage} locale={locale}/></>
                       )}
                       <div className="route-card-header">
                         {r.interestLabel && (

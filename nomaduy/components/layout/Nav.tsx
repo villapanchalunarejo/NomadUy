@@ -1,4 +1,5 @@
 'use client'
+import {mainNavigation as linkHrefs} from '@/lib/navigation'
 import {isEditorialLanguage} from '@/lib/languages'
 
 import { useState, useEffect, useRef } from 'react'
@@ -9,19 +10,7 @@ import { localizeHref } from '@/lib/locale'
 import {internationalPath} from '@/lib/international/paths'
 import { routing } from '@/i18n/routing'
 
-const linkHrefs = [
-  { href: '/mi-uruguay', key: 'mi_uruguay' },
-  { href: '/llegada', key: 'llegar' },
-  { href: '/vivir', key: 'vivir' },
-  { href: '/estudiar', key: 'estudiar' },
-  { href: '/trabajo', key: 'trabajo' },
-  { href: '/emprender', key: 'emprender' },
-  { href: '/conocer-uruguay', key: 'conocer' },
-  { href: '/comunidad', key: 'comunidad' },
-  { href: '/servicios', key: 'servicios' },
-  { href: '/corporaciones', key: 'corporaciones' },
-  { href: '/sobre-nomad', key: 'about' },
-] as const
+
 
 function buildLocalePath(fullPath: string, targetLocale: string): string {
   const stripped = fullPath.replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(\/|$)/, '/') || '/'
@@ -111,9 +100,22 @@ function Navigation({ pathname }: { pathname: string }) {
   return (
     <>
       <nav className="site-nav editorial-nav">
+        <div className="nav-brand-group">
+          <button data-button-kind="icon"
+            ref={menuButton}
+            className="nav-hamburger"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? t('close_menu') : t('open_menu')}
+            aria-expanded={open}
+          >
+            <span className={`hbar${open ? ' open' : ''}`} />
+            <span className={`hbar${open ? ' open' : ''}`} />
+            <span className={`hbar${open ? ' open' : ''}`} />
+          </button>
         <a href={localizeHref('/', locale)} className="nav-logo">
           Nomad<span>UY</span>
         </a>
+        </div>
 
         <div className="nav-quick-access">
           <a aria-current={current('/mi-uruguay')} href={localizeHref('/mi-uruguay', locale)}>{t('mi_uruguay')}</a>
@@ -129,17 +131,7 @@ function Navigation({ pathname }: { pathname: string }) {
             {t('need_help')}
           </a>
           <LocaleSwitcher />
-          <button data-button-kind="icon"
-            ref={menuButton}
-            className="nav-hamburger"
-            onClick={() => setOpen(!open)}
-            aria-label={open ? t('close_menu') : t('open_menu')}
-            aria-expanded={open}
-          >
-            <span className={`hbar${open ? ' open' : ''}`} />
-            <span className={`hbar${open ? ' open' : ''}`} />
-            <span className={`hbar${open ? ' open' : ''}`} />
-          </button>
+
         </div>
       </nav>
 
@@ -156,9 +148,9 @@ function Navigation({ pathname }: { pathname: string }) {
             />
             <motion.div
               className="nav-drawer"
-              initial={{ x: '100%' }}
+              initial={{ x: '-100%' }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
+              exit={{ x: '-100%' }}
               transition={{ type: 'spring', stiffness: 300, damping: 32 }}
             >
               <button data-button-kind="icon"
@@ -184,13 +176,7 @@ function Navigation({ pathname }: { pathname: string }) {
                   </div>
                 ))}
               </div>
-              <a data-button-kind="primary"
-                aria-current={current('/guias')}
-                href={localizeHref('/guias', locale)}
-                className="nav-drawer-cta"
-              >
-                {t('guias')}
-              </a>
+
               <div className="nav-drawer-locale">
                 <LocaleSwitcher />
               </div>

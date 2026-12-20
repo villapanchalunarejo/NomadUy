@@ -1,10 +1,11 @@
+import {mainNavigation,navigationLabel} from '@/lib/navigation'
 import PreviewCard from '@/components/ui/PreviewCard'
 import RelocationQuestions from './RelocationQuestions'
 import CityCosts from '@/components/CityCosts'
 import AudiencePaths from '@/components/AudiencePaths'
 import BusinessLinks from '@/components/partners/BusinessLinks'
 import PartnersContent from '@/components/partners/PartnersContent'
-import {businessMenuLabel,partnersTitle,partnersIntro} from '@/lib/partners'
+import {partnersTitle,partnersIntro} from '@/lib/partners'
 import AboutStory from '@/components/about/AboutStory'
 import {aboutTitle} from '@/lib/about-nomad'
 import SaveButton from '@/components/planner/Favorites'
@@ -23,7 +24,6 @@ import {linkTarget} from '@/lib/link-target'
 import {languageOptions} from '@/lib/languages'
 import easternUI from '@/lib/international/eastern-ui.json'
 export type InternationalProps={params:Promise<{path?:string[]}>}
-const nav=['/llegada','/vivir','/trabajo','/estudiar','/emprender','/conocer-uruguay','/comunidad','/servicios','/ayuda']
 const guidePath='/vivir-en-uruguay/desde-rusia-y-bielorrusia'
 const ui={
  de:{language:'Sprache',menu:'Menü',mainMenu:'Hauptmenü',freeGuide:'Kostenloser Ratgeber · NomadUY',allTopics:'Alle Themen',sources:'Quellen und nächste Schritte',edition:'Diese redaktionelle Ausgabe fasst die wichtigsten Schritte auf Deutsch zusammen. Ausführliche Verzeichnisse, Formulare und interaktive Werkzeuge sind auch in der englischen Ausgabe verfügbar.',english:'Englische Ausgabe öffnen',nav:['Ankunft','Wohnen','Arbeit','Studium','Unternehmen','Entdecken','Gemeinschaft','Services','Hilfe'],russiaGuide:'Umzug aus Russland oder Belarus? Hier findest du die ersten Schritte.',reviewed:'Quellen am 18. Dezember 2026 geprüft. Anforderungen vor der Reise erneut bestätigen.',contents:'Auf dieser Seite'},
@@ -43,7 +43,7 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  const t=ui[locale],home='/'+locale,isCountryGuide=path===guidePath
  const englishPath=isCountryGuide?'/vivir-en-uruguay/residencia-para-extranjeros':path
  return <>
- <header className="intl-header"><a className="intl-brand" href={home}>Nomad<span>UY</span></a><nav className="intl-languages" aria-label={t.language}>{languageOptions.map(([l,label])=><a key={l} href={l==='es'?'/es'+(isCountryGuide?'/llegada':path==='/'?'':path):localizeHref(path,l)} lang={l} hrefLang={l} aria-current={l===locale?'page':undefined}>{label}</a>)}</nav><details className="intl-menu"><summary>{t.menu}</summary><nav aria-label={t.mainMenu}>{nav.map((url,i)=><a key={url} href={home+url}>{t.nav[i]}</a>)}<a href={home+'/corporaciones'}>{businessMenuLabel(locale)}</a><a href={home+'/sobre-nomad'}>{aboutTitle(locale)}</a></nav></details></header>
+ <header className="intl-header"><details className="intl-menu"><summary aria-label={t.menu}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label={t.mainMenu}>{mainNavigation.map(item=><a key={item.href} href={localizeHref(item.href,locale)}>{navigationLabel(item.key,locale)}</a>)}</nav></details><a className="intl-brand" href={home}>Nomad<span>UY</span></a><nav className="intl-languages" aria-label={t.language}>{languageOptions.map(([l,label])=><a key={l} href={l==='es'?'/es'+(isCountryGuide?'/llegada':path==='/'?'':path):localizeHref(path,l)} lang={l} hrefLang={l} aria-current={l===locale?'page':undefined}>{label}</a>)}</nav></header>
  {path==='/'?<EditorialHome locale={locale}/>:<header className="page-header page-header-blue intl-hero"><div className="page-header-inner"><p>{t.freeGuide}</p><h1>{path==='/sobre-nomad'?aboutTitle(locale):path==='/partners'?partnersTitle(locale):p.title[locale]}</h1><p>{path==='/partners'?partnersIntro(locale):p.intro[locale]}</p>{!['/servicios','/llegada'].includes(path)&&<TopicPhoto topic={path} locale={locale} variant="header"/>}</div></header>}
  <main className="main-wrap arrival-wrap intl-main">
  {['/llegada','/vivir-en-uruguay/residencia-para-extranjeros'].includes(path)&&<p className="arrival-card"><a href={home+guidePath}>{t.russiaGuide}</a></p>}

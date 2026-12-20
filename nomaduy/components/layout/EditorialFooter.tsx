@@ -1,3 +1,4 @@
+import {mainNavigation,navigationLabel} from '@/lib/navigation'
 import { localizeHref } from '@/lib/locale'
 const copy={
  es:{intro:'Información para llegar, instalarte y hacer vida en Uruguay.',guide:'La guía es gratuita. El acompañamiento personalizado se cotiza aparte.',missing:'¿Te falta algún dato?',write:'Escribinos. También podés recomendarnos un lugar o avisarnos si algo cambió.',topics:['Llegar','Vivir','Descubrir','Comunidad','Servicios','Guías'],about:'Sobre NomadUY',help:'Emergencias',recommend:'Recomendar un lugar',team:'Equipo de NomadUY'},
@@ -8,14 +9,13 @@ const copy={
 ,ru:{"intro":"Информация для прибытия, заселения и проживания в Уругвае.","guide":"Руководство бесплатное. Персональная поддержка оплачивается отдельно.","missing":"Что-то не хватает?","write":"Свяжитесь с нами. Порекомендуйте место или сообщите нам, если что-то изменится.","topics":["Прибытие","Живи","Откройте для себя","Сообщество","Услуги","Путеводители"],"about":"О NomadUY","help":"Чрезвычайные ситуации","recommend":"Порекомендовать место","team":"Команда NomadUY"},uk:{"intro":"Інформація щодо прибуття, поселення та проживання в Уругваї.","guide":"Екскурсовод безкоштовний. Особиста підтримка вказана окремо.","missing":"чогось не вистачає?","write":"Зв'яжіться Порекомендуйте місце або повідомте нам, коли щось зміниться.","topics":["Прибуття","Жити","Відкрийте для себе","Спільнота","Послуги","Посібники"],"about":"Про NomadUY","help":"Надзвичайні ситуації","recommend":"Порекомендуйте місце","team":"Команда NomadUY"},sr:{"intro":"Информације за долазак, насељавање и живот у Уругвају.","guide":"Водич је бесплатан. Лична подршка се наводи посебно.","missing":"Нешто недостаје?","write":"Јавите се. Препоручите место или нас обавестите када се нешто промени.","topics":["Стићи","Уживо","Откријте","Заједница","Услуге","Водичи"],"about":"О NomadUY-у","help":"Хитни случајеви","recommend":"Препоручите место","team":"NomadUY тим"}}
 export default function EditorialFooter({locale}:{locale:string}){
  const lang=locale in copy?locale as keyof typeof copy:'es',t=copy[lang],url=(path:string)=>localizeHref(path,locale)
- const topics=['/llegada','/vivir','/conocer-uruguay','/comunidad','/servicios','/guias']
  return <footer className="nomad-footer">
   <div className="nf-inner">
    <div className="nf-top">
     <div className="nf-identity"><a className="nf-logo" href={url('/')}>Nomad <span>UY</span></a><p>{t.intro}</p><small>{t.guide}</small></div>
     <div className="nf-contact"><h2>{t.missing}</h2><p>{t.write}</p><div><a href="mailto:info@nomad.com.uy">info@nomad.com.uy</a><a href="https://wa.me/59897579380" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
    </div>
-   <nav className="nf-topics" aria-label={t.about}>{topics.map((path,i)=><a key={path} href={url(path)}>{t.topics[i]}</a>)}</nav>
+   <nav className="nf-topics" aria-label={t.about}>{mainNavigation.map(item=><a key={item.href} href={url(item.href)}>{navigationLabel(item.key,locale)}</a>)}</nav>
    <div className="nf-bottom"><span>© {new Date().getFullYear()} · {t.team}</span><div><a href={url('/sobre-nomad')}>{t.about}</a><a href="https://www.instagram.com/nomad_uruguay/" target="_blank" rel="noopener noreferrer">Instagram</a><a href={url('/ayuda')}>{t.help}</a></div></div>
   </div>
  </footer>

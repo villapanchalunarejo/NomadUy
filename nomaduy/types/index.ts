@@ -47,6 +47,11 @@ export type RouteLink = {
 
 export type RutaPhoto = {
   url: string
+  source?: string
+  author?: string
+  license?: string
+  licenseUrl?: string
+  reference?: boolean
   alt?: string
 }
 
