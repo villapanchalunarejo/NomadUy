@@ -1,3 +1,12 @@
+export type PlacePhoto = {
+  url: string
+  alt?: string
+  source?: string
+  author?: string
+  license?: string
+  licenseUrl?: string
+}
+
 export type PlaceLink = {
   label: string
   category: 'cafe' | 'coworking' | 'other'
@@ -13,7 +22,7 @@ export type Place = {
   tagline: string
   description?: string
   placeholderGradient: string
-  photos?: Array<{ url: string; alt?: string }> | null
+  photos?: PlacePhoto[] | null
   costOfLiving: number
   urbanRural: number
   population: number

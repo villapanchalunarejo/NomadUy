@@ -1,5 +1,6 @@
 'use client'
 
+import PlacePhotoCredit from '@/components/photos/PlacePhotoCredit'
 import SaveButton from '@/components/planner/Favorites'
 import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
@@ -38,10 +39,6 @@ export default function PlaceCard({ place }: { place: Place }) {
 
   const next = useCallback(() => setCurrent((c) => (c + 1) % total), [total])
   const prev = () => setCurrent((c) => (c - 1 + total) % total)
-
-  useEffect(() => {
-    setCurrent(0)
-  }, [place._id])
 
   useEffect(() => {
     if (total <= 1) return
@@ -115,6 +112,7 @@ export default function PlaceCard({ place }: { place: Place }) {
         )}
       </div>
 
+      <PlacePhotoCredit photo={slides?.[current]}/>
       {/* Content */}
       <div className="place-content">
         <SaveButton item={{ href: place._id.startsWith('regional-') ? '/vivir/lugares/' + place.slug.current : '/vivir?place=' + place.slug.current, title: place.title, kind: place.region }} />

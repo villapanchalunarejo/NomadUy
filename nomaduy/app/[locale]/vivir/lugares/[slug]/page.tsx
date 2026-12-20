@@ -1,3 +1,5 @@
+import Image from 'next/image'
+import PlacePhotoCredit from '@/components/photos/PlacePhotoCredit'
 import PreviewCard from '@/components/ui/PreviewCard'
 import UruguayXXI from '@/components/UruguayXXI'
 import SaveButton from '@/components/planner/Favorites'
@@ -42,6 +44,7 @@ export default async function PlaceDetails({ params }: Props) {
     </div></header>
     <main className="main-wrap arrival-wrap">
       <a href={localizeHref('/vivir/lugares', locale)}>← {back}</a>
+      {place.photos?.[0]&&<figure className="place-detail-photo"><Image sizes="(max-width:900px) 95vw, 900px" src={place.photos[0].url} alt={place.photos[0].alt??place.title} width={1200} height={800}/><figcaption><PlacePhotoCredit photo={place.photos[0]}/></figcaption></figure>}
       <article className="arrival-card">
         <SaveButton item={{ href: '/vivir/lugares/' + slug, title: place.title, kind: place.region }} />
         <PreviewCard className="topic-fold"><summary><h2>{topic}</h2></summary>

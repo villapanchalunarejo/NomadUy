@@ -1,3 +1,4 @@
+import PlacePhotoCredit from '@/components/photos/PlacePhotoCredit'
 import UruguayXXI from '@/components/UruguayXXI'
 import SaveButton from '@/components/planner/Favorites'
 import { pageSeo } from '@/lib/seo'
@@ -79,7 +80,7 @@ export default async function LugaresPage({
               >
                 {place.photos?.[0] && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={place.photos[0].url} alt={place.title} />
+                  <img src={place.photos[0].url} alt={place.photos[0].alt??place.title} loading="lazy" width={600} height={400} />
                 )}
               </div>
               <div className="lugar-card-body">
@@ -114,6 +115,7 @@ export default async function LugaresPage({
                 </div>
               </div>
             </Link>
+            <PlacePhotoCredit photo={place.photos?.[0]}/>
             <SaveButton item={{ href: featuredPlaceSlugs.some(slug => slug === place.slug.current) ? '/vivir/lugares/' + place.slug.current : '/vivir?place=' + place.slug.current, title: place.title, kind: place.region }} />
             </div>
           ))}

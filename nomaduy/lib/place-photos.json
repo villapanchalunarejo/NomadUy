@@ -1,0 +1,466 @@
+{
+  "atlantida": {
+    "url": "/images/places/atlantida.jpg",
+    "alt": "Playa Mansa from the Planeta Palace Hotel, Atlantida, Uruguay",
+    "source": "https://commons.wikimedia.org/wiki/File:Playa_Mansa_from_the_Planeta_Palace_Hotel,_Atlantida,_Uruguay.jpg",
+    "author": "MichikoLaffitte",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "piriapolis": {
+    "url": "/images/places/piriapolis.jpg",
+    "alt": "Piriápolisgeneral",
+    "source": "https://commons.wikimedia.org/wiki/File:Piri%C3%A1polisgeneral.jpg",
+    "author": "CITY MVD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "la-paloma": {
+    "url": "/images/places/la-paloma.jpg",
+    "alt": "Vista de La Paloma, desde el Faro de Cabo de Santa María",
+    "source": "https://commons.wikimedia.org/wiki/File:Vista_de_La_Paloma,_desde_el_Faro_de_Cabo_de_Santa_Mar%C3%ADa.jpg",
+    "author": "Igna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "minas": {
+    "url": "/images/places/minas.jpg",
+    "alt": "Plaza Rivera, Minas",
+    "source": "https://commons.wikimedia.org/wiki/File:Plaza_Rivera,_Minas.jpg",
+    "author": "Mx. Granger",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "melo": {
+    "url": "/images/places/melo.jpg",
+    "alt": "Monumento Artigas - Plaza Constitución - Melo - Vista de monumento y plaza",
+    "source": "https://commons.wikimedia.org/wiki/File:Monumento_Artigas_-_Plaza_Constituci%C3%B3n_-_Melo_-_Vista_de_monumento_y_plaza.JPG",
+    "author": "Sebastián de los Angeles",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "rivera": {
+    "url": "/images/places/rivera.jpg",
+    "alt": "Obelisco - Plaza Internacional - Frontera de la Paz - Livramento - Rivera",
+    "source": "https://commons.wikimedia.org/wiki/File:Obelisco_-_Plaza_Internacional_-_Frontera_de_la_Paz_-_Livramento_-_Rivera.jpeg",
+    "author": "User:Muñata (Miguel Chaves)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "salto": {
+    "url": "/images/places/salto.jpg",
+    "alt": "Plaza de Salto",
+    "source": "https://commons.wikimedia.org/wiki/File:Plaza_de_Salto.JPG",
+    "author": "Roxyuru",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "mercedes": {
+    "url": "/images/places/mercedes.jpg",
+    "alt": "Mercedes plaza independencia 2020",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes_plaza_independencia_2020.jpg",
+    "author": "Matukkas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fray-bentos": {
+    "url": "/images/places/fray-bentos.jpg",
+    "alt": "Quiosco Glorieta",
+    "source": "https://commons.wikimedia.org/wiki/File:Quiosco_Glorieta.JPG",
+    "author": "Eledu89",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "san-gregorio-de-polanco": {
+    "url": "/images/places/san-gregorio-de-polanco.jpg",
+    "alt": "San Gregorio de Polanco, Tacuarembó-Uy",
+    "source": "https://commons.wikimedia.org/wiki/File:San_Gregorio_de_Polanco,_Tacuaremb%C3%B3-Uy.jpg",
+    "author": "Langos",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "san-javier": {
+    "url": "/images/places/san-javier.jpg",
+    "alt": "San Javier - Hommage aux immigrants russes",
+    "source": "https://commons.wikimedia.org/wiki/File:San_Javier_-_Hommage_aux_immigrants_russes.jpg",
+    "author": "Louis Lalaguna",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "aigua": {
+    "url": "/images/places/aigua.jpg",
+    "alt": "Aiguá",
+    "source": "https://commons.wikimedia.org/wiki/File:Aigu%C3%A1.jpg",
+    "author": "Scheridon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "mal-abrigo": {
+    "url": "/images/places/mal-abrigo.jpg",
+    "alt": "Vista aérea de Mal Abrigo",
+    "source": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_Mal_Abrigo.jpg",
+    "author": "Marcelo Campi from Costa de Oro, Uruguay",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "artigas": {
+    "url": "/images/places/artigas.jpg",
+    "alt": "Obelisco a la Gloria de los Héroes",
+    "source": "https://commons.wikimedia.org/wiki/File:Obelisco_a_la_Gloria_de_los_H%C3%A9roes.jpg",
+    "author": "Derys Benitez",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "bella-union": {
+    "url": "/images/places/bella-union.jpg",
+    "alt": "Vista aérea de Bella Unión",
+    "source": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_Bella_Uni%C3%B3n.jpg",
+    "author": "Scaretissue",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "tranqueras": {
+    "url": "/images/places/tranqueras.jpg",
+    "alt": "Ruta30accesoaTranqueras",
+    "source": "https://commons.wikimedia.org/wiki/File:Ruta30accesoaTranqueras.jpg",
+    "author": "CITY MVD",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "minas-de-corrales": {
+    "url": "/images/places/minas-de-corrales.jpg",
+    "alt": "Minas de Corrales 1",
+    "source": "https://commons.wikimedia.org/wiki/File:Minas_de_Corrales_1.jpg",
+    "author": "Geoz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "tacuarembo": {
+    "url": "/images/places/tacuarembo.jpg",
+    "alt": "Tacuarembó Intendencia e iglesia 01",
+    "source": "https://commons.wikimedia.org/wiki/File:Tacuaremb%C3%B3_Intendencia_e_iglesia_01.jpg",
+    "author": "No machine-readable author provided. Tano4595 assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "paso-de-los-toros": {
+    "url": "/images/places/paso-de-los-toros.jpg",
+    "alt": "Paso de los Toros (andén de la estación)",
+    "source": "https://commons.wikimedia.org/wiki/File:Paso_de_los_Toros_(and%C3%A9n_de_la_estaci%C3%B3n).jpg",
+    "author": "Marianela Sosa",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "paysandu": {
+    "url": "/images/places/paysandu.jpg",
+    "alt": "BasilicaPaysandu",
+    "source": "https://commons.wikimedia.org/wiki/File:BasilicaPaysandu.jpg",
+    "author": "Fedaro",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "guichon": {
+    "url": "/images/places/guichon.jpg",
+    "alt": "PlazaGuichon",
+    "source": "https://commons.wikimedia.org/wiki/File:PlazaGuichon.jpg",
+    "author": "CITY MVD",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "young": {
+    "url": "/images/places/young.jpg",
+    "alt": "Young (Estación de AFE)",
+    "source": "https://commons.wikimedia.org/wiki/File:Young_(Estaci%C3%B3n_de_AFE).jpg",
+    "author": "Mverocai",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "nuevo-berlin": {
+    "url": "/images/places/nuevo-berlin.jpg",
+    "alt": "Nuevo Berlin 02",
+    "source": "https://commons.wikimedia.org/wiki/File:Nuevo_Berlin_02.jpg",
+    "author": "Louis Lalaguna",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "dolores": {
+    "url": "/images/places/dolores.jpg",
+    "alt": "Dolores, Uruguay - Fotografía aérea",
+    "source": "https://commons.wikimedia.org/wiki/File:Dolores,_Uruguay_-_Fotograf%C3%ADa_a%C3%A9rea.jpg",
+    "author": "Carlosplanchon",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "villa-soriano": {
+    "url": "/images/places/villa-soriano.jpg",
+    "alt": "Capilla de Santo Domingo de Soriano vista desde la Plaza",
+    "source": "https://commons.wikimedia.org/wiki/File:Capilla_de_Santo_Domingo_de_Soriano_vista_desde_la_Plaza.jpg",
+    "author": "Pela.uy",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "nueva-palmira": {
+    "url": "/images/places/nueva-palmira.jpg",
+    "alt": "OdacirAr 128",
+    "source": "https://commons.wikimedia.org/wiki/File:OdacirAr_128.JPG",
+    "author": "Odacir Blanco",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "nueva-helvecia": {
+    "url": "/images/places/nueva-helvecia.jpg",
+    "alt": "Nueva Helvecia",
+    "source": "https://commons.wikimedia.org/wiki/File:Nueva_Helvecia_(164689563).jpeg",
+    "author": "Marcelo Campi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "colonia-valdense": {
+    "url": "/images/places/colonia-valdense.jpg",
+    "alt": "Festejos en Colonia Valdense",
+    "source": "https://commons.wikimedia.org/wiki/File:Festejos_en_Colonia_Valdense.jpg",
+    "author": "Alfredobi",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "san-jose-de-mayo": {
+    "url": "/images/places/san-jose-de-mayo.jpg",
+    "alt": "Catedral San José de Mayo",
+    "source": "https://commons.wikimedia.org/wiki/File:Catedral_San_Jos%C3%A9_de_Mayo.jpg",
+    "author": "Emilio Rodrigo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "libertad": {
+    "url": "/images/places/libertad.jpg",
+    "alt": "Libertad2018",
+    "source": "https://commons.wikimedia.org/wiki/File:Libertad2018.jpg",
+    "author": "CITY MVD",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "florida": {
+    "url": "/images/places/florida.jpg",
+    "alt": "FloridachurchUY",
+    "source": "https://commons.wikimedia.org/wiki/File:FloridachurchUY.jpg",
+    "author": "CITY MVD",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "sarandi-grande": {
+    "url": "/images/places/sarandi-grande.jpg",
+    "alt": "Sarandi-grande cc58007c3aaf51b50bebbeb62b30aa2f",
+    "source": "https://commons.wikimedia.org/wiki/File:Sarandi-grande_cc58007c3aaf51b50bebbeb62b30aa2f.jpg",
+    "author": "Lorenam",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "durazno": {
+    "url": "/images/places/durazno.jpg",
+    "alt": "Museo Casa de Rivera - 2022",
+    "source": "https://commons.wikimedia.org/wiki/File:Museo_Casa_de_Rivera_-_2022.jpg",
+    "author": "ShingLord19",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "sarandi-del-yi": {
+    "url": "/images/places/sarandi-del-yi.jpg",
+    "alt": "Iglesia Sarandí del Yi",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_Sarand%C3%AD_del_Yi.jpg",
+    "author": "lirondo.com/ usuario: sarandi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "trinidad": {
+    "url": "/images/places/trinidad.jpg",
+    "alt": "Exestacion",
+    "source": "https://commons.wikimedia.org/wiki/File:Exestacion.jpg",
+    "author": "Matute21UY",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "treinta-y-tres": {
+    "url": "/images/places/treinta-y-tres.jpg",
+    "alt": "Parque del Río Olimar",
+    "source": "https://commons.wikimedia.org/wiki/File:Parque_del_R%C3%ADo_Olimar.jpg",
+    "author": "Pablo S. Sotelo",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "vergara": {
+    "url": "/images/places/vergara.jpg",
+    "alt": "Vergara, Uruguay",
+    "source": "https://commons.wikimedia.org/wiki/File:Vergara,_Uruguay.jpg",
+    "author": "Mx. Granger",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "rocha": {
+    "url": "/images/places/rocha.jpg",
+    "alt": "Artigas (Plaza Rocha)",
+    "source": "https://commons.wikimedia.org/wiki/File:Artigas_(Plaza_Rocha).JPG",
+    "author": "Blodovich",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "chuy": {
+    "url": "/images/places/chuy.jpg",
+    "alt": "Chuy Uruguay",
+    "source": "https://commons.wikimedia.org/wiki/File:Chuy_Uruguay.jpg",
+    "author": "John Seb Barber",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "la-pedrera": {
+    "url": "/images/places/la-pedrera.jpg",
+    "alt": "La Pedrera - panoramio (1)",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Pedrera_-_panoramio_(1).jpg",
+    "author": "Elvis Boaventura",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "punta-del-diablo": {
+    "url": "/images/places/punta-del-diablo.jpg",
+    "alt": "Punta del Diablo - Uruguay",
+    "source": "https://commons.wikimedia.org/wiki/File:Punta_del_Diablo_-_Uruguay.jpg",
+    "author": "Libertinus",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "maldonado": {
+    "url": "/images/places/maldonado.jpg",
+    "alt": "Nicolas García Uriburu 007-1",
+    "source": "https://commons.wikimedia.org/wiki/File:Nicolas_Garc%C3%ADa_Uriburu_007-1.JPG",
+    "author": "Scastelnuovo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "san-carlos": {
+    "url": "/images/places/san-carlos.jpg",
+    "alt": "Iglesia de San Carlos Borromeo (Uruguay 2016)",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Carlos_Borromeo_(Uruguay_2016).jpg",
+    "author": "NaBUru38",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ciudad-de-la-costa": {
+    "url": "/images/places/ciudad-de-la-costa.jpg",
+    "alt": "Puente americas canelones",
+    "source": "https://commons.wikimedia.org/wiki/File:Puente_americas_canelones.jpg",
+    "author": "Maxpana3",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "santa-lucia": {
+    "url": "/images/places/santa-lucia.jpg",
+    "alt": "Iglesia de Santa Lucía, Canelones",
+    "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Luc%C3%ADa,_Canelones.jpg",
+    "author": "JacobinoWunsh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "las-piedras": {
+    "url": "/images/places/las-piedras.jpg",
+    "alt": "Plaza José Batlle y Ordoñez",
+    "source": "https://commons.wikimedia.org/wiki/File:Plaza_Jos%C3%A9_Batlle_y_Ordo%C3%B1ez.png",
+    "author": "Sebastiancaruy1",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "villa-serrana": {
+    "url": "/images/places/villa-serrana.jpg",
+    "alt": "Ventorrillo de la Buena Vista",
+    "source": "https://commons.wikimedia.org/wiki/File:Ventorrillo_de_la_Buena_Vista.jpg",
+    "author": "Claramar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "solis-de-mataojo": {
+    "url": "/images/places/solis-de-mataojo.jpg",
+    "alt": "Ruta8SolisdeMataojo",
+    "source": "https://commons.wikimedia.org/wiki/File:Ruta8SolisdeMataojo.jpg",
+    "author": "CITY MVD",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "punta-del-este": {
+    "url": "/images/places/punta-del-este.jpg",
+    "alt": "Bay Punta Del Este",
+    "source": "https://commons.wikimedia.org/wiki/File:Bay_Punta_Del_Este_(187721049).jpeg",
+    "author": "Marcelo Campi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "sierras-de-rocha": {
+    "url": "/images/places/sierras-de-rocha.jpg",
+    "alt": "Butia capitata entre las rocas de la sierra de la blanqueada - panoramio",
+    "source": "https://commons.wikimedia.org/wiki/File:Butia_capitata_entre_las_rocas_de_la_sierra_de_la_blanqueada_-_panoramio.jpg",
+    "author": "butiacero",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "carmelo": {
+    "url": "/images/routes/carmelo-bosque-turismo-rural.jpg",
+    "alt": "Rambla de los Constituyentes",
+    "source": "https://commons.wikimedia.org/wiki/File:Rambla_de_los_Constituyentes.jpg",
+    "author": "Hoverfish",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "montevideo": {
+    "url": "/images/editorial/montevideo.jpg",
+    "alt": "Pocitos · Montevideo",
+    "source": "https://commons.wikimedia.org/wiki/File:04._Playa_Pocitos_Pano.jpg",
+    "author": "Elemaki",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "colonia-del-sacramento": {
+    "url": "/images/editorial/colonia.jpg",
+    "alt": "Colonia del Sacramento",
+    "source": "https://commons.wikimedia.org/wiki/File:Colonia_del_Sacramento3_-_Uruguay.jpg",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "norte": {
+    "url": "/images/editorial/lunarejo.jpg",
+    "alt": "Valle del Lunarejo · Rivera",
+    "source": "https://commons.wikimedia.org/wiki/File:Arriba_de_Cerro_Bonito_en_Valle_del_Lunarejo,_Rivera.JPG",
+    "author": "Analía Mosqueira",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "este-costa-de-rocha": {
+    "url": "/images/editorial/punta-diablo.jpg",
+    "alt": "Punta del Diablo · Rocha",
+    "source": "https://commons.wikimedia.org/wiki/File:Punta_del_Diablo_(_52_of_86_)_-_Flickr_-_Vince_Alongi.jpg",
+    "author": "Vince Alongi from Delta, B.C., Canada",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "centro-sur": {
+    "url": "/images/places/durazno.jpg",
+    "alt": "Museo Casa de Rivera - 2022",
+    "source": "https://commons.wikimedia.org/wiki/File:Museo_Casa_de_Rivera_-_2022.jpg",
+    "author": "ShingLord19",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "litoral-sur": {
+    "url": "/images/places/fray-bentos.jpg",
+    "alt": "Quiosco Glorieta",
+    "source": "https://commons.wikimedia.org/wiki/File:Quiosco_Glorieta.JPG",
+    "author": "Eledu89",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "litoral-norte": {
+    "url": "/images/places/paysandu.jpg",
+    "alt": "BasilicaPaysandu",
+    "source": "https://commons.wikimedia.org/wiki/File:BasilicaPaysandu.jpg",
+    "author": "Fedaro",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  }
+}

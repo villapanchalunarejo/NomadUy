@@ -1,3 +1,4 @@
+import {withPlacePhoto} from './place-photos'
 import {additionalPlaces} from './additional-places'
 import { regionalReferences } from './regional-references'
 import type { Place } from '@/types/place'
@@ -231,7 +232,7 @@ export function regionalPlaces(locale: string): Place[] {
       category: 'other' as const,
       url: source ?? 'https://uruguaynatural.com/es/destinos-regiones/',
     }],
-  })).map(place => withRegionalReferences(place, locale))
+  })).map(place => withPlacePhoto(withRegionalReferences(place, locale)))
 }
 
 export async function allPlaces(locale: string) {
@@ -240,7 +241,7 @@ export async function allPlaces(locale: string) {
   for (const place of regionalPlaces(locale)) {
     if (!bySlug.has(place.slug.current)) bySlug.set(place.slug.current, place)
   }
-  return [...bySlug.values()].map(place => withRegionalReferences(place, locale))
+  return [...bySlug.values()].map(place => withPlacePhoto(withRegionalReferences(place, locale)))
 }
 
 function withRegionalReferences(original: Place, locale: string): Place {
