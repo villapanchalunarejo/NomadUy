@@ -123,13 +123,6 @@ function Navigation({ pathname }: { pathname: string }) {
         </div>
 
         <div className="nav-right">
-          <a
-            className="nav-help"
-            href={localizeHref('/ayuda', locale)}
-            aria-current={pathname === localizeHref('/ayuda', locale) ? 'page' : undefined}
-          >
-            {t('need_help')}
-          </a>
           <LocaleSwitcher />
 
         </div>
