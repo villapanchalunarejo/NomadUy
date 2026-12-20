@@ -189,3 +189,6 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); box-shado
   .external-links-section { padding: 0 20px 60px; }
   .external-links-grid { grid-template-columns: 1fr; }
 }
+
+/* Local cost comparison: readable cards on every screen. */
+.city-costs{width:100%;min-width:0;margin:32px 0;scroll-margin-top:100px}.city-costs>p{line-height:1.65;margin:14px 0 22px}.city-costs>ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0;list-style:none}.city-costs>ul>li{min-width:0;padding:20px;border:1px solid var(--ink);border-radius:16px;background:#fff;box-shadow:3px 3px 0 var(--ink)}.city-costs>ul>li:nth-child(3n+1){background:#e5efdf}.city-costs>ul>li:nth-child(3n+2){background:#fff2cf}.city-costs>ul>li:nth-child(3n){background:#f5e1d8}.city-costs h3{font-size:1.35rem;margin:0 0 6px}.city-costs li>span{font-size:.9rem}.city-costs li>p{margin:14px 0}.city-costs a{text-underline-offset:3px}@media(max-width:850px){.city-costs>ul{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.city-costs>ul{grid-template-columns:minmax(0,1fr)}}

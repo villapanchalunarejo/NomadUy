@@ -1,3 +1,4 @@
+import {cityCostCopy} from './city-costs'
 import {audienceContent,audiencePaths} from './audience-content'
 import {relocationSeo} from './relocation-seo'
 import {editorialLanguages} from './languages'
@@ -30,6 +31,10 @@ export function pageSeo(path: string, locale: string, title: string, description
     title = audience[2][3] + ' | ' + audience[2][2]
     description = audience[1] + ' ' + audience[2][3] + '. ' + audience[2][4] + '.'
   }
+  const cityCopy = cityCostCopy[locale as keyof typeof cityCostCopy]
+  if (cityCopy && path === '/vivir-en-uruguay/costo-de-vida-2027') [title, description] = [cityCopy[4], cityCopy[5]]
+  if (cityCopy && ['/vivir', '/vivir/lugares'].includes(path)) [title, description] = [cityCopy[6], cityCopy[7]]
+  if (cityCopy && ['/servicios', '/vivir-en-uruguay/relocalizacion'].includes(path)) title = cityCopy[8]
   const canonical = siteUrl(path, locale)
   const shareLocale = { es: 'es_UY', en: 'en_US', pt: 'pt_BR', de: 'de_DE', zh: 'zh_CN', ru:'ru_RU', uk:'uk_UA', sr:'sr_RS' }[locale] ?? 'es_UY'
   return {

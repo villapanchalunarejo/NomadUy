@@ -1,3 +1,5 @@
+import RelocationQuestions from './RelocationQuestions'
+import CityCosts from '@/components/CityCosts'
 import AudiencePaths from '@/components/AudiencePaths'
 import BusinessLinks from '@/components/partners/BusinessLinks'
 import PartnersContent from '@/components/partners/PartnersContent'
@@ -55,7 +57,9 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  {p.links.length>0&&<section className="arrival-card"><h2>{t.sources}</h2><ul>{p.links.map(l=><li key={l.href}><a href={localizeHref(l.href,locale)} {...linkTarget(l.href)}>{l.label[locale]}</a></li>)}</ul></section>}
  <NomadContact locale={locale} topic={p.title[locale]}/>
  </>}
+ {path==='/vivir-en-uruguay/costo-de-vida-2027'&&<CityCosts locale={locale}/>}
  <p className="intl-editorial">{t.edition} <a href={englishPath==='/'?'/en':'/en'+englishPath} target="_blank" rel="noopener noreferrer">{t.english}</a></p>
+ {path==='/'&&<RelocationQuestions locale={locale}/>}
  {path==='/'&&<HomeInvitation locale={locale}/>}
  {path==='/'&&<AudiencePaths locale={locale}/>}
  {path==='/'&&<div id="intl-search"><Search locale={locale} items={internationalPages.filter(p=>internationalPaths.includes(p.path)&&p.path!=='/').map(p=>({path:p.path,title:p.title[locale],intro:p.intro[locale]}))}/></div>}

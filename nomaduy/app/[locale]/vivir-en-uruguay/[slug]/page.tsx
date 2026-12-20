@@ -1,3 +1,4 @@
+import CityCosts from '@/components/CityCosts'
 import PagePhoto from '@/components/photos/PagePhoto'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
@@ -74,7 +75,7 @@ export default async function Page({ params }: Props) {
             </details></section>
           ))}
         </article>
-        {slug === 'costo-de-vida-2027' && <MonthlyCosts i={i} />}
+        {slug === 'costo-de-vida-2027' && <><MonthlyCosts i={i} /><CityCosts locale={locale}/></>}
         {cars ? (
           <Daily locale={locale} i={i} carsOnly />
         ) : (

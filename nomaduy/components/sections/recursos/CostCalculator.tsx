@@ -1,4 +1,5 @@
 'use client'
+import CityCosts from '@/components/CityCosts'
 
 import { linkTarget } from '@/lib/link-target'
 import { useState } from 'react'
@@ -267,6 +268,7 @@ export default function CostCalculator() {
             </div>
           </div>
 
+          <CityCosts locale={locale}/>
           <div className="discovery-actions">
             <a href={localizeHref('/vivir-en-uruguay/costo-de-vida-2027', locale)}>
               {locale === 'pt'
