@@ -462,5 +462,85 @@
     "author": "Fedaro",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "canelones": {
+    "url": "/images/places/canelones.jpg",
+    "alt": "Plaza principal 18 de Julio",
+    "source": "https://commons.wikimedia.org/wiki/File:Plaza_principal_18_de_Julio.jpg",
+    "author": "Enxuta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "pando": {
+    "url": "/images/places/pando.jpg",
+    "alt": "Bienvenido a Pando - panoramio",
+    "source": "https://commons.wikimedia.org/wiki/File:Bienvenido_a_Pando_-_panoramio.jpg",
+    "author": "TaLu13",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "la-paz": {
+    "url": "/images/places/la-paz.jpg",
+    "alt": "Nuestra Señora de La Paz",
+    "source": "https://commons.wikimedia.org/wiki/File:Nuestra_Se%C3%B1ora_de_La_Paz.jpg",
+    "author": "JacobinoWunsh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "progreso": {
+    "url": "/images/places/progreso.jpg",
+    "alt": "Monumento de Artigas.",
+    "source": "https://commons.wikimedia.org/wiki/File:Monumento_de_Artigas..JPG",
+    "author": "ShazzIgorra",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "salinas": {
+    "url": "/images/places/salinas.jpg",
+    "alt": "Arco de Salinas",
+    "source": "https://commons.wikimedia.org/wiki/File:Arco_de_Salinas.jpg",
+    "author": "Daniel Stonek",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "parque-del-plata": {
+    "url": "/images/places/parque-del-plata.jpg",
+    "alt": "Parquedelplata",
+    "source": "https://commons.wikimedia.org/wiki/File:Parquedelplata.jpg",
+    "author": "Kleidas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "juan-lacaze": {
+    "url": "/images/places/juan-lacaze.jpg",
+    "alt": "Puerto Sauce (2)",
+    "source": "https://commons.wikimedia.org/wiki/File:Puerto_Sauce_(2).jpg",
+    "author": "Marcelo Campi from Costa de Oro, Uruguay",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "rosario": {
+    "url": "/images/places/rosario.jpg",
+    "alt": "Monumento Artigas - Rosario - Uruguay",
+    "source": "https://commons.wikimedia.org/wiki/File:Monumento_Artigas_-_Rosario_-_Uruguay.JPG",
+    "author": "Matías Pereyra Tulón",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "rio-branco": {
+    "url": "/images/places/rio-branco.jpg",
+    "alt": "Ponte rio branco, fronteira Jaguarão-1",
+    "source": "https://commons.wikimedia.org/wiki/File:Ponte_rio_branco,_fronteira_Jaguar%C3%A3o-1.jpg",
+    "author": "Fabrício Marcon",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "ciudad-del-plata": {
+    "url": "/images/places/ciudad-del-plata.jpg",
+    "alt": "100 años del Puente de la Barra Santa Lucia - 20250125dicimouyit10277",
+    "source": "https://commons.wikimedia.org/wiki/File:100_a%C3%B1os_del_Puente_de_la_Barra_Santa_Lucia_-_20250125dicimouyit10277.jpg",
+    "author": "https://montevideo.gub.uy/institucional/sala-de-medios?name=20250125dicimouyit10277.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 }

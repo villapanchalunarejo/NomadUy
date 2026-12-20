@@ -610,5 +610,175 @@ export const additionalPlaces = [
     "Consider it for a smaller setting in Lavalleja. Before settling here, test accommodation internet and travel to Minas or Montevideo against how often you need to make the trip.",
     "Considere a cidade se busca uma escala pequena em Lavalleja. Antes de morar aqui, teste a internet da hospedagem e o transporte a Minas ou Montevidéu conforme a frequência das viagens.",
     "https://uruguaynatural.com/wp-content/uploads/2025/11/MINTUR_Princ_Rutas_2025_ORG_v2_version-final.pdf"
+  ],
+  [
+    "canelones",
+    "Canelones",
+    "Canelones",
+    [
+      2,
+      3,
+      3
+    ],
+    "Capital departamental y entorno de quintas",
+    "Departmental capital with a farming hinterland",
+    "Capital departamental e entorno de chácaras",
+    "Una alternativa para vivir en una ciudad del interior cerca del área metropolitana. Compará viviendas del centro y barrios cercanos, comprobá el transporte que usarías a diario y recorré los servicios a pie antes de decidir.",
+    "An inland city within reach of the metropolitan area. Compare homes in the centre and surrounding neighbourhoods, check your daily transport and walk to the services you would use before choosing a home.",
+    "Uma cidade do interior próxima da região metropolitana. Compare imóveis no centro e nos bairros, confira o transporte do dia a dia e visite a pé os serviços que usaria antes de escolher onde morar.",
+    "https://uruguaynatural.com/es/destinos-regiones/"
+  ],
+  [
+    "pando",
+    "Pando",
+    "Canelones",
+    [
+      3,
+      4,
+      3
+    ],
+    "Servicios urbanos sobre el corredor de la ruta 8",
+    "Urban services along the Route 8 corridor",
+    "Serviços urbanos no corredor da rota 8",
+    "Puede servirte si trabajás o estudiás en el corredor este metropolitano. Probá el viaje desde la dirección concreta del alquiler en tu horario habitual y compará cercanía a comercios, centros educativos y atención de salud.",
+    "Consider Pando if you work or study in the eastern metropolitan corridor. Test the commute from the exact rental address at your usual travel time and compare access to shops, schools and healthcare.",
+    "Considere Pando se trabalha ou estuda no corredor leste metropolitano. Teste o trajeto a partir do endereço do aluguel no horário habitual e compare o acesso a lojas, escolas e atendimento de saúde.",
+    "https://uruguaynatural.com/es/destinos-regiones/"
+  ],
+  [
+    "la-paz",
+    "La Paz",
+    "Canelones",
+    [
+      3,
+      4,
+      2
+    ],
+    "Vida metropolitana entre barrios y canteras",
+    "Metropolitan life among neighbourhoods and quarries",
+    "Vida metropolitana entre bairros e pedreiras",
+    "La Paz combina escala de ciudad con vínculos cotidianos con Las Piedras y Montevideo. Revisá los recorridos del ómnibus y el tiempo real de viaje; para elegir una casa, visitá la cuadra de día y de noche y verificá los gastos mensuales.",
+    "La Paz combines a smaller-city setting with everyday connections to Las Piedras and Montevideo. Check bus routes and actual travel times. Visit the street by day and after dark and confirm monthly housing costs.",
+    "La Paz combina escala de cidade menor com conexões cotidianas com Las Piedras e Montevidéu. Confira linhas de ônibus e tempos reais de viagem. Visite a rua de dia e à noite e confirme os custos mensais da moradia.",
+    "https://uruguaynatural.com/es/destinos-regiones/"
+  ],
+  [
+    "progreso",
+    "Progreso",
+    "Canelones",
+    [
+      2,
+      3,
+      2
+    ],
+    "Una ciudad sobre el eje de la ruta 5",
+    "A city along the Route 5 corridor",
+    "Uma cidade no eixo da rota 5",
+    "Una opción para explorar si buscás vivienda en el corredor de la ruta 5. La utilidad de cada barrio depende de tu rutina: comprobá transporte, conexión a internet y distancias a las compras y servicios que necesites.",
+    "An option to explore for housing along Route 5. Each neighbourhood will suit different routines: check transport, internet connectivity and distances to everyday shopping and services.",
+    "Uma opção para pesquisar moradia no corredor da rota 5. Cada bairro atende a rotinas diferentes: confira transporte, conexão à internet e distâncias até as compras e os serviços do dia a dia.",
+    "https://uruguaynatural.com/es/destinos-regiones/"
+  ],
+  [
+    "salinas",
+    "Salinas",
+    "Canelones",
+    [
+      3,
+      2,
+      2
+    ],
+    "Costa de Oro con vida todo el año",
+    "Gold Coast living beyond the summer season",
+    "Costa de Oro com vida o ano inteiro",
+    "Para vivir cerca de la playa, compará las zonas al norte y al sur de la avenida principal y el acceso al transporte. Pedí condiciones de alquiler anual por escrito, y revisá humedad, calefacción e internet fuera de temporada.",
+    "For a home near the beach, compare areas north and south of the main avenue and their transport access. Ask for annual rental terms in writing and check damp, heating and internet outside the summer season.",
+    "Para morar perto da praia, compare as áreas ao norte e ao sul da avenida principal e o acesso ao transporte. Peça por escrito as condições do aluguel anual e verifique umidade, aquecimento e internet fora da temporada.",
+    "https://uruguaynatural.com/es/destinos-regiones/"
+  ],
+  [
+    "parque-del-plata",
+    "Parque del Plata",
+    "Canelones",
+    [
+      3,
+      2,
+      2
+    ],
+    "Playa, arroyo y barrios de la Costa de Oro",
+    "Beach, stream and Gold Coast neighbourhoods",
+    "Praia, arroio e bairros da Costa de Oro",
+    "Explorá la costa y los barrios próximos al arroyo Solís Chico. Si pensás quedarte varios meses, diferenciá alquiler de temporada y anual, revisá los accesos de la casa y confirmá qué comercios y servicios abren durante el invierno.",
+    "Explore the coast and neighbourhoods near the Solís Chico stream. For a longer stay, distinguish seasonal from annual rentals, check access to the property and confirm which shops and services stay open in winter.",
+    "Conheça a costa e os bairros próximos ao arroio Solís Chico. Para uma estadia longa, diferencie aluguel de temporada e anual, confira os acessos à casa e confirme quais lojas e serviços funcionam no inverno.",
+    "https://uruguaynatural.com/es/destinos-regiones/"
+  ],
+  [
+    "juan-lacaze",
+    "Juan Lacaze",
+    "Colonia",
+    [
+      2,
+      3,
+      2
+    ],
+    "Identidad industrial y costa en Puerto Sauce",
+    "Industrial heritage and the waterfront at Puerto Sauce",
+    "Identidade industrial e costa em Puerto Sauce",
+    "Una ciudad del departamento de Colonia para conocer a otra escala. Recorré el centro y Puerto Sauce, compará alquileres vigentes y comprobá los traslados que necesitarías para trabajar, estudiar o consultar especialistas fuera de la ciudad.",
+    "A city in Colonia Department to explore at a different pace. Walk around the centre and Puerto Sauce, compare current rentals and check travel needed for work, study or specialist appointments elsewhere.",
+    "Uma cidade do departamento de Colonia para conhecer em outro ritmo. Caminhe pelo centro e por Puerto Sauce, compare aluguéis atuais e confira os deslocamentos para trabalhar, estudar ou consultar especialistas em outras cidades.",
+    "https://uruguaynatural.com/es/destinos-regiones/"
+  ],
+  [
+    "rosario",
+    "Rosario",
+    "Colonia",
+    [
+      2,
+      3,
+      2
+    ],
+    "Ciudad del este de Colonia junto al arroyo Colla",
+    "Eastern Colonia town beside the Colla stream",
+    "Cidade do leste de Colonia junto ao arroio Colla",
+    "Puede ser una base para vivir en el este del departamento de Colonia. Compará servicios del centro con los de cada barrio y consultá conexiones y horarios hacia otras ciudades; no des por hecho que todos los trámites se resuelven en la misma localidad.",
+    "A possible base in eastern Colonia Department. Compare central services with those in each neighbourhood and check connections to other towns; do not assume every administrative task can be completed locally.",
+    "Uma possível base no leste do departamento de Colonia. Compare os serviços do centro com os de cada bairro e confira conexões com outras cidades; nem todos os trâmites necessariamente se resolvem na própria localidade.",
+    "https://uruguaynatural.com/es/destinos-regiones/"
+  ],
+  [
+    "rio-branco",
+    "Río Branco",
+    "Cerro Largo",
+    [
+      2,
+      3,
+      2
+    ],
+    "Vida de frontera junto a Jaguarão",
+    "Border life alongside Jaguarão",
+    "Vida de fronteira junto a Jaguarão",
+    "La frontera con Brasil forma parte de la vida cotidiana, pero los trámites de residencia y trabajo siguen siendo los de cada país. Compará vivienda, transporte y servicios del lado uruguayo, y organizá por separado la documentación para cruzar.",
+    "The Brazilian border is part of everyday life, but residence and work procedures remain country-specific. Compare housing, transport and services on the Uruguayan side, and arrange border-crossing documents separately.",
+    "A fronteira com o Brasil faz parte do cotidiano, mas os trâmites de residência e trabalho são específicos de cada país. Compare moradia, transporte e serviços do lado uruguaio e organize separadamente os documentos para cruzar.",
+    "https://uruguaynatural.com/es/destinos-regiones/"
+  ],
+  [
+    "ciudad-del-plata",
+    "Ciudad del Plata",
+    "San José",
+    [
+      3,
+      4,
+      3
+    ],
+    "Barrios metropolitanos al oeste de Montevideo",
+    "Metropolitan neighbourhoods west of Montevideo",
+    "Bairros metropolitanos a oeste de Montevidéu",
+    "Es una ciudad extensa con barrios de características diferentes. Elegí según la dirección concreta: comprobá el viaje a Montevideo, accesos, transporte y cercanía a los servicios de tu rutina, en vez de tomar el nombre de la ciudad como una única zona.",
+    "This is an extensive city with varied neighbourhoods. Choose by exact address: check your trip to Montevideo, access, transport and everyday services rather than treating the entire city as a single neighbourhood.",
+    "É uma cidade extensa, com bairros de características diferentes. Escolha pelo endereço exato: confira o trajeto a Montevidéu, acessos, transporte e serviços cotidianos, em vez de tratar a cidade inteira como um único bairro.",
+    "https://uruguaynatural.com/es/destinos-regiones/"
   ]
 ] as const
