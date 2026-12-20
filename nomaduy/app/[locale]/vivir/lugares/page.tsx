@@ -59,6 +59,7 @@ export default async function LugaresPage({
       </header>
 
       <main className="main-wrap">
+        <p className="arrival-checked">{locale==='en'?'The 1–5 scores are editorial comparisons: cost (lower to higher), setting (rural to urban) and size (smaller to larger). They are not official prices or population counts. Rent and seasonal changes can affect your actual budget.':locale==='pt'?'As notas de 1 a 5 são comparações editoriais: custo (menor a maior), ambiente (rural a urbano) e tamanho (menor a maior). Não são preços oficiais nem contagens de população. Aluguel e sazonalidade podem alterar seu orçamento real.':'Las puntuaciones de 1 a 5 son comparaciones editoriales: costo (menor a mayor), entorno (rural a urbano) y tamaño (menor a mayor). No son precios oficiales ni cifras de población. El alquiler y la temporada pueden cambiar tu presupuesto real.'}</p>
         <div className="lugares-grid">
           {places.map((place) => (
             <div className="saved-place-card" key={place._id}>

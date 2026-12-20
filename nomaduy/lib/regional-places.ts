@@ -1,3 +1,4 @@
+import {additionalPlaces} from './additional-places'
 import { regionalReferences } from './regional-references'
 import type { Place } from '@/types/place'
 import { arrivalLocale } from '@/lib/arrival-links'
@@ -209,6 +210,7 @@ const places = [
     "Comece na antiga estação e conheça o parque ferroviário. Siga os murais até o centro histórico e procure o passeio de artesanato. Para entrar no museu ou participar de uma visita guiada, confira antes a agenda de turismo de San José.",
     "https://servicios.sanjose.gub.uy/bus_turistico/"
   ]
+ ,...additionalPlaces
 ] as const
 
 export const featuredPlaceSlugs = places.map(([slug]) => slug)

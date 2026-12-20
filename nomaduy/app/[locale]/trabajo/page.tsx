@@ -20,7 +20,6 @@ const copy = {
       'Trabajo por sector y proyectos freelance',
       'Sueldos de tecnología en Uruguay',
       'Portales de empleo',
-      'Consultoras de selección',
       'Servicios públicos y llamados',
     ],
   },
@@ -32,7 +31,6 @@ const copy = {
       'Jobs by industry and freelance projects',
       'Tech salaries in Uruguay',
       'Job boards',
-      'Recruitment agencies',
       'Public employment services and government jobs',
     ],
   },
@@ -44,7 +42,6 @@ const copy = {
       'Vagas por setor e projetos freelance',
       'Salários de tecnologia no Uruguai',
       'Portais de emprego',
-      'Consultorias de recrutamento',
       'Serviços públicos e concursos',
     ],
   },
@@ -76,7 +73,7 @@ export default async function JobsPage({ params }: Props) {
       <main className="main-wrap arrival-wrap">
         <p>{t.tip}</p>
         {groups.map((group, i) => (
-          <section className="arrival-card" key={t.groups[i]}>
+          <section className="arrival-card" key={t.groups[i]} id={i===2?'portales-empleo':undefined}>
             <details className="topic-fold">
               <summary>
                 <h2>{t.groups[i]}</h2>

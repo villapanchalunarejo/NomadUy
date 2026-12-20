@@ -1,3 +1,4 @@
+import {additionalRoutes} from './additional-routes'
 import type { Ruta } from '@/types'
 import { arrivalLocale } from '@/lib/arrival-links'
 
@@ -415,7 +416,7 @@ const itineraries = [
 export function regionalRoutes(locale: string): Ruta[] {
   const index = { es: 0, en: 1, pt: 2 }[arrivalLocale(locale)]
   const day = ['Día', 'Day', 'Dia'][index]
-  return itineraries.map(([slug, category, length, titles, stops, legs, source]) => ({
+  return [...itineraries.map(([slug, category, length, titles, stops, legs, source]) => ({
     _id: 'regional-' + slug,
     slug: { current: slug },
     title: titles[index],
@@ -425,7 +426,7 @@ export function regionalRoutes(locale: string): Ruta[] {
     stops: [...stops],
     itinerary: legs.map((text, i) => ({ _key: String(i + 1), day: day + ' ' + (i + 1), content: text[index] })),
     doLinks: [{ _key: 'source', label: ['Consultar información oficial', 'Check official information', 'Consultar informações oficiais'][index], url: source }],
-  }))
+  })),...additionalRoutes(locale)]
 }
 
 const villaPanchaCopy = [

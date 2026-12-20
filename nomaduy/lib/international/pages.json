@@ -1300,6 +1300,26 @@
           "sr": "Бусцојобс Уругвај"
         },
         "href": "https://www.buscojobs.com.uy/"
+      },
+      {
+        "label": {
+          "de": "LALA",
+          "zh": "LALA",
+          "ru": "LALA",
+          "uk": "LALA",
+          "sr": "LALA"
+        },
+        "href": "https://lala.uy/ofertas-laborales/"
+      },
+      {
+        "label": {
+          "de": "Advice Uruguay",
+          "zh": "Advice Uruguay",
+          "ru": "Advice Uruguay",
+          "uk": "Advice Uruguay",
+          "sr": "Advice Uruguay"
+        },
+        "href": "https://advice.zohorecruit.com/jobs/Careers"
       }
     ]
   },

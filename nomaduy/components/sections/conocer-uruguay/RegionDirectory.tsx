@@ -14,8 +14,8 @@ const regions = [
       'Montevideo, Canelones wineries and Costa de Oro beaches.',
       'Montevidéu, vinícolas de Canelones e praias da Costa de Oro.',
     ],
-    'montevideo atlantida',
-    'ciudad-vieja-puerto ruta-del-vino-canelones santiago-vazquez-humedales costa-de-oro-atlantida',
+    'montevideo atlantida ciudad-de-la-costa santa-lucia las-piedras',
+    'ciudad-vieja-puerto ruta-del-vino-canelones santiago-vazquez-humedales costa-de-oro-atlantida melilla-chacras-humedales',
   ],
   [
     'este',
@@ -25,8 +25,8 @@ const regions = [
       'From the hills of Lavalleja and Maldonado to the Rocha coast and Quebrada de los Cuervos.',
       'Das serras de Lavalleja e Maldonado ao litoral de Rocha e à Quebrada de los Cuervos.',
     ],
-    'este-costa-de-rocha punta-del-este piriapolis la-paloma minas sierras-de-rocha aigua',
-    'punta-del-este-jose-ignacio cabo-polonio punta-del-diablo lavalleja-villa-serrana-grutas quebrada-de-los-cuervos vino-olivos-maldonado senderos-arequita-minas la-paloma-la-pedrera-laguna aigua-sierra-carape chuy-san-miguel-frontera',
+    'este-costa-de-rocha punta-del-este piriapolis la-paloma minas sierras-de-rocha aigua treinta-y-tres vergara rocha chuy la-pedrera punta-del-diablo maldonado san-carlos villa-serrana solis-de-mataojo',
+    'punta-del-este-jose-ignacio cabo-polonio punta-del-diablo lavalleja-villa-serrana-grutas quebrada-de-los-cuervos vino-olivos-maldonado senderos-arequita-minas la-paloma-la-pedrera-laguna aigua-sierra-carape chuy-san-miguel-frontera lavalleja-geoparque-manantiales-serranos treinta-y-tres-quebrada-turismo-rural valentines-estancia-los-platanos valizas-cabalgatas-naturaleza pan-azucar-olivos-animas',
   ],
   [
     'centro-sur',
@@ -36,8 +36,8 @@ const regions = [
       'Railway towns, cheesemakers and historic sites across San José, Colonia, Flores, Florida and Durazno.',
       'Vilas ferroviárias, queijarias e patrimônio em San José, Colonia, Flores, Florida e Durazno.',
     ],
-    'centro-sur mal-abrigo colonia-del-sacramento',
-    'quesos-colonia-suiza colonia-del-sacramento',
+    'centro-sur mal-abrigo colonia-del-sacramento nueva-helvecia colonia-valdense san-jose-de-mayo libertad florida sarandi-grande durazno sarandi-del-yi trinidad',
+    'quesos-colonia-suiza colonia-del-sacramento trinidad-geoparque-grutas-palacio cardal-ruta-leche-tambo',
   ],
   [
     'litoral',
@@ -47,8 +47,8 @@ const regions = [
       'Hot springs in Salto and Paysandú, Uruguay River wetlands and riverside towns down to Carmelo.',
       'Termas de Salto e Paysandú, áreas úmidas do rio Uruguai e cidades ribeirinhas até Carmelo.',
     ],
-    'litoral-norte litoral-sur salto mercedes fray-bentos san-javier colonia-del-sacramento',
-    'termas-de-salto paysandu-termas-litoral montes-del-queguay-guichon san-javier-nuevo-berlin-farrapos mercedes-villa-soriano-nautica fray-bentos-puente-argentina salto-concordia-frontera carmelo-bodegas colonia-del-sacramento',
+    'litoral-norte litoral-sur salto mercedes fray-bentos san-javier colonia-del-sacramento paysandu guichon young nuevo-berlin dolores villa-soriano carmelo nueva-palmira',
+    'termas-de-salto paysandu-termas-litoral montes-del-queguay-guichon san-javier-nuevo-berlin-farrapos mercedes-villa-soriano-nautica fray-bentos-puente-argentina salto-concordia-frontera carmelo-bodegas colonia-del-sacramento carmelo-bosque-turismo-rural',
   ],
   [
     'norte',
@@ -58,8 +58,8 @@ const regions = [
       'Valle del Lunarejo trails, the Brazilian border and the murals of San Gregorio de Polanco.',
       'Trilhas do Valle del Lunarejo, fronteira com o Brasil e murais de San Gregorio de Polanco.',
     ],
-    'norte rivera melo san-gregorio-de-polanco',
-    'villa-pancha-lunarejo valle-del-lunarejo san-gregorio-murales-rio rio-branco-jaguarao-frontera',
+    'norte rivera melo san-gregorio-de-polanco artigas bella-union tranqueras minas-de-corrales tacuarembo paso-de-los-toros',
+    'villa-pancha-lunarejo valle-del-lunarejo san-gregorio-murales-rio rio-branco-jaguarao-frontera tacuarembo-valle-eden artigas-safari-minero bella-union-triple-frontera rivera-livramento-destino-binacional minas-corrales-ruta-oro',
   ],
 ] as const
 const campaign = 'https://uruguaynatural.com/es/uruguaysorprende/'

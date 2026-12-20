@@ -67,8 +67,6 @@ export const groups = [
       'Set alerts for a role or company.',
       'Crie alertas por cargo ou empresa.',
     ],
-  ],
-  [
     [
       'Advice Uruguay',
       'https://advice.zohorecruit.com/jobs/Careers',
