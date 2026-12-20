@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import { linkTarget } from '@/lib/link-target'
 import { ArrivalDetails } from '@/components/sections/discover/Content'
 import Link from 'next/link'
@@ -82,7 +83,7 @@ export default async function GuiaTimeline() {
         <div className="guide-content">
           {phases.map((phase, pi) => (
             <section key={phaseIds[pi]} id={phaseIds[pi]} className="timeline-section">
-              <details className="topic-fold">
+              <PreviewCard className="topic-fold">
                 <summary>
                   <span className="phase-header">
                     <span className={`phase-badge ${phase.badgeColor}`}>{phase.badgeNum}</span>
@@ -178,7 +179,7 @@ export default async function GuiaTimeline() {
                     )
                   })}
                 </div>
-              </details>
+              </PreviewCard>
             </section>
           ))}
         </div>

@@ -1,5 +1,7 @@
 'use client'
 
+
+import PreviewCard from '@/components/ui/PreviewCard'
 import { useLocale, useTranslations } from 'next-intl'
 
 const linkHrefs = [
@@ -16,7 +18,7 @@ export default function ExternalLinks() {
 
   return (
     <section className="discovery-section" id="paseos-locales">
-      <details className="topic-fold">
+      <PreviewCard className="topic-fold">
         <summary>
           <h2>
             {locale === 'en'
@@ -40,7 +42,7 @@ export default function ExternalLinks() {
             </a>
           ))}
         </div>
-      </details>
+      </PreviewCard>
     </section>
   )
 }

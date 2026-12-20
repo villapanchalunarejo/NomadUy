@@ -89,8 +89,8 @@ export default function Camila({ locale, enabled = false }: { locale: ChatLocale
   function submit(event: FormEvent) { event.preventDefault(); void send(question) }
   return <>
     <div className="support-actions" role="group" aria-label="NomadUY">
-      <a data-button-kind="secondary" className="support-personal" href={localizeHref('/ayuda-personalizada',locale)}>
-        {{de:'Persönliche Unterstützung',zh:'个性化协助',es:'Ayuda personalizada',en:'Personal support',pt:'Ajuda personalizada',ru:"Персональная поддержка",uk:"Особиста підтримка",sr:"Лична подршка"}[locale]}
+      <a data-button-kind="secondary" className="support-personal" href={localizeHref('/servicios',locale)}>
+        {{de:'Services',zh:'服务',es:'Servicios',en:'Services',pt:'Serviços',ru:'Услуги',uk:'Послуги',sr:'Услуге'}[locale]}
       </a>
       <a data-button-kind="secondary" className="support-whatsapp" href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer" aria-label={t.whatsapp}>
         <PhoneIcon/><span className="support-full-label">{t.whatsapp}</span><span className="support-short-label">WhatsApp</span>
@@ -124,7 +124,7 @@ export default function Camila({ locale, enabled = false }: { locale: ChatLocale
             <textarea ref={input} id="camila-question" value={question} maxLength={MAX_QUESTION} rows={2} placeholder={t.placeholder} onChange={event => setQuestion(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(question) } }}/>
             <button data-button-kind="icon" type="submit" disabled={loading || !question.trim()} aria-label={t.send}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m21 3-7 18-4-7-7-4 18-7Z"/><path d="m10 14 11-11"/></svg></button>
           </form>
-          <div className="camila-tools"><a href={localizeHref('/ayuda-personalizada',locale)} onClick={()=>setOpen(false)}>{{de:'Persönliche Unterstützung',zh:'个性化协助',es:'Ayuda personalizada',en:'Personal support',pt:'Ajuda personalizada',ru:"Персональная поддержка",uk:"Особиста підтримка",sr:"Лична подршка"}[locale]}</a><button data-button-kind="secondary" type="button" onClick={clear}>{t.clear}</button><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+          <div className="camila-tools"><a href={localizeHref('/servicios',locale)} onClick={()=>setOpen(false)}>{{de:'Services',zh:'服务',es:'Servicios',en:'Services',pt:'Serviços',ru:'Услуги',uk:'Послуги',sr:'Услуге'}[locale]}</a><button data-button-kind="secondary" type="button" onClick={clear}>{t.clear}</button><a href={whatsappHref(locale)} target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
           <p className="camila-privacy">{t.privacy}</p>
         </footer>
       </div>

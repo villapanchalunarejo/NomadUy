@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import PagePhoto from '@/components/photos/PagePhoto'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
@@ -40,7 +41,7 @@ export default async function Health({ params }: Props) {
         <HealthCompare locale={locale} />
         <HealthBudget locale={locale} />
         <section className="arrival-card">
-          <details className="topic-fold" id="red">
+          <PreviewCard className="topic-fold" id="red">
             <summary>
               <h2>
                 {t(
@@ -66,7 +67,7 @@ export default async function Health({ params }: Props) {
               <a href={url(guidePath + '#moviles')}>
                 {t('Emergencias móviles', 'Mobile emergency services', 'Emergências móveis')}</a>
             </div>
-          </details>
+          </PreviewCard>
         </section>
         <div className="services-shortcuts">
           <a data-button-kind="secondary" href={url('/ayuda-personalizada?servicio=salud#consulta')}>

@@ -1,5 +1,7 @@
 'use client'
 
+
+import PreviewCard from '@/components/ui/PreviewCard'
 import { useState, useMemo, useRef, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -92,7 +94,7 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
   }
 
   return (
-    <details className="topic-fold matcher-wrap">
+    <PreviewCard className="topic-fold matcher-wrap">
       <summary>
         <h2>
           {t('matcher_heading')}
@@ -157,7 +159,7 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
       {others.length > 0 && (
         <section className="otros-section">
           <div className="otros-inner">
-            <details className="topic-fold">
+            <PreviewCard className="topic-fold">
               <summary>
                 <h2 className="otros-title">{t('others_heading')}</h2>
               </summary>
@@ -176,10 +178,10 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
                   {t('show_all')}
                 </Link>
               </div>
-            </details>
+            </PreviewCard>
           </div>
         </section>
       )}
-    </details>
+    </PreviewCard>
   )
 }

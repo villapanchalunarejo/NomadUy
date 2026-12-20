@@ -1,4 +1,6 @@
 'use client'
+
+import PreviewCard from '@/components/ui/PreviewCard'
 import { useState } from 'react'
 import { institutions } from '@/lib/study'
 import { linkTarget } from '@/lib/link-target'
@@ -76,7 +78,7 @@ export default function StudyOptions({ i }: { i: number }) {
         const list = results.filter((x) => x.group === n)
         return list.length ? (
           <section key={title} id={['universidades', 'formacion', 'especializadas'][n]}>
-            <details className="topic-fold" key={JSON.stringify([city, group])}>
+            <PreviewCard className="topic-fold" key={JSON.stringify([city, group])}>
               <summary>
                 <h2>{title}</h2>
               </summary>
@@ -112,7 +114,7 @@ export default function StudyOptions({ i }: { i: number }) {
                   </article>
                 ))}
               </div>
-            </details>
+            </PreviewCard>
           </section>
         ) : null
       })}

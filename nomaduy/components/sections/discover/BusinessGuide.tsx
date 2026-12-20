@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import {sectors,zones} from '@/lib/business-options'
 import { localizeHref } from '@/lib/locale'
 import { linkTarget } from '@/lib/link-target'
@@ -28,7 +29,7 @@ export default function BusinessGuide({ locale }: { locale: string }) {
         )}
         {local(t('Ver todos los servicios', 'All services', 'Ver todos os serviços'), '/servicios')}
       </div>
-      <details className="topic-fold" id="ecosistema">
+      <PreviewCard className="topic-fold" id="ecosistema">
         <summary>
           <h2>{t('Ecosistema emprendedor', 'Startup ecosystem', 'Ecossistema empreendedor')}</h2>
         </summary>
@@ -45,8 +46,8 @@ export default function BusinessGuide({ locale }: { locale: string }) {
           {ext('Uruguay Emprendedor', 'https://www.uruguayemprendedor.uy/')}
           {ext('Uruguay XXI · ' + resources.guide.title, resources.guide.href)}
         </div>
-      </details>
-      <details className="topic-fold" id="softlanding">
+      </PreviewCard>
+      <PreviewCard className="topic-fold" id="softlanding">
         <summary>
           <h2>
             {t(
@@ -78,8 +79,8 @@ export default function BusinessGuide({ locale }: { locale: string }) {
             {local(t('Buscar alquiler', 'Find a rental', 'Buscar aluguel'), '/servicios#vivienda')}
           </div>
         </div>
-      </details>
-      <details className="topic-fold" id="sectores">
+      </PreviewCard>
+      <PreviewCard className="topic-fold" id="sectores">
         <summary>
           <h2>
             {t(
@@ -98,8 +99,8 @@ export default function BusinessGuide({ locale }: { locale: string }) {
             </article>
           ))}
         </div>
-      </details>
-      <details className="topic-fold" id="zonas-francas">
+      </PreviewCard>
+      <PreviewCard className="topic-fold" id="zonas-francas">
         <summary>
           <h2>
             {t(
@@ -121,7 +122,7 @@ export default function BusinessGuide({ locale }: { locale: string }) {
             {zones.map(([title, city, url]) => ext(title + ' · ' + city, url))}
           </div>
         </div>
-      </details>
+      </PreviewCard>
       <div className="discovery-actions">
         {['business', 'startups', 'finance', 'company', 'data'].map((k) =>
           ext(resources[k].title, resources[k].href),

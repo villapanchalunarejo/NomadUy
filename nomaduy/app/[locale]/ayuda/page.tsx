@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import { copy } from '@/lib/emergencies'
 import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
@@ -46,7 +47,7 @@ export default async function HelpPage({ params }: Props) {
               key={title}
               id={'emergencia-' + index}
             >
-              <details className="topic-fold">
+              <PreviewCard className="topic-fold">
                 <summary>
                   <h2>{title}</h2>
                 </summary>
@@ -60,12 +61,12 @@ export default async function HelpPage({ params }: Props) {
                     </li>
                   ))}
                 </ul>
-              </details>
+              </PreviewCard>
             </section>
           ))}
         </div>
         <section className="arrival-card">
-          <details className="topic-fold" id="moviles">
+          <PreviewCard className="topic-fold" id="moviles">
             <summary>
               <h2>
                 {locale === 'en'
@@ -95,10 +96,10 @@ export default async function HelpPage({ params }: Props) {
                     ? 'Emergências móveis'
                     : 'Emergencias móviles'}{' '}</a>
             </div>
-          </details>
+          </PreviewCard>
         </section>
         <section className="arrival-card" id="consulados">
-          <details className="topic-fold">
+          <PreviewCard className="topic-fold">
             <summary>
               <h2>{t.consular}</h2>
             </summary>
@@ -106,7 +107,7 @@ export default async function HelpPage({ params }: Props) {
             <Consulates locale={locale} />
             <a href={links.embassies} {...linkTarget(links.embassies)}>
               {t.embassy}</a>
-          </details>
+          </PreviewCard>
         </section>
         <p>
           <a href={localizeHref('/llegada', locale)}>{t.next}</a>

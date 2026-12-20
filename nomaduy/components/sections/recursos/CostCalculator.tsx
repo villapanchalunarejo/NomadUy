@@ -1,4 +1,6 @@
 'use client'
+
+import PreviewCard from '@/components/ui/PreviewCard'
 import CityCosts from '@/components/CityCosts'
 
 import { linkTarget } from '@/lib/link-target'
@@ -157,7 +159,7 @@ export default function CostCalculator() {
   return (
     <>
       <section id="costo-de-vida">
-        <details className="topic-fold">
+        <PreviewCard className="topic-fold">
           <summary>
             <h2>{t('calc_heading')}</h2>
           </summary>
@@ -277,10 +279,10 @@ export default function CostCalculator() {
                   ? 'Budget for your first month in pesos'
                   : 'Calcular también el primer mes en pesos'}{' '}</a>
           </div>
-        </details>
+        </PreviewCard>
       </section>
       <section id="tramites-y-guias">
-        <details className="topic-fold">
+        <PreviewCard className="topic-fold">
           <summary>
             <h2>
               {locale === 'en'
@@ -310,7 +312,7 @@ export default function CostCalculator() {
               )
             })}
           </div>
-        </details>
+        </PreviewCard>
       </section>
     </>
   )

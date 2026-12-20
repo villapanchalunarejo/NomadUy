@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import { healthTopics, rentTopics, healthPath } from '@/lib/settling'
 import { localizeHref } from '@/lib/locale'
 import './health-tools.css'
@@ -16,7 +17,7 @@ export default function SettlingGuide({ locale, health }: { locale: string; heal
         </div>
       )}
       {(health ? healthTopics : rentTopics).map(([id, title, body, links]) => (
-        <details id={id} key={id} className="topic-fold care">
+        <PreviewCard id={id} key={id} className="topic-fold care">
           <summary>
             <h2>{title[i]}</h2>
           </summary>
@@ -34,7 +35,7 @@ export default function SettlingGuide({ locale, health }: { locale: string; heal
               )}
             </div>
           )}
-        </details>
+        </PreviewCard>
       ))}
       <p>
         {

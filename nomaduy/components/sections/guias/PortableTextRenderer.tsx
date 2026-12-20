@@ -1,5 +1,7 @@
 'use client'
 
+
+import PreviewCard from '@/components/ui/PreviewCard'
 import { useLocale } from 'next-intl'
 import { localizeHref } from '@/lib/locale'
 import { linkTarget } from '@/lib/link-target'
@@ -109,10 +111,10 @@ export default function PortableTextRenderer({ value }: { value: PortableTextBlo
         if (!title) return <div key={n}>{content}</div>
         const label = <PortableText value={[title]} components={components} />
         return body.length ? (
-          <details className="topic-fold" key={title._key || n}>
+          <PreviewCard className="topic-fold" key={title._key || n} preview={body.flatMap(block=>block.children??[]).map(span=>typeof span.text==='string'?span.text:'').join(' ')}>
             <summary>{label}</summary>
             {content}
-          </details>
+          </PreviewCard>
         ) : (
           <div key={n}>{label}</div>
         )

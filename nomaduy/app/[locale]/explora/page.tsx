@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import PagePhoto from '@/components/photos/PagePhoto'
 import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
@@ -280,7 +281,7 @@ export default async function ExplorePage({ params }: Props) {
         {categories.map(({ id, icon: Icon, links }, index) => {
           const [title, description, labels] = copy.categories[index]
           return (
-            <details className="explore-entry" key={id} id={id}>
+            <PreviewCard className="explore-entry" key={id} id={id}>
               <summary>
                 <span className="explore-icon">
                   <Icon size={23} aria-hidden="true" />
@@ -318,7 +319,7 @@ export default async function ExplorePage({ params }: Props) {
                   <a href={localizeHref('/conocer-uruguay#apps-turismo', locale)}>{copy.tourism}</a>
                 </section>
               )}
-            </details>
+            </PreviewCard>
           )
         })}
       </main>

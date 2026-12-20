@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import PagePhoto from '@/components/photos/PagePhoto'
 import { groups } from '@/lib/jobs'
 import { CoworkContent } from '@/components/sections/discover/Content'
@@ -74,7 +75,7 @@ export default async function JobsPage({ params }: Props) {
         <p>{t.tip}</p>
         {groups.map((group, i) => (
           <section className="arrival-card" key={t.groups[i]} id={i===2?'portales-empleo':undefined}>
-            <details className="topic-fold">
+            <PreviewCard className="topic-fold">
               <summary>
                 <h2>{t.groups[i]}</h2>
               </summary>
@@ -87,7 +88,7 @@ export default async function JobsPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-            </details>
+            </PreviewCard>
           </section>
         ))}
         <CoworkContent locale={locale} />

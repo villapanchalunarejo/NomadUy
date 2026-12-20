@@ -1,4 +1,6 @@
 'use client'
+
+import PreviewCard from '@/components/ui/PreviewCard'
 import TopicPhoto from '@/components/photos/TopicPhoto'
 
 import {colivings} from '@/lib/colivings'
@@ -19,11 +21,11 @@ function Section({ id, title, intro, children }: { id: string; title: string; in
   const t = (text: string) => discoveryCopy(text, language)
   return (
     <section id={id} lang={language} className="discovery-section" aria-labelledby={id + '-title'}>
-      <TopicPhoto topic={id} locale={language} variant="small"/><details className="topic-fold"><summary><h2 id={id + '-title'}>{t(title)}</h2></summary><header className="discovery-heading">
+      <TopicPhoto topic={id} locale={language} variant="small"/><PreviewCard className="topic-fold"><summary><h2 id={id + '-title'}>{t(title)}</h2></summary><header className="discovery-heading">
         {intro && <p>{t(intro)}</p>}
       </header>
       {children}
-    </details></section>
+    </PreviewCard></section>
   )
 }
 

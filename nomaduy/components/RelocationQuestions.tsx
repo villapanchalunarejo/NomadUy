@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import {localizeHref} from '@/lib/locale'
 const questions=[
  {path:'/vivir-en-uruguay/relocalizacion',q:['¿Cómo mudarse o relocalizarse en Uruguay?','How do I move or relocate to Uruguay?','Como se mudar para o Uruguai?'],a:['Empezá por la duración de tu estadía, tu presupuesto y el lugar donde querés vivir. Ordená los documentos, reservá una primera vivienda y decidí qué resolver por tu cuenta y dónde pedir apoyo.','Start with your length of stay, budget and preferred location. Prepare your documents, book initial accommodation and decide which steps to handle yourself and where to ask for relocation support.','Comece pelo tempo de estadia, orçamento e cidade onde quer morar. Organize os documentos, reserve uma primeira hospedagem e decida o que resolver por conta própria e onde pedir apoio de relocation.']},
@@ -9,5 +10,6 @@ const questions=[
 ]as const
 export default function RelocationQuestions({locale}:{locale:string}){
  const i=locale==='en'?1:locale==='pt'?2:0
- return <section className="main-wrap relocation-questions" aria-labelledby="moving-questions"><h2 id="moving-questions">{['Preguntas para planificar tu llegada a Uruguay','Planning your move to Uruguay','Perguntas para planejar sua mudança para o Uruguai'][i]}</h2>{questions.map(item=><details className="topic-fold" key={item.path}><summary><h3>{item.q[i]}</h3></summary><p>{item.a[i]}</p><a href={localizeHref(item.path,locale)}>{['Ver la guía','Read the guide','Ver o guia'][i]}</a></details>)}</section>
+ const titles=[['Mudarse y relocalizarse en Uruguay','Moving and relocation to Uruguay','Mudança e relocation no Uruguai'],['Costo de vida','Cost of living','Custo de vida'],['Residencia y documentación','Residency and documents','Residência e documentos'],['Nómadas digitales y estadías temporales','Digital nomads and temporary stays','Nômades digitais e estadias temporárias'],['Trabajo y empleo','Work and jobs','Trabalho e emprego'],['Ciudades para vivir en Uruguay','Cities to live in Uruguay','Cidades para morar no Uruguai']]
+ return <section className="main-wrap relocation-questions" aria-labelledby="moving-questions"><h2 id="moving-questions">{['Planificá tu llegada a Uruguay','Planning your move to Uruguay','Planeje sua chegada ao Uruguai'][i]}</h2>{questions.map((item,n)=><PreviewCard className="topic-fold" key={item.path}><summary><h3>{titles[n][i]}</h3></summary><p>{item.a[i]}</p><a href={localizeHref(item.path,locale)}>{['Ver la guía','Read the guide','Ver o guia'][i]}</a></PreviewCard>)}</section>
 }

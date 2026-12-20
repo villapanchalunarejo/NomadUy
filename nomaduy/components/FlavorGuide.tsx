@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import { flavors, flavorLabels, flavorPath, type Flavor } from '@/lib/flavors'
 import { localizeHref } from '@/lib/locale'
 import './health-tools.css'
@@ -31,7 +32,7 @@ function Markets({ i }: { i: number }) {
 export function FlavorLinks({ locale, except }: { locale: string; except?: string }) {
   const i = locale === 'en' ? 1 : locale === 'pt' ? 2 : 0
   return (
-    <details className="topic-fold care" id="sabores">
+    <PreviewCard className="topic-fold care" id="sabores">
       <summary>
         <h2>{flavorLabels[i]}</h2>
       </summary>
@@ -43,7 +44,7 @@ export function FlavorLinks({ locale, except }: { locale: string; except?: strin
               {f.title[i]}</a>
           ))}
       </div>
-    </details>
+    </PreviewCard>
   )
 }
 export default function FlavorGuide({ locale, flavor }: { locale: string; flavor: Flavor }) {
@@ -51,7 +52,7 @@ export default function FlavorGuide({ locale, flavor }: { locale: string; flavor
   return (
     <div>
       {flavor.sections.map((s) => (
-        <details key={s.id} className="topic-fold care" id={s.id}>
+        <PreviewCard key={s.id} className="topic-fold care" id={s.id}>
           <summary>
             <h2>{s.heading[i]}</h2>
           </summary>
@@ -72,7 +73,7 @@ export default function FlavorGuide({ locale, flavor }: { locale: string; flavor
               )}
             </div>
           )}
-        </details>
+        </PreviewCard>
       ))}
       <FlavorLinks locale={locale} except={flavor.slug} />
     </div>

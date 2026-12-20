@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
@@ -46,7 +47,7 @@ export default async function ComunidadPage({ params }: { params: Promise<{ loca
       <main className="main-wrap arrival-wrap community-topics">
         <SocialContent locale={locale} />
         <section id="eventos">
-          <details className="topic-fold">
+          <PreviewCard className="topic-fold">
             <summary>
               <h2>
                 {locale === 'en'
@@ -57,11 +58,11 @@ export default async function ComunidadPage({ params }: { params: Promise<{ loca
               </h2>
             </summary>
             <EventsSection events={events} calendarUrl={calendarUrl} />
-          </details>
+          </PreviewCard>
         </section>
         <AgendaContent />
         <Recommendations />
-        <details className="topic-fold" id="unirme">
+        <PreviewCard className="topic-fold" id="unirme">
           <summary>
             <h2>
               {locale === 'en'
@@ -72,9 +73,9 @@ export default async function ComunidadPage({ params }: { params: Promise<{ loca
             </h2>
           </summary>
           <JoinForm />
-        </details>
+        </PreviewCard>
         <section id="galeria">
-          <details className="topic-fold">
+          <PreviewCard className="topic-fold">
             <summary>
               <h2>
                 {locale === 'en'
@@ -85,7 +86,7 @@ export default async function ComunidadPage({ params }: { params: Promise<{ loca
               </h2>
             </summary>
             <CommunityCarousel />
-          </details>
+          </PreviewCard>
         </section>
       </main>
       <UruguayXXI locale={locale} topics={['spanish', 'culture', 'study', 'degree']} />

@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import PagePhoto from '@/components/photos/PagePhoto'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
@@ -45,7 +46,7 @@ export default async function Page({ params }: Props) {
         <PagePhoto/></div>
       </header>
       <main className="main-wrap country-compare">
-        <details className="topic-fold">
+        <PreviewCard className="topic-fold">
           <summary>
             <h2>
               {
@@ -60,10 +61,10 @@ export default async function Page({ params }: Props) {
           <div className="compare-body">
             <Compare i={i} />
           </div>
-        </details>
+        </PreviewCard>
         <section id="neway" className="country-next">
           <div>
-            <details className="topic-fold">
+            <PreviewCard className="topic-fold">
               <summary>
                 <h2>
                   {
@@ -84,7 +85,7 @@ export default async function Page({ params }: Props) {
                   ][i]
                 }
               </p>
-            </details>
+            </PreviewCard>
           </div>
           <a href="https://www.neway.global/" target="_blank" rel="noopener noreferrer">
             {['Ver más en Neway', 'See more on Neway', 'Ver mais na Neway'][i]}</a>

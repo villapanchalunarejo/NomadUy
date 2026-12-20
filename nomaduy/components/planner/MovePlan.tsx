@@ -1,5 +1,7 @@
 'use client'
 
+
+import PreviewCard from '@/components/ui/PreviewCard'
 import { useState, useRef } from 'react'
 import { localizeHref } from '@/lib/locale'
 import type { ChatLocale } from '@/lib/camila'
@@ -255,7 +257,7 @@ export default function MovePlan({ locale, chat, compact }: Props) {
         {title}</a>
     )
   return (
-    <details className="topic-fold plan-fold" id="plan">
+    <PreviewCard className="topic-fold plan-fold" id="plan">
       <summary>
         <h2 ref={heading} tabIndex={-1}>
           {title}
@@ -402,6 +404,6 @@ export default function MovePlan({ locale, chat, compact }: Props) {
           </>
         )}
       </div>
-    </details>
+    </PreviewCard>
   )
 }

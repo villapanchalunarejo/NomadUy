@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import PagePhoto from '@/components/photos/PagePhoto'
 import { education, educationTitle, educationURL, educationLink } from '@/lib/education'
 import { LearningContent } from '@/components/sections/discover/Content'
@@ -35,7 +36,7 @@ export default async function StudyPage({ params }: Props) {
       </header>
       <main className="main-wrap arrival-wrap study-page">
         <section className="arrival-card" id="sistema-educativo">
-          <details className="topic-fold">
+          <PreviewCard className="topic-fold">
             <summary>
               <h2>{educationTitle[i]}</h2>
             </summary>
@@ -47,7 +48,7 @@ export default async function StudyPage({ params }: Props) {
             ))}
             <a href={educationURL} {...linkTarget(educationURL)}>
               {educationLink[i]}</a>
-          </details>
+          </PreviewCard>
         </section>
         <a className="study-school" href={localizeHref('/vivir-en-uruguay/colegios-internacionales', locale)}>
           <span>
@@ -71,7 +72,7 @@ export default async function StudyPage({ params }: Props) {
         <StudyOptions i={i} />
         <LearningContent locale={locale} />
         <section className="arrival-card">
-          <details className="topic-fold">
+          <PreviewCard className="topic-fold">
             <summary>
               <h2>{['Antes de inscribirte', 'Before you apply', 'Antes da matrícula'][i]}</h2>
             </summary>
@@ -92,7 +93,7 @@ export default async function StudyPage({ params }: Props) {
                   'Consultar instituições privadas autorizadas e cursos reconhecidos pelo MEC',
                 ][i]
               }{' '}</a>
-          </details>
+          </PreviewCard>
         </section>
         <NomadContact locale={locale} topic={studyTitle[i]} featured />
       </main>

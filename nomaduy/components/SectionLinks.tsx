@@ -43,7 +43,7 @@ export default function SectionLinks() {
       }
       const target = document.getElementById(hash)
       if (!target) return
-      if (page === 'servicios') {
+      {
         for (let node: HTMLElement | null = target; node; node = node.parentElement) {
           if (node instanceof HTMLDetailsElement) node.open = true
         }

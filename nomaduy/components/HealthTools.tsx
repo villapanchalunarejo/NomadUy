@@ -1,5 +1,7 @@
 'use client'
 
+
+import PreviewCard from '@/components/ui/PreviewCard'
 import DataTable from '@/components/ui/DataTable'
 import { useState } from 'react'
 import { network, regions } from '@/lib/health-network'
@@ -30,7 +32,7 @@ export function HealthBudget({ locale }: Props) {
   const valid = fields.every((v, i) => !v || (i === 5 ? /^[1-9]\d?$/ : /^\d{1,8}([.,]\d{1,2})?$/).test(v))
   const total = values.slice(0, 5).reduce((a, b) => a + b, 0)
   return (
-    <details className="topic-fold care" id="gasto-salud">
+    <PreviewCard className="topic-fold care" id="gasto-salud">
       <summary>
         <h2>
           {t(
@@ -84,7 +86,7 @@ export function HealthBudget({ locale }: Props) {
       <button data-button-kind="primary" type="button" onClick={() => set(fields.map(() => ''))}>
         {t('Limpiar', 'Clear', 'Limpar')}
       </button>
-    </details>
+    </PreviewCard>
   )
 }
 export function HealthCompare({ locale }: Props) {
@@ -161,7 +163,7 @@ export function HealthCompare({ locale }: Props) {
   const example = known.filter((x) => x.gp! + x.drug! <= Number(budget))
   const price = (n: number | null) => (n === null ? '—' : money(n, locale))
   return (
-    <details id="comparador" className="topic-fold care">
+    <PreviewCard id="comparador" className="topic-fold care">
       <summary>
         <h2>
           {t(
@@ -367,6 +369,6 @@ export function HealthCompare({ locale }: Props) {
         <a href={priceURL} target="_blank" rel="noopener noreferrer">
           MSP</a>
       </p>
-    </details>
+    </PreviewCard>
   )
 }

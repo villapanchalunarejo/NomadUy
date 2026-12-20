@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import { officialResources, type Topic } from '@/lib/uruguay-xxi'
 import { localizeHref } from '@/lib/locale'
 import { linkTarget } from '@/lib/link-target'
@@ -68,7 +69,7 @@ export default function UruguayXXI({ locale, topics, guide, hub, inline }: Props
   if (hub)
     return (
       <section className="discovery-section" id="uruguay-xxi">
-        <details className="topic-fold">
+        <PreviewCard className="topic-fold">
           <summary>
             <h2>{['Uruguay XXI por tema', 'Uruguay XXI by topic', 'Uruguay XXI por tema'][i]}</h2>
           </summary>
@@ -93,7 +94,7 @@ export default function UruguayXXI({ locale, topics, guide, hub, inline }: Props
               </div>
             ))}
           </div>
-        </details>
+        </PreviewCard>
       </section>
     )
   if (!selected.length) return null

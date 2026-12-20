@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import CityCosts from '@/components/CityCosts'
 import PagePhoto from '@/components/photos/PagePhoto'
 import { notFound } from 'next/navigation'
@@ -70,9 +71,9 @@ export default async function Page({ params }: Props) {
         <article className="arrival-card moving-article">
           {g.sections.map(({ heading, body }, j) => (
             <section key={j}>
-              <details className="topic-fold"><summary><h2>{heading[i]}</h2></summary>
+              <PreviewCard className="topic-fold"><summary><h2>{heading[i]}</h2></summary>
               <p>{body[i]}</p>
-            </details></section>
+            </PreviewCard></section>
           ))}
         </article>
         {slug === 'costo-de-vida-2027' && <><MonthlyCosts i={i} /><CityCosts locale={locale}/></>}
@@ -81,7 +82,7 @@ export default async function Page({ params }: Props) {
         ) : (
           <>
             <section className="arrival-card">
-              <details className="topic-fold"><summary><h2>{t('Dónde consultar', 'Useful links', 'Onde consultar')}</h2></summary>
+              <PreviewCard className="topic-fold"><summary><h2>{t('Dónde consultar', 'Useful links', 'Onde consultar')}</h2></summary>
               <ul>
                 {g.links.map(([name, url]) => (
                   <li key={url}>
@@ -91,7 +92,7 @@ export default async function Page({ params }: Props) {
                   </li>
                 ))}
               </ul>
-            </details></section>
+            </PreviewCard></section>
             <NomadContact locale={locale} topic={g.title[i]} featured />
           </>
         )}

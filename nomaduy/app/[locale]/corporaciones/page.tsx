@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import BusinessLinks from '@/components/partners/BusinessLinks'
 import PagePhoto from '@/components/photos/PagePhoto'
 import { localizeHref } from '@/lib/locale'
@@ -79,21 +80,21 @@ export default async function Page({ params }: Props) {
           {steps.map(([title, copy], n) => (
             <section key={title} className="arrival-card">
               <small>0{n + 1}</small>
-              <details className="topic-fold">
+              <PreviewCard className="topic-fold">
                 <summary>
                   <h2>{title}</h2>
                 </summary>
                 <p>{copy}</p>
-              </details>
+              </PreviewCard>
             </section>
           ))}
         </div>
         <section className="arrival-card" id="salud">
-        <details className="topic-fold"><summary><h2>{t('Cobertura médica para empleados y familias','Health coverage for employees and families','Cobertura de saúde para funcionários e famílias')}</h2></summary>
+        <PreviewCard className="topic-fold"><summary><h2>{t('Cobertura médica para empleados y familias','Health coverage for employees and families','Cobertura de saúde para funcionários e famílias')}</h2></summary>
         <p>{t('Acompañamos a Recursos Humanos y al empleado para revisar fechas de alta, beneficiarios, opciones de atención por ciudad y costos del plan familiar.','We help HR and employees check start dates, dependents, local providers and family plan costs.','Apoiamos o RH e o funcionário na verificação de datas de adesão, dependentes, rede local e custos do plano familiar.')}</p>
-        <div className="services-shortcuts"><a data-button-kind="secondary" href="#consulta">{planLabel[i]}</a><a data-button-kind="secondary" href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')}</a></div></details></section>
+        <div className="services-shortcuts"><a data-button-kind="secondary" href="#consulta">{planLabel[i]}</a><a data-button-kind="secondary" href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')}</a></div></PreviewCard></section>
         <section className="arrival-card" id="creditos" style={{ scrollMarginTop: 98 }}>
-          <details className="topic-fold">
+          <PreviewCard className="topic-fold">
             <summary>
               <h2>{creditTitle[i]}</h2>
             </summary>
@@ -168,10 +169,10 @@ export default async function Page({ params }: Props) {
                 ↓
               </a>
             </div>
-          </details>
+          </PreviewCard>
         </section>
         <section className="arrival-card" id="integracion" style={{ scrollMarginTop: 98 }}>
-          <details className="topic-fold">
+          <PreviewCard className="topic-fold">
             <summary>
               <h2>
                 {t(
@@ -231,10 +232,10 @@ export default async function Page({ params }: Props) {
               <a data-button-kind="secondary" href={localizeHref('/conocer-uruguay', locale)}>
                 {t('Explorar destinos', 'Explore destinations', 'Explorar destinos')}</a>
             </div>
-          </details>
+          </PreviewCard>
         </section>
         <section className="arrival-card">
-          <details className="topic-fold">
+          <PreviewCard className="topic-fold">
             <summary>
               <h2>{t('Un plan para cada equipo', 'A plan for your team', 'Um plano para cada equipe')}</h2>
             </summary>
@@ -252,10 +253,10 @@ export default async function Page({ params }: Props) {
                 'Conte quantas pessoas precisam de apoio, onde estão e quais são as prioridades. Conversamos com o RH e preparamos uma proposta com serviços, prazos, acompanhamento e orçamento.',
               )}
             </p>
-          </details>
+          </PreviewCard>
         </section>
         <section id="consulta">
-          <details className="topic-fold">
+          <PreviewCard className="topic-fold">
             <summary>
               <h2>
                 {t(
@@ -266,7 +267,7 @@ export default async function Page({ params }: Props) {
               </h2>
             </summary>
             <CompanyForm i={i} />
-          </details>
+          </PreviewCard>
         </section>
       </main>
       <Footer />

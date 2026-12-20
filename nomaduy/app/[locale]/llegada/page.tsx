@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import TopicPhoto from '@/components/photos/TopicPhoto'
 import PagePhoto from '@/components/photos/PagePhoto'
 import Transport from '@/components/sections/arrival/Transport'
@@ -88,12 +89,12 @@ export default async function ArrivalPage({ params }: Props) {
       <div className="arrival-grid">
         {t.phases.map(([title, description, ...labels], index) => (
           <section className="arrival-card" key={title}><TopicPhoto topic={['arrival-before','arrival-48h','arrival-month'][index]} locale={locale}/>
-            <details className="topic-fold"><summary><h2>{title}</h2></summary><p>{description}</p>
+            <PreviewCard className="topic-fold"><summary><h2>{title}</h2></summary><p>{description}</p>
             <ul>{destinations[index].map((destination, i) => {
               const href = destination.startsWith('/') ? localizeHref(destination, locale) : destination
               return <li key={href}><a href={href} {...linkTarget(href)}>{labels[i]}</a></li>
             })}</ul>
-          </details></section>
+          </PreviewCard></section>
         ))}
       </div>
       <section className="arrival-card" id="telefonia">

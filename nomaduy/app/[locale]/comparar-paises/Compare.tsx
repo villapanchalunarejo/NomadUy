@@ -1,5 +1,7 @@
 'use client'
 
+
+import PreviewCard from '@/components/ui/PreviewCard'
 import DataTable from '@/components/ui/DataTable'
 import { useState } from 'react'
 import { rows } from './data'
@@ -259,7 +261,7 @@ export default function Compare({ i }: { i: number }) {
           )}
         </small>
       </section>
-      <details>
+      <PreviewCard>
         <summary>{t('Fuentes y metodología', 'Sources and methodology', 'Fontes e metodologia')}</summary>
         <p>
           {t(
@@ -273,7 +275,7 @@ export default function Compare({ i }: { i: number }) {
             {label} ·{' '}
             {[[2, 3, 4], [1], [5], [6], [8], [7], [9], [10], [9]][n].map((k) => labels[k]).join(' / ')}</a>
         ))}
-      </details>
+      </PreviewCard>
     </>
   )
 }

@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import { arrivalLocale, officialArrival as links } from '@/lib/arrival-links'
 import { linkTarget } from '@/lib/link-target'
 import { localizeHref } from '@/lib/locale'
@@ -106,7 +107,7 @@ export function UpdatedLegalGuide({ locale }: { locale: string }) {
     <>
       {t.sections.map(([title, description, ...labels], index) => (
         <section key={title}>
-          <details className="topic-fold">
+          <PreviewCard className="topic-fold">
             <summary>
               <h2>{title}</h2>
             </summary>
@@ -120,7 +121,7 @@ export function UpdatedLegalGuide({ locale }: { locale: string }) {
                 </li>
               ))}
             </ul>
-          </details>
+          </PreviewCard>
         </section>
       ))}
       <p className="arrival-checked">{t.date}</p>

@@ -1,3 +1,6 @@
+import HelpForm from '../ayuda-personalizada/HelpForm'
+import '../ayuda-personalizada/help.css'
+import PreviewCard from '@/components/ui/PreviewCard'
 import { supportPlans } from '@/lib/personal-help'
 import CorporateLink from '@/components/CorporateLink'
 import Daily, { topics } from '@/components/sections/servicios/Daily'
@@ -139,12 +142,12 @@ export default async function ServicesPage({ params }: Props) {
     ],
   ] as const
   const entries: Record<string, ReactNode> = {}
-  function panel(id: string, title: string, body: ReactNode) {
+  function panel(id: string, title: string, body: ReactNode, preview?:string) {
     entries[id] = (
-      <details className="service-entry" id={id} key={id}>
+      <PreviewCard className="service-entry" id={id} key={id} preview={preview}>
         <summary><span className="service-card-title">{title}</span><span className="service-card-toggle">{t("Ver detalle", "View details", "Ver detalhes")}</span></summary>
         <div className="service-body">{body}</div>
-      </details>
+      </PreviewCard>
     )
   }
   const descriptions = {
@@ -235,12 +238,14 @@ export default async function ServicesPage({ params }: Props) {
     'softlanding',
     t('Proveedores de softlanding', 'Soft landing providers', 'Empresas de soft landing'),
     <Softlanding locale={locale} />,
+    softlandingCopy.intro[index],
   )
   for (const category of categoriesFor(locale))
     panel(
       'softlanding-' + category.id,
       category.title[index],
       <Softlanding locale={locale} topic={category.id} />,
+      category.description[index],
     )
   for (const row of topics) panel(row[0], row[index + 1], <Daily locale={locale} i={index} topic={row[0]} />)
   panel(
@@ -295,7 +300,7 @@ export default async function ServicesPage({ params }: Props) {
             <p>{mapNote}</p>
             <div className="services-cities">
               {cities.map((city) => (
-                <details key={city}>
+                <PreviewCard key={city}>
                   <summary>{city}</summary>
                   <ul>
                     {[self, dropoff, delivery].map((label, i) => {
@@ -310,7 +315,7 @@ export default async function ServicesPage({ params }: Props) {
                       )
                     })}
                   </ul>
-                </details>
+                </PreviewCard>
               ))}
             </div>
           </>
@@ -339,6 +344,9 @@ export default async function ServicesPage({ params }: Props) {
             <h2>{title}</h2><div className="service-cards-grid">{ids.map((key) => entries[key])}</div>
           </section>
         ))}
+        <PreviewCard id="consulta" className="help-wrap" preview={t('Contanos qué necesitás y te confirmamos el alcance y el precio antes de contratar.','Tell us what you need. We confirm scope and pricing before you book.','Conte o que precisa. Confirmamos o escopo e o preço antes da contratação.')}>
+          <summary><h2>{t('Consultar por un servicio','Ask about a service','Consultar um serviço')}</h2></summary><HelpForm i={index}/>
+        </PreviewCard>
         <NomadContact locale={locale} topic={softlandingCopy.title[index]} featured />
         <p>
           <a href={localizeHref('/comunidad#recomendar', locale)}>{recommend}</a>

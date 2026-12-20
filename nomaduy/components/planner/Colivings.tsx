@@ -1,4 +1,6 @@
 'use client'
+
+import PreviewCard from '@/components/ui/PreviewCard'
 import { useState } from 'react'
 import { useLocale } from 'next-intl'
 import { colivings } from '@/lib/colivings'
@@ -34,7 +36,7 @@ export default function Colivings() {
   const [region, setRegion] = useState('')
   return (
     <section className="coliving-section" id="colivings">
-      <details className="topic-fold">
+      <PreviewCard className="topic-fold">
         <summary>
           <h2>{t[0]}</h2>
         </summary>
@@ -67,7 +69,7 @@ export default function Colivings() {
             ))}
         </div>
         <p className="arrival-checked">{t[4]}</p>
-      </details>
+      </PreviewCard>
     </section>
   )
 }

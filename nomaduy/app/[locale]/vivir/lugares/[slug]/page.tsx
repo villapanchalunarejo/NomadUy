@@ -1,3 +1,4 @@
+import PreviewCard from '@/components/ui/PreviewCard'
 import UruguayXXI from '@/components/UruguayXXI'
 import SaveButton from '@/components/planner/Favorites'
 import { notFound } from 'next/navigation'
@@ -43,7 +44,7 @@ export default async function PlaceDetails({ params }: Props) {
       <a href={localizeHref('/vivir/lugares', locale)}>← {back}</a>
       <article className="arrival-card">
         <SaveButton item={{ href: '/vivir/lugares/' + slug, title: place.title, kind: place.region }} />
-        <details className="topic-fold"><summary><h2>{topic}</h2></summary>
+        <PreviewCard className="topic-fold"><summary><h2>{topic}</h2></summary>
         <p>{place.description}</p>
         <ul>
           <li>{t('score_costo')} <strong>{place.costOfLiving}/5</strong></li>
@@ -57,7 +58,7 @@ export default async function PlaceDetails({ params }: Props) {
           <li><a href={localizeHref('/explora#apps-transporte', locale)}>{transport}</a></li>
           {place.links?.map(({ label, url }) => <li key={url}><a href={url} {...linkTarget(url)}>{label}</a></li>)}
         </ul>
-      </details></article>
+      </PreviewCard></article>
     </main>
     <UruguayXXI locale={locale} topics={["departments", "housing"]} />
       <Footer />

@@ -14,7 +14,7 @@ export function localizeHref(href: string, locale: string): string {
   if (!path.startsWith('/') || path.startsWith('//')) return href
   if (/^\/(api|studio|_next)(\/|$)/.test(path) || /\.[a-z0-9]+(?:[?#]|$)/i.test(path)) return href
   const stripped = path.replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|[?#]|$)/, '') || '/'
-  const page = stripped.startsWith('/') ? stripped : '/' + stripped
+  const page = (stripped.startsWith('/') ? stripped : '/' + stripped).replace(/^\/ayuda-personalizada(?=[/?#]|$)/, '/servicios')
   if (isEditorialLanguage(locale)) {
     const pathname = page.split(/[?#]/)[0]
     const target = internationalAliases[pathname] ?? pathname
