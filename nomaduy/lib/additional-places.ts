@@ -48,7 +48,7 @@ export const additionalPlaces = [
     "Puede ser una base para combinar vida cotidiana y salidas al norte rural. Para visitar el Valle del Lunarejo, coordiná los accesos y traslados; para trabajar desde casa, probá la conexión del domicilio.",
     "A base for combining everyday town life with outings into the rural north. Arrange access and transport for Valle del Lunarejo visits, and test home internet if you work remotely.",
     "Uma base para combinar o cotidiano com passeios pelo norte rural. Combine acesso e transporte para visitar o Vale do Lunarejo e teste a internet da casa se trabalhar remotamente.",
-    "https://uruguaynatural.com/wp-content/uploads/2025/11/MINTUR_Princ_Rutas_2025_ORG_v2_version-final.pdf"
+    "https://lunarejo.uy"
   ],
   [
     "minas-de-corrales",
