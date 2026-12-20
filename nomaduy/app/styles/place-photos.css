@@ -7,3 +7,9 @@
 .place-detail-photo>img{width:100%;height:auto;max-height:520px;object-fit:cover;aspect-ratio:3/2;display:block;border-radius:10px}
 .place-grid-card-body>.place-photo-credit{display:block}
 @media(max-width:600px){.place-detail-photo{padding:8px}.place-detail-photo>img{aspect-ratio:4/3}.city-cost-photo{aspect-ratio:3/2}}
+
+/* The living-place comparison is a visible starting point, between resource cards. */
+.living-page .matcher-wrap{scroll-margin-top:100px;margin-block:20px 28px}
+.living-page .matcher-wrap>.preview-card-body{padding-top:12px}
+.living-page .matcher-wrap>.preview-card-body>.matcher-section{padding-top:12px}
+@media(max-width:700px){.living-hero .page-header-inner>.guide-doodle--header{max-width:110px;padding:3px 8px;margin-top:0}.living-hero .guide-doodle--header svg{max-height:85px}.living-page .living-shortcuts{margin-block:12px}.living-page .matcher-wrap>summary{padding:18px}.living-page .matcher-wrap>summary h2{font-size:1.75rem;line-height:1.2}}

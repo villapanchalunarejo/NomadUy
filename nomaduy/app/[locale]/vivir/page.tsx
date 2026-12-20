@@ -44,7 +44,7 @@ export default async function VivirPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       <Nav />
-      <header className="page-header page-header-blue">
+      <header className="page-header page-header-blue living-hero">
         <div className="page-header-inner">
           <div className="page-label">{t('label')}</div>
           <h1>{t('heading')}</h1>
@@ -60,6 +60,11 @@ export default async function VivirPage({ params }: { params: Promise<{ locale: 
             {locale === 'en' ? 'Compare countries' : locale === 'pt' ? 'Comparar países' : 'Comparar países'}{' '}</a>
           <a data-button-kind="secondary" href={localizeHref('/recursos#costo-de-vida', locale)}>
             {locale === 'en' ? 'Cost of living' : locale === 'pt' ? 'Custo de vida' : 'Costo de vida'}</a>
+        </nav>
+        <Suspense>
+          <PlaceMatcher places={places} />
+        </Suspense>
+        <nav className="services-shortcuts living-shortcuts" aria-label={locale==='en'?'More daily-life resources':locale==='pt'?'Mais recursos do dia a dia':'Más recursos para tu vida cotidiana'}>
           <a data-button-kind="secondary" href={localizeHref('/guias/encontrar-apartamento#garantias',locale)}>{locale==='en'?'Renting and guarantees':locale==='pt'?'Aluguel e garantias':'Alquiler y garantías'}</a>
           {topics.map((row) => (
             <a data-button-kind="secondary" key={row[0]} href={localizeHref('/servicios#' + row[0], locale)}>
@@ -71,9 +76,6 @@ export default async function VivirPage({ params }: { params: Promise<{ locale: 
         <a data-button-kind="secondary" href={localizeHref('/vivir/salud',locale)}>{locale==='en'?'Compare providers and costs':locale==='pt'?'Comparar prestadores e custos':'Comparar coberturas y costos'}</a>
         <a data-button-kind="secondary" href={localizeHref('/guias/salud-mutualistas',locale)}>ASSE · Fonasa · Mutualistas</a>
         <a data-button-kind="secondary" href={localizeHref('/guias/salud-mutualistas#seguros',locale)}>{locale==='en'?'Private insurance':locale==='pt'?'Seguros privados':'Seguros privados'}</a></div></PreviewCard></section>
-        <Suspense>
-          <PlaceMatcher places={places} />
-        </Suspense>
         <StayContent />
         <DeliveryContent />
         <CreatorContent />

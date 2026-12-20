@@ -94,7 +94,7 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
   }
 
   return (
-    <PreviewCard className="topic-fold matcher-wrap">
+    <PreviewCard className="topic-fold matcher-wrap" id="comparar-lugares" open>
       <summary>
         <h2>
           {t('matcher_heading')}
@@ -159,7 +159,7 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
       {others.length > 0 && (
         <section className="otros-section">
           <div className="otros-inner">
-            <PreviewCard className="topic-fold">
+            <PreviewCard className="topic-fold" open>
               <summary>
                 <h2 className="otros-title">{t('others_heading')}</h2>
               </summary>
