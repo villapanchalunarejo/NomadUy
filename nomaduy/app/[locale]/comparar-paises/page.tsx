@@ -1,3 +1,4 @@
+import HenleyReference from '@/components/HenleyReference'
 import PreviewCard from '@/components/ui/PreviewCard'
 import PagePhoto from '@/components/photos/PagePhoto'
 import Nav from '@/components/layout/Nav'
@@ -46,6 +47,7 @@ export default async function Page({ params }: Props) {
         <PagePhoto/></div>
       </header>
       <main className="main-wrap country-compare">
+        <HenleyReference locale={locale}/>
         <PreviewCard className="topic-fold">
           <summary>
             <h2>

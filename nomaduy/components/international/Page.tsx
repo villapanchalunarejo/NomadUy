@@ -1,3 +1,4 @@
+import HenleyReference from '@/components/HenleyReference'
 import ServiceDirectory from '@/components/sections/servicios/ServiceDirectory'
 import InternationalPlaceFinder from './PlaceFinder'
 import {allPlaces} from '@/lib/regional-places'
@@ -58,6 +59,7 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  {path==='/sobre-nomad'&&<AboutStory locale={locale}/>}
  {['/corporaciones','/partners'].includes(path)&&<BusinessLinks locale={locale} current={path==='/partners'?'partners':'corporaciones'}/>}
  {path==='/partners'&&<PartnersContent locale={locale}/>}
+ {path==='/comparar-paises'&&<HenleyReference locale={locale}/>}
  {path==='/vivir'&&<InternationalPlaceFinder locale={locale} places={places}/> }
  {path==='/guias'&&<div className="service-cards-grid">{internationalPages.filter(g=>(g.path.startsWith('/guias/')||g.path.startsWith('/vivir-en-uruguay/'))&&!internationalAliases[g.path]).map(g=><a className="arrival-card" key={g.path} href={localizeHref(g.path,locale)} data-topic-theme={topicTheme(g.path)} style={{background:'var(--topic-pastel)'}}><h2>{g.title[locale]}</h2><p>{g.intro[locale]}</p></a>)}</div>}
  {path!=='/'&&path!=='/guias'&&path!=='/sobre-nomad'&&path!=='/partners'&&<>
