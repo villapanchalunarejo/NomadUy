@@ -36,6 +36,7 @@ export const transport: Listing[] = [
 ]
 
 export const stays: Listing[] = [
+  {title: "Rentals Uruguay", region: "Montevideo · Punta del Este", kind: "Alquiler temporario", description: "Apartamentos y casas de alquiler temporario en Montevideo y Punta del Este. Consultá disponibilidad, precio total y condiciones antes de reservar directamente.", href: "https://rentalsuruguay.com/", label: "Consultar alojamientos"},
   {title:"Couchsurfing",region:'Uruguay',kind:'Hospitalidad entre viajeros',description:"Conectá con anfitriones y viajeros. Revisá perfiles y referencias, acordá la estadía con la persona anfitriona y consultá las condiciones y posibles cargos de la plataforma; no es una reserva hotelera.",href:'https://www.couchsurfing.com/',label:'Conocer Couchsurfing'},
   {title:'Hostelworld',region:'Uruguay',kind:'Hostels',description:'Buscá una cama compartida o habitación privada. Compará los espacios comunes y la ubicación antes de reservar.',href:'https://www.hostelworld.com/es/albergues/america-del-sur/uruguay/montevideo/',label:'Buscar hostels'},
   {title:'Airbnb',region:'Uruguay',kind:'Estadías temporarias',description:'Buscá habitaciones, apartamentos y casas. Si vas a trabajar, consultá por Wi-Fi y mesa antes de reservar.',href:'https://es.airbnb.com/uruguay/stays',label:'Buscar alojamientos'},
