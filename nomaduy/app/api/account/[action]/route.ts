@@ -102,6 +102,8 @@ export async function POST(request:Request,{params}:Context){
    const {stored,context}=splitStayProfile(profile)
    const {error}=await client.from('nomad_profiles').update({...stored,arrival_date:profile.arrival_date||null,updated_at:new Date().toISOString()}).eq('id',user.id)
    if(error)return failure('storage',503)
+   // Older clients omit these optional fields: preserve any preferences saved on another device.
+   if(!Object.keys(context).some(key=>Object.hasOwn(body.profile as object,key)))return reply({ok:true})
    // These are optional self-edited preferences, never access-control data.
    const {error:contextError}=await client.auth.updateUser({data:context})
    return contextError?failure('storage',503):reply({ok:true})
