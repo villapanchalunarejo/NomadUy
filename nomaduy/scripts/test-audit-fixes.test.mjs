@@ -37,7 +37,7 @@ test('three intent guides have real editorial pages and reciprocal eight-languag
   const path='/uruguay/'+slug
   assert.equal(internationalPath(path),path)
   const page=internationalGuide(path);assert.ok(page)
-  for(let locale of ['de','zh','ru','uk','sr']){assert.ok(page.title[locale]);assert.ok(page.intro[locale]);assert.equal(page.sections.length,3)}
+  for(let locale of ['de','zh','ru','uk','sr']){assert.ok(page.title[locale]);assert.ok(page.intro[locale]);assert.ok(page.sections.length>=3)}
   const alternates=languageUrls(path)
   for(let locale of ['es','en','pt','de','zh','ru','uk','sr'])assert.ok(alternates[locale==='zh'?'zh-Hans':locale],locale)
  }

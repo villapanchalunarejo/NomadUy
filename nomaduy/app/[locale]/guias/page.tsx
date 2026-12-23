@@ -1,3 +1,4 @@
+import {StayGuideLinks} from '@/components/stays/StayGuideContent'
 import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
@@ -36,6 +37,7 @@ export default async function GuiasPage({ params }: { params: Promise<{ locale: 
     <>
       <Nav />
       <GuiasHeader />
+      <div className="main-wrap"><StayGuideLinks locale={locale}/></div>
       <GuiasGrid locale={locale} />
       <UruguayXXI locale={locale} topics={['entry', 'housing', 'work', 'health']} />
       <PdfBanner />

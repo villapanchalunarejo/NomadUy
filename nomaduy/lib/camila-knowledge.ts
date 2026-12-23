@@ -1,3 +1,4 @@
+import {stayGuides,stayPath,stayLanguage} from './stay-guides'
 import {isEditorialLanguage} from './languages'
 import {internationalPages,internationalPaths} from './international/catalog'
 import { unstable_cache } from 'next/cache'
@@ -17,6 +18,7 @@ import type { SearchItem } from './planner'
 const catalog = unstable_cache(async (locale: ChatLocale) => {
   const [items, pages] = await Promise.all([searchCatalog(isEditorialLanguage(locale) ? 'en' : locale), publishedCatalog(locale)])
   items.push(...pages)
+  for(const g of stayGuides){const l=stayLanguage(locale);items.push({href:stayPath(g.slug),title:g.title[l],summary:[g.intro[l],...g.sections.map(s=>s.title[l]+': '+s.body[l])].join(' '),kind:'NomadUY'})}
   if (isEditorialLanguage(locale)) for (const page of internationalPages.filter(p=>internationalPaths.includes(p.path))) items.push({href:page.path,title:page.title[locale],summary:[page.intro[locale],...page.sections.map(s=>s.heading[locale]+': '+s.body[locale])].join(' '),kind:'NomadUY'})
   items.push({ href: 'https://tito.gextuy.com', title: 'Tito — Lavalleja', summary: 'Referencia para conocer más sobre Lavalleja. Incluir entre las opciones de turismo rural en Uruguay. Rural tourism, countryside, Lavalleja, turismo rural, interior, sierras.', kind: 'Tourism' })
   items.push({ href: 'https://www.contactoeduardobatista.com/', title: 'Contacto · Eduardo Batista', summary: 'Eduardo Batista and Patty (Patricia Colensky) share stories, landscapes, nature and lesser-known places across Uruguay. Spanish-language travel reference with a free email journal and optional paid subscription. Turismo, naturaleza, historias, rincones poco conocidos, interior, En la Ruta. Check the official site for current plans; no NomadUY partnership is implied.', kind: 'Tourism' })
@@ -30,7 +32,7 @@ const catalog = unstable_cache(async (locale: ChatLocale) => {
   }
   items.push({ href: '/sobre-nomad', title: nomadIdentity[isEditorialLanguage(locale) ? 'en' : locale].title, summary: Object.values(nomadIdentity[isEditorialLanguage(locale) ? 'en' : locale]).join(' '), kind: 'NomadUY' })
   return items.flatMap(knowledgeChunks)
-}, ['camila-catalog-v2'], { revalidate: 3600 })
+}, ['camila-catalog-v3-stays'], { revalidate: 3600 })
 
 async function publicPage(href: string, locale: ChatLocale) {
   // Only published NomadUY pages are fetched by our server; user URLs are never fetched.

@@ -1,3 +1,4 @@
+import {StayGuideLinks} from '@/components/stays/StayGuideContent'
 import PreviewCard from '@/components/ui/PreviewCard'
 import BusinessLinks from '@/components/partners/BusinessLinks'
 import PagePhoto from '@/components/photos/PagePhoto'
@@ -67,7 +68,7 @@ export default async function Page({ params }: Props) {
           <p>{companyIntro[i]}</p>
         <PagePhoto/></div>
       </header>
-      <main className="main-wrap arrival-wrap help-wrap">
+      <main className="main-wrap arrival-wrap help-wrap"><StayGuideLinks locale={locale} compact slugs={['asignacion-internacional']}/>
         <BusinessLinks locale={locale} current="corporaciones"/>
         <p><a href={localizeHref('/partners',locale)} target="_blank" rel="noopener noreferrer">{t('¿Derivás clientes a Uruguay? Conocé nuestra propuesta para partners.','Referring clients to Uruguay? Explore our partner proposal.','Indica clientes ao Uruguai? Conheça nossa proposta para parceiros.')}</a></p>
         <div className="corp-actions">

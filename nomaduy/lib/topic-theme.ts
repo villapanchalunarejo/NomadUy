@@ -3,6 +3,8 @@ export type TopicTheme = 'arrival'|'living'|'discover'|'work'|'community'|'servi
 export function topicTheme(pathname:string):TopicTheme{
  const path=pathname.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,'') || '/'
  const slug=path.split('/').filter(Boolean).at(-1) ?? ''
+ if(['nomadas-digitales','asignacion-internacional'].includes(slug))return 'work'
+ if(slug==='expats-en-uruguay')return 'community'
  if(/^\/(trabajo|emprender|corporaciones|partners|estudiar)(\/|$)/.test(path)||['colegios-internacionales'].includes(slug))return 'work'
  if(/^\/(comunidad)(\/|$)/.test(path))return 'community'
  if(/^\/(conocer-uruguay|explora)(\/|$)/.test(path)||['hugo-soca','bodegas-y-vinos','carne-uruguaya','gastronomia-uruguaya','olivicultura-y-olivares','cultura-uruguay'].includes(slug))return 'discover'

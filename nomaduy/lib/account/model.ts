@@ -1,8 +1,9 @@
+import {parseStayContext,type StayContext} from './stay-context'
 import {safeItem,type SavedItem} from '@/lib/planner'
 import {siteLanguages} from '@/lib/languages'
 export const accountLocales=siteLanguages
 export type AccountLocale=typeof accountLocales[number]
-export type Profile={first_name:string;last_name:string;phone:string;country:string;city:string;arrival_date:string;language:AccountLocale;interests:string[];newsletter:boolean}
+export type Profile=Partial<StayContext>&{first_name:string;last_name:string;phone:string;country:string;city:string;arrival_date:string;language:AccountLocale;interests:string[];newsletter:boolean}
 export type MemberRecord={id:string;kind:'contact'|'housing'|'commerce'|'link'|'task'|'event'|'note';data:{title:string;url:string;notes:string;phone:string;email:string;city:string;price:string;date:string;done:boolean;journalType?:'place'|'activity'|'service';address?:string;instagram?:string;latitude?:number;longitude?:number}}
 export type Interest={id:string;label:string}
 export const recordKinds=['contact','housing','commerce','link','task','event','note'] as const
@@ -12,9 +13,10 @@ export function text(value:unknown,max:number,required=false){if(typeof value!==
 export function validEmail(value:unknown):value is string{return typeof value==='string'&&value.length<=254&&!/[\r\n]/.test(value)&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)}
 export function validDate(value:unknown):value is string{return typeof value==='string'&&(!value||(/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value))}
 export function profileInput(value:unknown):Profile|null{
- const v=object(value),first=text(v.first_name,80,true),last=text(v.last_name,100,true)
+ const v=object(value),first=text(v.first_name,80,true),last=text(v.last_name,100,true),stay=parseStayContext(v)
+ if(!stay)return null
  if(!first||!last||!validDate(v.arrival_date??'')||!Array.isArray(v.interests)||v.interests.length>30||v.interests.some(x=>typeof x!=='string'||!/^[a-z0-9-]{1,60}$/.test(x)))return null
- return {first_name:first,last_name:last,phone:text(v.phone,40)??'',country:text(v.country,100)??'',city:text(v.city,100)??'',arrival_date:String(v.arrival_date??''),language:localeOf(v.language),interests:[...new Set(v.interests as string[])],newsletter:v.newsletter===true}
+ return {...stay,first_name:first,last_name:last,phone:text(v.phone,40)??'',country:text(v.country,100)??'',city:text(v.city,100)??'',arrival_date:String(v.arrival_date??''),language:localeOf(v.language),interests:[...new Set(v.interests as string[])],newsletter:v.newsletter===true}
 }
 export function safePrivateURL(value:unknown){if(value==='')return '';if(typeof value!=='string'||value.length>2000||/[\\\u0000-\u0020]/.test(value))return null;try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}}
 export function recordInput(value:unknown):MemberRecord|null{

@@ -5,7 +5,7 @@ import {enqueue} from '@/lib/intake'
 import type {Profile} from './model'
 export async function accountNotice(id:string,email:string,profile:Profile,service='Registro en Mi Uruguay',extra=''){
  const name=profile.first_name+' '+profile.last_name
- const text=['NomadUY · '+service,'Nombre: '+name,'Email: '+email,'WhatsApp: '+profile.phone,'País: '+profile.country,'Ciudad: '+profile.city,'Llegada: '+profile.arrival_date,'Idioma: '+profile.language,'Intereses: '+profile.interests.join(', '),'Novedades: '+(profile.newsletter?'Sí':'No'),extra].filter(Boolean).join('\n')
+ const text=['NomadUY · '+service,'Nombre: '+name,'Email: '+email,'WhatsApp: '+profile.phone,'País: '+profile.country,'Ciudad: '+profile.city,'Llegada: '+profile.arrival_date,'Idioma: '+profile.language,'Etapa: '+(profile.stay_stage??''),'Duración prevista: '+(profile.stay_duration??''),'Motivo de estadía: '+(profile.stay_reason??''),'Intereses: '+profile.interests.join(', '),'Novedades: '+(profile.newsletter?'Sí':'No'),extra].filter(Boolean).join('\n')
  const key=createHash('sha256').update('nomad-member-notice:'+id).digest('hex')
  const results=await Promise.allSettled([
   enqueue(key,{name,email,phone:profile.phone,country:profile.country,services:service,text}),

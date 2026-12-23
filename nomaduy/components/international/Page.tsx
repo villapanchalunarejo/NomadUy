@@ -1,3 +1,5 @@
+import StayGuideContent,{StayGuideLinks,StayGuideSchema} from '@/components/stays/StayGuideContent'
+import {stayGuide} from '@/lib/stay-guides'
 import IntentStart from '@/components/IntentStart'
 import HenleyReference from '@/components/HenleyReference'
 import ServiceDirectory from '@/components/sections/servicios/ServiceDirectory'
@@ -10,7 +12,6 @@ import {mainNavigation,navigationLabel} from '@/lib/navigation'
 import PreviewCard from '@/components/ui/PreviewCard'
 import RelocationQuestions from './RelocationQuestions'
 import CityCosts from '@/components/CityCosts'
-import AudiencePaths from '@/components/AudiencePaths'
 import BusinessLinks from '@/components/partners/BusinessLinks'
 import PartnersContent from '@/components/partners/PartnersContent'
 import {partnersTitle,partnersIntro} from '@/lib/partners'
@@ -48,6 +49,7 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  const path='/'+((await params).path??[]).join('/')
  if(internationalAliases[path])permanentRedirect('/'+locale+(internationalAliases[path]==='/'?'':internationalAliases[path]))
  const p=internationalGuide(path);if(!p)notFound()
+ const journey=path.startsWith('/uruguay/')?stayGuide(path.split('/').pop()!):undefined
  const t=ui[locale],home='/'+locale,isCountryGuide=path===guidePath
  const places=path==='/vivir'?await allPlaces('en'):[]
  const englishPath=isCountryGuide?'/vivir-en-uruguay/residencia-para-extranjeros':path
@@ -56,15 +58,17 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  {path==='/'?<EditorialHome locale={locale}/>:<header className="page-header page-header-blue intl-hero"><div className="page-header-inner"><p>{t.freeGuide}</p><h1>{path==='/sobre-nomad'?aboutTitle(locale):path==='/partners'?partnersTitle(locale):p.title[locale]}</h1><p>{path==='/partners'?partnersIntro(locale):p.intro[locale]}</p>{!['/servicios','/llegada'].includes(path)&&<TopicPhoto topic={path} locale={locale} variant="header"/>}</div></header>}
  <main className="main-wrap arrival-wrap intl-main" data-topic-theme={topicTheme(path)}>
  {['/llegada','/vivir-en-uruguay/residencia-para-extranjeros'].includes(path)&&<p className="arrival-card"><a href={home+guidePath}>{t.russiaGuide}</a></p>}
- {path.startsWith('/uruguay/')&&<IntentStart slug={path.split('/').pop()!} locale={locale}/>}
+ {path.startsWith('/uruguay/')&&!journey&&<IntentStart slug={path.split('/').pop()!} locale={locale}/>}
  {path!=='/'&&<a href={home}>{t.allTopics}</a>}
  {path==='/sobre-nomad'&&<AboutStory locale={locale}/>}
  {['/corporaciones','/partners'].includes(path)&&<BusinessLinks locale={locale} current={path==='/partners'?'partners':'corporaciones'}/>}
+ {['/servicios','/corporaciones'].includes(path)&&<StayGuideLinks locale={locale} compact slugs={path==='/corporaciones'?['asignacion-internacional']:undefined}/>}
  {path==='/partners'&&<PartnersContent locale={locale}/>}
  {path==='/comparar-paises'&&<HenleyReference locale={locale}/>}
  {path==='/vivir'&&<InternationalPlaceFinder locale={locale} places={places}/> }
  {path==='/guias'&&<div className="service-cards-grid">{internationalPages.filter(g=>(g.path.startsWith('/uruguay/')||g.path.startsWith('/guias/')||g.path.startsWith('/vivir-en-uruguay/'))&&!internationalAliases[g.path]).map(g=><a className="arrival-card" key={g.path} href={localizeHref(g.path,locale)} data-topic-theme={topicTheme(g.path)} style={{background:'var(--topic-pastel)'}}><h2>{g.title[locale]}</h2><p>{g.intro[locale]}</p></a>)}</div>}
- {path!=='/'&&path!=='/guias'&&path!=='/sobre-nomad'&&path!=='/partners'&&<>
+ {journey&&<><StayGuideSchema guide={journey} locale={locale}/><StayGuideContent guide={journey} locale={locale}/></>}
+ {!journey&&path!=='/'&&path!=='/guias'&&path!=='/sobre-nomad'&&path!=='/partners'&&<>
  <SaveButton item={{href:home+path,title:p.title[locale],kind:t.freeGuide}}/>
  {isCountryGuide&&<><p className="intl-editorial"><time dateTime="2026-12-18">{t.reviewed}</time></p><nav className="intl-contents" aria-label={t.contents}><strong>{t.contents}</strong><ul>{p.sections.map((s,i)=>'id' in s&&<li key={i}><a href={'#'+s.id}>{s.heading[locale]}</a></li>)}</ul></nav></>}
  {path==='/servicios'?<ServiceDirectory locale={locale} groups={[{id:'services',title:p.title[locale],theme:'services',items:p.sections.map((s,i)=>({id:'service-'+i,search:s.heading[locale]+' '+s.body[locale],content:<PreviewCard id={'service-'+i}><summary><h2>{s.heading[locale]}</h2></summary><p>{s.body[locale]}</p></PreviewCard>}))}]}/>:!path.startsWith('/uruguay/')&&<article className="arrival-card moving-article">{p.sections.map((s,i)=><PreviewCard key={i} id={'id' in s?String(s.id):undefined}><summary><h2>{s.heading[locale]}</h2></summary><p>{s.body[locale]}</p>{'sourceHref' in s&&s.sourceLabel&&<p><a href={s.sourceHref} target="_blank" rel="noopener noreferrer">{s.sourceLabel[locale]}</a></p>}</PreviewCard>)}</article>}
@@ -75,7 +79,6 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  <p className="intl-editorial">{t.edition} <a href={englishPath==='/'?'/en':'/en'+englishPath} target="_blank" rel="noopener noreferrer">{t.english}</a></p>
  {path==='/'&&<RelocationQuestions locale={locale}/>}
  {path==='/'&&<HomeInvitation locale={locale}/>}
- {path==='/'&&<AudiencePaths locale={locale}/>}
  {path==='/'&&<div id="intl-search"><Search locale={locale} items={internationalPages.filter(p=>internationalPaths.includes(p.path)&&p.path!=='/').map(p=>({path:p.path,title:p.title[locale],intro:p.intro[locale]}))}/></div>}
  {path==='/'&&<SecretWorld locale={locale}/>}
  </main><EditorialFooter locale={locale}/>

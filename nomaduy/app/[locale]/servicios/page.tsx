@@ -1,3 +1,4 @@
+import {StayGuideLinks} from '@/components/stays/StayGuideContent'
 import {serviceInquiryHref} from '@/lib/service-inquiry'
 import ServiceDirectory from '@/components/sections/servicios/ServiceDirectory'
 import {Children,isValidElement} from 'react'
@@ -343,6 +344,7 @@ export default async function ServicesPage({ params }: Props) {
           <a href={localizeHref('/guias#instalarse', locale)}>
             {t('Ver todas las guías', 'Browse all guides', 'Ver todos os guias')}</a>
         </div>
+        <StayGuideLinks locale={locale} compact/>
         <ServiceDirectory locale={locale} groups={sections.map(([id,title,ids])=>({id,title,theme:({nomaduy:'services',mudanza:'arrival',casa:'living',profesion:'work',finanzas:'resources','vida-diaria':'living',movilidad:'discover'} as const)[id],items:ids.filter(key=>entries[key]).map(key=>({id:key,search:serviceText(entries[key]),content:entries[key]}))}))}/>
         <PreviewCard id="consulta" className="help-wrap" preview={t('Contanos qué necesitás y te confirmamos el alcance y el precio antes de contratar.','Tell us what you need. We confirm scope and pricing before you book.','Conte o que precisa. Confirmamos o escopo e o preço antes da contratação.')}>
           <summary><h2>{t('Consultar por un servicio','Ask about a service','Consultar um serviço')}</h2></summary><HelpForm i={index}/>

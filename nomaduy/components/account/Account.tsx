@@ -1,4 +1,6 @@
 'use client'
+import {StayRecommendations} from './StayPreferences'
+import {readStayContext} from '@/lib/account/stay-context'
 import {trackNomadEvent} from '@/lib/analytics'
 import {useEffect,useState,type FormEvent} from 'react'
 import {accountCopy,accountPath,type AccountText} from '@/lib/account/copy'
@@ -43,10 +45,12 @@ export default function Account({locale,enabled,interests,initialMode='login'}:{
   const controller=new AbortController(),translate=accountCopy(locale)
   if(enabled)fetch('/api/account/me',{cache:'no-store',signal:controller.signal}).then(async r=>{if(!r.ok)throw Error();return r.json() as Promise<State>}).then(next=>{setState(next);if(next.profile)setProfile(next.profile)}).catch(e=>{if(e.name!=='AbortError')setError(translate('error'))}).finally(()=>{if(!controller.signal.aborted)setLoading(false)})
   const search=new URLSearchParams(window.location.search)
+  const journey=search.get('recorrido')
+  if(initialMode==='signup'&&['nomadas-digitales','estadia-temporal','expats-en-uruguay','asignacion-internacional'].includes(journey??''))setProfile(p=>({...p,...readStayContext({stay_stage:journey==='expats-en-uruguay'?'already':'planning',stay_reason:journey==='asignacion-internacional'?'assignment':journey==='nomadas-digitales'?'remote':'personal',stay_duration:journey==='asignacion-internacional'?'1-3-years':''})}))
   if(search.has('password')){setRecovery(true);setTab('profile')}
   if(search.has('authError'))setError(translate('authError'))
   return ()=>controller.abort()
- },[enabled,locale]) // Locale changes remount the page; never retain another member's draft.
+ },[enabled,locale,initialMode]) // Locale changes remount the page; never retain another member's draft.
  async function post(action:string,payload:Record<string,unknown>={}){
   const response=await fetch('/api/account/'+action,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({...payload,locale,...(state.user?{expectedUserId:state.user.id}:{})})})
   const result=await response.json()
@@ -86,7 +90,7 @@ export default function Account({locale,enabled,interests,initialMode='login'}:{
  :<><div className="account-member-heading"><h2>{profile.first_name} · {t('title')}</h2><button type="button" data-button-kind="secondary" disabled={busy} onClick={()=>void run(async()=>{await post('logout');setState({ready:enabled,user:null,records:[],favorites:[],requests:[]});setProfile(initialProfile(locale));setRecord(null);setEmail('');setPassword('');setRepeat('');setCurrentPassword('');setChoice('');setService('');setMessage('');setNotice('');window.dispatchEvent(new Event('nomad-account-change'))})}>{t('logout')}</button></div>
  <nav className="account-tabs" aria-label={t('title')}>{tabs.map(key=><button key={key} type="button" data-button-kind="secondary" data-account-tab={key} aria-pressed={tab===key} onClick={()=>{setTab(key);setRecord(null);setNotice('');setError('')}}>{t(key)}</button>)}</nav>
  <section className="account-sheet" data-account-panel={tab}><h2>{t(tab)}</h2>
- {tab==='overview'&&<><p>{t('privateHelp')}</p><div className="account-summary">{(['saved','links','services','journal'] as const).map(key=><button key={key} type="button" className="account-summary-item" data-account-tab={key} onClick={()=>setTab(key)}><strong>{key==='saved'?state.favorites.length:key==='services'?state.requests.length:state.records.filter(r=>key==='journal'?!!r.data.journalType:!r.data.journalType&&['contact','housing','commerce','link'].includes(r.kind)).length}</strong><span>{t(key)}</span></button>)}</div>{shortcuts}</>}
+ {tab==='overview'&&<><p>{t('privateHelp')}</p><StayRecommendations profile={profile} locale={locale}/><div className="account-summary">{(['saved','links','services','journal'] as const).map(key=><button key={key} type="button" className="account-summary-item" data-account-tab={key} onClick={()=>setTab(key)}><strong>{key==='saved'?state.favorites.length:key==='services'?state.requests.length:state.records.filter(r=>key==='journal'?!!r.data.journalType:!r.data.journalType&&['contact','housing','commerce','link'].includes(r.kind)).length}</strong><span>{t(key)}</span></button>)}</div>{shortcuts}</>}
  {tab==='profile'&&<><p>{state.user.email}</p><form onSubmit={e=>{e.preventDefault();void run(async()=>{await post('profile',{profile});await refresh();setNotice(t('success'))})}}><fieldset disabled={busy} className="account-form-fields"><ProfileFields locale={locale} profile={profile} onChange={setProfile} interests={interests}/><button data-button-kind="primary" type="submit">{t('save')}</button></fieldset></form>
  <form className="account-password" onSubmit={e=>{e.preventDefault();void run(async()=>{if(password!==repeat){setError(t('mismatch'));return}await post('password',{password,...(!recovery?{current_password:currentPassword}:{})});setPassword('');setRepeat('');setCurrentPassword('');setRecovery(false);window.history.replaceState(null,'',accountPath(locale));setNotice(t('success'))})}}><h3>{t('changePassword')}</h3><fieldset disabled={busy} className="account-form-fields">
  {!recovery&&<label>{t('currentPassword')}<input autoComplete="current-password" type="password" required maxLength={128} value={currentPassword} onChange={e=>setCurrentPassword(e.target.value)}/></label>}

@@ -1,3 +1,4 @@
+import {readStayContext,splitStayProfile} from '@/lib/account/stay-context'
 import {loadOffers} from '@/lib/account/catalog-server'
 import {currentOffer,offerLabel} from '@/lib/account/catalog'
 import {createHash} from 'node:crypto'
@@ -45,7 +46,7 @@ export async function GET(request:Request,{params}:Context){
   ])
   if(profile.error||records.error||requests.error)return failure('storage',503)
   const favorites=(records.data??[]).filter(r=>r.kind==='favorite').map(r=>favoriteInput(r.data)).filter(Boolean)
-  return reply({ready:true,user:{id:user.id,email:user.email},profile:{...profile.data,arrival_date:profile.data.arrival_date??''},favorites,records:(records.data??[]).filter(r=>r.kind!=='favorite').map(r=>recordInput(r)).filter(Boolean),requests:requests.data??[]})
+  return reply({ready:true,user:{id:user.id,email:user.email},profile:{...profile.data,...readStayContext(user.user_metadata),arrival_date:profile.data.arrival_date??''},favorites,records:(records.data??[]).filter(r=>r.kind!=='favorite').map(r=>recordInput(r)).filter(Boolean),requests:requests.data??[]})
  }catch{return failure('unavailable',503)}
 }
 export async function POST(request:Request,{params}:Context){
@@ -98,8 +99,12 @@ export async function POST(request:Request,{params}:Context){
    const {data:previous}=await client.from('nomad_profiles').select('interests').eq('id',user.id).single()
    const options=await memberInterests(profile.language),allowed=new Set([...options.map(i=>i.id),...(previous?.interests??[])])
    if(profile.interests.some(id=>!allowed.has(id)))return failure('invalid',400)
-   const {error}=await client.from('nomad_profiles').update({...profile,arrival_date:profile.arrival_date||null,updated_at:new Date().toISOString()}).eq('id',user.id)
-   return error?failure('storage',503):reply({ok:true})
+   const {stored,context}=splitStayProfile(profile)
+   const {error}=await client.from('nomad_profiles').update({...stored,arrival_date:profile.arrival_date||null,updated_at:new Date().toISOString()}).eq('id',user.id)
+   if(error)return failure('storage',503)
+   // These are optional self-edited preferences, never access-control data.
+   const {error:contextError}=await client.auth.updateUser({data:context})
+   return contextError?failure('storage',503):reply({ok:true})
   }
   if(action==='favorite'){
    const items=body.items instanceof Array?body.items:[body.item]
@@ -135,7 +140,7 @@ export async function POST(request:Request,{params}:Context){
    if(profileError||!profile||!user.email)return failure('storage',503)
    const {data,error}=await client.from('nomad_service_requests').insert({user_id:user.id,service,message}).select('id').single()
    if(error)return failure('storage',503)
-   const notificationSent=await accountNotice(data.id,user.email,{...profile,arrival_date:profile.arrival_date??''} as Profile,'Solicitud de servicio: '+service,'Request ID: '+data.id+'\n'+message)
+   const notificationSent=await accountNotice(data.id,user.email,{...profile,...readStayContext(user.user_metadata),arrival_date:profile.arrival_date??''} as Profile,'Solicitud de servicio: '+service,'Request ID: '+data.id+'\n'+message)
    return reply({ok:true,id:data.id,notificationSent})
   }
   return failure('invalid',404)

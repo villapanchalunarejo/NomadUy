@@ -321,3 +321,18 @@ details.service-entry:target > summary {
 .intent-start h3 { font-size: 1.2rem; margin: 0 0 10px; }
 .intent-start p { margin: 0; line-height: 1.65; color: var(--ink); }
 @media(max-width:700px) { .intent-start ol { grid-template-columns: 1fr; gap: 20px; } }
+
+/* The same topic cards serve the public paths and the member's next steps. */
+.stay-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.stay-paths { margin: 32px 0; }
+.stay-path-card { display: block; padding: 24px; border: 1px solid var(--ink-60); border-radius: var(--radius-lg); background: var(--topic-pastel); text-decoration: none; color: var(--ink); }
+.stay-path-card h3 { margin: 0 0 12px; font-size: 1.25rem; }
+.stay-path-card p { margin: 0; }
+.stay-section { min-width: 0; align-self: start; scroll-margin-top: 100px; }
+.stay-section h2 { font-size: 1.3rem; }
+.stay-contents { margin: 24px 0; padding: 20px; border: 1px solid var(--ink-60); border-radius: var(--radius-lg); }
+.stay-contents ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 28px; margin: 0; padding-left: 24px; }
+.stay-resources { padding-left: 20px; }
+.stay-resources li { margin: 10px 0; }
+.stay-account { margin: 28px 0; }
+@media(max-width:700px) { .stay-grid,.stay-contents ol { grid-template-columns: 1fr; } .stay-path-card { padding: 20px; } }

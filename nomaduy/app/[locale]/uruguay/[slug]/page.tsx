@@ -1,3 +1,5 @@
+import StayGuidePage from '@/components/stays/StayGuidePage'
+import {stayGuides,stayGuide,stayLanguage} from '@/lib/stay-guides'
 import IntentStart from '@/components/IntentStart'
 import PreviewCard from '@/components/ui/PreviewCard'
 import PagePhoto from '@/components/photos/PagePhoto'
@@ -223,10 +225,12 @@ const more = ['Ver guía y enlaces', 'See the guide and links', 'Ver guia e link
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
 export function generateStaticParams() {
-  return slugs.map(slug => ({ slug }))
+  return [...new Set([...slugs,...stayGuides.map(g=>g.slug)])].map(slug => ({ slug }))
 }
 export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
+  const stay=stayGuide(slug)
+  if(stay){const l=stayLanguage(locale);return pageSeo('/uruguay/'+slug,l,stay.title[l],stay.intro[l])}
   const guide = getGuide(slug)
   if (!guide) return {}
   const [titles, intros] = guide
@@ -236,6 +240,8 @@ export async function generateMetadata({ params }: Props) {
 export default async function UruguayGuide({ params }: Props) {
   const { locale, slug } = await params
   setRequestLocale(locale)
+  const stay=stayGuide(slug)
+  if(stay)return <StayGuidePage guide={stay} locale={locale}/>
   const guide = getGuide(slug)
   if (!guide) notFound()
   const [titles, intros, originalSections] = guide

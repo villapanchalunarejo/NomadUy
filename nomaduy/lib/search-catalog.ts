@@ -1,3 +1,4 @@
+import {stayGuides,stayPath,stayLanguage} from './stay-guides'
 import {flavors} from '@/lib/flavors'
 import { expandedCatalog } from './expanded-catalog'
 import { studyTitle, studyIntro } from './study'
@@ -69,6 +70,7 @@ export async function searchCatalog(locale: string): Promise<SearchItem[]> {
  const places = results[1].status === 'fulfilled' ? results[1].value : []
  const routes = results[2].status === 'fulfilled' ? results[2].value : []
  const catalog: SearchItem[] = curated.map(([href, titles, summaries, keywords]) => ({ href, title: titles[i], summary: summaries[i], keywords, kind: kinds[0][i] }))
+ for(const g of stayGuides){const l=stayLanguage(locale);catalog.push({href:stayPath(g.slug),title:g.title[l],summary:g.intro[l],keywords:g.sections.map(s=>s.title[l]+' '+s.body[l]).join(' '),kind:kinds[0][i]})}
  catalog.push({href:'/estudiar',title:studyTitle[i],summary:studyIntro[i],keywords:'universidades estudiar Udelar UTEC ORT UCU UM UDE CLAEH UTU CFE INEFOP carreras educación study colleges cursos',kind:kinds[0][i]})
  for (const g of movingGuides) catalog.push({href:movingPath(g.slug),title:g.title[i],summary:g.intro[i],keywords:[g.keywords,...g.sections.flatMap(section=>[section.heading[i],section.body[i]]),...g.links.map(link=>link[0])].join(" "),kind:kinds[0][i]})
  catalog.push({ href: 'https://www.gub.uy/tramites/solicitud-ingreso-mascotas-uruguay', title: ['Venir con mascotas', 'Arriving with pets', 'Chegar com animais de estimação'][i], summary: ['Requisitos oficiales de ingreso de mascotas.', 'Official pet entry requirements.', 'Requisitos oficiais para entrada de animais.'][i], keywords: 'perro mascota gato cachorro dog pet pets animais', kind: kinds[0][i] })

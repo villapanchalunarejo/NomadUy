@@ -1,0 +1,749 @@
+{
+  "resources": {
+    "housing": {
+      "href": "/guias/encontrar-apartamento",
+      "label": {
+        "es": "Alquileres y garantías",
+        "en": "Rentals and guarantees",
+        "pt": "Aluguel e garantias",
+        "de": "Miete und Sicherheiten",
+        "zh": "租房与担保",
+        "ru": "Аренда и гарантии",
+        "uk": "Оренда та гарантії",
+        "sr": "Закуп и гаранције"
+      }
+    },
+    "budget": {
+      "href": "/vivir-en-uruguay/costo-de-vida-2027",
+      "label": {
+        "es": "Calcular mi presupuesto",
+        "en": "Plan my budget",
+        "pt": "Calcular meu orçamento",
+        "de": "Mein Budget planen",
+        "zh": "估算生活预算",
+        "ru": "Рассчитать бюджет",
+        "uk": "Розрахувати бюджет",
+        "sr": "Планирајте буџет"
+      }
+    },
+    "places": {
+      "href": "/vivir",
+      "label": {
+        "es": "Comparar lugares para vivir",
+        "en": "Compare places to live",
+        "pt": "Comparar lugares para morar",
+        "de": "Wohnorte vergleichen",
+        "zh": "比较居住地点",
+        "ru": "Сравнить места для жизни",
+        "uk": "Порівняти місця для життя",
+        "sr": "Упоредите места за живот"
+      }
+    },
+    "work": {
+      "href": "/trabajo",
+      "label": {
+        "es": "Trabajo, coworks y conectividad",
+        "en": "Work, coworking and connectivity",
+        "pt": "Trabalho, coworking e conexão",
+        "de": "Arbeit, Coworking und Internet",
+        "zh": "工作、共享办公与网络",
+        "ru": "Работа, коворкинги и связь",
+        "uk": "Робота, коворкінги та зв’язок",
+        "sr": "Посао, заједнички рад и интернет"
+      }
+    },
+    "arrival": {
+      "href": "/llegada",
+      "label": {
+        "es": "Primeros pasos y alojamiento",
+        "en": "First steps and accommodation",
+        "pt": "Primeiros passos e hospedagem",
+        "de": "Erste Schritte und Unterkunft",
+        "zh": "抵达安排与住宿",
+        "ru": "Первые шаги и жильё",
+        "uk": "Перші кроки та житло",
+        "sr": "Први кораци и смештај"
+      }
+    },
+    "community": {
+      "href": "/comunidad",
+      "label": {
+        "es": "Conocer gente y actividades",
+        "en": "Meet people and find activities",
+        "pt": "Conhecer pessoas e atividades",
+        "de": "Kontakte und Aktivitäten",
+        "zh": "结识朋友与参加活动",
+        "ru": "Знакомства и занятия",
+        "uk": "Знайомства та заняття",
+        "sr": "Упознавање људи и активности"
+      }
+    },
+    "study": {
+      "href": "/estudiar",
+      "label": {
+        "es": "Idiomas, cursos y talleres",
+        "en": "Languages, courses and workshops",
+        "pt": "Idiomas, cursos e oficinas",
+        "de": "Sprachen, Kurse und Workshops",
+        "zh": "语言、课程与工作坊",
+        "ru": "Языки, курсы и мастерские",
+        "uk": "Мови, курси й майстерні",
+        "sr": "Језици, курсеви и радионице"
+      }
+    },
+    "health": {
+      "href": "/vivir/salud",
+      "label": {
+        "es": "Comparar opciones de salud",
+        "en": "Compare healthcare options",
+        "pt": "Comparar opções de saúde",
+        "de": "Gesundheitsversorgung vergleichen",
+        "zh": "比较医疗服务选择",
+        "ru": "Сравнить медицинские услуги",
+        "uk": "Порівняти медичні послуги",
+        "sr": "Упоредите здравствене услуге"
+      }
+    },
+    "schools": {
+      "href": "/vivir-en-uruguay/colegios-internacionales",
+      "label": {
+        "es": "Colegios y educación",
+        "en": "Schools and education",
+        "pt": "Escolas e educação",
+        "de": "Schulen und Bildung",
+        "zh": "学校与教育",
+        "ru": "Школы и образование",
+        "uk": "Школи й освіта",
+        "sr": "Школе и образовање"
+      }
+    },
+    "services": {
+      "href": "/servicios",
+      "label": {
+        "es": "Consultar servicios de NomadUY",
+        "en": "Explore NomadUY services",
+        "pt": "Consultar serviços do NomadUY",
+        "de": "NomadUY-Services ansehen",
+        "zh": "咨询 NomadUY 服务",
+        "ru": "Услуги NomadUY",
+        "uk": "Послуги NomadUY",
+        "sr": "Услуге NomadUY"
+      }
+    },
+    "corporate": {
+      "href": "/corporaciones",
+      "label": {
+        "es": "Planes para empresas y organizaciones",
+        "en": "Plans for companies and organisations",
+        "pt": "Planos para empresas e organizações",
+        "de": "Pläne für Unternehmen und Organisationen",
+        "zh": "企业与机构支持方案",
+        "ru": "Для компаний и организаций",
+        "uk": "Для компаній та організацій",
+        "sr": "За компаније и организације"
+      }
+    },
+    "help": {
+      "href": "/ayuda",
+      "label": {
+        "es": "Necesito ayuda",
+        "en": "I need help",
+        "pt": "Preciso de ajuda",
+        "de": "Ich brauche Hilfe",
+        "zh": "我需要帮助",
+        "ru": "Нужна помощь",
+        "uk": "Потрібна допомога",
+        "sr": "Потребна ми је помоћ"
+      }
+    },
+    "explore": {
+      "href": "/conocer-uruguay",
+      "label": {
+        "es": "Rutas y escapadas",
+        "en": "Routes and getaways",
+        "pt": "Roteiros e passeios",
+        "de": "Routen und Ausflüge",
+        "zh": "路线与短途旅行",
+        "ru": "Маршруты и поездки",
+        "uk": "Маршрути та поїздки",
+        "sr": "Руте и излети"
+      }
+    },
+    "nomadPermit": {
+      "href": "https://www.liveinuruguay.uy/es/digital-nomads",
+      "label": {
+        "es": "Uruguay XXI: nómades digitales",
+        "en": "Uruguay XXI: digital nomads",
+        "pt": "Uruguay XXI: nômades digitais",
+        "de": "Uruguay XXI: digitale Nomaden",
+        "zh": "Uruguay XXI：数字游民",
+        "ru": "Uruguay XXI: цифровые кочевники",
+        "uk": "Uruguay XXI: цифрові кочівники",
+        "sr": "Uruguay XXI: дигитални номади"
+      }
+    },
+    "residency": {
+      "href": "https://www.gub.uy/tramites/residencia-legal-temporaria",
+      "label": {
+        "es": "Migración: residencia temporaria",
+        "en": "Immigration: temporary residence",
+        "pt": "Imigração: residência temporária",
+        "de": "Einwanderungsbehörde: befristeter Aufenthalt",
+        "zh": "移民局：临时居留",
+        "ru": "Миграционная служба: временное проживание",
+        "uk": "Міграційна служба: тимчасове проживання",
+        "sr": "Миграциона служба: привремени боравак"
+      }
+    },
+    "protocol": {
+      "href": "https://www.gub.uy/ministerio-relaciones-exteriores/politicas-y-gestion/departamento-inmunidades-privilegios",
+      "label": {
+        "es": "Cancillería: acreditaciones y acuerdos aplicables",
+        "en": "Foreign Ministry: accreditation and applicable agreements",
+        "pt": "Chancelaria: credenciamento e acordos aplicáveis",
+        "de": "Außenministerium: Akkreditierung und geltende Abkommen",
+        "zh": "外交部：资格认证与适用协议",
+        "ru": "МИД: аккредитация и применимые соглашения",
+        "uk": "МЗС: акредитація та застосовні угоди",
+        "sr": "Министарство спољних послова: акредитација и споразуми"
+      }
+    }
+  },
+  "guides": [
+    {
+      "slug": "nomadas-digitales",
+      "theme": "work",
+      "reason": "remote",
+      "service": "relocation",
+      "title": {
+        "es": "Nómades digitales en Uruguay: trabajar remoto y vivir una temporada",
+        "en": "Digital nomads in Uruguay: remote work and everyday life",
+        "pt": "Nômades digitais no Uruguai: trabalho remoto e vida por uma temporada",
+        "de": "Digitale Nomaden in Uruguay: remote arbeiten und auf Zeit leben",
+        "zh": "乌拉圭数字游民指南：远程工作与短期生活",
+        "ru": "Цифровые кочевники в Уругвае: удалённая работа и жизнь",
+        "uk": "Цифрові кочівники в Уругваї: віддалена робота та життя",
+        "sr": "Дигитални номади у Уругвају: рад на даљину и живот"
+      },
+      "intro": {
+        "es": "Una base para trabajar, no solo un destino para recorrer. Organizá conexión, alojamiento, presupuesto y comunidad antes de elegir dónde quedarte.",
+        "en": "A base for working, not just visiting. Plan connectivity, accommodation, your budget and community before choosing where to stay.",
+        "pt": "Uma base para trabalhar, além de passear. Organize conexão, moradia, orçamento e comunidade antes de escolher onde ficar.",
+        "de": "Ein Ort zum Arbeiten und Leben. Plane Internet, Unterkunft, Budget und soziale Kontakte, bevor du dich für eine Basis entscheidest.",
+        "zh": "不只是旅行目的地，也是工作与生活的落脚点。先规划网络、住宿、预算和社交，再选择居住地点。",
+        "ru": "Место для работы и жизни, а не только путешествий. Заранее продумайте связь, жильё, бюджет и круг общения.",
+        "uk": "База для роботи й життя, а не лише подорожей. Заздалегідь продумайте зв’язок, житло, бюджет і спілкування.",
+        "sr": "База за рад и живот, а не само за путовања. Испланирајте интернет, смештај, буџет и дружење пре избора места."
+      },
+      "sections": [
+        {
+          "title": {
+            "es": "Primero, que puedas trabajar",
+            "en": "Make sure you can work",
+            "pt": "Primeiro, garanta condições para trabalhar",
+            "de": "Zuerst die Arbeitsbedingungen prüfen",
+            "zh": "先确认工作条件",
+            "ru": "Сначала проверьте условия для работы",
+            "uk": "Спершу перевірте умови для роботи",
+            "sr": "Прво проверите услове за рад"
+          },
+          "body": {
+            "es": "Pedí una prueba de velocidad reciente en la dirección exacta, probá videollamadas y confirmá escritorio, enchufes, ruido y calefacción. Prevé datos móviles de respaldo y un cowork cercano. Revisá la diferencia horaria con tu equipo para las fechas de tu estadía.",
+            "en": "Ask for a recent speed test at the exact address and check video calls, desk space, sockets, noise and heating. Plan backup mobile data and a nearby coworking space. Check your team’s time difference for your actual travel dates.",
+            "pt": "Peça um teste de velocidade recente no endereço exato e confira videochamadas, mesa, tomadas, ruído e aquecimento. Tenha dados móveis de reserva e um coworking próximo. Confira o fuso da equipe nas datas da sua estadia.",
+            "de": "Bitte um einen aktuellen Geschwindigkeitstest an der genauen Adresse. Prüfe Videoanrufe, Schreibtisch, Steckdosen, Lärm und Heizung. Plane mobile Daten als Reserve und einen Coworking-Platz in der Nähe. Prüfe die Zeitverschiebung für deine Reisedaten.",
+            "zh": "索取具体地址近期的网速测试，核实视频会议、书桌、插座、噪声和取暖条件。准备备用移动网络及附近共享办公地点，并按停留日期核对与团队的时差。",
+            "ru": "Попросите свежий тест скорости по точному адресу. Проверьте видеозвонки, стол, розетки, шум и отопление. Подготовьте запасной мобильный интернет и коворкинг рядом. Уточните разницу во времени с командой на даты поездки.",
+            "uk": "Попросіть свіжий тест швидкості за точною адресою. Перевірте відеодзвінки, стіл, розетки, шум і опалення. Подбайте про резервний мобільний інтернет і коворкінг поруч. Уточніть різницю в часі з командою на дати поїздки.",
+            "sr": "Затражите свеж тест брзине на тачној адреси. Проверите видео-позиве, сто, утичнице, буку и грејање. Обезбедите резервни мобилни интернет и простор за заједнички рад у близини. Проверите временску разлику са тимом за датуме боравка."
+          },
+          "links": [
+            "work",
+            "arrival"
+          ]
+        },
+        {
+          "title": {
+            "es": "Elegí una base según tu rutina",
+            "en": "Choose a base for your routine",
+            "pt": "Escolha uma base para sua rotina",
+            "de": "Eine passende Basis wählen",
+            "zh": "按日常节奏选择住处",
+            "ru": "Выберите базу под свой распорядок",
+            "uk": "Оберіть базу під свій розпорядок",
+            "sr": "Изаберите базу према својој рутини"
+          },
+          "body": {
+            "es": "Compará alquiler mensual amueblado, coliving y hostel con espacio de trabajo. Pedí el total con limpieza, internet, consumos y depósito. Una ciudad costera, Montevideo o una localidad del interior implican rutinas y traslados distintos: confirmá servicios en tu barrio, también fuera de temporada.",
+            "en": "Compare furnished monthly rentals, colivings and hostels with workspace. Ask for the total including cleaning, internet, utilities and deposit. Montevideo, coastal towns and inland places mean different routines and journeys: check neighbourhood services outside peak season too.",
+            "pt": "Compare aluguel mensal mobiliado, coliving e hostel com espaço de trabalho. Peça o total com limpeza, internet, consumos e depósito. Montevidéu, litoral e interior têm rotinas e deslocamentos diferentes: confira os serviços do bairro também fora da temporada.",
+            "de": "Vergleiche möblierte Monatsmieten, Coliving und Hostels mit Arbeitsplatz. Frage nach dem Gesamtpreis inklusive Reinigung, Internet, Verbrauch und Kaution. Prüfe die Alltagswege und Angebote im Viertel, auch außerhalb der Saison.",
+            "zh": "比较带家具的月租房、共居空间和带工作区的青旅。询问含清洁、网络、水电及押金的总费用。蒙得维的亚、海滨和内陆的出行与生活不同，淡季也要核实周边服务。",
+            "ru": "Сравните меблированную помесячную аренду, коливинги и хостелы с рабочим местом. Запросите полную сумму с уборкой, интернетом, коммунальными платежами и депозитом. Проверьте район и транспорт, в том числе вне сезона.",
+            "uk": "Порівняйте мебльовану помісячну оренду, колівінги та хостели з робочим місцем. Запитайте повну суму з прибиранням, інтернетом, комунальними платежами й депозитом. Перевірте район і транспорт також поза сезоном.",
+            "sr": "Упоредите намештен месечни закуп, коливинг и хостеле са радним простором. Тражите укупан износ са чишћењем, интернетом, рачунима и депозитом. Проверите услуге у крају и превоз и ван сезоне."
+          },
+          "links": [
+            "housing",
+            "places",
+            "budget"
+          ]
+        },
+        {
+          "title": {
+            "es": "La estadía también necesita planificación",
+            "en": "Plan the stay as well as the work",
+            "pt": "Planeje também a permanência",
+            "de": "Auch den Aufenthalt planen",
+            "zh": "同时规划合法停留与实际安排",
+            "ru": "Продумайте и само пребывание",
+            "uk": "Продумайте й саме перебування",
+            "sr": "Испланирајте и сам боравак"
+          },
+          "body": {
+            "es": "Revisá las opciones oficiales para nómades digitales y los requisitos de tu caso antes de reservar una estadía larga. Trabajar para el exterior, tener permiso de permanencia y cumplir obligaciones fiscales o laborales son temas distintos. Consultá a las autoridades y profesionales que correspondan.",
+            "en": "Check official digital-nomad options and the requirements for your circumstances before booking a long stay. Working for overseas clients, permission to stay and tax or employment obligations are separate questions. Check with the relevant authorities and professionals.",
+            "pt": "Confira as opções oficiais para nômades digitais e os requisitos do seu caso antes de reservar uma estadia longa. Trabalhar para o exterior, ter permissão de permanência e cumprir obrigações fiscais ou trabalhistas são questões distintas. Consulte os órgãos e profissionais responsáveis.",
+            "de": "Prüfe offizielle Möglichkeiten für digitale Nomaden und die Voraussetzungen deines Falls vor einer langen Buchung. Arbeit für das Ausland, Aufenthaltsrecht sowie Steuer- und Arbeitspflichten sind getrennte Fragen. Kläre sie mit den zuständigen Stellen und Fachleuten.",
+            "zh": "预订长期住宿前，查询官方数字游民选项及适用于你个人情况的要求。为境外客户工作、获准停留以及税务或劳动义务是不同问题，应分别向主管部门和专业人士确认。",
+            "ru": "До длительного бронирования изучите официальные варианты для цифровых кочевников. Работа на зарубежных клиентов, право на пребывание и налоговые или трудовые обязательства — отдельные вопросы. Уточняйте их у компетентных органов и специалистов.",
+            "uk": "До тривалого бронювання перевірте офіційні варіанти для цифрових кочівників. Робота на закордонних клієнтів, право на перебування та податкові чи трудові обов’язки — різні питання. Уточнюйте їх у відповідних органах і фахівців.",
+            "sr": "Пре дужег боравка проверите званичне могућности за дигиталне номаде. Рад за иностране клијенте, право боравка и пореске или радне обавезе су одвојена питања. Проверите их код надлежних органа и стручњака."
+          },
+          "links": [
+            "nomadPermit",
+            "residency"
+          ]
+        },
+        {
+          "title": {
+            "es": "Una semana que también tenga gente",
+            "en": "Build a week with people in it",
+            "pt": "Uma semana que também tenha encontros",
+            "de": "Kontakte in den Alltag einbauen",
+            "zh": "把社交安排进每周生活",
+            "ru": "Добавьте общение в свою неделю",
+            "uk": "Додайте спілкування у свій тиждень",
+            "sr": "Нека недеља има и дружење"
+          },
+          "body": {
+            "es": "Elegí una actividad recurrente: intercambio de idiomas, deporte, taller o encuentro de cowork. Guardá contactos y lugares en Mi Uruguay. Para escapadas al norte y Valle del Lunarejo, comprobá transporte y señal antes de comprometer reuniones desde allí.",
+            "en": "Choose a recurring activity: a language exchange, sport, class or coworking meetup. Save contacts and places in Mi Uruguay. For trips north and to Valle del Lunarejo, check transport and connectivity before scheduling meetings from there.",
+            "pt": "Escolha uma atividade recorrente: intercâmbio de idiomas, esporte, oficina ou encontro de coworking. Salve contatos e lugares em Mi Uruguay. Para passeios ao norte e ao Valle del Lunarejo, confirme transporte e sinal antes de marcar reuniões de lá.",
+            "de": "Wähle einen regelmäßigen Sprachaustausch, Sportkurs, Workshop oder Coworking-Treff. Speichere Kontakte in Mi Uruguay. Prüfe für Ausflüge in den Norden und ins Valle del Lunarejo Verkehr und Empfang, bevor du dort Meetings planst.",
+            "zh": "选择固定的语言交流、运动、课程或共享办公聚会，在 Mi Uruguay 保存联系人与地点。前往北部及卢纳雷霍谷短途旅行前，先确认交通和信号，再安排远程会议。",
+            "ru": "Выберите регулярный языковой обмен, спорт, курс или встречу в коворкинге. Сохраняйте контакты в Mi Uruguay. Перед поездками на север и в Валье-дель-Лунарехо проверьте транспорт и связь, прежде чем назначать оттуда встречи.",
+            "uk": "Оберіть регулярний мовний обмін, спорт, курс або зустріч у коворкінгу. Зберігайте контакти в Mi Uruguay. Перед поїздками на північ і до Вальє-дель-Лунарехо перевірте транспорт і зв’язок, перш ніж планувати звідти зустрічі.",
+            "sr": "Изаберите редовну размену језика, спорт, курс или сусрет у коворкингу. Сачувајте контакте у Mi Uruguay. За излете на север и у Ваље дел Лунарехо проверите превоз и сигнал пре заказивања састанака одатле."
+          },
+          "links": [
+            "community",
+            "study",
+            "explore"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "estadia-temporal",
+      "theme": "living",
+      "reason": "personal",
+      "service": "vivienda",
+      "title": {
+        "es": "Vivir temporalmente en Uruguay: estadías de 1, 3, 6 o 12 meses",
+        "en": "Temporary living in Uruguay: stays of 1, 3, 6 or 12 months",
+        "pt": "Morar temporariamente no Uruguai: estadias de 1, 3, 6 ou 12 meses",
+        "de": "Auf Zeit in Uruguay leben: 1, 3, 6 oder 12 Monate",
+        "zh": "在乌拉圭短期生活：1、3、6 或 12 个月的安排",
+        "ru": "Временная жизнь в Уругвае: 1, 3, 6 или 12 месяцев",
+        "uk": "Тимчасове життя в Уругваї: 1, 3, 6 або 12 місяців",
+        "sr": "Привремени живот у Уругвају: 1, 3, 6 или 12 месеци"
+      },
+      "intro": {
+        "es": "Probá una vida cotidiana, no solo unas vacaciones. Compará vivienda flexible, gastos de instalación y servicios, y prepará también el final de tu estadía.",
+        "en": "Try everyday life rather than just a holiday. Compare flexible housing, setup costs and services, and plan the end of your stay too.",
+        "pt": "Experimente a vida cotidiana, além das férias. Compare moradia flexível, custos de instalação e serviços, e planeje também o fim da estadia.",
+        "de": "Erprobe den Alltag statt nur Urlaub zu machen. Vergleiche flexible Unterkünfte, Einrichtungskosten und Services und plane auch die Abreise.",
+        "zh": "体验日常生活，而不只是度假。比较灵活住宿、安顿费用与服务，同时安排停留结束后的事宜。",
+        "ru": "Попробуйте повседневную жизнь, а не только отпуск. Сравните гибкую аренду, расходы на обустройство и услуги. Продумайте и завершение пребывания.",
+        "uk": "Спробуйте повсякденне життя, а не лише відпустку. Порівняйте гнучку оренду, витрати на облаштування та послуги. Продумайте й завершення перебування.",
+        "sr": "Испробајте свакодневни живот, а не само одмор. Упоредите флексибилан смештај, трошкове усељења и услуге. Планирајте и крај боравка."
+      },
+      "sections": [
+        {
+          "title": {
+            "es": "Un plan distinto para cada duración",
+            "en": "Match your plan to the duration",
+            "pt": "Um plano para cada duração",
+            "de": "Die Dauer bestimmt die Planung",
+            "zh": "按停留时长调整计划",
+            "ru": "План зависит от срока",
+            "uk": "План залежить від терміну",
+            "sr": "План зависи од трајања"
+          },
+          "body": {
+            "es": "Para un mes, priorizá alojamiento listo para entrar. Para 3 meses, compará tarifa mensual y servicios incluidos. Para 6 o 12 meses, revisá garantías, plazos, renovación y salida anticipada. Estos son escenarios de organización: no significan que tengas autorización migratoria para quedarte ese tiempo.",
+            "en": "For one month, prioritise a move-in-ready place. For three months, compare monthly rates and included services. For six or twelve months, check guarantees, contract length, renewal and early exit. These are planning scenarios, not permission to stay for those periods.",
+            "pt": "Para um mês, priorize hospedagem pronta para entrar. Para três meses, compare tarifa mensal e serviços incluídos. Para seis ou doze meses, confira garantias, prazo, renovação e saída antecipada. São cenários de planejamento, não autorização migratória por esses períodos.",
+            "de": "Für einen Monat ist eine bezugsfertige Unterkunft praktisch. Für drei Monate lohnt der Vergleich von Monatsmieten und Inklusivleistungen. Für sechs oder zwölf Monate prüfe Sicherheiten, Laufzeit, Verlängerung und vorzeitigen Auszug. Das sind Planungsszenarien, keine Aufenthaltsgenehmigungen.",
+            "zh": "住一个月时优先考虑可直接入住的住宿；住三个月时比较月租与包含的服务；住六或十二个月时核实担保、合同期限、续租及提前退租条款。这些只是生活安排情景，并不代表获准停留相应时间。",
+            "ru": "На месяц удобнее готовое жильё. На три месяца сравните помесячные цены и включённые услуги. На шесть или двенадцать — гарантии, срок договора, продление и досрочный выезд. Это варианты планирования, а не разрешение на пребывание на такой срок.",
+            "uk": "На місяць зручніше готове житло. На три місяці порівняйте помісячні ціни й включені послуги. На шість або дванадцять — гарантії, строк договору, продовження й достроковий виїзд. Це сценарії планування, а не дозвіл на перебування на такий термін.",
+            "sr": "За месец дана предност дајте смештају спремном за усељење. За три месеца упоредите месечне цене и укључене услуге. За шест или дванаест проверите гаранције, уговор, продужење и ранији одлазак. То су плански примери, а не дозволе боравка."
+          },
+          "links": [
+            "housing",
+            "residency"
+          ]
+        },
+        {
+          "title": {
+            "es": "Calculá el total, no solo el alquiler",
+            "en": "Budget beyond the rent",
+            "pt": "Calcule além do aluguel",
+            "de": "Mehr als die Miete rechnen",
+            "zh": "计算房租以外的总支出",
+            "ru": "Считайте не только аренду",
+            "uk": "Рахуйте не лише оренду",
+            "sr": "Рачунајте више од закупнине"
+          },
+          "body": {
+            "es": "Separá gastos mensuales de los iniciales: depósito, garantía, comisión si corresponde, limpieza, ropa de cama, calefacción e internet. Pedí por escrito qué consumos están incluidos y cómo se devuelven las garantías. Compará barrios con la misma rutina y época del año.",
+            "en": "Separate monthly expenses from upfront costs: deposit, guarantee, any commission, cleaning, bedding, heating and internet. Get written confirmation of included utilities and deposit-return terms. Compare neighbourhoods for the same routine and season.",
+            "pt": "Separe gastos mensais dos iniciais: depósito, garantia, eventual comissão, limpeza, roupa de cama, aquecimento e internet. Peça por escrito os consumos incluídos e as condições de devolução da garantia. Compare bairros com a mesma rotina e época do ano.",
+            "de": "Trenne monatliche und einmalige Kosten: Kaution, Sicherheiten, mögliche Provision, Reinigung, Bettwäsche, Heizung und Internet. Lass Inklusivleistungen und Kautionsrückgabe schriftlich bestätigen. Vergleiche Viertel für denselben Alltag und dieselbe Jahreszeit.",
+            "zh": "区分月度与初期费用：押金、担保、可能的佣金、清洁、床品、取暖和网络。要求书面确认包含哪些费用及押金退还条件，并按相同季节和生活方式比较不同街区。",
+            "ru": "Отделите ежемесячные расходы от первоначальных: депозит, гарантия, возможная комиссия, уборка, бельё, отопление и интернет. Письменно уточните включённые услуги и возврат депозита. Сравнивайте районы для одинакового сезона и распорядка.",
+            "uk": "Відокремте щомісячні витрати від початкових: депозит, гарантія, можлива комісія, прибирання, білизна, опалення й інтернет. Письмово уточніть включені послуги та повернення депозиту. Порівнюйте райони для однакового сезону й розпорядку.",
+            "sr": "Одвојите месечне од почетних трошкова: депозит, гаранцију, могућу провизију, чишћење, постељину, грејање и интернет. Писмено потврдите укључене рачуне и услове враћања депозита. Поредите крајеве за исту рутину и сезону."
+          },
+          "links": [
+            "budget",
+            "places"
+          ]
+        },
+        {
+          "title": {
+            "es": "Armá tu vida cotidiana",
+            "en": "Set up everyday life",
+            "pt": "Organize o dia a dia",
+            "de": "Den Alltag organisieren",
+            "zh": "安排日常生活",
+            "ru": "Организуйте повседневную жизнь",
+            "uk": "Організуйте повсякденне життя",
+            "sr": "Организујте свакодневни живот"
+          },
+          "body": {
+            "es": "Guardá un contacto de salud, lavandería, supermercado, transporte y mantenimiento. Si trabajás, probá la conexión antes de instalarte. Sumate a una actividad semanal y usá Mi Uruguay para guardar viviendas, contactos y lo que vas descubriendo.",
+            "en": "Save contacts for healthcare, laundry, groceries, transport and maintenance. If working, test the internet before settling in. Join a weekly activity and use Mi Uruguay to save housing, contacts and discoveries.",
+            "pt": "Salve contatos de saúde, lavanderia, supermercado, transporte e manutenção. Se trabalhar, teste a conexão antes de se instalar. Participe de uma atividade semanal e use Mi Uruguay para guardar moradias, contatos e descobertas.",
+            "de": "Speichere Kontakte für Gesundheit, Wäscherei, Einkauf, Verkehr und Reparaturen. Teste vor dem Einzug die Internetverbindung fürs Arbeiten. Plane eine wöchentliche Aktivität und nutze Mi Uruguay für Wohnungen, Kontakte und Entdeckungen.",
+            "zh": "保存医疗、洗衣、购物、交通与维修联系方式。需要工作时，入住前先测试网络。参加每周固定活动，并用 Mi Uruguay 保存住房、联系人及探索记录。",
+            "ru": "Сохраните контакты медицинской помощи, прачечной, магазина, транспорта и ремонта. Для работы заранее проверьте интернет. Найдите еженедельное занятие и сохраняйте жильё, контакты и открытия в Mi Uruguay.",
+            "uk": "Збережіть контакти медичної допомоги, пральні, магазину, транспорту й ремонту. Для роботи заздалегідь перевірте інтернет. Знайдіть щотижневе заняття та зберігайте житло, контакти й відкриття в Mi Uruguay.",
+            "sr": "Сачувајте контакте за здравство, вешерај, куповину, превоз и поправке. Ако радите, проверите интернет пре усељења. Укључите се у недељну активност и користите Mi Uruguay за смештај, контакте и открића."
+          },
+          "links": [
+            "services",
+            "health",
+            "community"
+          ]
+        },
+        {
+          "title": {
+            "es": "Prepará la salida desde el principio",
+            "en": "Plan your departure from the start",
+            "pt": "Planeje a saída desde o começo",
+            "de": "Die Abreise von Anfang an mitdenken",
+            "zh": "从一开始就安排离开事宜",
+            "ru": "Продумайте выезд заранее",
+            "uk": "Продумайте виїзд заздалегідь",
+            "sr": "Планирајте одлазак од почетка"
+          },
+          "body": {
+            "es": "Anotá preavisos y vencimientos. Acordá inspección de salida, devolución de llaves y depósito, baja de servicios y retiro de pertenencias. Si vas a seguir viaje, verificá por separado los requisitos de tu siguiente destino y la vigencia de tu documentación.",
+            "en": "Record notice periods and expiry dates. Arrange the move-out inspection, return of keys and deposit, service cancellation and collection of belongings. If travelling onward, check the next destination’s requirements and your documents separately.",
+            "pt": "Anote prazos de aviso e vencimentos. Combine vistoria de saída, entrega de chaves, devolução do depósito, cancelamento de serviços e retirada de pertences. Se seguir viagem, confira os requisitos do próximo destino e a validade dos documentos.",
+            "de": "Notiere Kündigungsfristen und Ablaufdaten. Vereinbare Übergabe, Schlüssel- und Kautionsrückgabe, Kündigung von Services und Abholung deiner Sachen. Prüfe für die Weiterreise die Anforderungen des nächsten Landes und deine Dokumente gesondert.",
+            "zh": "记录通知期限与到期日，约定退房检查、交还钥匙、押金退还、服务取消和物品搬运。继续前往其他国家时，另行核实下个目的地要求及证件有效期。",
+            "ru": "Запишите сроки уведомлений и окончания договоров. Согласуйте осмотр при выезде, возврат ключей и депозита, отключение услуг и вывоз вещей. Для следующей страны отдельно проверьте требования и срок действия документов.",
+            "uk": "Запишіть строки повідомлень і закінчення договорів. Узгодьте огляд при виїзді, повернення ключів і депозиту, відключення послуг та вивезення речей. Для наступної країни окремо перевірте вимоги й чинність документів.",
+            "sr": "Запишите рокове за најаву одласка и истек уговора. Договорите преглед стана, враћање кључева и депозита, отказивање услуга и преузимање ствари. За следећу земљу посебно проверите услове и важност докумената."
+          },
+          "links": [
+            "housing",
+            "services"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "expats-en-uruguay",
+      "theme": "community",
+      "reason": "personal",
+      "service": "comunidad",
+      "title": {
+        "es": "Expats que ya viven en Uruguay: comunidad y vida cotidiana",
+        "en": "Expat life in Uruguay: community and everyday support",
+        "pt": "Expats que já moram no Uruguai: comunidade e vida cotidiana",
+        "de": "Als Expat in Uruguay leben: Alltag und Gemeinschaft",
+        "zh": "已在乌拉圭生活的外籍居民：社区与日常支持",
+        "ru": "Экспаты в Уругвае: общение и повседневная жизнь",
+        "uk": "Експати в Уругваї: спілкування й повсякденне життя",
+        "sr": "Експати у Уругвају: заједница и свакодневни живот"
+      },
+      "intro": {
+        "es": "Ya llegaste. Ahora se trata de vivir mejor: construir vínculos, resolver el día a día y encontrar oportunidades propias, también para tu pareja y tu familia.",
+        "en": "You have arrived. Now build a life: make connections, solve everyday needs and find your own opportunities, including for your partner and family.",
+        "pt": "Você já chegou. Agora é construir uma vida: criar vínculos, resolver o dia a dia e encontrar oportunidades, também para seu parceiro e sua família.",
+        "de": "Du bist schon da. Jetzt geht es um den Alltag: Kontakte knüpfen, praktische Fragen lösen und eigene Chancen finden, auch für Partner und Familie.",
+        "zh": "你已经抵达。接下来是建立生活：结识朋友、解决日常需求，也为伴侣和家人寻找机会。",
+        "ru": "Вы уже приехали. Теперь важно наладить повседневную жизнь, завести связи и найти возможности для себя, партнёра и семьи.",
+        "uk": "Ви вже приїхали. Тепер важливо налагодити повсякденне життя, завести зв’язки й знайти можливості для себе, партнера та родини.",
+        "sr": "Већ сте стигли. Сада изградите живот: повежите се с људима, решите свакодневне потребе и нађите прилике за себе, партнера и породицу."
+      },
+      "sections": [
+        {
+          "title": {
+            "es": "Tu red local, a mano",
+            "en": "Keep your local network handy",
+            "pt": "Sua rede local, à mão",
+            "de": "Dein lokales Netzwerk griffbereit",
+            "zh": "随手可用的本地联系网络",
+            "ru": "Местные контакты под рукой",
+            "uk": "Місцеві контакти під рукою",
+            "sr": "Локални контакти при руци"
+          },
+          "body": {
+            "es": "Armá tu agenda de salud, mantenimiento, peluquería, lavandería, comercios y transporte. Guardá en Mi Uruguay teléfono, dirección, Instagram, fecha y notas de los servicios que usaste. Tener un contacto recomendado ayuda más que volver a empezar cada búsqueda.",
+            "en": "Build a directory for healthcare, repairs, hairdressers, laundry, shops and transport. In Mi Uruguay, save the phone, address, Instagram, date and notes for services you have used. A trusted contact saves starting each search from scratch.",
+            "pt": "Monte sua agenda de saúde, manutenção, cabeleireiro, lavanderia, comércio e transporte. Em Mi Uruguay, salve telefone, endereço, Instagram, data e notas dos serviços usados. Um contato de confiança evita começar cada busca do zero.",
+            "de": "Baue dein Verzeichnis für Gesundheit, Reparaturen, Friseur, Wäscherei, Geschäfte und Verkehr auf. Speichere Telefonnummer, Adresse, Instagram, Datum und Erfahrungen in Mi Uruguay. Ein bewährter Kontakt erspart die nächste Suche von vorn.",
+            "zh": "建立医疗、维修、理发、洗衣、商店和交通联系表。在 Mi Uruguay 保存使用过的服务的电话、地址、Instagram、日期和备注，避免每次从头搜索。",
+            "ru": "Составьте список медицинских услуг, ремонта, парикмахерских, прачечных, магазинов и транспорта. Сохраняйте в Mi Uruguay телефон, адрес, Instagram, дату и заметки об использованных услугах.",
+            "uk": "Складіть список медичних послуг, ремонту, перукарень, пралень, магазинів і транспорту. Зберігайте в Mi Uruguay телефон, адресу, Instagram, дату й нотатки про використані послуги.",
+            "sr": "Направите именик здравствених услуга, поправки, фризера, вешераја, продавница и превоза. У Mi Uruguay сачувајте телефон, адресу, Instagram, датум и белешке о коришћеним услугама."
+          },
+          "links": [
+            "services",
+            "help"
+          ]
+        },
+        {
+          "title": {
+            "es": "Vínculos más allá del primer encuentro",
+            "en": "Go beyond a first introduction",
+            "pt": "Vínculos além do primeiro encontro",
+            "de": "Aus Bekanntschaften Beziehungen machen",
+            "zh": "让相识变成持续的联系",
+            "ru": "Общение не только при знакомстве",
+            "uk": "Спілкування не лише при знайомстві",
+            "sr": "Повезивање после првог сусрета"
+          },
+          "body": {
+            "es": "Combiná encuentros de expats con espacios locales: idioma, cerámica, música, cocina, deporte o voluntariado. Elegí algo recurrente cerca de casa para volver a ver a las mismas personas. En comunidad y estudiar hay propuestas de distintas ciudades, no solo Montevideo.",
+            "en": "Mix expat meetups with local spaces: languages, pottery, music, cooking, sport or volunteering. Choose a recurring activity near home so you meet the same people again. Community and study pages include options beyond Montevideo.",
+            "pt": "Combine encontros de expats com espaços locais: idiomas, cerâmica, música, culinária, esporte ou voluntariado. Escolha uma atividade recorrente perto de casa para reencontrar as mesmas pessoas. As páginas de comunidade e estudo incluem outras cidades além de Montevidéu.",
+            "de": "Verbinde Expat-Treffen mit lokalen Angeboten: Sprachen, Keramik, Musik, Kochen, Sport oder Ehrenamt. Mit einer regelmäßigen Aktivität in Wohnortnähe triffst du Menschen wieder. Gemeinschaft und Lernen bieten auch Optionen außerhalb Montevideos.",
+            "zh": "把外籍居民聚会与本地语言、陶艺、音乐、烹饪、运动或志愿活动结合起来。选择住处附近的固定活动，持续见到同一群人。社区与学习页面也有首都以外的选择。",
+            "ru": "Сочетайте встречи экспатов с местными занятиями: язык, керамика, музыка, готовка, спорт или волонтёрство. Выберите регулярное занятие рядом с домом, чтобы видеть одних и тех же людей. Есть варианты и за пределами Монтевидео.",
+            "uk": "Поєднуйте зустрічі експатів із місцевими заняттями: мова, кераміка, музика, кулінарія, спорт або волонтерство. Оберіть регулярне заняття поруч із домом, щоб бачити тих самих людей. Є варіанти й поза Монтевідео.",
+            "sr": "Комбинујте сусрете експата са локалним активностима: језик, керамика, музика, кување, спорт или волонтирање. Изаберите редовну активност близу куће да поново срећете исте људе. Постоје опције и ван Монтевидеа."
+          },
+          "links": [
+            "community",
+            "study"
+          ]
+        },
+        {
+          "title": {
+            "es": "Tu próximo paso profesional o familiar",
+            "en": "Your next professional or family step",
+            "pt": "Seu próximo passo profissional ou familiar",
+            "de": "Der nächste berufliche oder familiäre Schritt",
+            "zh": "职业与家庭的下一步",
+            "ru": "Следующий шаг в работе и семье",
+            "uk": "Наступний крок у роботі та родині",
+            "sr": "Следећи корак у послу и породици"
+          },
+          "body": {
+            "es": "Si acompañaste una relocalización, tu proyecto también importa. Explorá capacitación, idioma, empleo, coworks o emprendimientos. Para cambiar de vivienda o colegio, volvé a comparar recorridos y necesidades actuales. Confirmá requisitos profesionales y de trabajo según tu situación.",
+            "en": "If you accompanied someone’s relocation, your own plans matter too. Explore training, language learning, jobs, coworking or a business. When changing home or school, reassess journeys and current needs. Check professional and work requirements for your circumstances.",
+            "pt": "Se acompanhou uma realocação, seu projeto também importa. Explore capacitação, idioma, emprego, coworking ou um negócio. Ao trocar de moradia ou escola, reavalie trajetos e necessidades atuais. Confira os requisitos profissionais e de trabalho do seu caso.",
+            "de": "Wenn du jemanden beim Umzug begleitet hast, zählt auch dein eigener Plan. Entdecke Weiterbildung, Sprachen, Jobs, Coworking oder Gründung. Prüfe bei Wohnungs- oder Schulwechsel die aktuellen Wege und Bedürfnisse und kläre berufliche Voraussetzungen.",
+            "zh": "如果你是随伴侣迁居而来，你自己的计划也同样重要。探索培训、语言、就业、共享办公或创业。换住房或学校时，重新比较当前需求与通勤，并按个人情况核实执业及工作要求。",
+            "ru": "Если вы переехали вслед за партнёром, ваши планы тоже важны. Изучите обучение, язык, работу, коворкинги или бизнес. При смене жилья или школы заново оцените маршруты и потребности. Уточните профессиональные и трудовые требования своего случая.",
+            "uk": "Якщо ви переїхали слідом за партнером, ваші плани теж важливі. Розгляньте навчання, мову, роботу, коворкінги чи бізнес. При зміні житла або школи знову оцініть маршрути й потреби. Уточніть професійні та трудові вимоги свого випадку.",
+            "sr": "Ако сте дошли као пратња партнера, важни су и ваши планови. Истражите обуке, језик, посао, коворкинг или предузетништво. При промени стана или школе поново процените руте и потребе. Проверите професионалне и радне услове за свој случај."
+          },
+          "links": [
+            "work",
+            "study",
+            "schools"
+          ]
+        },
+        {
+          "title": {
+            "es": "Organizá lo que vence y lo que viene",
+            "en": "Keep track of renewals and next steps",
+            "pt": "Organize vencimentos e próximos passos",
+            "de": "Fristen und nächste Schritte im Blick",
+            "zh": "管理到期日与后续安排",
+            "ru": "Следите за сроками и планами",
+            "uk": "Стежте за строками й планами",
+            "sr": "Пратите рокове и наредне кораке"
+          },
+          "body": {
+            "es": "Anotá vencimientos de contratos, documentos y coberturas, y guardá los contactos para resolverlos. Usá la bitácora para recordar lugares, actividades y servicios. Si necesitás acompañamiento, contanos una necesidad concreta: la guía es gratuita y el apoyo personalizado se cotiza antes de contratar.",
+            "en": "Record contract, document and coverage expiry dates and who to contact. Use your journal to remember places, activities and services. If you need support, tell us the specific need: the guide is free and personal support is quoted before booking.",
+            "pt": "Anote vencimentos de contratos, documentos e coberturas e os contatos para resolvê-los. Use a sua bitácora para registrar lugares, atividades e serviços. Se precisar de apoio, conte a necessidade concreta: o guia é gratuito e o acompanhamento é orçado antes da contratação.",
+            "de": "Notiere Ablaufdaten von Verträgen, Dokumenten und Absicherungen samt Ansprechpartnern. Halte Orte, Aktivitäten und Services im Tagebuch fest. Der Ratgeber ist kostenlos; persönliche Unterstützung wird vorab angeboten und bepreist.",
+            "zh": "记录合同、证件和保障的到期日及相关联系人，用日志保存地点、活动和服务记录。需要协助时请说明具体需求：指南免费，个性化支持在委托前报价。",
+            "ru": "Записывайте сроки договоров, документов и покрытия вместе с контактами. Ведите дневник мест, занятий и услуг. Расскажите о конкретной задаче, если нужна помощь: путеводитель бесплатный, персональное сопровождение оценивается заранее.",
+            "uk": "Записуйте строки договорів, документів і покриття разом із контактами. Ведіть щоденник місць, занять і послуг. Розкажіть про конкретну потребу, якщо потрібна допомога: путівник безкоштовний, персональний супровід оцінюється заздалегідь.",
+            "sr": "Забележите истек уговора, докумената и покрића уз контакте. Водите дневник места, активности и услуга. Ако вам треба помоћ, опишите конкретну потребу: водич је бесплатан, а лична подршка се унапред договара и наплаћује."
+          },
+          "links": [
+            "services",
+            "community"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "asignacion-internacional",
+      "theme": "work",
+      "reason": "assignment",
+      "service": "relocation",
+      "title": {
+        "es": "Tu asignación en Uruguay: relocation por 2–3 años para empresas y organismos",
+        "en": "Your Uruguay assignment: 2–3-year corporate and international-organisation relocation",
+        "pt": "Sua missão no Uruguai: realocação por 2–3 anos para empresas e organizações",
+        "de": "Dein Auslandseinsatz in Uruguay: Entsendung für 2–3 Jahre",
+        "zh": "赴乌拉圭任职：企业与国际机构的两至三年派驻安排",
+        "ru": "Командировка в Уругвай на 2–3 года: переезд для компаний и организаций",
+        "uk": "Відрядження до Уругваю на 2–3 роки: переїзд для компаній та організацій",
+        "sr": "Радни боравак у Уругвају на 2–3 године: пресељење за компаније и организације"
+      },
+      "intro": {
+        "es": "Para personas trasladadas, sus familias y quienes coordinan desde RR. HH. o una organización multilateral. Un recorrido desde la preparación hasta la salida, con apoyo según el alcance acordado.",
+        "en": "For assignees, their families and HR or multilateral-organisation coordinators. A practical path from preparation to departure, with support based on the agreed scope.",
+        "pt": "Para profissionais transferidos, suas famílias e quem coordena pelo RH ou por uma organização multilateral. Um percurso da preparação à saída, com apoio conforme o escopo combinado.",
+        "de": "Für entsandte Mitarbeitende, Familien und Personal- oder multilaterale Organisationsteams: ein Weg von der Vorbereitung bis zur Abreise, mit Unterstützung im vereinbarten Umfang.",
+        "zh": "面向派驻人员、家属及企业人力资源或多边机构协调人员，从准备到离境提供实用指引，支持范围以事先约定为准。",
+        "ru": "Для направленных сотрудников, семей и координаторов HR или многосторонних организаций. Путь от подготовки до отъезда с поддержкой в согласованном объёме.",
+        "uk": "Для направлених працівників, родин і координаторів HR чи багатосторонніх організацій. Шлях від підготовки до від’їзду з підтримкою в узгодженому обсязі.",
+        "sr": "За упућене запослене, породице и координаторе људских ресурса или мултилатералних организација. Од припреме до одласка, уз подршку у договореном обиму."
+      },
+      "sections": [
+        {
+          "title": {
+            "es": "Antes de aceptar y antes de viajar",
+            "en": "Before accepting and before travelling",
+            "pt": "Antes de aceitar e antes de viajar",
+            "de": "Vor Zusage und Abreise",
+            "zh": "接受派驻及出发前",
+            "ru": "До согласия и до поездки",
+            "uk": "До згоди й до поїздки",
+            "sr": "Пре прихватања и путовања"
+          },
+          "body": {
+            "es": "Acordá con tu empleador duración, presupuesto, vivienda, mudanza, cobertura de salud, educación y acompañamiento familiar. Definí quién paga y autoriza cada gestión y quién será el contacto local. La acreditación, residencia y condiciones fiscales deben revisarse para cada contrato y organismo; no asumimos exenciones ni privilegios.",
+            "en": "Agree with your employer on duration, budget, housing, moving costs, healthcare, education and family support. Define who pays and approves each task and who the local contact is. Accreditation, residency and tax conditions must be checked for each contract and organisation; exemptions or privileges are not assumed.",
+            "pt": "Combine com o empregador duração, orçamento, moradia, mudança, saúde, educação e apoio à família. Defina quem paga e autoriza cada etapa e quem será o contato local. Credenciamento, residência e condições fiscais exigem análise por contrato e organização; não presumimos isenções ou privilégios.",
+            "de": "Kläre Dauer, Budget, Wohnung, Umzug, Gesundheit, Schule und Familienbegleitung mit dem Arbeitgeber. Lege Kostenträger, Freigaben und lokalen Kontakt fest. Akkreditierung, Aufenthalt und Steuern sind je Vertrag und Organisation zu prüfen; Befreiungen oder Privilegien werden nicht vorausgesetzt.",
+            "zh": "与雇主约定任期、预算、住房、搬家、医疗、教育及家属支持，明确每项事务的付款方、审批人及本地联系人。资格认证、居留与税务须按合同和机构分别核实，不能默认享有豁免或特权。",
+            "ru": "Согласуйте с работодателем срок, бюджет, жильё, переезд, медицинскую помощь, образование и поддержку семьи. Определите оплату, согласования и местного координатора. Аккредитацию, проживание и налоги проверяют для каждого договора и организации; льготы не предполагаются автоматически.",
+            "uk": "Узгодьте з роботодавцем строк, бюджет, житло, переїзд, медичну допомогу, освіту й підтримку родини. Визначте оплату, погодження та місцевого координатора. Акредитацію, проживання й податки перевіряють для кожного договору та організації; пільги не передбачаються автоматично.",
+            "sr": "Са послодавцем договорите трајање, буџет, стан, селидбу, здравство, образовање и подршку породици. Одредите ко плаћа и одобрава кораке и локални контакт. Акредитација, боравак и порези проверавају се за сваки уговор и организацију; изузећа и привилегије се не подразумевају."
+          },
+          "links": [
+            "corporate",
+            "residency",
+            "protocol"
+          ]
+        },
+        {
+          "title": {
+            "es": "Los primeros 90 días, con la familia",
+            "en": "The first 90 days, including the family",
+            "pt": "Os primeiros 90 dias, com a família",
+            "de": "Die ersten 90 Tage mit der Familie",
+            "zh": "与家人一起度过最初 90 天",
+            "ru": "Первые 90 дней вместе с семьёй",
+            "uk": "Перші 90 днів разом із родиною",
+            "sr": "Првих 90 дана са породицом"
+          },
+          "body": {
+            "es": "Planificá alojamiento de llegada y búsqueda de vivienda, recorridos al trabajo y al colegio, alta de servicios y contactos de salud. Si hay hijos, consultá cupos y requisitos directamente con cada centro. Incluí idioma, red social y proyecto laboral o personal de la pareja. Confirmá por escrito qué tareas incluye el acompañamiento.",
+            "en": "Plan arrival accommodation and a home search, work and school journeys, utilities and healthcare contacts. Check school places and requirements directly with each school. Include language learning, a social network and the partner’s own work or personal plans. Confirm support tasks in writing.",
+            "pt": "Planeje hospedagem inicial, busca de moradia, trajetos ao trabalho e à escola, serviços e contatos de saúde. Consulte vagas e requisitos com cada escola. Inclua idioma, rede social e o projeto profissional ou pessoal do parceiro. Confirme por escrito as tarefas incluídas no apoio.",
+            "de": "Plane erste Unterkunft, Wohnungssuche, Arbeits- und Schulwege, Versorger und medizinische Kontakte. Kläre Schulplätze und Voraussetzungen direkt mit der Schule. Beziehe Sprache, soziale Kontakte und die Pläne des Partners ein. Halte den Betreuungsumfang schriftlich fest.",
+            "zh": "安排初期住宿、找房、工作与学校通勤、水电网络及医疗联系。直接向各学校确认名额与要求，也考虑语言学习、社交以及伴侣自己的职业或个人计划，并书面确认支持所含任务。",
+            "ru": "Спланируйте первое жильё и поиск постоянного, маршруты на работу и в школу, услуги и медицинские контакты. Уточняйте места в школах напрямую. Включите язык, общение и планы партнёра. Письменно подтвердите задачи сопровождения.",
+            "uk": "Сплануйте перше житло й пошук постійного, маршрути на роботу та до школи, послуги й медичні контакти. Уточнюйте місця в школах безпосередньо. Врахуйте мову, спілкування та плани партнера. Письмово підтвердьте завдання супроводу.",
+            "sr": "Испланирајте почетни смештај, тражење стана, руте до посла и школе, услуге и здравствене контакте. Места у школама проверите директно. Укључите језик, друштвене контакте и планове партнера. Писмено потврдите обим подршке."
+          },
+          "links": [
+            "housing",
+            "schools",
+            "health",
+            "community"
+          ]
+        },
+        {
+          "title": {
+            "es": "Durante los 2–3 años",
+            "en": "During the 2–3-year assignment",
+            "pt": "Durante os 2–3 anos",
+            "de": "Während der 2–3 Jahre",
+            "zh": "两至三年派驻期间",
+            "ru": "В течение 2–3 лет",
+            "uk": "Протягом 2–3 років",
+            "sr": "Током 2–3 године"
+          },
+          "body": {
+            "es": "Mantené un calendario de contratos, documentación, cobertura médica y ciclos escolares. Revisá con RR. HH. qué cambia si se extiende la misión, cambia la familia o necesitás otra vivienda. NomadUY puede coordinar apoyo para necesidades concretas, con presupuesto previo; no implica disponibilidad permanente ni representación de tu organización.",
+            "en": "Keep a calendar for contracts, documents, medical coverage and school terms. Review with HR what changes if the assignment is extended, family needs change or you need another home. NomadUY can coordinate specific support with an agreed quote; this does not imply round-the-clock availability or representation of your organisation.",
+            "pt": "Mantenha um calendário de contratos, documentos, saúde e ciclos escolares. Revise com o RH as mudanças em caso de extensão da missão, novas necessidades familiares ou troca de moradia. O NomadUY pode coordenar apoios específicos com orçamento prévio; isso não implica disponibilidade permanente nem representação da organização.",
+            "de": "Führe einen Kalender für Verträge, Dokumente, Krankenversicherung und Schuljahre. Kläre mit HR Änderungen bei Verlängerung, neuen Familienbedürfnissen oder Wohnungswechsel. NomadUY kann konkrete Hilfe nach Angebot koordinieren; das bedeutet weder ständige Verfügbarkeit noch Vertretung deiner Organisation.",
+            "zh": "记录合同、证件、医疗保障和学校学期，与人力资源部门确认延期、家庭变化或换房时的安排。NomadUY 可按事先报价协调具体支持，不代表全天候服务或代表你的机构。",
+            "ru": "Ведите календарь договоров, документов, медицинского покрытия и школьных периодов. Обсуждайте с HR продление миссии, изменения в семье и жилье. NomadUY может координировать конкретные задачи по предварительной смете, без обещания постоянной доступности или представительства организации.",
+            "uk": "Ведіть календар договорів, документів, медичного покриття та шкільних періодів. Обговорюйте з HR продовження місії, зміни в родині й житлі. NomadUY може координувати конкретні завдання за попереднім кошторисом, без обіцянки постійної доступності чи представництва організації.",
+            "sr": "Водите календар уговора, докумената, здравственог покрића и школских периода. Са људским ресурсима размотрите продужење, породичне промене или нови стан. NomadUY може координирати конкретну помоћ уз претходну понуду, без сталне доступности или заступања организације."
+          },
+          "links": [
+            "services",
+            "corporate"
+          ]
+        },
+        {
+          "title": {
+            "es": "Regreso o siguiente destino",
+            "en": "Returning home or moving onward",
+            "pt": "Volta ou próximo destino",
+            "de": "Rückkehr oder nächster Einsatz",
+            "zh": "回国或前往下一站",
+            "ru": "Возвращение или следующая страна",
+            "uk": "Повернення чи наступна країна",
+            "sr": "Повратак или следеће одредиште"
+          },
+          "body": {
+            "es": "Prepará con tiempo entrega de vivienda, devolución de garantías, cierre o continuidad de servicios, mudanza y certificados escolares. Coordiná con profesionales las gestiones bancarias, fiscales o migratorias que correspondan a tu caso. Acordá responsables, plazos y alcance antes del cierre de la misión.",
+            "en": "Prepare the home handover, deposit return, cancellation or continuation of services, moving and school records in advance. Coordinate any banking, tax or immigration steps with the appropriate professionals. Agree on responsibilities, deadlines and scope before the assignment ends.",
+            "pt": "Prepare com antecedência entrega do imóvel, devolução de garantias, encerramento ou manutenção de serviços, mudança e documentos escolares. Coordene com profissionais as questões bancárias, fiscais e migratórias aplicáveis. Combine responsáveis, prazos e escopo antes do fim da missão.",
+            "de": "Plane Wohnungsübergabe, Kautionsrückgabe, Ende oder Fortführung von Services, Umzug und Schulunterlagen frühzeitig. Kläre nötige Bank-, Steuer- und Aufenthaltsfragen mit Fachleuten. Vereinbare Zuständigkeiten, Fristen und Umfang vor Einsatzende.",
+            "zh": "提前安排交房、担保金退还、服务取消或保留、搬家及学校证明。按个人情况与专业人士协调银行、税务或移民事务，并在派驻结束前约定责任人、期限与范围。",
+            "ru": "Заранее подготовьте передачу жилья, возврат гарантий, закрытие или сохранение услуг, перевозку вещей и школьные документы. Банковские, налоговые и миграционные вопросы решайте с профильными специалистами. Согласуйте ответственных, сроки и объём до завершения миссии.",
+            "uk": "Заздалегідь підготуйте передачу житла, повернення гарантій, закриття чи збереження послуг, перевезення речей і шкільні документи. Банківські, податкові та міграційні питання узгоджуйте з фахівцями. Визначте відповідальних, строки й обсяг до завершення місії.",
+            "sr": "Унапред припремите предају стана, враћање гаранција, отказивање или наставак услуга, селидбу и школска документа. Банкарске, пореске и миграционе кораке ускладите са стручњацима. Договорите одговорне, рокове и обим пре краја мисије."
+          },
+          "links": [
+            "services",
+            "corporate"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,17 +1,21 @@
 export const audienceContent = {
   "es": [
     "Uruguay para tu próximo paso",
-    "Información gratuita para viajar, trabajar a distancia, instalarte o invertir en Uruguay. Elegí lo que estás preparando.",
+    "Para trabajar remoto, vivir una temporada, venir por una asignación o seguir haciendo vida acá. También para viajar, mudarte o invertir.",
     [
       "Nómadas digitales",
-      "Expats y estadías temporales",
+      "Estadías temporales",
+      "Ya vivo en Uruguay",
+      "Asignaciones por empresas y organismos",
       "Turismo en Uruguay",
       "Mudarse e inmigrar a Uruguay",
       "Invertir y emprender en Uruguay"
     ],
     [
-      "Trabajo remoto, conectividad, coworks y alojamiento para una temporada.",
-      "Barrios, alquileres, salud, costo de vida y comunidad para vivir unos meses.",
+      "Una base para trabajar, no solo un destino para recorrer. Organizá conexión, alojamiento, presupuesto y comunidad antes de elegir dónde quedarte.",
+      "Probá una vida cotidiana, no solo unas vacaciones. Compará vivienda flexible, gastos de instalación y servicios, y prepará también el final de tu estadía.",
+      "Ya llegaste. Ahora se trata de vivir mejor: construir vínculos, resolver el día a día y encontrar oportunidades propias, también para tu pareja y tu familia.",
+      "Para personas trasladadas, sus familias y quienes coordinan desde RR. HH. o una organización multilateral. Un recorrido desde la preparación hasta la salida, con apoyo según el alcance acordado.",
       "Destinos, rutas, gastronomía y experiencias por todo el país.",
       "Residencia, documentos, vivienda, colegios y primeros pasos para radicarse.",
       "Softlanding empresarial, apertura de empresas y contactos profesionales."
@@ -19,17 +23,21 @@ export const audienceContent = {
   ],
   "en": [
     "Uruguay for your next chapter",
-    "Free practical guidance for visiting, working remotely, moving to or investing in Uruguay. Choose what you are planning.",
+    "For remote work, a temporary stay, an assignment or life once you are here. Also for travelling, moving or investing.",
     [
       "Digital nomads in Uruguay",
-      "Expat life and temporary stays",
+      "Temporary stays",
+      "Already living in Uruguay",
+      "Corporate and international assignments",
       "Travel to Uruguay",
       "Moving to Uruguay and residency",
       "Investing and starting a business in Uruguay"
     ],
     [
-      "Remote work, connectivity, coworking and accommodation for a longer stay.",
-      "Neighbourhoods, rentals, healthcare, living costs and a local community.",
+      "A base for working, not just visiting. Plan connectivity, accommodation, your budget and community before choosing where to stay.",
+      "Try everyday life rather than just a holiday. Compare flexible housing, setup costs and services, and plan the end of your stay too.",
+      "You have arrived. Now build a life: make connections, solve everyday needs and find your own opportunities, including for your partner and family.",
+      "For assignees, their families and HR or multilateral-organisation coordinators. A practical path from preparation to departure, with support based on the agreed scope.",
       "Destinations, travel routes, food and experiences across the country.",
       "Immigration, residency, documents, housing, schools and settling in.",
       "Business relocation, company setup and professional contacts."
@@ -37,17 +45,21 @@ export const audienceContent = {
   ],
   "pt": [
     "Uruguai para o seu próximo passo",
-    "Orientação gratuita para viajar, trabalhar remotamente, morar ou investir no Uruguai. Escolha o que você está planejando.",
+    "Para trabalhar remotamente, passar uma temporada, vir em missão ou seguir a vida por aqui. Também para viajar, mudar ou investir.",
     [
       "Nômades digitais no Uruguai",
-      "Vida de expat e estadias temporárias",
+      "Estadias temporárias",
+      "Já moro no Uruguai",
+      "Missões de empresas e organizações",
       "Turismo no Uruguai",
       "Mudar para o Uruguai e obter residência",
       "Investir e empreender no Uruguai"
     ],
     [
-      "Trabalho remoto, internet, coworkings e hospedagem para uma temporada.",
-      "Bairros, aluguel, saúde, custo de vida e comunidade para morar alguns meses.",
+      "Uma base para trabalhar, além de passear. Organize conexão, moradia, orçamento e comunidade antes de escolher onde ficar.",
+      "Experimente a vida cotidiana, além das férias. Compare moradia flexível, custos de instalação e serviços, e planeje também o fim da estadia.",
+      "Você já chegou. Agora é construir uma vida: criar vínculos, resolver o dia a dia e encontrar oportunidades, também para seu parceiro e sua família.",
+      "Para profissionais transferidos, suas famílias e quem coordena pelo RH ou por uma organização multilateral. Um percurso da preparação à saída, com apoio conforme o escopo combinado.",
       "Destinos, roteiros, gastronomia e experiências em todo o país.",
       "Imigração, residência, documentos, moradia, escolas e primeiros passos.",
       "Softlanding empresarial, abertura de empresas e contatos profissionais."
@@ -55,17 +67,21 @@ export const audienceContent = {
   ],
   "de": [
     "Uruguay für deinen nächsten Schritt",
-    "Kostenlose Orientierung für Reisen, Remote-Arbeit, Auswandern und Investitionen in Uruguay. Wähle dein Vorhaben.",
+    "Für Remote-Arbeit, einen Aufenthalt auf Zeit, eine Entsendung oder den Alltag vor Ort. Auch zum Reisen, Auswandern oder Investieren.",
     [
       "Digitale Nomaden in Uruguay",
-      "Expat-Leben und längere Aufenthalte",
+      "Aufenthalte auf Zeit",
+      "Ich lebe schon in Uruguay",
+      "Entsendung durch Unternehmen und Organisationen",
       "Uruguay bereisen",
       "Nach Uruguay auswandern",
       "In Uruguay investieren und gründen"
     ],
     [
-      "Remote-Arbeit, Internet, Coworking und Unterkünfte für längere Aufenthalte.",
-      "Wohnviertel, Mietwohnungen, Gesundheit, Lebenshaltungskosten und Gemeinschaft.",
+      "Ein Ort zum Arbeiten und Leben. Plane Internet, Unterkunft, Budget und soziale Kontakte, bevor du dich für eine Basis entscheidest.",
+      "Erprobe den Alltag statt nur Urlaub zu machen. Vergleiche flexible Unterkünfte, Einrichtungskosten und Services und plane auch die Abreise.",
+      "Du bist schon da. Jetzt geht es um den Alltag: Kontakte knüpfen, praktische Fragen lösen und eigene Chancen finden, auch für Partner und Familie.",
+      "Für entsandte Mitarbeitende, Familien und Personal- oder multilaterale Organisationsteams: ein Weg von der Vorbereitung bis zur Abreise, mit Unterstützung im vereinbarten Umfang.",
       "Reiseziele, Routen, regionale Küche und Erlebnisse im ganzen Land.",
       "Aufenthaltsgenehmigung, Dokumente, Wohnen, Schulen und erste Schritte.",
       "Unternehmensansiedlung, Firmengründung und berufliche Kontakte."
@@ -73,17 +89,21 @@ export const audienceContent = {
   ],
   "zh": [
     "在乌拉圭开启下一段生活",
-    "免费提供乌拉圭旅行、远程工作、移居和投资的实用信息。选择你正在规划的方向。",
+    "适用于远程工作、短期生活、派驻及已经在这里的日常生活，也适合旅行、迁居与投资。",
     [
       "乌拉圭数字游民指南",
-      "外籍人士生活与短期居住",
+      "短期生活",
+      "我已在乌拉圭生活",
+      "企业与国际机构派驻",
       "乌拉圭旅游",
       "移居乌拉圭与申请居留",
       "在乌拉圭投资与创业"
     ],
     [
-      "远程工作、网络、共享办公及中长期住宿。",
-      "社区、租房、医疗、生活成本与结交朋友。",
+      "不只是旅行目的地，也是工作与生活的落脚点。先规划网络、住宿、预算和社交，再选择居住地点。",
+      "体验日常生活，而不只是度假。比较灵活住宿、安顿费用与服务，同时安排停留结束后的事宜。",
+      "你已经抵达。接下来是建立生活：结识朋友、解决日常需求，也为伴侣和家人寻找机会。",
+      "面向派驻人员、家属及企业人力资源或多边机构协调人员，从准备到离境提供实用指引，支持范围以事先约定为准。",
       "探索全国各地的目的地、路线、美食与体验。",
       "移民、居留、文件、住房、学校及落地后的准备。",
       "企业落地、公司设立及专业服务联系信息。"
@@ -91,17 +111,21 @@ export const audienceContent = {
   ],
   "ru": [
     "Уругвай для вашего следующего шага",
-    "Бесплатная практическая информация о поездках, удалённой работе, переезде и инвестициях в Уругвае.",
+    "Для удалённой работы, временной жизни, командировки и повседневных дел на месте. А также для путешествий, переезда и инвестиций.",
     [
       "Цифровые кочевники в Уругвае",
-      "Жизнь экспатов и временное проживание",
+      "Временное проживание",
+      "Я уже живу в Уругвае",
+      "Командировки компаний и организаций",
       "Туризм в Уругвае",
       "Переезд в Уругвай и ВНЖ",
       "Инвестиции и открытие бизнеса в Уругвае"
     ],
     [
-      "Удалённая работа, интернет, коворкинги и жильё на несколько месяцев.",
-      "Районы, аренда, медицина, стоимость жизни и сообщество.",
+      "Место для работы и жизни, а не только путешествий. Заранее продумайте связь, жильё, бюджет и круг общения.",
+      "Попробуйте повседневную жизнь, а не только отпуск. Сравните гибкую аренду, расходы на обустройство и услуги. Продумайте и завершение пребывания.",
+      "Вы уже приехали. Теперь важно наладить повседневную жизнь, завести связи и найти возможности для себя, партнёра и семьи.",
+      "Для направленных сотрудников, семей и координаторов HR или многосторонних организаций. Путь от подготовки до отъезда с поддержкой в согласованном объёме.",
       "Направления, маршруты, местная кухня и впечатления по всей стране.",
       "Иммиграция, ВНЖ, документы, жильё, школы и первые шаги.",
       "Выход на местный рынок, регистрация компаний и профессиональные контакты."
@@ -109,17 +133,21 @@ export const audienceContent = {
   ],
   "uk": [
     "Уругвай для вашого наступного кроку",
-    "Безкоштовна практична інформація про подорожі, віддалену роботу, переїзд та інвестиції в Уругваї.",
+    "Для віддаленої роботи, тимчасового життя, відрядження й повсякденних справ на місці. А також для подорожей, переїзду та інвестицій.",
     [
       "Цифрові кочівники в Уругваї",
-      "Життя експатів і тимчасове проживання",
+      "Тимчасове проживання",
+      "Я вже живу в Уругваї",
+      "Відрядження компаній та організацій",
       "Туризм в Уругваї",
       "Переїзд до Уругваю та посвідка на проживання",
       "Інвестиції та відкриття бізнесу в Уругваї"
     ],
     [
-      "Віддалена робота, інтернет, коворкінги та житло на кілька місяців.",
-      "Райони, оренда, медицина, вартість життя та спільнота.",
+      "База для роботи й життя, а не лише подорожей. Заздалегідь продумайте зв’язок, житло, бюджет і спілкування.",
+      "Спробуйте повсякденне життя, а не лише відпустку. Порівняйте гнучку оренду, витрати на облаштування та послуги. Продумайте й завершення перебування.",
+      "Ви вже приїхали. Тепер важливо налагодити повсякденне життя, завести зв’язки й знайти можливості для себе, партнера та родини.",
+      "Для направлених працівників, родин і координаторів HR чи багатосторонніх організацій. Шлях від підготовки до від’їзду з підтримкою в узгодженому обсязі.",
       "Напрямки, маршрути, місцева кухня та враження по всій країні.",
       "Імміграція, документи, проживання, житло, школи та перші кроки.",
       "Вихід на місцевий ринок, реєстрація компаній і професійні контакти."
@@ -127,21 +155,25 @@ export const audienceContent = {
   ],
   "sr": [
     "Уругвај за ваш следећи корак",
-    "Бесплатне практичне информације за путовање, рад на даљину, пресељење и улагање у Уругвај.",
+    "За рад на даљину, привремени боравак, радну мисију и живот овде. И за путовања, пресељење или улагање.",
     [
       "Дигитални номади у Уругвају",
-      "Живот странаца и привремени боравак",
+      "Привремени боравак",
+      "Већ живим у Уругвају",
+      "Упућивање компанија и организација",
       "Туризам у Уругвају",
       "Пресељење у Уругвај и боравишна дозвола",
       "Улагање и оснивање фирме у Уругвају"
     ],
     [
-      "Рад на даљину, интернет, коворкинг и смештај за дужи боравак.",
-      "Крајеви града, закуп, здравство, трошкови живота и заједница.",
+      "База за рад и живот, а не само за путовања. Испланирајте интернет, смештај, буџет и дружење пре избора места.",
+      "Испробајте свакодневни живот, а не само одмор. Упоредите флексибилан смештај, трошкове усељења и услуге. Планирајте и крај боравка.",
+      "Већ сте стигли. Сада изградите живот: повежите се с људима, решите свакодневне потребе и нађите прилике за себе, партнера и породицу.",
+      "За упућене запослене, породице и координаторе људских ресурса или мултилатералних организација. Од припреме до одласка, уз подршку у договореном обиму.",
       "Дестинације, руте, локална кухиња и искуства широм земље.",
       "Имиграција, документа, становање, школе и први кораци.",
       "Улазак на локално тржиште, оснивање фирме и професионални контакти."
     ]
   ]
 } as const
-export const audiencePaths = ["/uruguay/estadia-temporal", "/vivir", "/uruguay/viajar", "/uruguay/mudarse", "/emprender"] as const
+export const audiencePaths = ["/uruguay/nomadas-digitales","/uruguay/estadia-temporal","/uruguay/expats-en-uruguay","/uruguay/asignacion-internacional","/uruguay/viajar","/uruguay/mudarse","/emprender"] as const
