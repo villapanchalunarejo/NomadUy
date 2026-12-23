@@ -43,3 +43,20 @@ test('three intent guides have real editorial pages and reciprocal eight-languag
  }
  assert.ok(!('de' in languageUrls('/vivir/lugares/montevideo')))
 })
+
+test('a contextual enquiry opens the actual form and checks the requested service without submitting',async()=>{
+ const {JSDOM}=require('jsdom'),React=require('react'),{createRoot}=require('react-dom/client')
+ const Form=require('../app/[locale]/ayuda-personalizada/HelpForm.tsx').default
+ const dom=new JSDOM('<div id="root"></div>',{url:'https://www.nomad.com.uy/servicios?servicio=vivienda&tema=Rental%20search#consulta'})
+ global.window=dom.window;global.document=dom.window.document;global.IS_REACT_ACT_ENVIRONMENT=true
+ global.requestAnimationFrame=callback=>setTimeout(callback,0);global.cancelAnimationFrame=clearTimeout
+ const root=createRoot(document.getElementById('root'))
+ await React.act(async()=>{root.render(React.createElement('details',null,React.createElement(Form,{i:1})))})
+ await React.act(async()=>{await new Promise(resolve=>setTimeout(resolve,20))})
+ assert.equal(document.querySelector('details').open,true)
+ assert.equal(document.querySelector('input[name=services][value="2"]').checked,true)
+ assert.match(document.querySelector('[role=status]').textContent,/Rental search/)
+ assert.equal(document.querySelector('input[name=services][value="0"]').checked,false)
+ await React.act(async()=>root.unmount());dom.window.close()
+ delete global.window;delete global.document;delete global.requestAnimationFrame;delete global.cancelAnimationFrame;delete global.IS_REACT_ACT_ENVIRONMENT
+})
