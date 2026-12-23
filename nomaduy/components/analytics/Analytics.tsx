@@ -1,8 +1,9 @@
 'use client'
 
 import Script from 'next/script'
+import {analyticsConsentKey, trackNomadEvent} from '@/lib/analytics'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocale } from 'next-intl'
 
 declare global {
@@ -12,8 +13,11 @@ declare global {
   }
 }
 
-const consentKey = 'nomaduy-analytics-consent-v1'
+const consentKey = analyticsConsentKey
 const copy = {
+  ru: ['Статистика посещений', 'Разрешаете использовать Google Analytics, чтобы понимать посещаемость и улучшать NomadUY? Это необязательно.', 'Принять', 'Отклонить', 'Настройки аналитики'],
+  uk: ['Статистика відвідувань', 'Дозволяєте використовувати Google Analytics для аналізу відвідувань і покращення NomadUY? Це необов’язково.', 'Прийняти', 'Відхилити', 'Налаштування аналітики'],
+  sr: ['Статистика посета', 'Да ли дозвољавате Google Analytics да бисмо разумели посете и побољшали NomadUY? Ово је необавезно.', 'Прихвати', 'Одбиј', 'Подешавања аналитике'],
   de: ['Besuchsmessung', 'Dürfen wir Google Analytics verwenden, um Besuche zu verstehen und NomadUY zu verbessern? Die Zustimmung ist freiwillig.', 'Akzeptieren', 'Ablehnen', 'Analyse-Einstellungen'],
   zh: ['访问统计', '你是否同意使用 Google Analytics 了解访问情况并改进 NomadUY？此选项为自愿。', '同意', '拒绝', '统计偏好设置'],
   es: ['Medición de visitas', '¿Nos permitís usar Google Analytics para conocer las visitas y mejorar Nomad? Es opcional.', 'Aceptar', 'Rechazar', 'Preferencias de medición'],
@@ -34,6 +38,22 @@ export default function Analytics() {
   const lastPage = useRef('')
   const consentChoice = useRef<string | null>(null)
 
+  const initialize = useCallback(() => {
+    if (consentChoice.current !== 'granted') return
+    window.dataLayer = window.dataLayer ?? []
+    // Google’s command queue expects the Arguments object used by its standard snippet.
+    // eslint-disable-next-line prefer-rest-params
+    window.gtag = window.gtag ?? function () { window.dataLayer!.push(arguments) }
+    window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+    window.gtag('js', new Date())
+    window.gtag('config', measurementId, {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: window.location.origin + window.location.pathname,
+    })
+  }, [measurementId])
+
   useEffect(() => {
     if (!enabled) return
     try {
@@ -42,7 +62,7 @@ export default function Analytics() {
       if (consentChoice.current === 'granted') initialize()
       setConsent(consentChoice.current)
     } catch { setConsent('unknown') }
-  }, [enabled])
+  }, [enabled, initialize])
 
   useEffect(() => {
     if (!ready || consent !== 'granted' || lastPage.current === pathname) return
@@ -63,6 +83,20 @@ export default function Analytics() {
     })
   }, [ready, consent, pathname, locale, measurementId])
 
+  useEffect(() => {
+    if (!ready || consent !== 'granted') return
+    const onClick = (event: MouseEvent) => {
+      const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null
+      if (!(anchor instanceof HTMLAnchorElement)) return
+      const url = new URL(anchor.href)
+      if (url.hostname === 'wa.me' || url.hostname === 'chat.whatsapp.com' || url.hostname === 'api.whatsapp.com') trackNomadEvent('nomad_contact_click', {channel:'whatsapp'})
+      else if (url.protocol === 'mailto:') trackNomadEvent('nomad_contact_click', {channel:'email'})
+      else if (url.origin === window.location.origin && /^\/guides\/guia-(es|en|pt)\.pdf$/.test(url.pathname)) trackNomadEvent('nomad_guide_download')
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [ready, consent])
+
   function choose(value: 'granted' | 'denied') {
     try { localStorage.setItem(consentKey, value) } catch { /* Keep this choice for the current page. */ }
     consentChoice.current = value
@@ -80,19 +114,7 @@ export default function Analytics() {
     setEditing(false)
   }
 
-  function initialize() {
-    if (consentChoice.current !== 'granted') return
-    window.dataLayer = window.dataLayer ?? []
-    window.gtag = window.gtag ?? function () { window.dataLayer!.push(arguments) }
-    window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
-    window.gtag('js', new Date())
-    window.gtag('config', measurementId, {
-      send_page_view: false,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      page_location: new URL(pathname, window.location.origin).href,
-    })
-  }
+
 
   if (!enabled) return null
   return <>

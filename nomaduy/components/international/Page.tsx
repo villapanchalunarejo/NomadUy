@@ -1,3 +1,4 @@
+import IntentStart from '@/components/IntentStart'
 import HenleyReference from '@/components/HenleyReference'
 import ServiceDirectory from '@/components/sections/servicios/ServiceDirectory'
 import InternationalPlaceFinder from './PlaceFinder'
@@ -55,17 +56,18 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  {path==='/'?<EditorialHome locale={locale}/>:<header className="page-header page-header-blue intl-hero"><div className="page-header-inner"><p>{t.freeGuide}</p><h1>{path==='/sobre-nomad'?aboutTitle(locale):path==='/partners'?partnersTitle(locale):p.title[locale]}</h1><p>{path==='/partners'?partnersIntro(locale):p.intro[locale]}</p>{!['/servicios','/llegada'].includes(path)&&<TopicPhoto topic={path} locale={locale} variant="header"/>}</div></header>}
  <main className="main-wrap arrival-wrap intl-main" data-topic-theme={topicTheme(path)}>
  {['/llegada','/vivir-en-uruguay/residencia-para-extranjeros'].includes(path)&&<p className="arrival-card"><a href={home+guidePath}>{t.russiaGuide}</a></p>}
+ {path.startsWith('/uruguay/')&&<IntentStart slug={path.split('/').pop()!} locale={locale}/>}
  {path!=='/'&&<a href={home}>{t.allTopics}</a>}
  {path==='/sobre-nomad'&&<AboutStory locale={locale}/>}
  {['/corporaciones','/partners'].includes(path)&&<BusinessLinks locale={locale} current={path==='/partners'?'partners':'corporaciones'}/>}
  {path==='/partners'&&<PartnersContent locale={locale}/>}
  {path==='/comparar-paises'&&<HenleyReference locale={locale}/>}
  {path==='/vivir'&&<InternationalPlaceFinder locale={locale} places={places}/> }
- {path==='/guias'&&<div className="service-cards-grid">{internationalPages.filter(g=>(g.path.startsWith('/guias/')||g.path.startsWith('/vivir-en-uruguay/'))&&!internationalAliases[g.path]).map(g=><a className="arrival-card" key={g.path} href={localizeHref(g.path,locale)} data-topic-theme={topicTheme(g.path)} style={{background:'var(--topic-pastel)'}}><h2>{g.title[locale]}</h2><p>{g.intro[locale]}</p></a>)}</div>}
+ {path==='/guias'&&<div className="service-cards-grid">{internationalPages.filter(g=>(g.path.startsWith('/uruguay/')||g.path.startsWith('/guias/')||g.path.startsWith('/vivir-en-uruguay/'))&&!internationalAliases[g.path]).map(g=><a className="arrival-card" key={g.path} href={localizeHref(g.path,locale)} data-topic-theme={topicTheme(g.path)} style={{background:'var(--topic-pastel)'}}><h2>{g.title[locale]}</h2><p>{g.intro[locale]}</p></a>)}</div>}
  {path!=='/'&&path!=='/guias'&&path!=='/sobre-nomad'&&path!=='/partners'&&<>
  <SaveButton item={{href:home+path,title:p.title[locale],kind:t.freeGuide}}/>
  {isCountryGuide&&<><p className="intl-editorial"><time dateTime="2026-12-18">{t.reviewed}</time></p><nav className="intl-contents" aria-label={t.contents}><strong>{t.contents}</strong><ul>{p.sections.map((s,i)=>'id' in s&&<li key={i}><a href={'#'+s.id}>{s.heading[locale]}</a></li>)}</ul></nav></>}
- {path==='/servicios'?<ServiceDirectory locale={locale} groups={[{id:'services',title:p.title[locale],theme:'services',items:p.sections.map((s,i)=>({id:'service-'+i,search:s.heading[locale]+' '+s.body[locale],content:<PreviewCard id={'service-'+i}><summary><h2>{s.heading[locale]}</h2></summary><p>{s.body[locale]}</p></PreviewCard>}))}]}/>:<article className="arrival-card moving-article">{p.sections.map((s,i)=><PreviewCard key={i} id={'id' in s?String(s.id):undefined}><summary><h2>{s.heading[locale]}</h2></summary><p>{s.body[locale]}</p>{'sourceHref' in s&&s.sourceLabel&&<p><a href={s.sourceHref} target="_blank" rel="noopener noreferrer">{s.sourceLabel[locale]}</a></p>}</PreviewCard>)}</article>}
+ {path==='/servicios'?<ServiceDirectory locale={locale} groups={[{id:'services',title:p.title[locale],theme:'services',items:p.sections.map((s,i)=>({id:'service-'+i,search:s.heading[locale]+' '+s.body[locale],content:<PreviewCard id={'service-'+i}><summary><h2>{s.heading[locale]}</h2></summary><p>{s.body[locale]}</p></PreviewCard>}))}]}/>:!path.startsWith('/uruguay/')&&<article className="arrival-card moving-article">{p.sections.map((s,i)=><PreviewCard key={i} id={'id' in s?String(s.id):undefined}><summary><h2>{s.heading[locale]}</h2></summary><p>{s.body[locale]}</p>{'sourceHref' in s&&s.sourceLabel&&<p><a href={s.sourceHref} target="_blank" rel="noopener noreferrer">{s.sourceLabel[locale]}</a></p>}</PreviewCard>)}</article>}
  {p.links.length>0&&<section className="arrival-card"><h2>{t.sources}</h2><ul>{p.links.map(l=><li key={l.href}><a href={localizeHref(l.href,locale)+(path==='/vivir'&&l.href==='/vivir/lugares'?'#comparar-lugares':'')} {...linkTarget(l.href)}>{l.label[locale]}</a></li>)}</ul></section>}
  <NomadContact locale={locale} topic={p.title[locale]}/>
  </>}

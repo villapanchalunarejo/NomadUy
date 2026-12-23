@@ -50,7 +50,7 @@
 
 .matcher-slider-legends {
   display: flex; justify-content: space-between;
-  font-size: 0.73rem; color: var(--ink-30);
+  font-size: 0.875rem; line-height: 1.5; gap: 16px; color: var(--ink-60);
 }
 
 /* ─── Match result ───────────────────────────────────────────────── */
@@ -204,8 +204,8 @@
 .place-links-group { display: flex; flex-direction: column; gap: 8px; }
 
 .place-links-label {
-  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--ink-30);
+  font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink-60);
 }
 
 .place-links-row { display: flex; flex-direction: column; gap: 6px; }

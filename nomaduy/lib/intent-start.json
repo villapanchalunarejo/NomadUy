@@ -1,0 +1,281 @@
+{
+  "mudarse": {
+    "label": {
+      "es": "Empezá por estas decisiones",
+      "en": "Start with these decisions",
+      "pt": "Comece por estas decisões",
+      "de": "Beginne mit diesen Entscheidungen",
+      "zh": "先决定这几件事",
+      "ru": "Начните с этих решений",
+      "uk": "Почніть із цих рішень",
+      "sr": "Почните од ових одлука"
+    },
+    "title": {
+      "es": "Mudarse a Uruguay",
+      "en": "Moving to Uruguay",
+      "pt": "Mudar para o Uruguai",
+      "de": "Nach Uruguay auswandern",
+      "zh": "移居乌拉圭",
+      "ru": "Переезд в Уругвай",
+      "uk": "Переїзд до Уругваю",
+      "sr": "Пресељење у Уругвај"
+    },
+    "steps": [
+      {
+        "href": "/vivir",
+        "title": {
+          "es": "Elegí ciudad y presupuesto",
+          "en": "Choose your city and budget",
+          "pt": "Escolha cidade e orçamento",
+          "de": "Wohnort und Budget wählen",
+          "zh": "选择城市和预算",
+          "ru": "Выберите город и бюджет",
+          "uk": "Оберіть місто й бюджет",
+          "sr": "Изаберите град и буџет"
+        },
+        "body": {
+          "es": "Compará vivienda, salud y trayectos según tu hogar y tu rutina.",
+          "en": "Compare housing, healthcare and daily journeys for your household.",
+          "pt": "Compare moradia, saúde e trajetos conforme sua família e rotina.",
+          "de": "Vergleiche Wohnen, Gesundheitsversorgung und Alltagswege für deinen Haushalt.",
+          "zh": "根据家庭情况比较住房、医疗服务和日常出行。",
+          "ru": "Сравните жильё, медицинскую помощь и ежедневные маршруты для вашей семьи.",
+          "uk": "Порівняйте житло, медичну допомогу й щоденні маршрути для вашої родини.",
+          "sr": "Упоредите становање, здравствене услуге и свакодневне руте за своје домаћинство."
+        }
+      },
+      {
+        "href": "/guias/legal-visas",
+        "title": {
+          "es": "Revisá tus documentos",
+          "en": "Check your documents",
+          "pt": "Confira seus documentos",
+          "de": "Dokumente prüfen",
+          "zh": "核实所需文件",
+          "ru": "Проверьте документы",
+          "uk": "Перевірте документи",
+          "sr": "Проверите документа"
+        },
+        "body": {
+          "es": "Confirmá los requisitos oficiales de tu caso antes de reservar o iniciar trámites.",
+          "en": "Confirm the official requirements for your circumstances before booking or applying.",
+          "pt": "Confirme os requisitos oficiais do seu caso antes de reservar ou iniciar processos.",
+          "de": "Prüfe die offiziellen Voraussetzungen für deinen Fall, bevor du buchst oder Anträge stellst.",
+          "zh": "预订或申请前，请向官方机构确认适用于你个人情况的要求。",
+          "ru": "Перед бронированием или подачей заявлений уточните официальные требования для вашей ситуации.",
+          "uk": "Перед бронюванням або поданням заяв уточніть офіційні вимоги для вашої ситуації.",
+          "sr": "Пре резервације или подношења захтева проверите званичне услове за свој случај."
+        }
+      },
+      {
+        "href": "/llegada",
+        "title": {
+          "es": "Armá las primeras semanas",
+          "en": "Plan your first weeks",
+          "pt": "Planeje as primeiras semanas",
+          "de": "Die ersten Wochen planen",
+          "zh": "安排抵达后的头几周",
+          "ru": "Спланируйте первые недели",
+          "uk": "Сплануйте перші тижні",
+          "sr": "Испланирајте прве недеље"
+        },
+        "body": {
+          "es": "Ordená alojamiento inicial, conexión, transporte y contactos útiles.",
+          "en": "Organise initial accommodation, connectivity, transport and useful contacts.",
+          "pt": "Organize hospedagem inicial, conexão, transporte e contatos úteis.",
+          "de": "Organisiere die erste Unterkunft, Internet, Verkehrsmittel und hilfreiche Kontakte.",
+          "zh": "安排初期住宿、网络、交通并保存实用联系方式。",
+          "ru": "Организуйте жильё на первое время, связь, транспорт и полезные контакты.",
+          "uk": "Організуйте початкове житло, зв’язок, транспорт і корисні контакти.",
+          "sr": "Организујте први смештај, интернет, превоз и корисне контакте."
+        }
+      }
+    ]
+  },
+  "viajar": {
+    "label": {
+      "es": "Empezá por estas decisiones",
+      "en": "Start with these decisions",
+      "pt": "Comece por estas decisões",
+      "de": "Beginne mit diesen Entscheidungen",
+      "zh": "先决定这几件事",
+      "ru": "Начните с этих решений",
+      "uk": "Почніть із цих рішень",
+      "sr": "Почните од ових одлука"
+    },
+    "title": {
+      "es": "Viajar a Uruguay",
+      "en": "Travel to Uruguay",
+      "pt": "Viajar ao Uruguai",
+      "de": "Nach Uruguay reisen",
+      "zh": "前往乌拉圭旅行",
+      "ru": "Поездка в Уругвай",
+      "uk": "Подорож до Уругваю",
+      "sr": "Путовање у Уругвај"
+    },
+    "steps": [
+      {
+        "href": "https://uruguaynatural.com/es/datos/requisitos-de-ingreso-y-tramites/",
+        "title": {
+          "es": "Confirmá cómo ingresar",
+          "en": "Check entry requirements",
+          "pt": "Confira os requisitos de entrada",
+          "de": "Einreisebedingungen prüfen",
+          "zh": "确认入境要求",
+          "ru": "Проверьте условия въезда",
+          "uk": "Перевірте умови в’їзду",
+          "sr": "Проверите услове уласка"
+        },
+        "body": {
+          "es": "Revisá pasaporte, visas y condiciones oficiales antes de comprar el viaje.",
+          "en": "Check passport, visa and official entry conditions before booking your trip.",
+          "pt": "Confira passaporte, visto e condições oficiais antes de comprar a viagem.",
+          "de": "Prüfe Reisepass, Visum und offizielle Einreisebedingungen vor der Buchung.",
+          "zh": "预订旅行前，请核实护照、签证和官方入境条件。",
+          "ru": "До покупки поездки проверьте паспорт, визовые и официальные условия въезда.",
+          "uk": "До купівлі подорожі перевірте паспорт, візові та офіційні умови в’їзду.",
+          "sr": "Пре резервације путовања проверите пасош, визу и званичне услове уласка."
+        }
+      },
+      {
+        "href": "/conocer-uruguay",
+        "title": {
+          "es": "Elegí tu ruta",
+          "en": "Choose your route",
+          "pt": "Escolha seu roteiro",
+          "de": "Deine Route wählen",
+          "zh": "选择旅行路线",
+          "ru": "Выберите маршрут",
+          "uk": "Оберіть маршрут",
+          "sr": "Изаберите руту"
+        },
+        "body": {
+          "es": "Combiná regiones y actividades según tus días y el transporte disponible.",
+          "en": "Combine regions and activities around your time and available transport.",
+          "pt": "Combine regiões e atividades conforme seus dias e o transporte disponível.",
+          "de": "Verbinde Regionen und Aktivitäten passend zu deiner Zeit und den Verkehrsmöglichkeiten.",
+          "zh": "根据旅行天数和可用交通方式组合地区与活动。",
+          "ru": "Подберите регионы и занятия с учётом времени и доступного транспорта.",
+          "uk": "Поєднайте регіони й заняття з урахуванням часу та доступного транспорту.",
+          "sr": "Комбинујте регионе и активности према времену и доступном превозу."
+        }
+      },
+      {
+        "href": "/vivir",
+        "title": {
+          "es": "Compará dónde quedarte",
+          "en": "Compare places to stay",
+          "pt": "Compare onde se hospedar",
+          "de": "Unterkünfte vergleichen",
+          "zh": "比较住宿选择",
+          "ru": "Сравните варианты проживания",
+          "uk": "Порівняйте варіанти проживання",
+          "sr": "Упоредите смештај"
+        },
+        "body": {
+          "es": "Revisá ubicación, precio total y condiciones de cancelación antes de reservar.",
+          "en": "Check location, total price and cancellation terms before booking.",
+          "pt": "Confira localização, preço total e condições de cancelamento antes de reservar.",
+          "de": "Prüfe Lage, Gesamtpreis und Stornobedingungen vor der Buchung.",
+          "zh": "预订前请检查位置、总价和取消条款。",
+          "ru": "Перед бронированием проверьте расположение, полную стоимость и условия отмены.",
+          "uk": "Перед бронюванням перевірте розташування, повну вартість і умови скасування.",
+          "sr": "Пре резервације проверите локацију, укупну цену и услове отказивања."
+        }
+      }
+    ]
+  },
+  "estadia-temporal": {
+    "label": {
+      "es": "Empezá por estas decisiones",
+      "en": "Start with these decisions",
+      "pt": "Comece por estas decisões",
+      "de": "Beginne mit diesen Entscheidungen",
+      "zh": "先决定这几件事",
+      "ru": "Начните с этих решений",
+      "uk": "Почніть із цих рішень",
+      "sr": "Почните од ових одлука"
+    },
+    "title": {
+      "es": "Vivir unos meses en Uruguay",
+      "en": "A few months in Uruguay",
+      "pt": "Morar alguns meses no Uruguai",
+      "de": "Einige Monate in Uruguay leben",
+      "zh": "在乌拉圭生活几个月",
+      "ru": "Несколько месяцев в Уругвае",
+      "uk": "Кілька місяців в Уругваї",
+      "sr": "Неколико месеци у Уругвају"
+    },
+    "steps": [
+      {
+        "href": "/guias/legal-visas",
+        "title": {
+          "es": "Definí fechas y permiso",
+          "en": "Check dates and permission to stay",
+          "pt": "Confira datas e permissão de estadia",
+          "de": "Zeitraum und Aufenthaltsrecht prüfen",
+          "zh": "确认日期与停留许可",
+          "ru": "Уточните сроки и право пребывания",
+          "uk": "Уточніть строки та право перебування",
+          "sr": "Проверите датуме и право боравка"
+        },
+        "body": {
+          "es": "La reserva de una vivienda no amplía el plazo de permanencia autorizado.",
+          "en": "A housing booking does not extend your authorised period of stay.",
+          "pt": "Uma reserva de moradia não amplia o período de permanência autorizado.",
+          "de": "Eine Wohnungsbuchung verlängert nicht die erlaubte Aufenthaltsdauer.",
+          "zh": "预订住房不会延长获准停留的期限。",
+          "ru": "Бронирование жилья не продлевает разрешённый срок пребывания.",
+          "uk": "Бронювання житла не продовжує дозволений строк перебування.",
+          "sr": "Резервација смештаја не продужава дозвољено трајање боравка."
+        }
+      },
+      {
+        "href": "/guias/encontrar-apartamento",
+        "title": {
+          "es": "Compará el costo de tu estadía",
+          "en": "Compare the cost of your stay",
+          "pt": "Compare o custo da sua estadia",
+          "de": "Die Kosten deines Aufenthalts vergleichen",
+          "zh": "比较整段停留的费用",
+          "ru": "Сравните стоимость проживания",
+          "uk": "Порівняйте вартість проживання",
+          "sr": "Упоредите трошкове боравка"
+        },
+        "body": {
+          "es": "Separá alquiler, servicios, gastos de entrada y condiciones del contrato.",
+          "en": "Separate rent, utilities, move-in costs and contract conditions.",
+          "pt": "Separe aluguel, serviços, custos de entrada e condições do contrato.",
+          "de": "Trenne Miete, Nebenkosten, Einzugskosten und Vertragsbedingungen.",
+          "zh": "分别核算房租、水电网络、入住费用，并核实合同条款。",
+          "ru": "Разделите аренду, коммунальные услуги, расходы на заселение и условия договора.",
+          "uk": "Розділіть оренду, комунальні послуги, витрати на заселення й умови договору.",
+          "sr": "Раздвојите закупнину, рачуне, почетне трошкове и услове уговора."
+        }
+      },
+      {
+        "href": "/trabajo",
+        "title": {
+          "es": "Probá tu rutina de trabajo",
+          "en": "Check your working routine",
+          "pt": "Teste sua rotina de trabalho",
+          "de": "Deinen Arbeitsalltag prüfen",
+          "zh": "确认日常工作条件",
+          "ru": "Проверьте рабочий распорядок",
+          "uk": "Перевірте робочий розпорядок",
+          "sr": "Проверите своју радну рутину"
+        },
+        "body": {
+          "es": "Confirmá conexión en la dirección exacta, espacio para llamadas y opciones de cowork.",
+          "en": "Check internet at the exact address, call space and coworking options.",
+          "pt": "Confirme a internet no endereço exato, espaço para chamadas e opções de coworking.",
+          "de": "Prüfe Internet an der genauen Adresse, Platz für Gespräche und Coworking-Angebote.",
+          "zh": "核实具体地址的网络、通话空间和共享办公选择。",
+          "ru": "Проверьте интернет по точному адресу, место для звонков и варианты коворкинга.",
+          "uk": "Перевірте інтернет за точною адресою, місце для дзвінків і варіанти коворкінгу.",
+          "sr": "Проверите интернет на тачној адреси, простор за позиве и опције за заједнички рад."
+        }
+      }
+    ]
+  }
+}

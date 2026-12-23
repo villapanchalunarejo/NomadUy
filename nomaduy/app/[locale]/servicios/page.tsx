@@ -1,3 +1,4 @@
+import {serviceInquiryHref} from '@/lib/service-inquiry'
 import ServiceDirectory from '@/components/sections/servicios/ServiceDirectory'
 import {Children,isValidElement} from 'react'
 import HelpForm from '../ayuda-personalizada/HelpForm'
@@ -152,7 +153,7 @@ export default async function ServicesPage({ params }: Props) {
     entries[id] = (
       <PreviewCard className="service-entry" id={id} key={id} preview={preview}>
         <summary><span className="service-card-title">{title}</span><span className="service-card-toggle">{t("Ver detalle", "View details", "Ver detalhes")}</span></summary>
-        <div className="service-body">{body}</div>
+        <div className="service-body">{body}{!['llamada','exploracion','acompanamiento','salud'].includes(id)&&<div className="nomad-support-actions"><a data-button-kind="primary" href={serviceInquiryHref(locale,id,title)}>{t('Consultar por este servicio','Ask about this service','Consultar este serviço')}</a></div>}</div>
       </PreviewCard>
     )
   }
@@ -228,7 +229,7 @@ export default async function ServicesPage({ params }: Props) {
           <p key={line}>{line}</p>
         ))}
         <div className="nomad-support-actions">
-          <a data-button-kind="secondary" href={localizeHref('/ayuda-personalizada?servicio=' + slug + '#consulta', locale)}>
+          <a data-button-kind="secondary" href={localizeHref('/servicios?servicio=' + slug + '#consulta', locale)}>
             {slug === 'llamada'
               ? t('Solicitar llamada gratuita', 'Request a free call', 'Pedir conversa gratuita')
               : t('Pedir una cotización', 'Request a quote', 'Pedir orçamento')}{' '}</a>
@@ -238,7 +239,7 @@ export default async function ServicesPage({ params }: Props) {
   }
   panel('salud',t('Elegir cobertura médica','Choose health coverage','Escolher cobertura de saúde'),<>
   <p>{t('Te ayudamos a comparar sedes, cuotas, copagos y condiciones para tu familia. La decisión de afiliación corresponde al prestador.','We help compare locations, fees, copays and family coverage. Providers confirm enrollment.','Ajudamos a comparar unidades, mensalidades, coparticipações e condições para a família. O prestador confirma a adesão.')}</p>
-  <div className="services-shortcuts"><a data-button-kind="secondary" href={localizeHref('/ayuda-personalizada?servicio=salud#consulta',locale)}>{t('Consultar a NomadUY','Ask NomadUY','Consultar a NomadUY')}</a><a data-button-kind="secondary" href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')}</a></div></>)
+  <div className="services-shortcuts"><a data-button-kind="secondary" href={localizeHref('/servicios?servicio=salud#consulta',locale)}>{t('Consultar a NomadUY','Ask NomadUY','Consultar a NomadUY')}</a><a data-button-kind="secondary" href={localizeHref('/vivir/salud',locale)}>{t('Comparar opciones','Compare options','Comparar opções')}</a></div></>)
   panel("corporaciones", t("Servicios para empresas y equipos", "Services for companies and teams", "Serviços para empresas e equipes"), <CorporateLink locale={locale} />)
   panel(
     'softlanding',
@@ -264,7 +265,7 @@ export default async function ServicesPage({ params }: Props) {
       <SaveButton
         item={{ href: ruralTourism.href, title: 'Turismo Rural y Natural', kind: ruralTourism.title[index] }}
       />
-      <NomadContact locale={locale} topic={ruralTourism.title[index]} />
+
     </>,
   )
   groups.forEach(([id, heading, description, links], groupIndex) =>
@@ -275,9 +276,6 @@ export default async function ServicesPage({ params }: Props) {
         <p>{description[index]}</p>
         {id==='vivienda'&&<p><a href={localizeHref('/guias/encontrar-apartamento#garantias',locale)}>{t('Comparar garantías de alquiler','Compare rental guarantees','Comparar garantias de aluguel')}</a></p>}
         <ul>
-          <li className="service-first">
-            <NomadContact locale={locale} topic={heading[index]} />
-          </li>
           {links.map(([name, destination], linkIndex) => {
             const href = destination.startsWith('/') ? localizeHref(destination, locale) : destination
             const label = labels[types[groupIndex][linkIndex]]

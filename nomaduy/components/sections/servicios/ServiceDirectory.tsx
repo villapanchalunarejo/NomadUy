@@ -1,5 +1,6 @@
 'use client'
-import {useState,type ReactNode} from 'react'
+import {trackNomadEvent} from '@/lib/analytics'
+import {useEffect,useState,type ReactNode} from 'react'
 
 type Group={id:string;title:string;theme:string;items:{id:string;search:string;content:ReactNode}[]}
 const copy:Record<string,string[]>={
@@ -19,6 +20,7 @@ export default function ServiceDirectory({groups,locale}:{groups:Group[];locale:
  const words=normalize(query).trim().split(/\s+/).filter(Boolean)
  const matches=groups.map(group=>({...group,items:group.items.filter(item=>(!category||category===group.id)&&words.every(word=>normalize(group.title+' '+item.search).includes(word)))}))
  const count=matches.reduce((n,g)=>n+g.items.length,0)
+ useEffect(()=>{if(!query.trim()||count)return;const timer=setTimeout(()=>trackNomadEvent('nomad_search_empty',{search_area:'services',result_count:0}),1200);return()=>clearTimeout(timer)},[query,count])
  return <div className="service-directory">
   <section className="service-finder" aria-labelledby="service-finder-title">
    <h2 id="service-finder-title">{t[0]}</h2>

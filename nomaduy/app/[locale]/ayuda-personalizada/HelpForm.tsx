@@ -1,21 +1,30 @@
 'use client'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { options, supportPlans } from '@/lib/personal-help'
+import {serviceSelection} from '@/lib/service-inquiry'
+import {trackNomadEvent} from '@/lib/analytics'
 
 export default function HelpForm({ i }: { i: number }) {
   const t = (es: string, en: string, pt: string) => [es, en, pt][i]
   const [channel, setChannel] = useState('0')
   const [state, setState] = useState(0)
+  const [requestedTopic, setRequestedTopic] = useState('')
   const formRef = useRef<HTMLFormElement>(null)
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get('servicio')
-    const plan = Object.entries(supportPlans).find(([slug]) => slug === requested)?.[1]
-    const serviceIndex = plan ? options.services.indexOf(plan) : options.services.findIndex(row=>row[0] === (requested==='salud'?'Salud y cobertura médica':requested==='vivienda'?'Alquileres, vivienda y garantías':''))
-    if(serviceIndex<0)return
+    const query = new URLSearchParams(window.location.search)
+    const requested = query.get('servicio')
+    const topic = (query.get('tema') ?? '').slice(0,180)
+    if (!requested && !topic) return
+    const frame = requestAnimationFrame(() => setRequestedTopic(topic))
+    const serviceIndex = serviceSelection(requested, topic)
+    if(serviceIndex<0)return () => cancelAnimationFrame(frame)
     const box = formRef.current?.querySelector<HTMLInputElement>(
       'input[name="services"][value="' + serviceIndex + '"]',
     )
     if (box) box.checked = true
+    const details = formRef.current?.closest('details')
+    if (details) details.open = true
+    return () => cancelAnimationFrame(frame)
   }, [])
   const choose = t('Elegí una opción', 'Choose an option', 'Selecione uma opção')
   function pick(key: 'duration' | 'timing' | 'household' | 'channel' | 'language', label: string) {
@@ -93,6 +102,7 @@ export default function HelpForm({ i }: { i: number }) {
         return
       }
     }
+    if (requestedTopic) body.set('notes', [requestedTopic,body.get('notes')].filter(Boolean).join('\n').slice(0,1500))
     setState(1)
     try {
       const r = await fetch('/api/ayuda-personalizada', {
@@ -101,6 +111,7 @@ export default function HelpForm({ i }: { i: number }) {
         signal: AbortSignal.timeout(20000),
       })
       if (r.status === 201 && (await r.json()).ok) {
+        trackNomadEvent('generate_lead', {form_id:'service_enquiry',service_category:'services_'+body.getAll('services').map(String).filter(value=>/^\d{1,2}$/.test(value)).join('_').slice(0,35)})
         setState(2)
         form.scrollIntoView({ block: 'start' })
       } else setState(r.status)
@@ -136,6 +147,7 @@ export default function HelpForm({ i }: { i: number }) {
       encType="multipart/form-data"
       onSubmit={send}
     >
+      {requestedTopic && <p role="status"><strong>{t('Tu consulta:', 'Your enquiry:', 'Sua consulta:')}</strong> {requestedTopic}</p>}
       <input type="text" name="website" hidden autoComplete="off" tabIndex={-1} />
       {checks('services', t('¿En qué podemos ayudarte?', 'How can we help?', 'Como podemos ajudar?'))}
       {checks(

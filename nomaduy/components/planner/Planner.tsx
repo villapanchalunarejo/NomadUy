@@ -1,4 +1,5 @@
 'use client'
+import {trackNomadEvent} from '@/lib/analytics'
 
 import { useEffect, useMemo, useState } from 'react'
 import { useLocale } from 'next-intl'
@@ -109,6 +110,11 @@ export default function Planner({
       .slice(0, 30)
       .map(({ item }) => item)
   }, [catalog, items, mode, query])
+  useEffect(() => {
+    if (mode !== 'search' || !query.trim() || results.length) return
+    const timer = setTimeout(() => trackNomadEvent('nomad_search_empty', {search_area:'site',result_count:0}), 1200)
+    return () => clearTimeout(timer)
+  }, [mode, query, results.length])
   function hrefFor(item: SavedItem) {
     return item.href.startsWith('/') ? localizeHref(item.href, locale) : item.href
   }

@@ -313,3 +313,11 @@ details.service-entry:target > summary {
   box-shadow: inset 4px 0 var(--gold);
   border-color: var(--gold);
 }
+
+/* A shared starting point for each intent, across all eight languages. */
+.intent-start { margin: 0 0 2rem; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--ink-60); border-radius: var(--radius-lg); background: var(--topic-pastel, #dcefdc); }
+.intent-start ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-left: 1.25rem; }
+.intent-start li { padding-left: 6px; }
+.intent-start h3 { font-size: 1.2rem; margin: 0 0 10px; }
+.intent-start p { margin: 0; line-height: 1.65; color: var(--ink); }
+@media(max-width:700px) { .intent-start ol { grid-template-columns: 1fr; gap: 20px; } }

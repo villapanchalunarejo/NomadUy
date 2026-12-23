@@ -1,3 +1,4 @@
+import IntentStart from '@/components/IntentStart'
 import PreviewCard from '@/components/ui/PreviewCard'
 import PagePhoto from '@/components/photos/PagePhoto'
 import NomadContact from '@/components/NomadContact'
@@ -266,7 +267,7 @@ export default async function UruguayGuide({ params }: Props) {
     <header className="page-header page-header-blue"><div className="page-header-inner">
       <h1>{titles[i]}</h1><p>{intros[i]}</p>
     <PagePhoto/></div></header>
-    <main className="main-wrap arrival-wrap">
+    <main className="main-wrap arrival-wrap"><IntentStart slug={slug} locale={locale}/>
       <section className="arrival-card intent-summary">
         <p>{nomadIdentity[loc].description}</p>
         <p className="arrival-checked">{nomadIdentity[loc].team} · {labels[1]}: <time dateTime={editorialReviewed}>{new Intl.DateTimeFormat({ es: 'es-UY', en: 'en-GB', pt: 'pt-BR' }[loc], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(editorialReviewed + 'T12:00:00Z'))}</time> · <a href={localizeHref('/sobre-nomad', locale)} target="_blank" rel="noopener noreferrer">{labels[4]}</a></p>

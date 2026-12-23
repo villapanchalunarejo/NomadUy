@@ -1,4 +1,5 @@
 'use client'
+import {trackNomadEvent} from '@/lib/analytics'
 import {useEffect,useState,type FormEvent} from 'react'
 import {accountCopy,accountPath,type AccountText} from '@/lib/account/copy'
 import {guidePDF,whatsappGroup,recordInput,type AccountLocale,type Profile,type Interest,type MemberRecord} from '@/lib/account/model'
@@ -63,6 +64,7 @@ export default function Account({locale,enabled,interests,initialMode='login'}:{
  const submitAuth=(e:FormEvent)=>{e.preventDefault();void run(async()=>{
   if(mode==='signup'&&password!==repeat){setError(t('mismatch'));return}
   const result=await post(mode,{email,password,profile,consent})
+  if(mode==='signup')trackNomadEvent(result.confirmation?'signup_submitted':'sign_up',{method:'email',form_id:'account'})
   setPassword('');setRepeat('')
   if(mode==='recover')setNotice(t('resetSent'))
   else if(mode==='signup'&&result.confirmation)setNotice(t('confirm'))
@@ -99,7 +101,7 @@ export default function Account({locale,enabled,interests,initialMode='login'}:{
  <ul className="account-records">{state.records.filter(r=>!r.data.journalType).filter(r=>tab==='contacts'?r.kind==='contact':tab==='housing'?r.kind==='housing':tab==='tasks'?['task','event','note'].includes(r.kind):['link','commerce','contact','housing'].includes(r.kind)).map(item=><li key={item.id}><div><h3>{item.data.title}</h3>{item.data.url&&<a href={item.data.url} target="_blank" rel="noopener noreferrer">{t('open')}</a>}<p>{[item.data.city,item.data.price,item.data.phone,item.data.email,item.data.date].filter(Boolean).join(' · ')}</p>{item.data.notes&&<p className="account-notes">{item.data.notes}</p>}</div>
  <div className="account-actions">{item.kind==='task'&&<label className="account-check"><input type="checkbox" disabled={busy} checked={item.data.done} onChange={e=>void run(async()=>{await post('record',{record:{...item,data:{...item.data,done:e.target.checked}}});await refresh()})}/>{t('done')}</label>}<button data-button-kind="secondary" disabled={busy} onClick={()=>setRecord(item)}>{t('edit')}</button><button data-button-kind="secondary" data-account-action="remove" disabled={busy} onClick={()=>void run(async()=>{await post('record',{id:item.id,remove:true});await refresh()})}>{t('remove')}</button></div></li>)}</ul></>}
  {tab==='journal'&&<Journal locale={locale} records={state.records} busy={busy} save={async record=>{await post('record',{record});await refresh()}} remove={id=>run(async()=>{await post('record',{id,remove:true});await refresh()})}/>}
- {tab==='services'&&<><p>{t('serviceHelp')}</p>{offers?.length===0&&<p className="account-status">{t('catalogPending')}</p>}<form onSubmit={e=>{e.preventDefault();void run(async()=>{const result=await post('request',selected?{offer:selected,message}:{service,message});setChoice('');setService('');setMessage('');await refresh();setNotice(t(result.notificationSent?'sent':'mailPending')+(result.id?' #'+result.id:''))})}}><fieldset disabled={busy} className="account-form-fields"><label>{t('service')}<select value={choice} onChange={e=>setChoice(e.target.value)}>
+ {tab==='services'&&<><p>{t('serviceHelp')}</p>{offers?.length===0&&<p className="account-status">{t('catalogPending')}</p>}<form onSubmit={e=>{e.preventDefault();void run(async()=>{const result=await post('request',selected?{offer:selected,message}:{service,message});trackNomadEvent('generate_lead',{form_id:'member_service_request'});setChoice('');setService('');setMessage('');await refresh();setNotice(t(result.notificationSent?'sent':'mailPending')+(result.id?' #'+result.id:''))})}}><fieldset disabled={busy} className="account-form-fields"><label>{t('service')}<select value={choice} onChange={e=>setChoice(e.target.value)}>
  <option value="">{t('customQuote')}</option>
  {offers?.map(item=><option key={item.id} value={item.id}>{offerLabel(item,t('quote'))}</option>)}
  </select></label>

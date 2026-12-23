@@ -1,4 +1,5 @@
 'use client'
+import {trackNomadEvent} from '@/lib/analytics'
 
 import { discoveryCopy } from '@/lib/discovery-copy'
 
@@ -115,6 +116,7 @@ export default function JoinForm() {
     const data = await res.json()
 
     if (res.ok) {
+      trackNomadEvent('join_group',{form_id:'community'})
       setStatus('success')
     } else if (res.status === 409) {
       setStatus('duplicate')

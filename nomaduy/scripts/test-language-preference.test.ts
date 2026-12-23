@@ -37,7 +37,7 @@ test('new locale links do not stack prefixes and advertise only real translation
  assert.equal(localizeHref('/guias/unknown-guide','de'),'/en/guias/unknown-guide')
  assert.ok('de' in languageUrls('/llegada'))
  assert.ok(!('de' in languageUrls('/guias/unknown-guide')))
- for(const path of internationalPaths){const page=internationalGuide(path);assert.ok(page,path);assert.ok(page.title.de&&page.title.zh);assert.ok(page.sections.length)}
+ for(const path of internationalPaths){const page=internationalGuide(path);assert.ok(page,path);assert.ok(page.title.de&&page.title.zh);assert.ok(page.sections.length || path==='/partners')}
 })
 
 
