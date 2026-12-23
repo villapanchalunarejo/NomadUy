@@ -1,15 +1,15 @@
 import {options, supportPlans} from './personal-help'
 import {localizeHref} from './locale'
 const categories: Record<string, number> = {
- residencia:0,residencias:0,visas:0,'softlanding-residencia':0,
- relocation:1,'softlanding-relocation':1,hogar:1,
+ residencia:0,residencias:0,visas:0,'softlanding-residencia':0,'softlanding-residencias':0,
+ relocation:1,'softlanding-relocation':1,'softlanding-relocacion':1,
  vivienda:2,'softlanding-housing':2,
  colegios:3,'softlanding-colegios':3,educacion:3,
  empleo:4,trabajo:4,'softlanding-empleo':4,
  salud:5,
- emprender:6,'softlanding-empresa':6,
+ emprender:6,'softlanding-empresa':6,'softlanding-empresas':6,
  softlanding:7,'softlanding-empresarial':7,'softlanding-domicilio':7,
- contabilidad:8,'softlanding-contabilidad':8,
+ contabilidad:8,'softlanding-contabilidad':8,'softlanding-profesionales':8,
  juridico:9,'softlanding-juridico':9,
  dinero:10,bancos:10,'softlanding-bancos':10,
  documentos:11,'softlanding-documentos':11,

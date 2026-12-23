@@ -23,7 +23,7 @@ test('analytics needs consent and excludes URL query, form values and unknown fi
  assert.doesNotThrow(()=>trackNomadEvent('generate_lead'))
 })
 test('service enquiries preserve exact topic, category and an available form language',()=>{
- for(let [slug,index] of [['residencias',0],['relocation',1],['vivienda',2],['colegios',3],['empleo',4],['salud',5],['emprender',6],['softlanding',7],['contabilidad',8],['juridico',9],['bancos',10],['documentos',11],['comunidad',12],['llamada',14],['exploracion',15],['acompanamiento',16]])assert.equal(serviceSelection(slug),index,slug)
+ for(let [slug,index] of [['softlanding-residencias',0],['softlanding-relocacion',1],['softlanding-empresas',6],['softlanding-profesionales',8],['residencias',0],['relocation',1],['vivienda',2],['colegios',3],['empleo',4],['salud',5],['emprender',6],['softlanding',7],['contabilidad',8],['juridico',9],['bancos',10],['documentos',11],['comunidad',12],['llamada',14],['exploracion',15],['acompanamiento',16]])assert.equal(serviceSelection(slug),index,slug)
  assert.equal(serviceSelection('__proto__'),13);assert.equal(serviceSelection('constructor'),13)
  for(let locale of ['es','en','pt','de','zh','ru','uk','sr']){
   const u=new URL(serviceInquiryHref(locale,'vivienda','Alquiler & garantías'),'https://www.nomad.com.uy')
