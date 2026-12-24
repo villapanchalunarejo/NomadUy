@@ -1,4 +1,5 @@
 import PagePhoto from '@/components/photos/PagePhoto'
+import {UruguayVideosLink} from '@/components/UruguayVideos'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
 import { FounderContent } from '@/components/sections/discover/Content'
@@ -40,6 +41,7 @@ export default async function BusinessPage({ params }: Props) {
       </header>
       <main id="emprender" className="main-wrap arrival-wrap founder-page">
         <FounderContent locale={locale} />
+        <UruguayVideosLink locale={locale} kind="investing" />
       </main>
       <Footer />
     </>

@@ -2,6 +2,7 @@ import PreviewCard from '@/components/ui/PreviewCard'
 import { topics } from '@/components/sections/servicios/Daily'
 import { localizeHref } from '@/lib/locale'
 import UruguayXXI from '@/components/UruguayXXI'
+import {UruguayVideosLink} from '@/components/UruguayVideos'
 import { pageSeo } from '@/lib/seo'
 import { Suspense } from 'react'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
@@ -78,6 +79,7 @@ export default async function VivirPage({ params }: { params: Promise<{ locale: 
         <StayContent />
         <DeliveryContent />
         <CreatorContent />
+        <UruguayVideosLink locale={locale} />
         <UruguayXXI locale={locale} topics={['housing', 'cost', 'school', 'health', 'departments']} />
       </main>
       <PdfBanner />

@@ -2,6 +2,7 @@ import StayGuideContent,{StayGuideLinks,StayGuideSchema} from '@/components/stay
 import {stayGuide} from '@/lib/stay-guides'
 import IntentStart from '@/components/IntentStart'
 import HenleyReference from '@/components/HenleyReference'
+import UruguayVideos,{UruguayVideosLink} from '@/components/UruguayVideos'
 import ServiceDirectory from '@/components/sections/servicios/ServiceDirectory'
 import InternationalPlaceFinder from './PlaceFinder'
 import {allPlaces} from '@/lib/regional-places'
@@ -65,6 +66,9 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  {['/servicios','/corporaciones'].includes(path)&&<StayGuideLinks locale={locale} compact slugs={path==='/corporaciones'?['asignacion-internacional']:undefined}/>}
  {path==='/partners'&&<PartnersContent locale={locale}/>}
  {path==='/comparar-paises'&&<HenleyReference locale={locale}/>}
+ {path==='/recursos'&&<UruguayVideos locale={locale}/>}
+ {path==='/vivir'&&<UruguayVideosLink locale={locale}/>}
+ {path==='/emprender'&&<UruguayVideosLink locale={locale} kind="investing"/>}
  {path==='/vivir'&&<InternationalPlaceFinder locale={locale} places={places}/> }
  {path==='/guias'&&<div className="service-cards-grid">{internationalPages.filter(g=>(g.path.startsWith('/uruguay/')||g.path.startsWith('/guias/')||g.path.startsWith('/vivir-en-uruguay/'))&&!internationalAliases[g.path]).map(g=><a className="arrival-card" key={g.path} href={localizeHref(g.path,locale)} data-topic-theme={topicTheme(g.path)} style={{background:'var(--topic-pastel)'}}><h2>{g.title[locale]}</h2><p>{g.intro[locale]}</p></a>)}</div>}
  {journey&&<><StayGuideSchema guide={journey} locale={locale}/><StayGuideContent guide={journey} locale={locale}/></>}

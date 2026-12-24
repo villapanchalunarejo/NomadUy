@@ -1,4 +1,5 @@
 import UruguayXXI from '@/components/UruguayXXI'
+import UruguayVideos from '@/components/UruguayVideos'
 import { pageSeo } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
 import Nav from '@/components/layout/Nav'
@@ -37,6 +38,7 @@ export default async function RecursosPage({ params }: { params: Promise<{ local
       <Nav />
       <RecursosHeader />
       <main className="main-wrap arrival-wrap resource-page">
+        <UruguayVideos locale={locale} />
         <CostCalculator />
         <UruguayXXI locale={locale} hub />
       </main>
