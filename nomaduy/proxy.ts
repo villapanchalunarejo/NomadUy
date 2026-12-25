@@ -20,6 +20,8 @@ function remember(response: NextResponse, locale: string, request: NextRequest) 
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+  // Asados is an independent application mounted here, not a translated guide.
+  if(pathname==='/asados'||pathname.startsWith('/asados/'))return NextResponse.next()
 
   // The explicit Spanish selector clears a previous English/Portuguese preference.
   if (pathname === '/es' || pathname.startsWith('/es/')) {
