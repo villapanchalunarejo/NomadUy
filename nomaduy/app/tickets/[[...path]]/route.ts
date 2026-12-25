@@ -34,7 +34,9 @@ async function handle(request: Request) {
     out.append('Set-Cookie',[prefix+pair,...expiry,'Secure','HttpOnly','Path=/','SameSite=Lax'].join('; '))
   }
   let body: BodyInit | null = res.body
-  if (path === '/') body = (await res.text()).replace('href="/style.css"', 'href="/tickets/style.css"').replace('src="/app.js"', 'src="/tickets/app.js"')
+  if (path === '/') body = (await res.text())
+    .replace(/<span>×<\/span>\s*<a href="https:\/\/www\.neway\.global\/"><img [^>]*alt="Neway"[^>]*><\/a>/i, '')
+    .replace('href="/style.css"', 'href="/tickets/style.css"').replace('src="/app.js"', 'src="/tickets/app.js"')
   if (path === '/app.js') body = (await res.text()).replace("fetch('/api/'", "fetch('/tickets/api/'")
   return new Response(request.method === 'HEAD' ? null : body, {headers:out,status:res.status})
 }
