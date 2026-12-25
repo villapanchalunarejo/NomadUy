@@ -1,0 +1,28 @@
+.site-nav.editorial-nav{display:grid;grid-template-columns:auto minmax(220px,1fr) auto;gap:24px}
+.site-nav .nav-quick-access{display:flex;width:100%;max-width:460px;padding:0;margin-inline:auto}
+.site-nav .nav-quick-access .header-search{width:100%}
+.header-search{display:flex;align-items:center;gap:6px;min-width:0;width:100%;border:1px solid var(--ink);border-radius:28px;background:var(--white);padding:3px 4px 3px 12px}
+.header-search input{width:100%;min-width:0;height:42px;padding:8px 2px;border:0;border-radius:22px;font:inherit;font-size:1rem;background:transparent;color:var(--ink)}
+.header-search input::placeholder{color:var(--ink-60);opacity:1}
+.header-search button{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;min-height:42px;min-width:44px;padding:8px 15px;font-size:.9rem;white-space:nowrap}
+.header-search button svg{flex-shrink:0}
+.header-search:focus-within{outline:2px solid var(--blue);outline-offset:3px}
+.nav-member-link{color:var(--ink);font-size:.9rem;white-space:nowrap;text-decoration:none;padding:12px 0;margin-right:12px}
+.intl-header .header-search{flex:1 1 270px;max-width:420px;width:auto}
+.intl-search{scroll-margin-top:32px}
+.nav-drawer .nav-my-uruguay{flex-direction:column;align-items:stretch}
+.nav-drawer .header-search{flex:none;width:100%;min-width:0}
+.nav-drawer .header-search button span{display:none}
+@media(max-width:1150px) and (min-width:1021px){.header-search button span{display:none}.site-nav.editorial-nav{gap:16px}.nav-member-link{margin-right:4px}}
+@media(max-width:1020px){
+ .site-nav.editorial-nav{height:124px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:58px 54px;gap:0 12px;padding:0 18px 10px;align-content:start}
+ .site-nav .nav-brand-group{grid-column:1;grid-row:1;min-width:0}
+ .site-nav .nav-right{grid-column:2;grid-row:1}
+ .site-nav .nav-member-link{margin:0;font-size:.875rem}
+ .site-nav .nav-quick-access{display:flex;grid-column:1/-1;grid-row:2;width:100%;max-width:none;margin:0;padding:0;align-self:center}
+ .site-nav .header-search{width:100%}
+ body:has(.site-nav){padding-top:56px}
+ html:has(.site-nav){scroll-padding-top:134px}
+ .intl-header .header-search{order:4;flex:1 0 100%;width:100%;max-width:none}
+}
+@media(max-width:380px){.site-nav.editorial-nav{padding-inline:12px}.header-search input{font-size:1rem}.header-search button{padding-inline:12px}}

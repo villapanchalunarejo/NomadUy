@@ -29,6 +29,7 @@ import {setRequestLocale} from 'next-intl/server'
 import {internationalAliases,internationalGuide,internationalPages,internationalPaths,type InternationalLocale} from '@/lib/international/catalog'
 import {pageSeo,siteOrigin} from '@/lib/seo'
 import Search from './Search'
+import HeaderSearch from '@/components/layout/HeaderSearch'
 import {localizeHref} from '@/lib/locale'
 import {linkTarget} from '@/lib/link-target'
 import {languageOptions} from '@/lib/languages'
@@ -55,7 +56,7 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  const places=path==='/vivir'?await allPlaces('en'):[]
  const englishPath=isCountryGuide?'/vivir-en-uruguay/residencia-para-extranjeros':path
  return <>
- <header className="intl-header"><details className="intl-menu"><summary aria-label={t.menu}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label={t.mainMenu}>{mainNavigation.map(item=><a key={item.href} href={localizeHref(item.href,locale)}>{navigationLabel(item.key,locale)}</a>)}</nav></details><a className="intl-brand" href={home}>Nomad<span>UY</span></a><nav className="intl-languages" aria-label={t.language}>{languageOptions.map(([l,label])=><a key={l} href={l==='es'?'/es'+(isCountryGuide?'/llegada':path==='/'?'':path):localizeHref(path,l)} lang={l} hrefLang={l} aria-current={l===locale?'page':undefined}>{label}</a>)}</nav></header>
+ <header className="intl-header"><details className="intl-menu"><summary aria-label={t.menu}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label={t.mainMenu}>{mainNavigation.map(item=><a key={item.href} href={localizeHref(item.href,locale)}>{navigationLabel(item.key,locale)}</a>)}</nav></details><a className="intl-brand" href={home}>Nomad<span>UY</span></a><HeaderSearch locale={locale}/><nav className="intl-languages" aria-label={t.language}>{languageOptions.map(([l,label])=><a key={l} href={l==='es'?'/es'+(isCountryGuide?'/llegada':path==='/'?'':path):localizeHref(path,l)} lang={l} hrefLang={l} aria-current={l===locale?'page':undefined}>{label}</a>)}</nav></header>
  {path==='/'?<EditorialHome locale={locale}/>:<header className="page-header page-header-blue intl-hero"><div className="page-header-inner"><p>{t.freeGuide}</p><h1>{path==='/sobre-nomad'?aboutTitle(locale):path==='/partners'?partnersTitle(locale):p.title[locale]}</h1><p>{path==='/partners'?partnersIntro(locale):p.intro[locale]}</p>{!['/servicios','/llegada'].includes(path)&&<TopicPhoto topic={path} locale={locale} variant="header"/>}</div></header>}
  <main className="main-wrap arrival-wrap intl-main" data-topic-theme={topicTheme(path)}>
  {['/llegada','/vivir-en-uruguay/residencia-para-extranjeros'].includes(path)&&<p className="arrival-card"><a href={home+guidePath}>{t.russiaGuide}</a></p>}
@@ -83,7 +84,7 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  <p className="intl-editorial">{t.edition} <a href={englishPath==='/'?'/en':'/en'+englishPath} target="_blank" rel="noopener noreferrer">{t.english}</a></p>
  {path==='/'&&<RelocationQuestions locale={locale}/>}
  {path==='/'&&<HomeInvitation locale={locale}/>}
- {path==='/'&&<div id="intl-search"><Search locale={locale} items={internationalPages.filter(p=>internationalPaths.includes(p.path)&&p.path!=='/').map(p=>({path:p.path,title:p.title[locale],intro:p.intro[locale]}))}/></div>}
+ {path==='/'&&<div id="intl-search"><Search locale={locale} items={internationalPages.filter(p=>internationalPaths.includes(p.path)&&p.path!=='/').map(p=>({path:p.path,title:p.title[locale],intro:p.intro[locale],keywords:p.sections.map(s=>s.heading[locale]+' '+s.body[locale]).join(' ')}))}/></div>}
  {path==='/'&&<SecretWorld locale={locale}/>}
  </main><EditorialFooter locale={locale}/>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':path==='/'?'WebPage':'Article',headline:p.title[locale],description:p.intro[locale],inLanguage:locale,isAccessibleForFree:true,url:siteOrigin+home+(path==='/'?'':path),publisher:{'@type':'Organization',name:'NomadUY',url:siteOrigin,email:'info@nomad.com.uy'},author:{'@type':'Organization',name:'NomadUY'},...(isCountryGuide?{dateModified:'2026-12-18'}:{})}).replace(/</g,'\\u003c')}}/>
