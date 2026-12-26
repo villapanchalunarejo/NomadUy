@@ -3,7 +3,6 @@
 
 import PreviewCard from '@/components/ui/PreviewCard'
 import { useState, useMemo, useRef, useEffect } from 'react'
-import { useSearchParams } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
 import Link from 'next/link'
 import { useTranslations, useLocale } from 'next-intl'
@@ -57,7 +56,6 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
   const t = useTranslations('vivir')
   const locale = useLocale()
   const lugaresHref = locale === 'es' ? '/vivir/lugares' : `/${locale}/vivir/lugares`
-  const searchParams = useSearchParams()
   const [cost, setCost] = useState(3)
   const [urban, setUrban] = useState(3)
   const [pop, setPop] = useState(3)
@@ -65,7 +63,7 @@ export default function PlaceMatcher({ places }: { places: Place[] }) {
   const resultRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const slug = searchParams.get('place')
+    const slug = new URLSearchParams(window.location.search).get('place')
     if (!slug) return
     const found = places.find((p) => p.slug.current === slug)
     if (!found) return
