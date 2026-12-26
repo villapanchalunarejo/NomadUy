@@ -17,7 +17,7 @@ export default function EditorialFooter({locale}:{locale:string}){
    </div>
    <nav className="nf-topics" aria-label={t.about}>{mainNavigation.map(item=><a key={item.href} href={url(item.href)}>{navigationLabel(item.key,locale)}</a>)}</nav>
    <nav className="nf-secondary" aria-label={t.about}>{[...livingNavigation,...secondaryNavigation].map(item=><a key={item.href} href={url(item.href)}>{navigationLabel(item.key,locale)}</a>)}</nav>
-   <div className="nf-bottom"><span>© {new Date().getFullYear()} · {t.team}</span><div><a href={url('/sobre-nomad')}>{t.about}</a><a href="https://www.instagram.com/nomad_uruguay/" target="_blank" rel="noopener noreferrer">Instagram</a><a href={url('/ayuda')}>{t.help}</a></div></div>
+   <div className="nf-bottom"><span>© {new Date().getFullYear()} · {t.team}</span><div><a href={url('/sobre-nomad')}>{t.about}</a><a href="https://www.instagram.com/nomad_uruguay/" target="_blank" rel="noopener noreferrer">Instagram</a><a href={url('/ayuda')}>{t.help}</a><a className="nf-admin-link" href="https://nomaduy-admin.bountifulleopard2.chatgpt.site" target="_blank" rel="noopener noreferrer">Admin</a></div></div>
   </div>
  </footer>
 }

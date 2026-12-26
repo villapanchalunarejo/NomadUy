@@ -3,6 +3,7 @@ import {siteLanguages} from './languages'
 // ES, EN, PT, DE, ZH, RU, UK, SR. Labels describe the user's task, not our data model.
 export const structureCopy={
  menu:['Menú','Menu','Menu','Menü','菜单','Меню','Меню','Мени'],
+ partnerTickets:['Tickets de partners','Partner tickets','Tickets de parceiros','Partner-Tickets','合作伙伴工单','Заявки партнёров','Заявки партнерів','Партнерски захтеви'],
  explore:['Explorá por tema','Explore by topic','Explore por tema','Nach Thema entdecken','按主题浏览','По темам','За темами','По темама'],
  more:['Más sobre NomadUY','More about NomadUY','Mais sobre o NomadUY','Mehr über NomadUY','更多 NomadUY 信息','Ещё о NomadUY','Більше про NomadUY','Више о NomadUY-у'],
  contact:['Contacto','Contact','Contato','Kontakt','联系','Контакты','Контакти','Контакт'],
