@@ -253,7 +253,7 @@ export default function MovePlan({ locale, chat, compact }: Props) {
   }
   if (compact)
     return (
-      <a className="move-entry" href={localizeHref('/mi-uruguay#plan', locale)}>
+      <a className="move-entry" href={localizeHref('/llegada#plan', locale)}>
         {title}</a>
     )
   return (

@@ -49,7 +49,7 @@ const curated = [
  ['/recursos#costo-de-vida', ['Costo de vida', 'Cost of living', 'Custo de vida'], ['Calculadora para planear tu presupuesto.', 'Calculator to plan your budget.', 'Calculadora para planejar seu orçamento.'], 'presupuesto budget custo costo money dinero'],
  ['/guias/primeras-48h#fase-1', ['Chip y eSIM', 'SIM and eSIM', 'Chip e eSIM'], ['Conexión al llegar y operadores de telefonía.', 'Getting connected and mobile providers.', 'Conexão na chegada e operadoras de celular.'], 'chip esim sim internet mobile celular'],
  ['/ayuda', ['Emergencias', 'Emergencies', 'Emergências'], ['Emergencias, apoyo a migrantes y denuncias.', 'Emergencies, migrant support and reporting.', 'Emergências, apoio a migrantes e denúncias.'], 'emergency help ayuda ajuda salud crisis'],
- ['/mi-uruguay#plan', ['Mi plan de mudanza', 'My Uruguay plan', 'Meu plano de mudança'],
+ ['/llegada#plan', ['Mi plan de mudanza', 'My Uruguay plan', 'Meu plano de mudança'],
   ['Ciudades, presupuesto y próximos pasos.', 'Cities, budget and next steps.', 'Cidades, orçamento e próximos passos.'],
   'plan personalizado mudanza moving relocation mudança presupuesto budget orçamento'],
  ['/emprender',['Emprender en Uruguay','Starting a business in Uruguay','Empreender no Uruguai'],['Sectores, zonas francas, apoyo y apertura de empresas.','Industries, free zones, support and company formation.','Setores, zonas francas, apoio e abertura de empresas.'],'ecosistema startup inversion ANDE ANII entrepreneur softlanding incubadoras'],

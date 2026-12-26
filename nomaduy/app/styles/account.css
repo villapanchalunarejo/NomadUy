@@ -65,9 +65,5 @@ body .account-app [data-button-kind][data-account-action=remove]{--action-bg:#f9
 body .account-app .account-auth-layout nav [data-button-kind][aria-pressed=true]{--action-bg:#dce9f4;--action-fg:#202945}
 body .mi-uruguay-page .planner-tabs [data-button-kind][aria-pressed=true]{--action-bg:#dce9f4;--action-fg:#202945}
 body .mi-uruguay-page .planner-search-form [data-button-kind][data-button-kind]{--action-bg:#dce9f4;--action-fg:#202945}
-body .mi-uruguay-page .planner-prompts [data-button-kind]:nth-child(4n+1){--action-bg:#e7dff4;--action-fg:#202945}
-body .mi-uruguay-page .planner-prompts [data-button-kind]:nth-child(4n+2){--action-bg:#dcefdc;--action-fg:#202945}
-body .mi-uruguay-page .planner-prompts [data-button-kind]:nth-child(4n+3){--action-bg:#f7ddcb;--action-fg:#202945}
-body .mi-uruguay-page .planner-prompts [data-button-kind]:nth-child(4n){--action-bg:#d8ece8;--action-fg:#202945}
 body .mi-uruguay-page .save-place[data-button-kind][aria-pressed=true]{--action-bg:#e7dff4;--action-fg:#202945}
 body .mi-uruguay-page .services-shortcuts [data-button-kind][data-button-kind]{--action-bg:#dcefdc;--action-fg:#202945}

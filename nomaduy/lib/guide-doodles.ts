@@ -26,7 +26,7 @@ export function guideDoodle(topic:string,category?:string){
  const path=topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,'')
  const slug=path.split('/').filter(Boolean).at(-1)??''
  const explicit=sectionDoodles[path]?.motif??guideDoodles[slug]??homeDoodles[slug]?.motif
- const theme=categoryThemes[category??'']??sectionDoodles[path]?.theme??homeDoodles[slug]?.theme??guideThemes[slug]??(explicit?topicTheme('/guias/'+slug):topicTheme(path))
+ const theme=sectionDoodles[path]?.theme??homeDoodles[slug]?.theme??(explicit?topicTheme('/guias/'+slug):(categoryThemes[category??'']??topicTheme(path)))
  return {motif:explicit??'book',theme,color:doodleColors[theme]}
 }
 export function isGuideDoodle(topic:string){

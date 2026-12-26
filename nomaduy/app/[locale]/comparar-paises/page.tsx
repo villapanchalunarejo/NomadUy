@@ -93,7 +93,7 @@ export default async function Page({ params }: Props) {
             {['Ver más en Neway', 'See more on Neway', 'Ver mais na Neway'][i]}</a>
         </section>
         <div className="discovery-actions">
-          <a href={localizeHref('/mi-uruguay#plan', locale)}>
+          <a href={localizeHref('/llegada#plan', locale)}>
             {
               [
                 'Armar mi plan para Uruguay',

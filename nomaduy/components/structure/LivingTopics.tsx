@@ -1,0 +1,9 @@
+import {structureText as t} from '@/lib/site-structure'
+import {navigationLabel} from '@/lib/navigation'
+import {localizeHref} from '@/lib/locale'
+import {topicTheme} from '@/lib/topic-theme'
+export default function LivingTopics({locale}:{locale:string}){
+ const health=['Salud','Healthcare','Saúde','Gesundheit','医疗','Здоровье','Здоров’я','Здравље'][['es','en','pt','de','zh','ru','uk','sr'].indexOf(locale)]??'Salud'
+ const links=[['/vivir/salud',health],['/vivir-en-uruguay/costo-de-vida-2027',t('budget',locale)],['/estudiar',navigationLabel('estudiar',locale)],['/trabajo',navigationLabel('trabajo',locale)],['/emprender',navigationLabel('emprender',locale)]]
+ return <nav className="living-topics" aria-label={t('everyday',locale)}><h2>{t('everyday',locale)}</h2><div>{links.map(([href,label])=><a data-topic-theme={topicTheme(href)} key={href} href={localizeHref(href,locale)}>{label}</a>)}</div></nav>
+}

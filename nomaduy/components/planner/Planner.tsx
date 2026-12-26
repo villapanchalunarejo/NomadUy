@@ -119,7 +119,7 @@ export default function Planner({
     return item.href.startsWith('/') ? localizeHref(item.href, locale) : item.href
   }
   async function share() {
-    const url = new URL(localizeHref('/mi-uruguay', locale), window.location.origin)
+    const url = new URL(localizeHref('/buscar', locale), window.location.origin)
     url.hash = new URLSearchParams({
       lista: JSON.stringify(items.map(({ href, title, kind }) => ({ href, title, kind }))),
     }).toString()
@@ -174,7 +174,7 @@ export default function Planner({
         <>
           <form
             className="planner-search-form"
-            action={localizeHref('/mi-uruguay', locale)}
+            action={localizeHref('/buscar', locale)}
             role="search"
             aria-label={t.search}
           >

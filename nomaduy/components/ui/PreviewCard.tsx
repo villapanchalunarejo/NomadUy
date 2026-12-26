@@ -26,7 +26,7 @@ function text(node:ReactNode):string {
 function paragraph(nodes:ReactNode):string {
  for(const node of Children.toArray(nodes)){
   if(!isValidElement<NodeProps>(node))continue
-  if(node.type==='p'){const value=text(node);if(value.trim())return value}
+  if(node.type==='p'&&!node.props.className?.includes('service-kind')){const value=text(node);if(value.trim())return value}
   if(node.type==='details'||node.type===PreviewCard)continue
   const found=paragraph(node.props.children)
   if(found)return found

@@ -25,7 +25,7 @@ export default async function Hero({ locale }: { locale: string }) {
     ],
     [
       Suitcase,
-      '/mi-uruguay#plan',
+      '/llegada#plan',
       ['Quiero mudarme', 'I want to move', 'Quero me mudar'],
       ['Armá tu plan de mudanza', 'Plan your move', 'Planeje sua mudança'],
     ],

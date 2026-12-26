@@ -1,4 +1,8 @@
 export const navigationDescriptions:Record<string,readonly string[]> = {
+ "/llegada":['Documentos, primeras semanas y plan de llegada.','Documents, your first weeks and an arrival plan.','Documentos, primeiras semanas e plano de chegada.','Unterlagen, erste Wochen und Ankunftsplan.','证件、最初几周与抵达计划。','Документы, первые недели и план приезда.','Документи, перші тижні й план приїзду.','Документи, прве недеље и план доласка.'],
+ "/vivir":['Vivienda, presupuesto, salud, estudio y trabajo.','Housing, budget, healthcare, study and work.','Moradia, orçamento, saúde, estudo e trabalho.','Wohnen, Budget, Gesundheit, Studium und Arbeit.','住房、预算、医疗、学习和工作。','Жильё, бюджет, здоровье, учёба и работа.','Житло, бюджет, здоров’я, навчання й робота.','Становање, буџет, здравље, учење и посао.'],
+ "/conocer-uruguay":['Regiones, rutas, sabores y cultura.','Regions, routes, food and culture.','Regiões, roteiros, sabores e cultura.','Regionen, Routen, Küche und Kultur.','地区、路线、美食和文化。','Регионы, маршруты, кухня и культура.','Регіони, маршрути, кухня й культура.','Региони, руте, укуси и култура.'],
+ "/comunidad":['Encuentros, asados y actividades para conocer gente.','Meetups, asados and activities to meet people.','Encontros, asados e atividades para conhecer pessoas.','Treffen, Asados und Aktivitäten zum Kennenlernen.','聚会、烤肉活动与结识朋友的机会。','Встречи, асадо и общение.','Зустрічі, асадо й спілкування.','Сусрети, асадо и дружење.'],
   "/mi-uruguay": [
     "Guardá guías, contactos y tu plan personal.",
     "Save guides, contacts and your personal plan.",

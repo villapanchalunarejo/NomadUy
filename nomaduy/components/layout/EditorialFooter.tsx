@@ -1,4 +1,4 @@
-import {mainNavigation,navigationLabel} from '@/lib/navigation'
+import {mainNavigation,secondaryNavigation,livingNavigation,navigationLabel} from '@/lib/navigation'
 import { localizeHref } from '@/lib/locale'
 const copy={
  es:{intro:'Información para llegar, instalarte y hacer vida en Uruguay.',guide:'La guía es gratuita. El acompañamiento personalizado se cotiza aparte.',missing:'¿Te falta algún dato?',write:'Escribinos. También podés recomendarnos un lugar o avisarnos si algo cambió.',topics:['Llegar','Vivir','Descubrir','Comunidad','Servicios','Guías'],about:'Sobre NomadUY',help:'Emergencias',recommend:'Recomendar un lugar',team:'Equipo de NomadUY'},
@@ -16,6 +16,7 @@ export default function EditorialFooter({locale}:{locale:string}){
     <div className="nf-contact"><h2>{t.missing}</h2><p>{t.write}</p><div><a href="mailto:info@nomad.com.uy">info@nomad.com.uy</a><a href="https://wa.me/59897579380" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
    </div>
    <nav className="nf-topics" aria-label={t.about}>{mainNavigation.map(item=><a key={item.href} href={url(item.href)}>{navigationLabel(item.key,locale)}</a>)}</nav>
+   <nav className="nf-secondary" aria-label={t.about}>{[...livingNavigation,...secondaryNavigation].map(item=><a key={item.href} href={url(item.href)}>{navigationLabel(item.key,locale)}</a>)}</nav>
    <div className="nf-bottom"><span>© {new Date().getFullYear()} · {t.team}</span><div><a href={url('/sobre-nomad')}>{t.about}</a><a href="https://www.instagram.com/nomad_uruguay/" target="_blank" rel="noopener noreferrer">Instagram</a><a href={url('/ayuda')}>{t.help}</a></div></div>
   </div>
  </footer>

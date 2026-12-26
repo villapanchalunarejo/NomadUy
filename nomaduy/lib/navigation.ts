@@ -1,7 +1,7 @@
 import es from '@/messages/es/nav.json'
 import en from '@/messages/en/nav.json'
 import pt from '@/messages/pt/nav.json'
-export const mainNavigation = [
+export const allNavigation = [
   {
     "href": "/mi-uruguay",
     "key": "mi_uruguay"
@@ -132,8 +132,14 @@ const foreign = {
     "Водичи"
   ]
 } as const
-export function navigationLabel(key:typeof mainNavigation[number]['key'],locale:string){
+export function navigationLabel(key:typeof allNavigation[number]['key'],locale:string){
+ if(key==='llegar')return ['Preparar mi llegada','Prepare my arrival','Preparar minha chegada','Ankunft vorbereiten','准备抵达','Подготовиться к приезду','Підготуватися до приїзду','Припреми долазак'][['es','en','pt','de','zh','ru','uk','sr'].indexOf(locale)]??'Preparar mi llegada'
+ if(key==='vivir')return ['Vivir en Uruguay','Life in Uruguay','Viver no Uruguai','Leben in Uruguay','在乌拉圭生活','Жизнь в Уругвае','Життя в Уругваї','Живот у Уругвају'][['es','en','pt','de','zh','ru','uk','sr'].indexOf(locale)]??'Vivir en Uruguay'
  if(locale==='es'||locale==='en'||locale==='pt')return {es,en,pt}[locale][key]
  const labels=foreign[locale as keyof typeof foreign]??foreign.de
- return labels[mainNavigation.findIndex(item=>item.key===key)]
+ return labels[allNavigation.findIndex(item=>item.key===key)]
 }
+
+export const mainNavigation=allNavigation.filter(item=>["llegar","vivir","conocer","comunidad","servicios","guias"].includes(item.key))
+export const secondaryNavigation=allNavigation.filter(item=>["corporaciones","about","need_help"].includes(item.key))
+export const livingNavigation=allNavigation.filter(item=>["estudiar","trabajo","emprender"].includes(item.key))

@@ -1,10 +1,10 @@
-import AudiencePaths from '@/components/AudiencePaths'
+import StagePaths from '@/components/structure/StagePaths'
+import ToolsLinks from '@/components/structure/ToolsLinks'
 import {mainNavigation,navigationLabel} from '@/lib/navigation'
 import {navigationDescriptions} from '@/lib/navigation-descriptions'
 import GuideDoodle from '@/components/illustrations/GuideDoodle'
 import easternUI from '@/lib/international/eastern-ui.json'
 import {topicTheme} from '@/lib/topic-theme'
-import TopicPhoto from '@/components/photos/TopicPhoto'
 import HomeGallery from '@/components/photos/HomeGallery'
 import Image from 'next/image'
 import { localizeHref } from '@/lib/locale'
@@ -52,19 +52,14 @@ export default function EditorialHome({locale}:{locale:string}){
  return <div className={'nomad-editorial'+(i>2?' nomad-editorial-intl':'')}>
   <section className="ne-intro"><svg className="play-route" viewBox="0 0 160 120" fill="none" aria-hidden="true"><path d="M8 95c38 0 6-69 52-66s-4 78 45 57c18-8 24-32 40-35" stroke="currentColor" strokeWidth="2" strokeDasharray="5 6" strokeLinecap="round"/><path d="m132 45 16 5-8 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
    <div className="ne-intro-copy"><p className="ne-eyebrow">{t(0)}</p><h1>{t(1)}<br/><em>{t(2)}</em></h1><p className="ne-description">{t(3)}</p>
-    <div className="ne-actions"><a data-button-kind="primary" className="ne-primary" href={url('/llegada')}>{t(4)} </a><a data-button-kind="secondary" href={url('/conocer-uruguay')}>{t(5)} </a><a data-button-kind="secondary" href={url('/mi-uruguay?registro=1')}>{['Crear mi cuenta para vivir Uruguay','Create my account for life in Uruguay','Criar minha conta para viver o Uruguai','Mein Konto fürs Leben in Uruguay erstellen','创建账户，开启乌拉圭生活',"Создайте мою учетную запись для жизни в Уругвае","Створіть мій обліковий запис для життя в Уругваї","Направи мој налог за живот у Уругвају"][i]}</a></div><p className="ne-note">{t(6)}</p>{locale in easternUI&&<p><a className="ne-text-link" href={url('/vivir-en-uruguay/desde-rusia-y-bielorrusia')}>{easternUI[locale as keyof typeof easternUI].russiaGuide}</a></p>}
+    <div className="ne-actions"><a data-button-kind="primary" className="ne-primary" href="#tu-momento">{t(4)} </a><a data-button-kind="secondary" href={url('/conocer-uruguay')}>{t(5)} </a><a data-button-kind="secondary" href={url('/mi-uruguay?registro=1')}>{['Crear mi cuenta para vivir Uruguay','Create my account for life in Uruguay','Criar minha conta para viver o Uruguai','Mein Konto fürs Leben in Uruguay erstellen','创建账户，开启乌拉圭生活',"Создайте мою учетную запись для жизни в Уругвае","Створіть мій обліковий запис для життя в Уругваї","Направи мој налог за живот у Уругвају"][i]}</a></div><p className="ne-note">{t(6)}</p>{locale in easternUI&&<p><a className="ne-text-link" href={url('/vivir-en-uruguay/desde-rusia-y-bielorrusia')}>{easternUI[locale as keyof typeof easternUI].russiaGuide}</a></p>}
    </div>
    <HomeGallery locale={locale}/>
   </section>
-  <AudiencePaths locale={locale}/>
-  <div className="ne-search">{i<3?<form action={url('/mi-uruguay')}><label htmlFor="ne-query">{t(7)}</label><div><input id="ne-query" type="search" name="q" maxLength={250} placeholder={t(8)}/><button data-button-kind="secondary" type="submit">{t(9)}</button></div></form>:<a href="#intl-search">{t(7)}</a>}</div>
-  <section className="ne-index"><div className="ne-section-intro"><p className="ne-eyebrow">01 / NOMADUY</p><h2>{t(10)}</h2><p>{t(11)}</p></div><div className="ne-topic-list">{mainNavigation.map(({href,key},n)=><div className="ne-topic-row" data-topic-theme={topicTheme(href)} key={href}><GuideDoodle topic={href} variant="small"/><a href={url(href)}><span className="ne-number">{String(n+1).padStart(2,'0')}</span><span><h3>{navigationLabel(key,locale)}</h3><p>{topics.find(topic=>topic[0]===href)?.[2][i]??navigationDescriptions[href]?.[i]}</p></span></a></div>)}</div></section>
-  <section className="ne-places"><div className="ne-section-intro"><p className="ne-eyebrow">02 / URUGUAY</p><h2>{t(12)}</h2><p>{t(13)}</p><a className="ne-text-link" href={url('/conocer-uruguay')}>{t(14)}</a></div><div className="ne-photo-pair">
-   <figure><a href={url('/vivir')}><Image src="/images/editorial/cabo-polonio.jpg" alt="Cabo Polonio" width={1000} height={1000} sizes="(max-width:800px) 90vw, 42vw"/><h3>Cabo Polonio </h3></a>{credit('cabo-polonio')}</figure>
-   <figure><a href={url('/conocer-uruguay')}><Image src="/images/editorial/quebrada.jpg" alt="Quebrada de los Cuervos" width={750} height={1000} sizes="(max-width:800px) 75vw, 27vw"/><h3>Quebrada de los Cuervos </h3></a>{credit('quebrada')}</figure>
-  </div></section>
-  <section className="ne-plan"><p className="ne-eyebrow">03 / {['TU PLAN','YOUR PLAN','SEU PLANO','DEIN PLAN','你的计划',"ВАШ ПЛАН","ВАШ ПЛАН","ВАШ ПЛАН"][i]}</p><h2>{t(15)}</h2><TopicPhoto topic="home-plan" locale={locale} variant="small"/><p>{t(16)}</p><div className="ne-actions"><a data-button-kind="primary" className="ne-primary" href={toolUrl('/mi-uruguay#plan')}>{t(17)}{i>2?' (EN)':''}</a><a data-button-kind="secondary" href={toolUrl('/recursos#costo-de-vida')}>{t(18)}{i>2?' (EN)':''}</a></div></section>
-  <section className="ne-people"><figure><Image src="/images/editorial/mercado-interior.jpg" alt="Mercado Ferrando, Montevideo" width={1600} height={900} sizes="(max-width:800px) 90vw, 48vw"/>{credit('mercado-interior')}</figure><div><p className="ne-eyebrow">04 / {['COMUNIDAD','COMMUNITY','COMUNIDADE','GEMEINSCHAFT','社区',"СООБЩЕСТВО","СПІЛЬНОТА","ЗАЈЕДНИЦА"][i]}</p><h2>{t(22)}</h2><p>{t(23)}</p><div className="ne-actions"><a className="ne-text-link" href={url('/comunidad')}>{t(24)}</a><a className="ne-text-link" href={toolUrl('/comunidad#recomendar')}>{t(25)}{i>2?' (EN)':''}</a></div></div></section>
-  <section className="ne-support"><div><TopicPhoto topic="home-support" locale={locale} variant="small"/><h2>{t(19)}</h2></div><div><p>{t(20)}</p><a className="ne-text-link" href={url('/servicios')}>{t(21)}</a><a className="ne-text-link" href="mailto:info@nomad.com.uy">info@nomad.com.uy</a></div></section>
+  <div id="tu-momento"><StagePaths locale={locale}/></div>
+  <section className="ne-index"><div className="ne-section-intro"><p className="ne-eyebrow">NOMADUY</p><h2>{t(10)}</h2><p>{t(11)}</p></div><div className="ne-topic-list">{mainNavigation.map(({href,key},n)=><div className="ne-topic-row" data-topic-theme={topicTheme(href)} key={href}><GuideDoodle topic={href} variant="small"/><a href={url(href)}><span className="ne-number">{String(n+1).padStart(2,'0')}</span><span><h3>{navigationLabel(key,locale)}</h3><p>{navigationDescriptions[href]?.[i]??topics.find(topic=>topic[0]===href)?.[2][i]}</p></span></a></div>)}</div></section>
+  <ToolsLinks locale={locale}/>
+  <section className="ne-people"><figure><Image src="/images/editorial/mercado-interior.jpg" alt="Mercado Ferrando, Montevideo" width={1600} height={900} sizes="(max-width:800px) 90vw, 48vw"/>{credit('mercado-interior')}</figure><div><p className="ne-eyebrow">{['COMUNIDAD','COMMUNITY','COMUNIDADE','GEMEINSCHAFT','社区',"СООБЩЕСТВО","СПІЛЬНОТА","ЗАЈЕДНИЦА"][i]}</p><h2>{t(22)}</h2><p>{t(23)}</p><div className="ne-actions"><a className="ne-text-link" href={url('/comunidad')}>{t(24)}</a><a className="ne-text-link" href={toolUrl('/comunidad#recomendar')}>{t(25)}{i>2?' (EN)':''}</a></div></div></section>
+  <section className="ne-support"><div><h2>{t(19)}</h2></div><div><p>{t(20)}</p><a className="ne-text-link" href={url('/servicios')}>{t(21)}</a><a className="ne-text-link" href="mailto:info@nomad.com.uy">info@nomad.com.uy</a></div></section>
  </div>
 }

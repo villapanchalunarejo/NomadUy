@@ -4,10 +4,10 @@ import easternUI from '@/lib/international/eastern-ui.json'
 import {trackNomadEvent} from '@/lib/analytics'
 import {useEffect,useState} from 'react'
 type Item={path:string;title:string;intro:string;keywords?:string}
-export default function Search({locale,items}:{locale:InternationalLocale;items:Item[]}){
+export default function Search({locale,items,initialQuery=''}:{locale:InternationalLocale;items:Item[];initialQuery?:string}){
  const ui=locale in easternUI?easternUI[locale as keyof typeof easternUI]:null
- const[query,setQuery]=useState('')
- useEffect(()=>{setQuery((new URLSearchParams(window.location.search).get('q')||'').slice(0,250))},[])
+ const[query,setQuery]=useState(initialQuery)
+ useEffect(()=>{setQuery(initialQuery)},[initialQuery])
  const normalize=(s:string)=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()
  const terms=normalize(query).trim().split(/\s+/).filter(Boolean)
  const rows=items.filter(p=>terms.every(t=>normalize(p.title+' '+p.intro+' '+(p.keywords||'')).includes(t)))

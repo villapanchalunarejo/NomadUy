@@ -1,4 +1,5 @@
 'use client'
+import {topicTheme} from '@/lib/topic-theme'
 
 import GuideDoodle from '@/components/illustrations/GuideDoodle'
 import { discoveryCopy } from '@/lib/discovery-copy'
@@ -104,7 +105,7 @@ export default function GuiasGridClient({ guides }: { guides: Tile[] }) {
 
           return href ? (
             <div key={guide._id}>
-              <Link href={localizeHref(href, locale)} className="gcard">
+              <Link href={localizeHref(href, locale)} className="gcard" data-topic-theme={topicTheme(href)}>
                 {inner}
               </Link>
               <SaveButton item={{ href, title: guide.title, kind: guide.category }} />

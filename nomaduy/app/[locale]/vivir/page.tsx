@@ -1,3 +1,6 @@
+import HousingPath from '@/components/structure/HousingPath'
+import LivingTopics from '@/components/structure/LivingTopics'
+import {structureText} from '@/lib/site-structure'
 import PreviewCard from '@/components/ui/PreviewCard'
 import { topics } from '@/components/sections/servicios/Daily'
 import { localizeHref } from '@/lib/locale'
@@ -6,7 +9,7 @@ import {UruguayVideosLink} from '@/components/UruguayVideos'
 import { pageSeo } from '@/lib/seo'
 import { Suspense } from 'react'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { DeliveryContent, CreatorContent, StayContent } from '@/components/sections/discover/Content'
+import { DeliveryContent, CreatorContent } from '@/components/sections/discover/Content'
 import Nav from '@/components/layout/Nav'
 import PageSubtitle from '@/components/ui/PageSubtitle'
 import Footer from '@/components/layout/Footer'
@@ -52,6 +55,8 @@ export default async function VivirPage({ params }: { params: Promise<{ locale: 
         </div>
       </header>
       <main className="main-wrap arrival-wrap living-page">
+        <HousingPath locale={locale}/>
+        <LivingTopics locale={locale}/>
         <nav
           className="services-shortcuts living-shortcuts"
           aria-label={locale === 'en' ? 'Daily life' : locale === 'pt' ? 'Dia a dia' : 'Vida cotidiana'}
@@ -76,8 +81,7 @@ export default async function VivirPage({ params }: { params: Promise<{ locale: 
         <a data-button-kind="secondary" href={localizeHref('/vivir/salud',locale)}>{locale==='en'?'Compare providers and costs':locale==='pt'?'Comparar prestadores e custos':'Comparar coberturas y costos'}</a>
         <a data-button-kind="secondary" href={localizeHref('/guias/salud-mutualistas',locale)}>ASSE · Fonasa · Mutualistas</a>
         <a data-button-kind="secondary" href={localizeHref('/guias/salud-mutualistas#seguros',locale)}>{locale==='en'?'Private insurance':locale==='pt'?'Seguros privados':'Seguros privados'}</a></div></PreviewCard></section>
-        <StayContent />
-        <DeliveryContent />
+        <section id="vida-cotidiana"><h2>{structureText('everyday',locale)}</h2><DeliveryContent /></section>
         <CreatorContent />
         <UruguayVideosLink locale={locale} />
         <UruguayXXI locale={locale} topics={['housing', 'cost', 'school', 'health', 'departments']} />

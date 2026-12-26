@@ -1,3 +1,7 @@
+import {StayContent} from '@/components/sections/discover/Content'
+import MovePlan from '@/components/planner/MovePlan'
+import AudiencePaths from '@/components/AudiencePaths'
+import {structureText} from '@/lib/site-structure'
 import PreviewCard from '@/components/ui/PreviewCard'
 import Transport from '@/components/sections/arrival/Transport'
 import NomadContact from '@/components/NomadContact'
@@ -21,7 +25,7 @@ const destinations = [
 
 const copy = {
   es: {
-    title: 'Recién llegué',
+    title: 'Preparar mi llegada a Uruguay',
     intro: 'Una lista para preparar tu mudanza y resolver lo esencial durante tu primer mes en Uruguay.',
     services: 'Servicios del día a día',
     help: 'Emergencias',
@@ -32,7 +36,7 @@ const copy = {
     ],
   },
   en: {
-    title: 'Just arrived',
+    title: 'Prepare my arrival in Uruguay',
     intro: 'A checklist for planning your move and getting settled during your first month in Uruguay.',
     services: 'Everyday services',
     help: 'Emergencies',
@@ -43,7 +47,7 @@ const copy = {
     ],
   },
   pt: {
-    title: 'Acabei de chegar',
+    title: 'Preparar minha chegada ao Uruguai',
     intro: 'Uma lista para preparar a mudança e resolver o essencial durante seu primeiro mês no Uruguai.',
     services: 'Serviços do dia a dia',
     help: 'Emergências',
@@ -72,7 +76,7 @@ export default async function ArrivalPage({ params }: Props) {
     <header className="page-header page-header-blue">
       <div className="page-header-inner"><h1>{t.title}</h1><p>{t.intro}</p></div>
     </header>
-    <main className="main-wrap arrival-wrap arrival-page">
+    <main className="main-wrap arrival-wrap arrival-page"><nav className="page-contents" aria-label={structureText('contents',locale)}><h2>{structureText('contents',locale)}</h2><ul>{t.phases.map(([title],i)=><li key={title}><a href={'#etapa-'+(i+1)}>{title}</a></li>)}<li><a href="#alojamiento">{structureText('temporary',locale)}</a></li><li><a href="#plan">{structureText('plan',locale)}</a></li></ul></nav>
       <SearchEntry locale={locale} />
       <div className="services-shortcuts">
         <a data-button-kind="secondary" href="#apps-transporte">{{es:"Transporte y apps",en:"Transport apps",pt:"Transporte e aplicativos"}[arrivalLocale(locale)]}</a>
@@ -86,7 +90,7 @@ export default async function ArrivalPage({ params }: Props) {
       </div>
       <div className="arrival-grid">
         {t.phases.map(([title, description, ...labels], index) => (
-          <PreviewCard className="topic-fold" key={title}><summary><h2>{title}</h2></summary><p>{description}</p>
+          <PreviewCard className="topic-fold arrival-phase" id={'etapa-'+(index+1)} key={title}><summary><h2>{title}</h2></summary><p>{description}</p>
             <ul>{destinations[index].map((destination, i) => {
               const href = destination.startsWith('/') ? localizeHref(destination, locale) : destination
               return <li key={href}><a href={href} {...linkTarget(href)}>{labels[i]}</a></li>
@@ -103,6 +107,8 @@ export default async function ArrivalPage({ params }: Props) {
       <Transport />
       <Colivings />
       </div>
+      <div id="alojamiento"><StayContent /></div>
+      <AudiencePaths locale={locale}/><MovePlan locale={arrivalLocale(locale)} chat={Boolean(process.env.OPENAI_API_KEY)}/>
       <NomadContact locale={locale} topic={t.title} />
     </main>
     <UruguayXXI locale={locale} topics={["arrival", "papers", "housing", "health", "school"]} />

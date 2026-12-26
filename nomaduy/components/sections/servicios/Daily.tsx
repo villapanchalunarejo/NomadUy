@@ -9,7 +9,7 @@ import { localizeHref } from '@/lib/locale'
 import { linkTarget } from '@/lib/link-target'
 import CarBudget from './CarBudget'
 
-export default function Daily({locale,i,carsOnly=false,topic}:{locale:string;i:number;carsOnly?:boolean;topic?:string}){
+export default function Daily({locale,i,carsOnly=false,topic,showContact=true}:{locale:string;i:number;carsOnly?:boolean;topic?:string;showContact?:boolean}){
  const t=(es:string,en:string,pt:string)=>[es,en,pt][i]
  const usd=(price:number)=>price.toLocaleString(['es-UY','en-US','pt-BR'][i])
  const link=(title:string,url:string)=><a href={url} {...linkTarget(url)}>{title}</a>
@@ -24,7 +24,7 @@ export default function Daily({locale,i,carsOnly=false,topic}:{locale:string;i:n
  <a data-button-kind="secondary" href={localizeHref(guide,locale)}>{t('Precios y dónde comprar','Prices and dealers','Preços e onde comprar')}</a>
  <a data-button-kind="secondary" href={localizeHref(guide+'#electricos',locale)}>{t('Eléctricos y red de carga','EVs and charging','Elétricos e recarga')}</a>
  <a data-button-kind="secondary" href={localizeHref(guide+'#calculadora-auto',locale)}>{t('Calcular gastos','Estimate costs','Calcular custos')}</a>
- </div><NomadContact locale={locale} topic={topics[0][i+1]}/></>
+ </div>{showContact&&<NomadContact locale={locale} topic={topics[0][i+1]}/>}</>
  }
  return <>
  {(!topic || topic===topics[0][0]) && <section className={topic?undefined:'arrival-card'} id={topic?undefined:topics[0][0]}>
@@ -44,14 +44,14 @@ export default function Daily({locale,i,carsOnly=false,topic}:{locale:string;i:n
  <p>{link('Autoblog Uruguay · 0 km','https://www.autoblog.com.uy/p/precios-0km.html')} · {link('Drivo · '+t('usados','used','usados'),'https://www.drivo.com.uy/blog/patente-2027-por-marca-y-modelo')}</p>
  <h3>{t('Dónde comprar','Where to buy','Onde comprar')}</h3>
  <p>{link('Car One','https://carone.com.uy/autos-usados-y-0km')} · {link('Automotora 2000','https://automotora2000.uy/categoria-producto/usados/')} · {link('Nissan Uruguay','https://store.nissan.com.uy/home')}</p>
- <NomadContact locale={locale} topic={topics[0][i+1]}/>
+ {showContact&&<NomadContact locale={locale} topic={topics[0][i+1]}/>}
  </section>}
  {!carsOnly && listings.map((items,j)=>(!topic || topic===topics[j+1][0]) && <section key={j} id={topic?undefined:topics[j+1][0]} className={topic?undefined:'arrival-card'}>
  {!topic && <h2>{topics[j+1][i+1]}</h2>}
  <p>{j===0?t('Antes de reservar, preguntá por vacunas, adaptación, supervisión nocturna, traslado y atención veterinaria. Confirmá si cobran por día o por noche.','Before booking, ask about vaccines, trial visits, overnight supervision, transport and vet care. Check whether rates are per day or night.','Antes de reservar, consulte vacinas, adaptação, supervisão noturna, transporte e atendimento veterinário. Confirme a cobrança por dia ou noite.'):t('Confirmá stock y reparto a tu localidad. Si tenés celiaquía, verificá el producto específico y consultá por contaminación cruzada. Un filtro de tienda por sí solo no garantiza que sea apto.','Check local stock and delivery. For coeliac disease, verify each product and ask about cross-contact. Store filters alone do not guarantee suitability.','Confira estoque e entrega na sua cidade. Em caso de doença celíaca, verifique cada produto e pergunte sobre contaminação cruzada. O filtro da loja por si só não garante a adequação.')}</p>
  <ul>{items.map(([name,url,note])=><li key={url}>{link(name,url)} · {note}</li>)}</ul>
  <p>{j===0?link(t('Buscar veterinarias en el mapa','Find vets on the map','Buscar veterinários no mapa'),map('veterinaria')):link(t('Buscar tiendas sin gluten en el mapa','Find gluten-free stores on the map','Buscar lojas sem glúten no mapa'),map('tienda sin gluten'))}</p>
- <NomadContact locale={locale} topic={topics[j+1][i+1]}/>
+ {showContact&&<NomadContact locale={locale} topic={topics[j+1][i+1]}/>}
  </section>)}
  </>
 }

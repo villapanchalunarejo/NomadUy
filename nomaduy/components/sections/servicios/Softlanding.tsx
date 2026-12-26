@@ -1,5 +1,4 @@
 import UruguayXXI from '@/components/UruguayXXI'
-import NomadContact from '@/components/NomadContact'
 import Image from 'next/image'
 import { softlandingCopy as copy, softlandingProviders, categoriesFor } from '@/lib/softlanding'
 import { localizeHref } from '@/lib/locale'
@@ -27,7 +26,7 @@ export default function Softlanding({ locale, topic }: { locale: string; topic?:
         <div>
           <p>{category.description[i]}</p>
           <ul>
-            <li className="service-first"><NomadContact locale={locale} topic={category.title[i]} /></li>
+
             {category.links.map((link) => {
               const title = typeof link.title === 'string' ? link.title : link.title[i]
               const href = localizeHref(link.href, locale)
@@ -49,24 +48,6 @@ export default function Softlanding({ locale, topic }: { locale: string; topic?:
       <p>{copy.intro[i]}</p>
 
       <div className="softlanding-providers">
-        <article className="softlanding-provider">
-          <div className="softlanding-logo">
-            <strong className="softlanding-border-wordmark">NomadUY</strong>
-          </div>
-          <h4>{['Ayuda personalizada', 'Personal support', 'Ajuda personalizada'][i]}</h4>
-          <p>
-            {
-              [
-                'Contanos tu plan y te ayudamos a elegir y coordinar los servicios para instalarte en Uruguay.',
-                'Tell us your plans and we’ll help you select and coordinate services for your move to Uruguay.',
-                'Conte seus planos e ajudamos a escolher e coordenar serviços para sua mudança ao Uruguai.',
-              ][i]
-            }
-          </p>
-          <a href={localizeHref('/ayuda-personalizada', locale)}>
-            {['Consultar a NomadUY', 'Contact NomadUY', 'Falar com o NomadUY'][i]}
-          </a>
-        </article>
         {softlandingProviders.map((company) => (
           <article key={company.name} className="softlanding-provider">
             <div className="softlanding-logo">

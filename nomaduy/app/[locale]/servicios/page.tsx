@@ -1,4 +1,5 @@
-import {StayGuideLinks} from '@/components/stays/StayGuideContent'
+import ServiceProcess from '@/components/structure/ServiceProcess'
+import {structureText} from '@/lib/site-structure'
 import {serviceInquiryHref} from '@/lib/service-inquiry'
 import ServiceDirectory from '@/components/sections/servicios/ServiceDirectory'
 import {Children,isValidElement} from 'react'
@@ -9,7 +10,6 @@ import { supportPlans } from '@/lib/personal-help'
 import CorporateLink from '@/components/CorporateLink'
 import Daily, { topics } from '@/components/sections/servicios/Daily'
 import type { ReactNode } from 'react'
-import NomadContact from '@/components/NomadContact'
 import UruguayXXI from '@/components/UruguayXXI'
 import Softlanding from '@/components/sections/servicios/Softlanding'
 import { softlandingCopy, ruralTourism, categoriesFor } from '@/lib/softlanding'
@@ -152,9 +152,9 @@ export default async function ServicesPage({ params }: Props) {
   const entries: Record<string, ReactNode> = {}
   function panel(id: string, title: string, body: ReactNode, preview?:string) {
     entries[id] = (
-      <PreviewCard className="service-entry" id={id} key={id} preview={preview}>
+      <PreviewCard className="service-entry" id={id} key={id} preview={preview||serviceText(body)||t('Explorá opciones, requisitos y recursos para resolver este tema.','Explore options, requirements and resources for this topic.','Explore opções, requisitos e recursos sobre este tema.')}>
         <summary><span className="service-card-title">{title}</span><span className="service-card-toggle">{t("Ver detalle", "View details", "Ver detalhes")}</span></summary>
-        <div className="service-body">{body}{!['llamada','exploracion','acompanamiento','salud'].includes(id)&&<div className="nomad-support-actions"><a data-button-kind="primary" href={serviceInquiryHref(locale,id,title)}>{t('Consultar por este servicio','Ask about this service','Consultar este serviço')}</a></div>}</div>
+        <div className="service-body"><p className="service-kind">{id==='llamada'?t('Llamada inicial gratuita','Free initial call','Conversa inicial gratuita'):['dinero','lavanderias','softlanding','turismo-rural','mandados','alimentacion','autos','comprar-auto','hogar'].includes(id)?structureText('external',locale):structureText('paid',locale)}</p>{body}{!['llamada','exploracion','acompanamiento','salud','dinero','lavanderias','softlanding','turismo-rural','mandados','alimentacion','autos','comprar-auto','hogar'].includes(id)&&<div className="nomad-support-actions"><a data-button-kind="primary" href={serviceInquiryHref(locale,id,title)}>{t('Consultar por este servicio','Ask about this service','Consultar este serviço')}</a></div>}</div>
       </PreviewCard>
     )
   }
@@ -255,7 +255,7 @@ export default async function ServicesPage({ params }: Props) {
       <Softlanding locale={locale} topic={category.id} />,
       category.description[index],
     )
-  for (const row of topics) panel(row[0], row[index + 1], <Daily locale={locale} i={index} topic={row[0]} />)
+  for (const row of topics) panel(row[0], row[index + 1], <Daily locale={locale} i={index} topic={row[0]} showContact={false} />)
   panel(
     'turismo-rural',
     ruralTourism.title[index],
@@ -338,18 +338,9 @@ export default async function ServicesPage({ params }: Props) {
         </div>
       </header>
       <main className="main-wrap arrival-wrap services-page" id="categorias" aria-label={shortcuts}>
-        <div className="service-tools" id="instalarse" style={{ scrollMarginTop: 94 }}>
-          <a href={localizeHref('/emprender', locale)}>
-            {t('Emprender en Uruguay', 'Starting a business', 'Empreender no Uruguai')}</a>
-          <a href={localizeHref('/guias#instalarse', locale)}>
-            {t('Ver todas las guías', 'Browse all guides', 'Ver todos os guias')}</a>
-        </div>
-        <StayGuideLinks locale={locale} compact/>
+        <ServiceProcess locale={locale}/>
         <ServiceDirectory locale={locale} groups={sections.map(([id,title,ids])=>({id,title,theme:({nomaduy:'services',mudanza:'arrival',casa:'living',profesion:'work',finanzas:'resources','vida-diaria':'living',movilidad:'discover'} as const)[id],items:ids.filter(key=>entries[key]).map(key=>({id:key,search:serviceText(entries[key]),content:entries[key]}))}))}/>
-        <PreviewCard id="consulta" className="help-wrap" preview={t('Contanos qué necesitás y te confirmamos el alcance y el precio antes de contratar.','Tell us what you need. We confirm scope and pricing before you book.','Conte o que precisa. Confirmamos o escopo e o preço antes da contratação.')}>
-          <summary><h2>{t('Consultar por un servicio','Ask about a service','Consultar um serviço')}</h2></summary><HelpForm i={index}/>
-        </PreviewCard>
-        <NomadContact locale={locale} topic={softlandingCopy.title[index]} featured />
+        <section id="consulta" className="service-form-section"><h2>{t('Consultar por un servicio','Ask about a service','Consultar um serviço')}</h2><p>{t('Contanos qué necesitás. Te confirmamos el alcance, el precio y la disponibilidad antes de contratar.','Tell us what you need. We confirm scope, price and availability before booking.','Conte o que precisa. Confirmamos escopo, valor e disponibilidade antes da contratação.')}</p><HelpForm i={index}/></section>
         <p>
           <a href={localizeHref('/comunidad#recomendar', locale)}>{recommend}</a>
         </p>
