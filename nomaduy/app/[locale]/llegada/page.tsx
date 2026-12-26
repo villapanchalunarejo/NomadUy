@@ -107,7 +107,7 @@ export default async function ArrivalPage({ params }: Props) {
       <Transport />
       <Colivings />
       </div>
-      <div id="alojamiento"><StayContent /></div>
+      <StayContent includeColivings={false}/>
       <AudiencePaths locale={locale}/><MovePlan locale={arrivalLocale(locale)} chat={Boolean(process.env.OPENAI_API_KEY)}/>
       <NomadContact locale={locale} topic={t.title} />
     </main>
