@@ -1,6 +1,6 @@
 'use client'
 
-import {Children, isValidElement, type ReactNode, type ComponentPropsWithoutRef} from 'react'
+import {Children, isValidElement, useEffect, useState, type ReactNode, type ComponentPropsWithoutRef} from 'react'
 import {useLocale} from 'next-intl'
 
 const labels:Record<string,[string,string,string]>={
@@ -47,7 +47,11 @@ export default function PreviewCard({children,className='',preview,...props}:Com
  const summary=nodes.find(node=>isValidElement(node)&&node.type==='summary')
  const body=nodes.filter(node=>node!==summary)
  const title=isValidElement<NodeProps>(summary)?summary.props.children:undefined
- const excerpt=shorten(preview||paragraph(body)||text(body)||copy[2])
+ // RSC children may still be lazy during SSR. Derive an automatic excerpt only
+ // after hydration so streamed server links cannot produce a different first render.
+ const [derived,setDerived]=useState('')
+ useEffect(()=>{if(!preview)setDerived(shorten(paragraph(body)||text(body)||copy[2]))},[children,preview,copy])
+ const excerpt=shorten(preview||derived||copy[2])
  return <details {...props} className={`${className} preview-card`}>
   <summary>
    <span className="preview-card-title">{title}</span>
