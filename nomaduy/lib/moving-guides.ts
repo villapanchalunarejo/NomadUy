@@ -1,4 +1,5 @@
 import type { Topic } from './uruguay-xxi'
+import {buyingHome} from './buying-home'
 type Copy = [string, string, string]
 export const movingGuides: {
   slug: string
@@ -440,6 +441,7 @@ export const movingGuides: {
     ],
     links: [
       ['BPS · Convenios', 'https://www.bps.gub.uy/12610/conveniosinternacionales.html'],
+      ['Comprar vivienda · Buying a home · Comprar imóvel', '/vivir-en-uruguay/comprar-vivienda'],
       [
         'BPS · Servicios del exterior',
         'https://www.bps.gub.uy/10003/tramites-jubilatorios-y-reconocimiento-de-servicios-del-exterior.html',
@@ -639,4 +641,5 @@ export const movingGuides: {
   ]
 }
 ]
+movingGuides.push(buyingHome)
 export const movingPath = (slug: string) => '/vivir-en-uruguay/' + slug

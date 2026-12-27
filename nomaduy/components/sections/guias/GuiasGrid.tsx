@@ -8,6 +8,7 @@ import GuiasGridClient from './GuiasGridClient'
 
 // Reuse the cover of a related editorial guide, resolving the latest asset at render time.
 const cards: Record<string, [string, GuideCard['icon'], string, string[]]> = {
+  'comprar-vivienda': ['vivienda','house','encontrar-apartamento',['Compra de vivienda','Buying a home','Compra de imóvel']],
   'numero-estados-unidos-sms': ['llegada', 'airplane', 'primeras-48h', ['Telefonía', 'Connectivity', 'Telefonia']],
   relocalizacion: ['vivienda', 'house', 'encontrar-apartamento', ['Mudanza', 'Moving', 'Mudança']],
   'residencia-para-extranjeros': [

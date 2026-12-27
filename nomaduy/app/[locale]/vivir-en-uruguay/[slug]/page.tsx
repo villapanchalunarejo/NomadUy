@@ -36,6 +36,7 @@ export default async function Page({ params }: Props) {
   const t = (es: string, en: string, pt: string) => [es, en, pt][i]
   const cars = slug === 'autos-y-electricos'
   const usNumber = slug === 'numero-estados-unidos-sms'
+  const buying = slug === 'comprar-vivienda'
   return (
     <>
       <Nav />
@@ -50,11 +51,11 @@ export default async function Page({ params }: Props) {
       </header>
       <main className="main-wrap arrival-wrap services-page moving-main">
         <div className="moving-meta">
-          <time dateTime={usNumber ? "2026-12-16" : "2026-12-15"}>
+          <time dateTime={buying ? '2026-12-27' : usNumber ? "2026-12-16" : "2026-12-15"}>
             {t(
-              usNumber ? 'Revisión del 16 de diciembre de 2026' : 'Revisión del 15 de diciembre de 2026',
-              usNumber ? 'Reviewed 16 December 2026' : 'Reviewed 15 December 2026',
-              usNumber ? 'Revisão de 16 de dezembro de 2026' : 'Revisão de 15 de dezembro de 2026',
+              buying ? 'Revisión del 27 de diciembre de 2026' : usNumber ? 'Revisión del 16 de diciembre de 2026' : 'Revisión del 15 de diciembre de 2026',
+              buying ? 'Reviewed 27 December 2026' : usNumber ? 'Reviewed 16 December 2026' : 'Reviewed 15 December 2026',
+              buying ? 'Revisão de 27 de dezembro de 2026' : usNumber ? 'Revisão de 16 de dezembro de 2026' : 'Revisão de 15 de dezembro de 2026',
             )}
           </time>
           <a href={localizeHref('/ayuda-personalizada', locale)}>
@@ -71,7 +72,7 @@ export default async function Page({ params }: Props) {
         <article className="arrival-card moving-article">
           {g.sections.map(({ heading, body }, j) => (
             <section key={j}>
-              <PreviewCard className="topic-fold"><summary><h2>{heading[i]}</h2></summary>
+              <PreviewCard open={buying && j===0} preview={body[i]} className="topic-fold"><summary><h2>{heading[i]}</h2></summary>
               <p>{body[i]}</p>
             </PreviewCard></section>
           ))}

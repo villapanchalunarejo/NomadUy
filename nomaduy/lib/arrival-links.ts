@@ -21,7 +21,7 @@ export const officialArrival = {
   pets: 'https://www.gub.uy/tramites/solicitud-ingreso-mascotas-uruguay',
   customs: 'https://www.aduanas.gub.uy/innovaportal/v/13516/1/innova.front/preguntas-frecuentes.html',
   guarantee: 'https://www.gub.uy/tramites/garantia-alquiler',
-  education: 'https://www.gub.uy/ministerio-educacion-cultura/comunicacion/publicaciones/guia-inscripcion-personas-migrantes-sistema-educativo-uruguayo',
+  education: 'https://www.gub.uy/ministerio-educacion-cultura/guiamigrantes',
 } as const
 
 export function arrivalLocale(locale: string) {

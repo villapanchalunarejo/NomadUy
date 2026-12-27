@@ -70,6 +70,7 @@ export default async function VivirPage({ params }: { params: Promise<{ locale: 
           <PlaceMatcher places={places} />
         </Suspense>
         <nav className="services-shortcuts living-shortcuts" aria-label={locale==='en'?'More daily-life resources':locale==='pt'?'Mais recursos do dia a dia':'Más recursos para tu vida cotidiana'}>
+          <a data-button-kind="secondary" href={localizeHref('/vivir-en-uruguay/comprar-vivienda',locale)}>{locale==='en'?'Buying a home as a foreigner':locale==='pt'?'Comprar imóvel sendo estrangeiro':'Comprar vivienda siendo extranjero'}</a>
           <a data-button-kind="secondary" href={localizeHref('/guias/encontrar-apartamento#garantias',locale)}>{locale==='en'?'Renting and guarantees':locale==='pt'?'Aluguel e garantias':'Alquiler y garantías'}</a>
           {topics.map((row) => (
             <a data-button-kind="secondary" key={row[0]} href={localizeHref('/servicios#' + row[0], locale)}>

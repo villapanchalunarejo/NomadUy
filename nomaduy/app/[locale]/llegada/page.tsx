@@ -90,7 +90,7 @@ export default async function ArrivalPage({ params }: Props) {
       </div>
       <div className="arrival-grid">
         {t.phases.map(([title, description, ...labels], index) => (
-          <PreviewCard className="topic-fold arrival-phase" id={'etapa-'+(index+1)} key={title}><summary><h2>{title}</h2></summary><p>{description}</p>
+          <PreviewCard open preview={description} className="topic-fold arrival-phase" id={'etapa-'+(index+1)} key={title}><summary><h2>{title}</h2></summary><p>{description}</p>
             <ul>{destinations[index].map((destination, i) => {
               const href = destination.startsWith('/') ? localizeHref(destination, locale) : destination
               return <li key={href}><a href={href} {...linkTarget(href)}>{labels[i]}</a></li>
