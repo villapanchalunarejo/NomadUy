@@ -23,15 +23,15 @@ const guideThemes:Record<string,TopicTheme>={
 }
 const categoryThemes:Record<string,TopicTheme>={llegada:'arrival',legal:'arrival',vivienda:'living',salud:'living',familia:'living',moverse:'living',finanzas:'resources',trabajo:'work',educacion:'work',idioma:'community',comunidad:'community',servicios:'services',sabores:'discover',cultura:'discover'}
 export function guideDoodle(topic:string,category?:string){
- const path=topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,'')
+ const path=topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr|fr)(?=\/|$)/,'')
  const slug=path.split('/').filter(Boolean).at(-1)??''
  const explicit=sectionDoodles[path]?.motif??guideDoodles[slug]??homeDoodles[slug]?.motif
  const theme=sectionDoodles[path]?.theme??homeDoodles[slug]?.theme??(explicit?topicTheme('/guias/'+slug):(categoryThemes[category??'']??topicTheme(path)))
  return {motif:explicit??'book',theme,color:doodleColors[theme]}
 }
 export function isGuideDoodle(topic:string){
- const path=topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,'')
+ const path=topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr|fr)(?=\/|$)/,'')
  return /^\/(guias|vivir-en-uruguay)\//.test(path)||Object.hasOwn(guideDoodles,path.split('/').filter(Boolean).at(-1)??'')
 }
 
-export function isSectionDoodle(topic:string){return Object.hasOwn(sectionDoodles,topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,''))}
+export function isSectionDoodle(topic:string){return Object.hasOwn(sectionDoodles,topic.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr|fr)(?=\/|$)/,''))}

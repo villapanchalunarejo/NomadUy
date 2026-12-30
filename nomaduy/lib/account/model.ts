@@ -1,13 +1,13 @@
 import {parseStayContext,type StayContext} from './stay-context'
 import {safeItem,type SavedItem} from '@/lib/planner'
-import {siteLanguages} from '@/lib/languages'
+import {siteLanguages,frenchAccountLocaleEnabled} from '@/lib/languages'
 export const accountLocales=siteLanguages
 export type AccountLocale=typeof accountLocales[number]
 export type Profile=Partial<StayContext>&{first_name:string;last_name:string;phone:string;country:string;city:string;arrival_date:string;language:AccountLocale;interests:string[];newsletter:boolean}
 export type MemberRecord={id:string;kind:'contact'|'housing'|'commerce'|'link'|'task'|'event'|'note';data:{title:string;url:string;notes:string;phone:string;email:string;city:string;price:string;date:string;done:boolean;journalType?:'place'|'activity'|'service';address?:string;instagram?:string;latitude?:number;longitude?:number}}
 export type Interest={id:string;label:string}
 export const recordKinds=['contact','housing','commerce','link','task','event','note'] as const
-export function localeOf(value:unknown):AccountLocale{return accountLocales.includes(value as AccountLocale)?value as AccountLocale:'es'}
+export function localeOf(value:unknown):AccountLocale{return value==='fr'&&!frenchAccountLocaleEnabled?'en':accountLocales.includes(value as AccountLocale)?value as AccountLocale:'es'}
 const object=(v:unknown):Record<string,unknown>=>v&&typeof v==='object'&&!Array.isArray(v)?v as Record<string,unknown>:{}
 export function text(value:unknown,max:number,required=false){if(typeof value!=='string'||value.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value))return required?null:'';const result=value.trim();return required&&!result?null:result}
 export function validEmail(value:unknown):value is string{return typeof value==='string'&&value.length<=254&&!/[\r\n]/.test(value)&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)}

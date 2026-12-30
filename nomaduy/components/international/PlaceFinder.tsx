@@ -10,7 +10,7 @@ const copy:Record<string,string[]>={
  ru:['Сравнить места для жизни в Уругвае','Настройте три фильтра и сравните подходящие места. Оценки от 1 до 5 — ориентиры редакции.','Стоимость жизни','От сельской местности к городу','Размер населённого пункта','Подходящие места','Открыть описание на английском'],
  uk:['Порівняти місця для життя в Уругваї','Налаштуйте три фільтри та порівняйте відповідні місця. Оцінки від 1 до 5 — редакційні орієнтири.','Вартість життя','Від сільської місцевості до міста','Розмір населеного пункту','Рекомендовані місця','Відкрити опис англійською'],
  sr:['Упоредите места за живот у Уругвају','Подесите три филтера и упоредите одговарајућа места. Оцене од 1 до 5 су уредничке смернице.','Трошкови живота','Од села до града','Величина места','Препоручена места','Отворите опис на енглеском'],
-}
+fr:["Comparer les lieux en Uruguay","Ajustez les trois filtres et comparez les emplacements appropriés. Les notes de 1 à 5 sont des lignes directrices éditoriales.","Coût de la vie","Du rural au urbain","Taille du lieu","Lieux recommandés","Ouvrir le profil de localisation en anglais"]}
 export default function PlaceFinder({locale,places}:{locale:string;places:Place[]}){
  const t=copy[locale]??copy.de
  const [values,setValues]=useState([3,3,3])

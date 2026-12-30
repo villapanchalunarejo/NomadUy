@@ -4,7 +4,7 @@ import {localizeHref} from '@/lib/locale'
 import {topicTheme} from '@/lib/topic-theme'
 
 export default function MenuContent({locale,path=''}:{locale:string;path?:string}){
- const current=path.replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,'')||'/'
+ const current=path.replace(/^\/(es|en|pt|de|zh|ru|uk|sr|fr)(?=\/|$)/,'')||'/'
  const link=(href:string,label:string,primary=false)=><a className={primary?'menu-primary-link':'menu-secondary-link'} data-topic-theme={topicTheme(href)} href={localizeHref(href,locale)} aria-current={current===href?'page':undefined}>{label}</a>
  return <div className="menu-content">
   <div className="menu-personal">{link('/mi-uruguay',navigationLabel('mi_uruguay',locale))}</div>

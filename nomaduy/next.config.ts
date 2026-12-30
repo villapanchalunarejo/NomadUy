@@ -6,7 +6,7 @@ const withNextIntl = createNextIntlPlugin('./i18n/request.ts')
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      {source:'/:locale(es|en|pt|de|zh|ru|uk|sr)/asados/:path*',destination:'/asados/:path*',permanent:false},
+      {source:'/:locale(es|en|pt|de|zh|ru|uk|sr|fr)/asados/:path*',destination:'/asados/:path*',permanent:false},
     ]
   },
   turbopack: {

@@ -12,7 +12,7 @@ const labels:Record<string,[string,string,string]>={
  ru:['Подробнее','Свернуть','Информация, варианты и полезные ссылки по этой теме.'],
  uk:['Докладніше','Згорнути','Інформація, варіанти та корисні посилання на цю тему.'],
  sr:['Погледајте детаље','Затворите детаље','Информације, могућности и корисни линкови о овој теми.'],
-}
+fr:["Afficher les détails","Fermer les détails","Informations, options et liens utiles sur ce sujet."]}
 
 type NodeProps={children?:ReactNode;className?:string;value?:unknown}
 function text(node:ReactNode):string {

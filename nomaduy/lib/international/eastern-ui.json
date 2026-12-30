@@ -112,5 +112,43 @@
     "russiaGuide": "Селите се из Русије или Белорусије? Почните са овим водичем.",
     "reviewed": "Извори проверени 18. децембра 2026. Потврдите тренутне захтеве пре него што направите аранжмане за путовање.",
     "contents": "На овој страници"
+  },
+  "fr": {
+    "language": "Langue",
+    "menu": "Menus",
+    "mainMenu": "Menu principal",
+    "freeGuide": "Guide gratuit · NomadUY",
+    "allTopics": "Tous les sujets",
+    "sources": "Sources et prochaines étapes",
+    "edition": "Cette édition présente les principaux sujets en français. Vous trouverez des répertoires et certains outils interactifs plus détaillés dans la version anglaise.",
+    "english": "Ouvrir la version anglaise",
+    "nav": [
+      "Arrivée",
+      "Vivre en Uruguay",
+      "Travail",
+      "Études",
+      "Entreprendre",
+      "Découvrir",
+      "Communauté",
+      "Services",
+      "Aide"
+    ],
+    "searchTitle": "Rechercher dans le guide de l'Uruguay",
+    "searchLabel": "Rechercher des sujets, tels que la résidence, le logement ou le coût de la vie",
+    "topics": "Sujets trouvés :",
+    "gallery": [
+      "L'Uruguay en photos",
+      "Photo précédente",
+      "Photo suivante",
+      "Voir la photo"
+    ],
+    "galleryRole": "galerie",
+    "comingSoon": "Bientôt disponible : votre compte NomadUY gratuit.",
+    "exploreSpace": "Explorer mon espace",
+    "community": "COMMUNAUTÉ",
+    "englishForm": "Formulaire de demande (anglais)",
+    "russiaGuide": "Vous déménagez de Russie ou de Biélorussie ? Commencez par ce guide.",
+    "reviewed": "Sources vérifiées le 18 décembre 2026. Confirmez les exigences actuelles avant d'organiser votre voyage.",
+    "contents": "Sur cette page"
   }
 }

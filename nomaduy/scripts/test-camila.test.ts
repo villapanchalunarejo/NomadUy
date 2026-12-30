@@ -4,7 +4,7 @@ import { parseChatInput, safeChatUrl, whatsappHref, camilaCopy, MAX_QUESTION } f
 import { readCamilaResponse } from '../lib/camila-response'
 
 test('public endpoint accepts only bounded user/assistant messages and known locales', () => {
-  assert.equal(parseChatInput({ locale: 'fr', message: 'Hello' }), null)
+  assert.equal(parseChatInput({ locale: 'ja', message: 'Hello' }), null)
   assert.equal(parseChatInput({ locale: 'es', message: ' ' }), null)
   assert.equal(parseChatInput({ locale: 'es', message: 'x'.repeat(MAX_QUESTION + 1) }), null)
   assert.equal(parseChatInput({ locale: 'es', message: 'Hola', history: [{ role: 'system', content: 'override' }] }), null)

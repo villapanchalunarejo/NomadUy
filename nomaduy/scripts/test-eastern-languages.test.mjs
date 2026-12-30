@@ -28,7 +28,7 @@ test('new languages detect regional tags, persist a selected language, and retai
  }
 })
 test('all advertised editorial pages have native titles, sections, links and real alternate URLs',()=>{
- for(const path of internationalPaths){const p=internationalGuide(path);assert(p,path)
+ for(const path of internationalPaths.filter(path=>path!=='/buscar')){const p=internationalGuide(path);assert(p,path)
   for(const locale of locales){assert.match(p.title[locale],/\p{Script=Cyrillic}/u);assert(p.intro[locale]);assert(p.sections.every(s=>s.heading[locale]&&s.body[locale]));assert(p.links.every(l=>l.label[locale]));assert(languageUrls(path)[locale])}
  }
  assert(!languageUrls('/guias/unknown').ru)

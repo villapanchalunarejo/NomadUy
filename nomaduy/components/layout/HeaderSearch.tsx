@@ -10,7 +10,7 @@ const copy=[
  ['Поиск по NomadUY','Гиды, города, услуги…','Найти'],
  ['Пошук на NomadUY','Путівники, міста, послуги…','Знайти'],
  ['Претрага NomadUY','Водичи, градови, услуге…','Претражи'],
-] as const
+["Rechercher NomadUY","Guides, villes, services…","Rechercher"]] as const
 
 export default function HeaderSearch({locale}:{locale:string}){
  const index=siteLanguages.indexOf(locale as typeof siteLanguages[number]),t=copy[index<0?0:index]

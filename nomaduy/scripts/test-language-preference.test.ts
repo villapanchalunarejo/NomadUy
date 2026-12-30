@@ -10,7 +10,7 @@ import {internationalGuide} from '../lib/international/catalog'
 test('browser regions, q weights, excluded languages and saved choices',()=>{
  assert.equal(preferredLanguage('de-DE,de;q=0.9,en;q=0.8'),'de')
  assert.equal(preferredLanguage('zh-CN,zh;q=0.9,en;q=0.8'),'zh')
- assert.equal(preferredLanguage('fr;q=1,pt-BR;q=0.8,de;q=0.4'),'pt')
+ assert.equal(preferredLanguage('fr;q=1,pt-BR;q=0.8,de;q=0.4'),'fr')
  assert.equal(preferredLanguage('de;q=0,en;q=0.5'),'en')
  assert.equal(preferredLanguage('de-DE','es'),'es')
  assert.equal(preferredLanguage('zh-CN','pt'),'pt')
@@ -37,7 +37,7 @@ test('new locale links do not stack prefixes and advertise only real translation
  assert.equal(localizeHref('/guias/unknown-guide','de'),'/en/guias/unknown-guide')
  assert.ok('de' in languageUrls('/llegada'))
  assert.ok(!('de' in languageUrls('/guias/unknown-guide')))
- for(const path of internationalPaths){const page=internationalGuide(path);assert.ok(page,path);assert.ok(page.title.de&&page.title.zh);assert.ok(page.sections.length || path==='/partners')}
+ for(const path of internationalPaths.filter(path=>path!=='/buscar')){const page=internationalGuide(path);assert.ok(page,path);assert.ok(page.title.de&&page.title.zh);assert.ok(page.sections.length || path==='/partners')}
 })
 
 

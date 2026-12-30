@@ -9,7 +9,7 @@ const copy:Record<string,readonly string[]>={
  ru:['Выберите следующий шаг','Разобраться самостоятельно','Путеводители и инструменты бесплатны.','Запросить сопровождение','Опишите вашу ситуацию. Объём, цену и доступность подтверждаем до заказа.','Посмотреть заявку','С аккаунтом можно просматривать заявки в «Мой Уругвай».'],
  uk:['Оберіть наступний крок','Розібратися самостійно','Путівники й інструменти безкоштовні.','Запитати супровід','Опишіть вашу ситуацію. Обсяг, ціну й доступність підтверджуємо до замовлення.','Переглянути заявку','З обліковим записом можна переглядати заявки в «Мій Уругвай».'],
  sr:['Изаберите следећи корак','Информишите се самостално','Водичи и алати су бесплатни.','Затражите подршку','Опишите своју ситуацију. Обим, цену и доступност потврђујемо пре наручивања.','Пратите захтев','Са налогом можете прегледати захтеве у одељку Мој Уругвај.'],
-}
+fr:["Choisissez comment procéder","Explorez par vous-même","Les guides et outils sont gratuits.","Demander un accompagnement personnalisé","Parlez-nous de votre situation. Nous confirmons la portée, le prix et la disponibilité avant de réserver.","Suivre une demande","Avec un compte, vous pouvez consulter vos demandes dans My Uruguay."]}
 export default function ServiceProcess({locale}:{locale:string}){
  const c=copy[locale]??copy.en
  return <section className="service-process" aria-labelledby="service-process-title"><h2 id="service-process-title">{c[0]}</h2><div className="structure-grid">

@@ -15,7 +15,7 @@ import HeaderSearch from './HeaderSearch'
 
 
 function buildLocalePath(fullPath: string, targetLocale: string): string {
-  const stripped = fullPath.replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(\/|$)/, '/') || '/'
+  const stripped = fullPath.replace(/^\/(es|en|pt|de|zh|ru|uk|sr|fr)(\/|$)/, '/') || '/'
   if (isEditorialLanguage(targetLocale)) {
     const destination = internationalPath(stripped)
     return `/${targetLocale}${destination === '/' ? '' : destination}`

@@ -199,4 +199,4 @@ export const currencyCopy = {
       "Једнократни трошкови доласка"
     ]
   ]
-} as const
+,fr:["Devise budgétaire","Vérification du taux de change BCU…","Le taux BCU n'est pas disponible. Vous pouvez continuer dans la devise sélectionnée.","Réessayer","Dernier devis BCU disponible","Référence du billet interbancaire en dollars américains (taux de vente). Votre banque ou bureau de change peut appliquer un taux et des frais différents.","Votre budget mensuel","Exemple pour une personne. Seuls les tarifs de loyer et de bus utilisent les références citées par le guide ; les autres montants sont des hypothèses modifiables. Aucune prévision d’inflation pour 2027. Saisissez les dépenses du ménage et séparez les frais d’arrivée ponctuels.","mois","Premier mois","Exemple de réinitialisation","Chèque les montants",["Louer","Frais de construction","Électricité, eau et internet","Nourriture","Transports","Soins de santé","Éducation et garde d'enfants","Autres dépenses","Frais de déménagement uniques"]]} as const

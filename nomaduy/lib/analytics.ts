@@ -12,7 +12,7 @@ export function trackNomadEvent(name: EventName, fields: EventFields = {}) {
       else if (['form_id','service_category','method','channel','search_area'].includes(key) && typeof value === 'string' && /^[a-z0-9_-]{1,50}$/.test(value)) safe[key] = value
     }
     const language = document.documentElement.lang
-    if (['es','en','pt','de','zh','ru','uk','sr'].includes(language)) safe.language = language
+    if (['es','en','pt','de','zh','ru','uk','sr','fr'].includes(language)) safe.language = language
     window.gtag('event', name, {...safe, send_to: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID ?? 'G-2DYVK5HH2K', page_location: window.location.origin + window.location.pathname})
   } catch { /* Analytics must never interrupt a form or navigation. */ }
 }

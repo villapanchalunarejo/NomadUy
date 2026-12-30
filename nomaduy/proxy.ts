@@ -1,4 +1,4 @@
-import {isEditorialLanguage,siteLanguages} from './lib/languages'
+import {isEditorialLanguage,siteLanguages,frenchAccountLocaleEnabled} from './lib/languages'
 import {preferredLanguage} from './lib/language-preference'
 import {internationalPath} from './lib/international/paths'
 import { NextResponse } from 'next/server'
@@ -40,7 +40,7 @@ export function proxy(request: NextRequest) {
     if (isEditorialLanguage(localeInPath) && pathname === `/${localeInPath}/mi-uruguay`) {
       const destination = request.nextUrl.clone()
       destination.pathname = '/es/mi-uruguay'
-      destination.searchParams.set('portalLocale', localeInPath)
+      destination.searchParams.set('portalLocale', localeInPath==='fr'&&!frenchAccountLocaleEnabled?'en':localeInPath)
       const response = remember(NextResponse.rewrite(destination), localeInPath, request)
       response.headers.set('Cache-Control', 'private, no-store')
       return response

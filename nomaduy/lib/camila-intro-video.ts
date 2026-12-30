@@ -7,6 +7,7 @@ const invitation:Record<string,string>={
  zh:`想初步了解这个国家，可以先看看 Uruguay XXI 的视频 [Live in Uruguay](${uruguayIntroVideo})。`,
  ru:`Для первого знакомства со страной рекомендую видео [Live in Uruguay от Uruguay XXI](${uruguayIntroVideo}).`,
  uk:`Для першого знайомства з країною раджу відео [Live in Uruguay від Uruguay XXI](${uruguayIntroVideo}).`,
+ fr:`Pour commencer à découvrir le pays, je vous recommande la vidéo [Live in Uruguay, par Uruguay XXI](${uruguayIntroVideo}).`,
  sr:`За прво упознавање са земљом препоручујем видео [Live in Uruguay организације Uruguay XXI](${uruguayIntroVideo}).`,
 }
 

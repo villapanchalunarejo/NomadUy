@@ -190,4 +190,4 @@ export const cityCostCopy = {
     "Упоредите градове Уругваја према релативним трошковима, окружењу и величини. Пронађите место за привремени боравак или пресељење.",
     "Услуге релокације у Уругвају: становање и долазак"
   ]
-} as const
+,fr:["Comparez 26 villes et villages uruguayens","Note du coût relatif éditorial : 1 est inférieur et 5 est supérieur. Il ne s’agit pas de budgets mensuels ni de moyennes officielles. Comparez les loyers, transports et services actuels pour votre foyer ; sur le littoral, consultez les tarifs et disponibilités été et hors saison.","Coût relatif","Explorez cet endroit","Coût de la vie en Uruguay : villes, loyer et budget","Comparez 26 villes et villages uruguayens et estimez les coûts de loyer, de nourriture, de transport et de soins de santé pour déménager en Uruguay ou y rester quelques mois.","Meilleurs endroits où vivre en Uruguay : comparez les villes et villages","Comparez les villes et villages où vivre en Uruguay par coût relatif, cadre et taille. Explorez des lieux pour la vie d'expatrié, un séjour temporaire ou un déménagement permanent.","Services de relocalisation en Uruguay : logement et installation"]} as const

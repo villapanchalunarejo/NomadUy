@@ -3,19 +3,19 @@ import {useState} from 'react'
 import {accountCopy} from '@/lib/account/copy'
 import {recordInput,type MemberRecord,type AccountLocale} from '@/lib/account/model'
 const words={
- place:['Lugar visitado','Visited place','Lugar visitado','Besuchter Ort','去过的地点','Посещённое место','Відвідане місце','Посећено место'],
- activity:['Actividad realizada','Activity completed','Atividade realizada','Erlebnis','参加的活动','Занятие','Заняття','Активност'],
- service:['Servicio utilizado','Service used','Serviço utilizado','Genutzter Service','使用的服务','Использованная услуга','Використана послуга','Коришћена услуга'],
- address:['Dirección','Address','Endereço','Adresse','地址','Адрес','Адреса','Адреса'],
- map:['Marcá en el mapa dónde estuviste. El punto se guarda con la entrada.','Mark where you went. The pin is saved with your entry.','Marque onde esteve. O ponto é salvo com o registro.','Markiere den Ort auf der Karte.','在地图上标记地点。','Отметьте место на карте.','Позначте місце на карті.','Означите место на мапи.'],
- privacy:['Solo vos podés ver tu bitácora.','Only you can see your journal.','Só você pode ver sua jornada.','Nur du siehst dein Tagebuch.','只有你能查看日志。','Дневник виден только вам.','Щоденник бачите лише ви.','Само ви видите свој дневник.'],
- pin:['Ubicación seleccionada','Selected location','Local selecionado','Ausgewählter Ort','已选位置','Выбранное место','Вибране місце','Изабрана локација'],
+ place:['Lugar visitado','Visited place','Lugar visitado','Besuchter Ort','去过的地点','Посещённое место','Відвідане місце','Посећено место',"Lieu visité"],
+ activity:['Actividad realizada','Activity completed','Atividade realizada','Erlebnis','参加的活动','Занятие','Заняття','Активност',"Activité terminée"],
+ service:['Servicio utilizado','Service used','Serviço utilizado','Genutzter Service','使用的服务','Использованная услуга','Використана послуга','Коришћена услуга',"Service utilisé"],
+ address:['Dirección','Address','Endereço','Adresse','地址','Адрес','Адреса','Адреса',"Adresse"],
+ map:['Marcá en el mapa dónde estuviste. El punto se guarda con la entrada.','Mark where you went. The pin is saved with your entry.','Marque onde esteve. O ponto é salvo com o registro.','Markiere den Ort auf der Karte.','在地图上标记地点。','Отметьте место на карте.','Позначте місце на карті.','Означите место на мапи.',"Marquez où vous êtes allé. Le code PIN est enregistré avec votre entrée."],
+ privacy:['Solo vos podés ver tu bitácora.','Only you can see your journal.','Só você pode ver sua jornada.','Nur du siehst dein Tagebuch.','只有你能查看日志。','Дневник виден только вам.','Щоденник бачите лише ви.','Само ви видите свој дневник.',"Vous seul pouvez voir votre journal."],
+ pin:['Ubicación seleccionada','Selected location','Local selecionado','Ausgewählter Ort','已选位置','Выбранное место','Вибране місце','Изабрана локација',"Emplacement sélectionné"],
 } as const
 const size=16384,origin={x:5400,y:9500},width=520,height=640
 const project=(lat:number,lon:number)=>({x:(lon+180)/360*size,y:(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*size})
 const inverse=(x:number,y:number)=>({longitude:x/size*360-180,latitude:Math.atan(Math.sinh(Math.PI*(1-2*y/size)))*180/Math.PI})
 export default function Journal({locale,records,busy,save,remove}:{locale:AccountLocale;records:MemberRecord[];busy:boolean;save:(r:MemberRecord)=>Promise<void>;remove:(id:string)=>Promise<void>}){
- const t=accountCopy(locale),index=['es','en','pt','de','zh','ru','uk','sr'].indexOf(locale),w=(k:keyof typeof words)=>words[k][index]
+ const t=accountCopy(locale),index=['es','en','pt','de','zh','ru','uk','sr','fr'].indexOf(locale),w=(k:keyof typeof words)=>words[k][index]
  const [draft,setDraft]=useState<MemberRecord|null>(null),[invalid,setInvalid]=useState(false),[saving,setSaving]=useState(false)
  const entries=records.filter(r=>r.data.journalType).sort((a,b)=>b.data.date.localeCompare(a.data.date))
  const start=()=>{setInvalid(false);setDraft({id:crypto.randomUUID(),kind:'note',data:{title:'',url:'',notes:'',phone:'',email:'',city:'',price:'',date:new Date().toLocaleDateString('en-CA'),done:true,journalType:'place',address:'',instagram:''}})}

@@ -12,7 +12,7 @@ const copy:Record<string,string[]>={
  ru:['Найдите нужную помощь','Поиск услуг','Все категории','Сбросить фильтры','Услуги не найдены.','доступных услуг'],
  uk:['Знайдіть потрібну допомогу','Пошук послуг','Усі категорії','Скинути фільтри','Послуг не знайдено.','доступних послуг'],
  sr:['Пронађите потребну подршку','Претрага услуга','Све категорије','Поништи филтере','Нема одговарајућих услуга.','доступних услуга'],
-}
+fr:["Trouvez le soutien dont vous avez besoin","Services de recherche","Toutes les catégories","Effacer les filtres","Aucun service ne correspond à ces filtres.","services disponibles"]}
 const normalize=(s:string)=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase()
 export default function ServiceDirectory({groups,locale}:{groups:Group[];locale:string}){
  const t=copy[locale]??copy.en

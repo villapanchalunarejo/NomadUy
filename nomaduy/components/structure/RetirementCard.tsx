@@ -1,7 +1,7 @@
 import {localizeHref} from '@/lib/locale'
 import {siteLanguages} from '@/lib/languages'
 
-const titles=['Retirate en Uruguay','Retire in Uruguay','Aposente-se no Uruguai','Ruhestand in Uruguay','在乌拉圭退休生活','Пенсия в Уругвае','Пенсія в Уругваї','Пензија у Уругвају']
+const titles=['Retirate en Uruguay','Retire in Uruguay','Aposente-se no Uruguai','Ruhestand in Uruguay','在乌拉圭退休生活','Пенсия в Уругвае','Пенсія в Уругваї','Пензија у Уругвају',"Prendre sa retraite en Uruguay"]
 const intros=[
  'Imaginá tu próxima etapa: dónde vivir, cómo organizar tu presupuesto, acceder a salud y construir una comunidad.',
  'Plan your next chapter: where to live, your budget, healthcare and a community to feel part of.',
@@ -11,13 +11,13 @@ const intros=[
  'Спланируйте новый этап жизни: где жить, какой нужен бюджет, как получать медицинскую помощь и найти своё сообщество.',
  'Сплануйте новий етап життя: де жити, який потрібен бюджет, як отримувати медичну допомогу та знайти свою спільноту.',
  'Испланирајте ново животно поглавље: где живети, буџет, здравствена заштита и повезивање са заједницом.',
-]
+"Planifiez votre prochain chapitre : où vivre, votre budget, vos soins de santé et une communauté dont vous faites partie."]
 const labels=[
  ['Vivienda','Salud','Costo de vida','Comunidad'],['Housing','Healthcare','Cost of living','Community'],
  ['Moradia','Saúde','Custo de vida','Comunidade'],['Wohnen','Gesundheit','Lebenshaltungskosten','Gemeinschaft'],
  ['住房','医疗','生活成本','社区'],['Жильё','Здоровье','Стоимость жизни','Сообщество'],
  ['Житло','Здоров’я','Вартість життя','Спільнота'],['Становање','Здравље','Трошкови живота','Заједница'],
-]
+["Logement","Soins de santé","Coût de la vie","Communauté"]]
 const paths=['/vivir#vivienda','/vivir/salud','/vivir-en-uruguay/costo-de-vida-2027','/comunidad']
 export default function RetirementCard({locale}:{locale:string}){
  const index=siteLanguages.indexOf(locale as typeof siteLanguages[number]),i=index<0?0:index

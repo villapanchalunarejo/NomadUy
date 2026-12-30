@@ -18,7 +18,7 @@ export function siteUrl(path: string, locale: string) {
 
 export function languageUrls(path: string) {
   if(path === '/vivir-en-uruguay/desde-rusia-y-bielorrusia')return {...Object.fromEntries(editorialLanguages.map(l=>[l==='zh'?'zh-Hans':l,siteUrl(path,l)])),'x-default':siteUrl(path,'ru')}
-  return { es: siteUrl(path, 'es'), en: siteUrl(path, 'en'), pt: siteUrl(path, 'pt'), ...(internationalPaths.includes(path) ? {de:siteUrl(path,'de'),'zh-Hans':siteUrl(path,'zh'),ru:siteUrl(path,'ru'),uk:siteUrl(path,'uk'),sr:siteUrl(path,'sr')} : {}), 'x-default': siteUrl(path, 'es') }
+  return { es: siteUrl(path, 'es'), en: siteUrl(path, 'en'), pt: siteUrl(path, 'pt'), ...(internationalPaths.includes(path) ? {de:siteUrl(path,'de'),'zh-Hans':siteUrl(path,'zh'),ru:siteUrl(path,'ru'),uk:siteUrl(path,'uk'),sr:siteUrl(path,'sr'),fr:siteUrl(path,'fr')} : {}), 'x-default': siteUrl(path, 'es') }
 }
 
 export function pageSeo(path: string, locale: string, title: string, description: string): Metadata {
@@ -29,7 +29,7 @@ export function pageSeo(path: string, locale: string, title: string, description
   const audienceIndex = audiencePaths.findIndex(p => p === intentPath)
   if (audience && audienceIndex >= 0) [title, description] = [audience[2][audienceIndex], audience[3][audienceIndex]]
   if (audience && path === '/') {
-    title = ({es:'Vivir en Uruguay: nómades, expats y relocation',en:'Living in Uruguay: nomads, expats and relocation',pt:'Morar no Uruguai: nômades, expats e realocação',de:'Leben in Uruguay: digitale Nomaden, Expats und Entsendung',zh:'乌拉圭生活指南：数字游民、外籍居民与派驻',ru:'Жизнь в Уругвае: цифровые кочевники, экспаты и переезд',uk:'Життя в Уругваї: цифрові кочівники, експати та переїзд',sr:'Живот у Уругвају: дигитални номади, експати и пресељење'} as Record<string,string>)[locale]
+    title = ({es:'Vivir en Uruguay: nómades, expats y relocation',en:'Living in Uruguay: nomads, expats and relocation',pt:'Morar no Uruguai: nômades, expats e realocação',de:'Leben in Uruguay: digitale Nomaden, Expats und Entsendung',zh:'乌拉圭生活指南：数字游民、外籍居民与派驻',ru:'Жизнь в Уругвае: цифровые кочевники, экспаты и переезд',uk:'Життя в Уругваї: цифрові кочівники, експати та переїзд',sr:'Живот у Уругвају: дигитални номади, експати и пресељење',fr:"Vivre en Uruguay : nomades, expatriés et délocalisation"} as Record<string,string>)[locale]
     description = audience[1]
   }
   const cityCopy = cityCostCopy[locale as keyof typeof cityCostCopy]
@@ -39,7 +39,7 @@ export function pageSeo(path: string, locale: string, title: string, description
   const stay=path.startsWith('/uruguay/')?stayGuide(path.split('/').pop()!):undefined
   if(stay){const l=stayLanguage(locale);title=stay.title[l];description=stay.intro[l]}
   const canonical = siteUrl(path, locale)
-  const shareLocale = { es: 'es_UY', en: 'en_US', pt: 'pt_BR', de: 'de_DE', zh: 'zh_CN', ru:'ru_RU', uk:'uk_UA', sr:'sr_RS' }[locale] ?? 'es_UY'
+  const shareLocale = { es: 'es_UY', en: 'en_US', pt: 'pt_BR', de: 'de_DE', zh: 'zh_CN', ru:'ru_RU', uk:'uk_UA', sr:'sr_RS',fr:'fr_FR' }[locale] ?? 'es_UY'
   return {
     title: title + ' — NomadUY',
     description,

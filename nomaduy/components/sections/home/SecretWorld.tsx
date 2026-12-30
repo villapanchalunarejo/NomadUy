@@ -7,7 +7,7 @@ const copy: Record<string, [string, string, string]> = {
  ru: ['Ещё один инструмент для путешествий', 'Secret World предлагает интересные места, маршруты и аудиогиды, чтобы планировать поездки с телефона.', 'Открыть Secret World'],
  uk: ['Ще один інструмент для подорожей', 'Secret World пропонує цікаві місця, маршрути й аудіогіди, щоб планувати подорожі з телефона.', 'Відкрити Secret World'],
  sr: ['Још један алат за путовање', 'Secret World нуди занимљива места, руте и аудио-водиче за планирање путовања на телефону.', 'Истражи Secret World'],
-}
+fr:["Un autre outil pour votre voyage","Secret World rassemble des lieux à découvrir, des itinéraires et des audioguides pour vous aider à planifier vos voyages sur votre téléphone.","Explorez le monde secret"]}
 const affiliate: Record<string, string> = {
  es: 'Enlace de afiliado: NomadUY puede recibir una comisión si comprás.',
  en: 'Affiliate link: NomadUY may earn a commission if you purchase.',
@@ -17,7 +17,7 @@ const affiliate: Record<string, string> = {
  ru: 'Партнёрская ссылка: NomadUY может получить комиссию при покупке.',
  uk: 'Партнерське посилання: NomadUY може отримати комісію за покупку.',
  sr: 'Партнерски линк: NomadUY може добити провизију ако купите.',
-}
+fr:"Lien d'affiliation : NomadUY peut gagner une commission si vous achetez."}
 export default function SecretWorld({locale}: {locale: string}) {
  const [eyebrow, description, action] = copy[locale] ?? copy.es
  return <section id="secret-world" className="secret-world" aria-labelledby="secret-world-title">

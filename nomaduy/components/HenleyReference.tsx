@@ -8,7 +8,7 @@ const copy:Record<string,[string,string]>={
  ru:['Уругвай делит 5-е место с Канадой, набрав 68 баллов. Индекс сравнивает программы получения резидентства.','Индекс и методология'],
  uk:['Уругвай ділить 5-те місце з Канадою, набравши 68 балів. Індекс порівнює програми отримання резидентства.','Індекс і методологія'],
  sr:['Уругвај дели 5. место са Канадом, са 68 поена. Индекс упоређује програме боравка.','Индекс и методологија'],
-}
+fr:["L'Uruguay se classe au 5e rang avec le Canada, avec 68 points. L'indice compare les programmes de résidence.","Voir l'index et la méthodologie"]}
 export default function HenleyReference({locale}:{locale:string}){
  const t=copy[locale]??copy.en
  return <section className="arrival-card" id="henley-residence-index" data-topic-theme="resources" style={{background:'var(--topic-pastel)',marginBottom:24}} aria-labelledby="henley-title">

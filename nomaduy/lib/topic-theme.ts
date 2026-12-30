@@ -1,7 +1,7 @@
 /** Shared topic identity for homepage entries and their destination pages. */
 export type TopicTheme = 'arrival'|'living'|'discover'|'work'|'community'|'services'|'resources'
 export function topicTheme(pathname:string):TopicTheme{
- const path=pathname.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr)(?=\/|$)/,'') || '/'
+ const path=pathname.split(/[?#]/)[0].replace(/^\/(es|en|pt|de|zh|ru|uk|sr|fr)(?=\/|$)/,'') || '/'
  const slug=path.split('/').filter(Boolean).at(-1) ?? ''
  if(['nomadas-digitales','asignacion-internacional'].includes(slug))return 'work'
  if(slug==='expats-en-uruguay')return 'community'

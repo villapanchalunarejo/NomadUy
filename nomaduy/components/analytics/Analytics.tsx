@@ -23,7 +23,7 @@ const copy = {
   es: ['Medición de visitas', '¿Nos permitís usar Google Analytics para conocer las visitas y mejorar Nomad? Es opcional.', 'Aceptar', 'Rechazar', 'Preferencias de medición'],
   en: ['Visitor analytics', 'May we use Google Analytics to understand visits and improve Nomad? This is optional.', 'Accept', 'Decline', 'Analytics preferences'],
   pt: ['Medição de visitas', 'Podemos usar o Google Analytics para entender as visitas e melhorar o Nomad? É opcional.', 'Aceitar', 'Recusar', 'Preferências de medição'],
-}
+fr:["Analyse des visiteurs","Pouvons-nous utiliser Google Analytics pour comprendre les visites et améliorer Nomad ? Ceci est facultatif.","Accepter","Refuser","Préférences d'analyse"]}
 
 // No requests are sent to Google until the visitor accepts analytics.
 export default function Analytics() {

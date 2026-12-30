@@ -27,7 +27,7 @@ const catalog = unstable_cache(async (locale: ChatLocale) => {
   for (const country of consulates) items.push({ href: country.href, title: 'Consulado / Embassy / Embaixada: ' + country.name, summary: 'Directorio oficial del Ministerio de Relaciones Exteriores. Consulados y embajadas. ' + country.name, kind: 'Official' })
   const recommendations = await sanityFetch<Recommendation[]>(assistantRecommendationsQuery).catch(() => [])
   for (const item of recommendations) items.push({ href: safeChatUrl(item.href) ?? '/comunidad#recomendar', title: item.title, summary: item.description, keywords: [item.town, item.region, item.kind].join(' '), kind: 'Community' })
-  const i = { es: 0, en: 1, pt: 2, de:1, zh:1, ru:1, uk:1, sr:1 }[locale]
+  const i = { es: 0, en: 1, pt: 2, de:1, zh:1, ru:1, uk:1, sr:1 ,fr:1}[locale]
   for (const [intent, entries] of Object.entries(intentExtras)) {
     for (const [questions, answers] of entries) items.push({ href: '/uruguay/' + intent, title: questions[i], summary: answers[i], kind: 'NomadUY' })
   }
