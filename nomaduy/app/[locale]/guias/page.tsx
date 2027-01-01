@@ -1,3 +1,4 @@
+import MoveQuestions from '@/components/MoveQuestions'
 import {StayGuideLinks} from '@/components/stays/StayGuideContent'
 import UruguayXXI from '@/components/UruguayXXI'
 import { pageSeo } from '@/lib/seo'
@@ -37,6 +38,7 @@ export default async function GuiasPage({ params }: { params: Promise<{ locale: 
     <>
       <Nav />
       <GuiasHeader />
+        <div className="main-wrap"><MoveQuestions locale={locale} path="/guias"/></div>
       <div className="main-wrap"><StayGuideLinks locale={locale}/></div>
       <GuiasGrid locale={locale} />
       <UruguayXXI locale={locale} topics={['entry', 'housing', 'work', 'health']} />

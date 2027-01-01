@@ -1,3 +1,4 @@
+import MoveQuestions from '@/components/MoveQuestions'
 import HenleyReference from '@/components/HenleyReference'
 import PreviewCard from '@/components/ui/PreviewCard'
 import PagePhoto from '@/components/photos/PagePhoto'
@@ -48,6 +49,7 @@ export default async function Page({ params }: Props) {
       </header>
       <main className="main-wrap country-compare">
         <HenleyReference locale={locale}/>
+        <MoveQuestions locale={locale} path="/comparar-paises"/>
         <PreviewCard className="topic-fold">
           <summary>
             <h2>

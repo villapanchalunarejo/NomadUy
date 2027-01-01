@@ -1,3 +1,4 @@
+import MoveQuestions from '@/components/MoveQuestions'
 import InternationalServices from './Services'
 import {structureText} from '@/lib/site-structure'
 import ServiceProcess from '@/components/structure/ServiceProcess'
@@ -72,6 +73,7 @@ export default async function Page({params,locale}:{params:InternationalProps['p
  {path==='/emprender'&&<UruguayVideosLink locale={locale} kind="investing"/>}
  {path==='/vivir'&&<><HousingPath locale={locale}/><LivingTopics locale={locale}/></>}
  {path==='/vivir'&&<InternationalPlaceFinder locale={locale} places={places}/> }
+ <MoveQuestions locale={locale} path={path}/>
  {path==='/guias'&&<div className="service-cards-grid">{internationalPages.filter(g=>(g.path.startsWith('/uruguay/')||g.path.startsWith('/guias/')||g.path.startsWith('/vivir-en-uruguay/'))&&!internationalAliases[g.path]).map(g=><a className="arrival-card" key={g.path} href={localizeHref(g.path,locale)} data-topic-theme={topicTheme(g.path)} style={{background:'var(--topic-pastel)'}}><h2>{g.title[locale]}</h2><p>{g.intro[locale]}</p></a>)}</div>}
  {journey&&<><StayGuideSchema guide={journey} locale={locale}/><StayGuideContent guide={journey} locale={locale}/></>}
  {!journey&&path!=='/'&&path!=='/guias'&&path!=='/sobre-nomad'&&path!=='/partners'&&<>

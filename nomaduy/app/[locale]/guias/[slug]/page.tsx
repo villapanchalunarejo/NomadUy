@@ -1,3 +1,4 @@
+import MoveQuestions from '@/components/MoveQuestions'
 import GuideDoodle from '@/components/illustrations/GuideDoodle'
 import FlavorGuide from '@/components/FlavorGuide'
 import { flavors, flavorLabels } from '@/lib/flavors'
@@ -105,6 +106,7 @@ export default async function GuidePage({ params }: Props) {
 
       <div className="guide-article-wrap">
         <div className="guide-article">
+        <MoveQuestions locale={locale} path={'/guias/'+slug}/>
           <GuideDoodle topic={slug} category={'category' in guide?guide.category:undefined}/><SaveButton item={{ href: '/guias/' + slug, title, kind: 'Guía' }} />
 
           {slug === 'moverse-uruguay' && (

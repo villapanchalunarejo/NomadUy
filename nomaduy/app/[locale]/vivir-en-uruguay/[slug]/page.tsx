@@ -1,3 +1,4 @@
+import MoveQuestions from '@/components/MoveQuestions'
 import PreviewCard from '@/components/ui/PreviewCard'
 import CityCosts from '@/components/CityCosts'
 import PagePhoto from '@/components/photos/PagePhoto'
@@ -50,6 +51,7 @@ export default async function Page({ params }: Props) {
         <PagePhoto/></div>
       </header>
       <main className="main-wrap arrival-wrap services-page moving-main">
+        <MoveQuestions locale={locale} path={movingPath(slug)}/>
         <div className="moving-meta">
           <time dateTime={buying ? '2026-12-27' : usNumber ? "2026-12-16" : "2026-12-15"}>
             {t(

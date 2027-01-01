@@ -1,3 +1,4 @@
+import MoveQuestions from '@/components/MoveQuestions'
 import {StayContent} from '@/components/sections/discover/Content'
 import MovePlan from '@/components/planner/MovePlan'
 import AudiencePaths from '@/components/AudiencePaths'
@@ -110,7 +111,8 @@ export default async function ArrivalPage({ params }: Props) {
       <StayContent includeColivings={false}/>
       <AudiencePaths locale={locale}/><MovePlan locale={arrivalLocale(locale)} chat={Boolean(process.env.OPENAI_API_KEY)}/>
       <NomadContact locale={locale} topic={t.title} />
-    </main>
+    <MoveQuestions locale={locale} path="/llegada"/>
+      </main>
     <UruguayXXI locale={locale} topics={["arrival", "papers", "housing", "health", "school"]} />
       <Footer />
   </>

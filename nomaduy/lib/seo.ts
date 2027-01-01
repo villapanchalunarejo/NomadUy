@@ -1,3 +1,4 @@
+import moveQuestions from './move-questions.json'
 import {stayGuides,stayPath,stayGuide,stayLanguage} from './stay-guides'
 import {cityCostCopy} from './city-costs'
 import {audienceContent,audiencePaths} from './audience-content'
@@ -38,6 +39,14 @@ export function pageSeo(path: string, locale: string, title: string, description
   if (cityCopy && path === '/servicios') title = cityCopy[8]
   const stay=path.startsWith('/uruguay/')?stayGuide(path.split('/').pop()!):undefined
   if(stay){const l=stayLanguage(locale);title=stay.title[l];description=stay.intro[l]}
+  const questions = moveQuestions[locale as keyof typeof moveQuestions]
+  if (questions && path === '/guias/encontrar-apartamento') {
+    const [question,answer] = questions.rows[1]
+    description = question + ' ' + answer.split(/[.。]/)[0] + (locale === 'zh' ? '。' : '.')
+  }
+  if (questions && path === '/comparar-paises') {
+    description = questions.rows[5][0] + ' ' + questions.rows[6][0] + ' ' + description
+  }
   const canonical = siteUrl(path, locale)
   const shareLocale = { es: 'es_UY', en: 'en_US', pt: 'pt_BR', de: 'de_DE', zh: 'zh_CN', ru:'ru_RU', uk:'uk_UA', sr:'sr_RS',fr:'fr_FR' }[locale] ?? 'es_UY'
   return {

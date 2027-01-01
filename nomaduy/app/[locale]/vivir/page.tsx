@@ -1,3 +1,4 @@
+import MoveQuestions from '@/components/MoveQuestions'
 import HousingPath from '@/components/structure/HousingPath'
 import LivingTopics from '@/components/structure/LivingTopics'
 import {structureText} from '@/lib/site-structure'
@@ -86,6 +87,7 @@ export default async function VivirPage({ params }: { params: Promise<{ locale: 
         <CreatorContent />
         <UruguayVideosLink locale={locale} />
         <UruguayXXI locale={locale} topics={['housing', 'cost', 'school', 'health', 'departments']} />
+      <MoveQuestions locale={locale} path="/vivir"/>
       </main>
       <PdfBanner />
       <Footer />

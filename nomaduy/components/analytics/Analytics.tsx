@@ -89,6 +89,7 @@ export default function Analytics() {
       const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null
       if (!(anchor instanceof HTMLAnchorElement)) return
       const url = new URL(anchor.href)
+      if (anchor.dataset.topicId) trackNomadEvent('nomad_topic_click',{service_category:anchor.dataset.topicId})
       if (url.hostname === 'wa.me' || url.hostname === 'chat.whatsapp.com' || url.hostname === 'api.whatsapp.com') trackNomadEvent('nomad_contact_click', {channel:'whatsapp'})
       else if (url.protocol === 'mailto:') trackNomadEvent('nomad_contact_click', {channel:'email'})
       else if (url.origin === window.location.origin && /^\/guides\/guia-(es|en|pt)\.pdf$/.test(url.pathname)) trackNomadEvent('nomad_guide_download')

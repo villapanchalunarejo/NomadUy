@@ -1,0 +1,11 @@
+.plan{margin:2rem auto;max-width:58rem;width:100%;color:var(--ink);scroll-margin-top:7rem}
+.plan h2{font:700 clamp(1.7rem,3vw,2.45rem)/1.16 var(--font-newsreader),serif;margin-bottom:1rem}
+.plan details{border-top:1px solid #cbd3e2;scroll-margin-top:7rem}
+.plan details:last-child{border-bottom:1px solid #cbd3e2}
+.plan summary{cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.05rem 0;font-weight:650;line-height:1.45;list-style:none}
+.plan summary::-webkit-details-marker{display:none}
+.plan summary:after{content:'+';font-size:1.35rem;color:var(--blue)}
+.plan details[open] summary:after{content:'−'}
+.plan details:target summary,.plan summary:hover{color:var(--blue)}
+.plan p{max-width:70ch;line-height:1.68;margin:0 0 1rem}
+.plan a{display:inline-block;color:var(--blue);text-decoration:underline;text-underline-offset:4px;margin:0 1.4rem 1rem 0}

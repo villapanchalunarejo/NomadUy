@@ -1,6 +1,6 @@
 /** Fixed, non-personal event fields only. Never send search terms, form values or URL queries. */
 export const analyticsConsentKey = 'nomaduy-analytics-consent-v1'
-type EventName = 'sign_up' | 'signup_submitted' | 'generate_lead' | 'join_group' | 'nomad_contact_click' | 'nomad_guide_download' | 'nomad_search_empty'
+type EventName = 'sign_up' | 'signup_submitted' | 'generate_lead' | 'join_group' | 'nomad_contact_click' | 'nomad_guide_download' | 'nomad_search_empty' | 'nomad_topic_click'
 type EventFields = { form_id?: string; service_category?: string; method?: 'email'; channel?: 'whatsapp' | 'email'; search_area?: 'site' | 'services'; result_count?: number }
 export function trackNomadEvent(name: EventName, fields: EventFields = {}) {
   if (typeof window === 'undefined') return
