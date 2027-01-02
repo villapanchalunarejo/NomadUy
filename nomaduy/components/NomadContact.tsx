@@ -14,6 +14,6 @@ export default function NomadContact({locale,topic,featured,service}:Props){
  const message=`${t.intro} “${topic}”. ${t.question}`
  return <aside id={featured?'apoyo-nomaduy':undefined} className="nomad-contact-compact" aria-label={'NomadUY · '+topic}>
   <strong>{t.title}</strong><p>{t.description}</p>
-  <div className="nomad-contact-links"><a href={'https://wa.me/59897579380?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">WhatsApp</a><a href={'mailto:info@nomad.com.uy?subject='+encodeURIComponent('NomadUY · '+topic)+'&body='+encodeURIComponent(message)}>info@nomad.com.uy</a><a href={serviceInquiryHref(locale,service,topic)}>{locale in easternUI?easternUI[locale as keyof typeof easternUI].englishForm:t.form}{locale==='de'?' (Englisch)':locale==='zh'?'（英文）':''}</a></div>
+  <div className="nomad-contact-links"><a href={'https://wa.me/59898141970?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">WhatsApp</a><a href={'mailto:info@nomad.com.uy?subject='+encodeURIComponent('NomadUY · '+topic)+'&body='+encodeURIComponent(message)}>info@nomad.com.uy</a><a href={serviceInquiryHref(locale,service,topic)}>{locale in easternUI?easternUI[locale as keyof typeof easternUI].englishForm:t.form}{locale==='de'?' (Englisch)':locale==='zh'?'（英文）':''}</a></div>
  </aside>
 }

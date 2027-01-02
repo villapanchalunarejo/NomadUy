@@ -13,7 +13,7 @@ export default function EditorialFooter({locale}:{locale:string}){
   <div className="nf-inner">
    <div className="nf-top">
     <div className="nf-identity"><a className="nf-logo" href={url('/')}>Nomad <span>UY</span></a><p>{t.intro}</p><small>{t.guide}</small></div>
-    <div className="nf-contact"><h2>{t.missing}</h2><p>{t.write}</p><div><a href="mailto:info@nomad.com.uy">info@nomad.com.uy</a><a href="https://wa.me/59897579380" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
+    <div className="nf-contact"><h2>{t.missing}</h2><p>{t.write}</p><div><a href="mailto:info@nomad.com.uy">info@nomad.com.uy</a><a href="https://wa.me/59898141970" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
    </div>
    <nav className="nf-topics" aria-label={t.about}>{mainNavigation.map(item=><a key={item.href} href={url(item.href)}>{navigationLabel(item.key,locale)}</a>)}</nav>
    <nav className="nf-secondary" aria-label={t.about}>{[...livingNavigation,...secondaryNavigation].map(item=><a key={item.href} href={url(item.href)}>{navigationLabel(item.key,locale)}</a>)}</nav>

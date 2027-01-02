@@ -34,7 +34,7 @@ test('all languages use the requested WhatsApp number and translated messages', 
   for (const locale of ['es', 'en', 'pt'] as const) {
     const url = new URL(whatsappHref(locale))
     assert.equal(url.hostname, 'wa.me')
-    assert.equal(url.pathname, '/59897579380')
+    assert.equal(url.pathname, '/59898141970')
     assert.equal(url.searchParams.get('text'), camilaCopy[locale].waText)
     assert.ok(camilaCopy[locale].welcome.includes('Camila'))
   }

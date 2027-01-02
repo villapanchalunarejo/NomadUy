@@ -1,6 +1,6 @@
 # Camila and WhatsApp
 
-Camila is mounted once in the shared locale layout, for every public ES/EN/PT page. The WhatsApp action opens https://wa.me/59897579380 with a localized message. Studio is intentionally excluded.
+Camila is mounted once in the shared locale layout, for every public ES/EN/PT page. The WhatsApp action opens https://wa.me/59898141970 with a localized message. Studio is intentionally excluded.
 
 The Camila launcher is shown only when `OPENAI_API_KEY` is available at build time. WhatsApp stays visible independently. Redeploy after configuring the key.
 

@@ -61,7 +61,7 @@ test('Camila can accept French without changing contact or safety boundaries',()
  assert(!parseChatInput({locale:'ja',message:'Bonjour'}))
  assert.match(camilaCopy.fr.welcome,/Camila/)
  assert.match(camilaSupportClosing.fr,/info@nomad.com.uy/)
- assert(whatsappHref('fr').startsWith('https://wa.me/59897579380?text='))
+ assert(whatsappHref('fr').startsWith('https://wa.me/59898141970?text='))
 })
 test('The member locale stays supported while the database French whitelist is pending',()=>{
  const {frenchAccountLocaleEnabled}=require('../lib/languages.ts')
